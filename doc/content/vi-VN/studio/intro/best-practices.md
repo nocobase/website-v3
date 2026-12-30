@@ -1,6 +1,6 @@
 ---
 title: Hướng dẫn thực hành tốt nhất
-metaDescription: Phân tách rạch ròi My Sessions và My Tasks, áp dụng quy trình ba bước thiết kế, thực thi và nghiệm thu, đồng thời chuẩn bị mô tả nhiệm vụ đầy đủ ngữ cảnh cho NocoBase Studio.
+metaDescription: Phân tách rõ My Sessions và My Tasks, nắm kỳ vọng thời gian xử lý của Studio, kết hợp Coding Agent cục bộ với nghiệm thu trên Studio và dùng lại mẫu nhiệm vụ phát triển cùng nghiệm thu PR.
 ---
 
 <p class="sbp-lead">Cộng tác hiệu quả trong Studio dựa trên một ranh giới rõ ràng: <strong>My Sessions dùng để trao đổi yêu cầu, chốt phương án và hỗ trợ nghiệm thu; My Tasks chỉ dành riêng cho thực thi.</strong> Hãy xem mỗi nhiệm vụ như một sub-agent chuyên thực thi, khi đó quy trình phát triển hằng ngày thu gọn lại thành vòng lặp ba bước nhanh gọn.</p>
@@ -52,17 +52,17 @@ Biết khi nào nên trao đổi trong [My Sessions](../join/runner-agent.md) v�
 
 ## Quy trình phát triển rút gọn trong ba bước
 
-Không còn các cổng duyệt cồng kềnh hay bàn giao thủ công — phát triển hằng ngày thu gọn thành ba bước rõ ràng (xem [Bản xem trước PR](../configure/pr-previews.md) và [Nghiệm thu và merge](../use/accept.md)):
+Quy trình phát triển hằng ngày diễn ra theo ba bước rõ ràng (xem [Bản xem trước PR](../configure/pr-previews.md) và [Nghiệm thu và merge](../use/accept.md)):
 
 <div class="sbp-steps">
   <div class="sbp-step">
     <div class="sbp-step-num">01</div>
     <div class="sbp-step-body">
       <div class="sbp-step-head">
-        <div class="sbp-step-title">Thiết kế giải pháp cùng Agent</div>
+        <div class="sbp-step-title">Thiết kế giải pháp</div>
         <span class="sbp-badge sbp-badge-primary">My Sessions</span>
       </div>
-      <p>Trao đổi yêu cầu, phạm vi ranh giới và kế hoạch triển khai với Agent trong <strong>My Sessions</strong>, đính kèm nguyên mẫu gọn nhẹ tuân thủ quy ước frontend NocoBase khi có thay đổi giao diện. <strong>Đảm bảo kế hoạch triển khai đã hoàn chỉnh và không còn mục nào chưa chốt</strong> trước khi viết mô tả độc lập, tiêu chí nghiệm thu và khởi chạy nhiệm vụ.</p>
+      <p>Trao đổi yêu cầu, phạm vi ranh giới và kế hoạch triển khai với Agent trong <strong>My Sessions</strong>, đính kèm nguyên mẫu gọn nhẹ tuân thủ quy ước frontend của dự án khi có thay đổi giao diện. <strong>Đảm bảo kế hoạch đã hoàn chỉnh và không còn mục nào chưa chốt</strong> trước khi viết mô tả độc lập, tiêu chí nghiệm thu và khởi chạy nhiệm vụ.</p>
     </div>
   </div>
   <div class="sbp-step">
@@ -72,14 +72,14 @@ Không còn các cổng duyệt cồng kềnh hay bàn giao thủ công — phá
         <div class="sbp-step-title">Agent thực thi</div>
         <span class="sbp-badge sbp-badge-info">My Tasks</span>
       </div>
-      <p>Khởi chạy nhiệm vụ để Lead Agent tự động điều phối lập trình, kiểm tra và dựng bản xem trước. Tránh trò chuyện ngoài lề trong lúc chạy — nếu nhiệm vụ chuyển sang <strong>Blocked</strong> hoặc cần điều chỉnh giữa chừng, hãy phản hồi bằng một chỉ thị cụ thể; xử lý các câu hỏi phức tạp trong <strong>My Sessions</strong> trước.</p>
+      <p>Khởi chạy nhiệm vụ để Lead Agent tự động điều phối lập trình, kiểm tra và dựng bản xem trước. Tránh trò chuyện ngoài lề trong lúc chạy — nếu nhiệm vụ chuyển sang <strong>Blocked</strong> và cần ra quyết định, hãy chốt phương án trong <strong>My Sessions</strong> trước rồi mới phản hồi chỉ thị rõ ràng vào nhiệm vụ.</p>
     </div>
   </div>
   <div class="sbp-step">
     <div class="sbp-step-num">03</div>
     <div class="sbp-step-body">
       <div class="sbp-step-head">
-        <div class="sbp-step-title">Nghiệm thu có Agent hỗ trợ</div>
+        <div class="sbp-step-title">Tự kiểm tra và nghiệm thu thủ công</div>
         <span class="sbp-badge sbp-badge-success">My Tasks &amp; My Sessions</span>
       </div>
       <p>Nghiệm thu đi qua hai chốt kiểm soát — Agent tự kiểm tra trong nhiệm vụ trước, sau đó con người xác nhận trên bản xem trước:</p>
@@ -90,7 +90,7 @@ Không còn các cổng duyệt cồng kềnh hay bàn giao thủ công — phá
         </div>
         <div class="sbp-substep">
           <div class="sbp-substep-label">Chốt 2 · Con người nghiệm thu trên bản xem trước (Agent hỗ trợ)</div>
-          <p>Kiểm chứng trang thực tế và luồng nghiệp vụ trên <strong>môi trường xem trước</strong>; nhờ Agent trong <strong>My Sessions</strong> hỗ trợ điều tra các trường hợp biên rồi merge khi đã xác nhận.</p>
+          <p>Xác nhận bản xem trước đã khớp commit mới nhất, rồi kiểm thử luồng chính và phân quyền bằng <strong>vai trò nghiệp vụ thực tế</strong> (nhờ <strong>My Sessions</strong> hỗ trợ điều tra khi cần). Khi trả lại yêu cầu sửa, ghi rõ <strong>tài khoản sử dụng, các bước thao tác, kết quả thực tế và kết quả mong đợi</strong>; xác nhận đạt rồi mới merge.</p>
         </div>
       </div>
     </div>
@@ -99,7 +99,7 @@ Không còn các cổng duyệt cồng kềnh hay bàn giao thủ công — phá
 
 ## Bốn nguyên tắc thiết yếu khi thiết kế giải pháp
 
-<p class="sbp-desc">Chất lượng thực thi bị giới hạn bởi chất lượng đầu vào ở bước 1. Hãy giữ vững bốn nguyên tắc sau:</p>
+<p class="sbp-desc">Chất lượng thực thi phụ thuộc lớn vào đầu vào được chuẩn bị ở bước 1. Kiểm tra kỹ bốn điểm sau trước khi khởi chạy nhiệm vụ:</p>
 
 <div class="sbp-grid-2">
   <div class="sbp-rule">
@@ -138,22 +138,70 @@ Không còn các cổng duyệt cồng kềnh hay bàn giao thủ công — phá
   <div class="sbp-rule">
     <div class="sbp-rule-head">
       <span class="sbp-rule-num">Nguyên tắc 04</span>
-      <div class="sbp-rule-title">Tuân thủ quy ước frontend NocoBase trong nguyên mẫu</div>
+      <div class="sbp-rule-title">Tuân thủ quy ước frontend sẵn có của dự án trong nguyên mẫu</div>
     </div>
-    <p>Đồng bộ nguyên mẫu với hệ thống giao diện sẵn có ngay từ đầu để tránh lệch phong cách, tự tạo thành phần dư thừa hoặc phải làm lại.</p>
-    <div class="sbp-pills" aria-label="Quy ước frontend NocoBase">
+    <p>Đồng bộ nguyên mẫu với hệ thống giao diện sẵn có của dự án ngay từ đầu để tránh lệch phong cách, tự tạo thành phần trùng lặp hoặc phải làm lại. Với ứng dụng NocoBase, thường tái sử dụng:</p>
+    <div class="sbp-pills" aria-label="Ví dụ quy ước frontend của dự án">
       <span class="sbp-pill">Thành phần shadcn/ui</span>
-      <span class="sbp-pill">Token ngữ nghĩa</span>
-      <span class="sbp-pill">Một thao tác chính ở PageHeader</span>
-      <span class="sbp-pill">DataTable + menu dòng …</span>
-      <span class="sbp-pill">Sheet / Dialog / AlertDialog</span>
+      <span class="sbp-pill">Token chủ đề ngữ nghĩa</span>
+      <span class="sbp-pill">Bố cục trang sẵn có</span>
+      <span class="sbp-pill">Biểu mẫu &amp; bảng chuẩn</span>
+      <span class="sbp-pill">Dùng Dialog / Sheet nhất quán</span>
     </div>
     <div class="sbp-dodont">
-      <div><span class="sbp-ok">Nên</span>Tái sử dụng bố cục, thành phần chuẩn và token giao diện để chuyển thành code mượt mà.</div>
+      <div><span class="sbp-ok">Nên</span>Tái sử dụng bố cục, thành phần chuẩn và token giao diện sẵn có để giảm sai lệch và công sức làm lại.</div>
       <div><span class="sbp-no">Tránh</span>Tự sáng tạo kiểu dáng riêng xung đột với phần còn lại của ứng dụng.</div>
     </div>
   </div>
 </div>
+
+## Kịch bản thực tế và kỳ vọng thời gian xử lý
+
+<p class="sbp-desc">Hiểu rõ vì sao mỗi nhiệm vụ Studio mất nhiều thời gian hơn — đồng thời kết hợp Coding Agent cục bộ với <strong>My Sessions</strong> đúng giai đoạn — sẽ giảm đáng kể cảm giác chờ đợi và công sức làm lại.</p>
+
+### Vì sao một nhiệm vụ Studio mất nhiều thời gian hơn
+
+Coding Agent cục bộ dừng lại ngay sau khi viết xong mã cho một người. Một nhiệm vụ chuẩn trong Studio tự động chạy trọn vẹn chuỗi bàn giao cấp đội nhóm ở hậu trường (xem [Quy trình làm việc](../project/workflows.md)):
+
+- **Chuỗi bàn giao tự động khép kín**: Tạo nhánh cô lập và nạp skills cùng bộ nhớ dự án, lập kế hoạch triển khai khi cần, viết mã kèm tự động sửa các kiểm tra thất bại, chỉ định **review độc lập chéo model từ nhà cung cấp khác**, triển khai bản xem trước PR trực tiếp, rồi tự rà soát theo tiêu chí nghiệm thu và xuất báo cáo bàn giao.
+- **Giá trị đổi lại**: Thời gian chạy bất đồng bộ dài hơn cho mỗi nhiệm vụ đổi lấy khả năng chạy song song không cần trông terminal và độ tin cậy bàn giao ở quy mô nhóm, giúp con người tập trung vào thiết kế và nghiệm thu.
+- **Cách tăng tốc thay đổi nhỏ**: Chuyển các chỉnh sửa rủi ro thấp (như câu chữ hay nhãn trường) sang quy trình **Lightweight** trong thuộc tính nhiệm vụ, và bật **No preview required** khi không cần xem trước giao diện trực tiếp (xem [Bản xem trước PR](../configure/pr-previews.md)).
+
+### Dựng nền móng bằng Coding Agent cục bộ, rồi nghiệm thu trên Studio
+
+Mỗi giai đoạn phát triển cần một sự cân bằng khác nhau giữa tốc độ phản hồi tức thì và mức độ quản trị:
+
+- **Giai đoạn 0 → 1 dựng nền móng và khám phá mạnh**: Khung kiến trúc, bố cục trang cốt lõi và thử nghiệm nguyên mẫu cần lặp liên tục theo thời gian thực với Coding Agent cục bộ. Khi nền móng đã chạy ổn, đẩy mã lên kho và mở PR để Studio đảm nhận kiểm tra tự động, review độc lập và nghiệm thu trên bản xem trước PR (xem [Mẫu nhiệm vụ nghiệm thu cho PR đã có sẵn](#mẫu-nhiệm-vụ-nghiệm-thu-cho-pr-đã-có-sẵn)).
+- **Giai đoạn 1 → N phát triển liên tục và cộng tác nhóm**: Khi nền tảng đã ổn định, đưa toàn bộ tính năng hằng ngày, sửa lỗi và công việc song song của nhóm vào vòng lặp **My Sessions → My Tasks → Nghiệm thu bản xem trước** trên Studio. Bạn cũng có thể kết nối Coding Agent cục bộ qua `nb-studio` để tra cứu và tạo nhiệm vụ (xem [Dùng Coding Agent cục bộ](../join/local-agent.md)).
+
+### Tách yêu cầu lớn theo các lát cắt nghiệp vụ nghiệm thu độc lập
+
+Tránh dồn cả một phân hệ vào một nhiệm vụ khổng lồ (PR quá lớn, review trả lại nhiều lần, bản xem trước khó đối chiếu từng mục) cũng như tránh tách máy móc theo tầng kỹ thuật ("Nhiệm vụ 1 backend, Nhiệm vụ 2 frontend", khiến nhiệm vụ 1 không thể kiểm chứng trọn vẹn trên bản xem trước còn nhiệm vụ 2 phải chờ).
+
+- **Tách theo vòng khép kín dọc có thể kiểm chứng độc lập**: Mỗi nhiệm vụ nên hoàn thiện một lát cắt nhỏ nhưng trọn vẹn để có thể trình diễn và nghiệm thu riêng trên bản xem trước trực tiếp.
+- **Nối thứ tự bằng phụ thuộc tiên quyết, chỉ chạy song song khi không chồng tệp**: Với các phần có thứ tự bắt buộc, cấu hình **phụ thuộc tiên quyết** trong thuộc tính nhiệm vụ (xem [Tạo yêu cầu](../use/raise-a-request.md)), và chỉ chạy song song các nhiệm vụ sửa những nhóm tệp tách biệt.
+
+### Nhờ Agent phân loại và xử lý hàng loạt nhiệm vụ lặt vặt
+
+Sau một lượt kiểm thử thường phát sinh nhiều mục nhỏ lẻ (sửa chữ, chỉnh căn lề, thêm bộ lọc). Thay vì tự nhập biểu mẫu và theo dõi từng mục một, hãy đưa toàn bộ danh sách cho Agent trong **My Sessions** (hoặc Coding Agent cục bộ đã nối `nb-studio`):
+
+- **Gộp các sửa đổi nhỏ cùng trang hoặc cùng phân hệ vào một nhiệm vụ**: Tránh mở đồng thời nhiều PR đụng cùng nhóm tệp gây xung đột merge liên tục và nhân nhiều lần thời gian review cũng như dựng bản xem trước.
+- **Tách hàng loạt các mục độc lập để chạy song song**: Để Agent soạn mô tả cùng tiêu chí nghiệm thu và tạo nhiều nhiệm vụ trong một lượt, kết hợp quy trình **Lightweight** cho chỉnh sửa rủi ro thấp; sau đó nhờ Agent ngay trong **My Sessions** tổng hợp tiến độ và các mục chờ nghiệm thu từ danh sách nhiệm vụ liên kết.
+
+### Khi nhiệm vụ bị chặn, quay về My Sessions hỏi Agent cách xử lý
+
+Khi nhiệm vụ chuyển sang **Blocked** kèm thẻ **Needs you** mà bạn chưa chắc về tác động nghiệp vụ, lựa chọn kỹ thuật hay nguyên nhân lỗi, đừng hỏi ngược lại ngay trong luồng bình luận nhiệm vụ — mỗi lượt hỏi đáp trong nhiệm vụ đều kích hoạt lại vòng điều phối và kéo dài thời gian chờ.
+
+- **Trao đổi kèm đủ ngữ cảnh nhiệm vụ**: Nhấp **Ask Agent** ở góc trên bên phải trang nhiệm vụ (tự động nạp ngữ cảnh nhiệm vụ hiện tại; xem [Theo dõi tiến độ](../use/follow-progress.md)), hoặc nhập `#<mã-nhiệm-vụ>` trong phiên chủ đề gốc để kéo nhiệm vụ bị chặn vào trao đổi.
+- **Chốt trước, ra chỉ thị sau**: Nhờ Agent trong phiên đọc mã nguồn và nhật ký chạy, giải thích điểm nghẽn và so sánh ưu nhược điểm các phương án; sau khi bạn chốt, hãy gửi lại quyết định rõ ràng vào nhiệm vụ bị chặn.
+
+### Lưu quy tắc dài hạn vào Skills, Kho tri thức và Bộ nhớ dự án
+
+Lặp đi lặp lại cùng một bộ quy chuẩn và ràng buộc nghiệp vụ trong mọi mô tả nhiệm vụ vừa tốn công vừa dễ bỏ sót. Hãy lưu quy tắc tái sử dụng đúng chỗ để các nhiệm vụ sau tự động kế thừa:
+
+- **Quy chuẩn lập trình, giao diện và review**: Lưu thành [Skills](../project/skills.md) và gắn làm kỹ năng thường trực của dự án để không phải nhắc lại trong từng nhiệm vụ.
+- **Chính sách nghiệp vụ và tài liệu tham chiếu dài hạn**: Duy trì trong [Kho tri thức](../project/knowledge-base.md) để thành viên và Agent cùng tra cứu theo phân quyền rõ ràng.
+- **Ràng buộc chi tiết và lưu ý chốt trong quá trình phát triển, nghiệm thu**: Lưu vào [Bộ nhớ dự án](../project/project-memory.md) đi kèm PR để giữ nguyên ngữ cảnh dù đổi người phụ trách hay đổi model, đồng thời dọn định kỳ các mục đã cũ.
 
 ## Giao tiếp trong nhiệm vụ: chỉ thị rõ ràng vs câu hỏi mở
 
@@ -184,20 +232,27 @@ Không còn các cổng duyệt cồng kềnh hay bàn giao thủ công — phá
         <td class="sbp-bad"><span class="sbp-mark-bad">✕</span>"Tiện xem có thêm luôn xuất hàng loạt được không? Nếu phức tạp quá thì thôi."</td>
         <td class="sbp-good"><span class="sbp-mark-good">✓</span>Quyết định trong <strong>My Sessions</strong> xem gộp vào hay tách nhiệm vụ; nếu gộp thì nêu rõ: "Thêm nút xuất CSV trên thanh công cụ danh sách, chỉ xuất các dòng đang lọc với cùng quyền xem danh sách."</td>
       </tr>
+      <tr>
+        <td>Quyết định khi bị chặn</td>
+        <td class="sbp-bad"><span class="sbp-mark-bad">✕</span>"Đoạn này đang bị chặn — giữa Phương án A và Phương án B, cách nào ít ảnh hưởng tới API hiện tại hơn? Mình cũng chưa chắc."</td>
+        <td class="sbp-good"><span class="sbp-mark-good">✓</span>Đánh giá phương án trước trong <strong>My Sessions</strong>, rồi trả lời quyết định: "Chọn Phương án A: giữ nguyên các trường API cũ để tương thích ngược, đặt trường mới là tùy chọn và bổ sung unit test."</td>
+      </tr>
     </tbody>
   </table>
 </div>
 
 ## Mẫu mô tả nhiệm vụ dùng lại ngay
 
-<p class="sbp-desc">Sau khi hoàn tất thiết kế không còn điểm mở trong <strong>My Sessions</strong>, hãy dùng mẫu này để bảo đảm đủ ngữ cảnh và giúp bước tự kiểm tra ở Chốt 1 có tiêu chí rõ ràng.</p>
+### Mẫu nhiệm vụ phát triển thông thường
 
-```markdown title="Mẫu mô tả nhiệm vụ (Markdown)"
+Sau khi hoàn tất thiết kế không còn điểm mở trong **My Sessions**, hãy dùng mẫu này để bảo đảm đủ ngữ cảnh và giúp bước tự kiểm tra ở Chốt 1 có tiêu chí rõ ràng.
+
+```markdown title="Mẫu nhiệm vụ phát triển thông thường (Markdown)"
 ## Bối cảnh và mục tiêu
 - Vấn đề cần giải quyết và kết quả mong đợi (một câu nêu rõ giá trị cốt lõi)
 
 ## Kế hoạch triển khai (đã chốt, không còn mục mở)
-- Trang / phân hệ / API / bảng dữ liệu chịu ảnh hưởng: liệt kê rõ ràng
+- Trang / phân hệ / API / bảng dữ liệu chịu ảnh hưởng: liệt kê rõ ràng (thành viên nghiệp vụ có thể nhờ Agent trong phiên đối chiếu mã nguồn để bổ sung)
 - Quy tắc nghiệp vụ cốt lõi và logic tương tác (chốt hoàn toàn, không còn TBD):
   1. Quy tắc 1 (trường chính, chuyển trạng thái, phân quyền)
   2. Quy tắc 2 (thông báo kiểm tra hợp lệ, trạng thái rỗng, trường hợp biên)
@@ -205,28 +260,41 @@ Không còn các cổng duyệt cồng kềnh hay bàn giao thủ công — phá
 ## Ngoài phạm vi (Out of Scope)
 - Liệt kê rõ những gì không thay đổi để tránh lan man phạm vi
 
-## Nguyên mẫu gọn nhẹ (tùy chọn)
-- Đính kèm nguyên mẫu một trang ngắn gọn tuân thủ quy ước frontend NocoBase (shadcn/ui, token ngữ nghĩa, bố cục chuẩn)
+## Nguyên mẫu gọn nhẹ (tùy chọn, khi có thay đổi giao diện)
+- Đính kèm nguyên mẫu một trang ngắn gọn tuân thủ quy ước frontend của dự án (với ứng dụng NocoBase: thành phần shadcn/ui và token ngữ nghĩa)
 - Không đính kèm PRD đồ sộ, tệp nén ZIP hay liên kết bên ngoài bị giới hạn quyền
 
 ## Tiêu chí nghiệm thu (tự kiểm tra trong nhiệm vụ + xác nhận bản xem trước)
 1. [Hành vi] Hành vi cụ thể, kiểm chứng được và kết quả mong đợi
-2. [UI / quy ước] Tuân thủ quy ước frontend NocoBase ở chế độ sáng/tối và màn hình hẹp
+2. [UI / quy ước] (Khi có thay đổi giao diện) Tuân thủ quy ước frontend của dự án ở các chủ đề và màn hình hẹp
 3. [Trường hợp biên / phân quyền] Dữ liệu không hợp lệ và truy cập trái phép được xử lý đúng đặc tả
-4. [Bàn giao] Các kiểm tra bắt buộc đều đạt và môi trường xem trước xác nhận được toàn bộ mục trên
+4. [Bàn giao] Tất cả kiểm tra bắt buộc đều đạt và môi trường xem trước xác nhận được toàn bộ mục trên
 ```
 
-<div class="sbp-summary" aria-label="Tóm tắt nhanh">
-  <div class="sbp-summary-item">
-    <strong>My Sessions = Phân tích &amp; quyết định</strong>
-    <span>Trao đổi yêu cầu, điều tra vấn đề, chốt kế hoạch và hỗ trợ nghiệm thu tại đây.</span>
-  </div>
-  <div class="sbp-summary-item">
-    <strong>My Tasks = Sub-agent thực thi</strong>
-    <span>Chỉ gửi kế hoạch đã chốt và chỉ thị cụ thể — không trò chuyện lan man hay câu hỏi mở.</span>
-  </div>
-  <div class="sbp-summary-item">
-    <strong>Đầu vào sạch = Đúng ngay từ đầu</strong>
-    <span>Không mục mở, đủ ngữ cảnh, không tệp nén lớn hay link thô, nguyên mẫu khớp quy ước UI NocoBase.</span>
-  </div>
-</div>
+### Mẫu nhiệm vụ nghiệm thu cho PR đã có sẵn
+
+Sau khi hoàn tất phần nền móng hoặc tính năng tại máy bằng Coding Agent cục bộ và đẩy PR lên, hãy tạo nhiệm vụ nghiệm thu theo cấu trúc sau và gắn PR đó vào nhiệm vụ để Agent **chạy kiểm tra, review độc lập chéo model, xác nhận bản xem trước và sửa lỗi ngay trên nhánh PR hiện có mà không mở PR trùng lặp**:
+
+```markdown title="Mẫu nhiệm vụ nghiệm thu cho PR đã có sẵn (Markdown)"
+## PR hiện có và bối cảnh thay đổi
+- Kho mã nguồn và PR đích: <tên-kho> #<số-PR> (nhánh: <nhánh-nguồn> -> <nhánh-đích>)
+- Chỉ thị thực thi: Phần triển khai cơ bản đã được đẩy lên PR này; thực hiện kiểm tra, review độc lập chéo model và sửa lỗi trực tiếp trên nhánh PR hiện tại — không tạo nhánh mới hay triển khai lại từ đầu
+- Mục tiêu: Một câu nêu rõ vấn đề PR này giải quyết và giá trị nghiệp vụ
+
+## Phạm vi thay đổi và điều kiện kiểm chứng
+- Trang / phân hệ / API / bảng dữ liệu chịu ảnh hưởng: liệt kê các khu vực thay đổi chính
+- Điều kiện và lối vào kiểm thử: biến môi trường hoặc dữ liệu mẫu cần có, trang/menu bắt đầu nghiệm thu và các tài khoản vai trò kiểm thử
+- Đã kiểm chứng cục bộ: ví dụ unit test và luồng giao diện cơ bản tại máy
+- Trọng tâm cần Studio xác nhận: ví dụ phân quyền đa vai trò, dữ liệu biên và kiểm thử trên bản xem trước PR trực tiếp
+
+## Yêu cầu review và sửa lỗi
+- Trọng tâm review chéo model: tính nhất quán của quy tắc nghiệp vụ, rủi ro leo thang quyền, tương thích dữ liệu và hồi quy, quy ước mã nguồn và giao diện của dự án
+- Xử lý lỗi phát hiện: Nếu kiểm tra bắt buộc thất bại hoặc review phát hiện vấn đề chặn, sửa và đẩy cập nhật trực tiếp lên nhánh PR này cho tới khi mọi kiểm tra đạt và bản xem trước phản ánh commit mới nhất
+- Ngoài phạm vi (Out of Scope): Liệt kê rõ những phần không chỉnh sửa thêm trong PR này để tránh phình phạm vi
+
+## Tiêu chí nghiệm thu (tự kiểm tra trong nhiệm vụ + xác nhận bản xem trước)
+1. [Hành vi] Các luồng nghiệp vụ cốt lõi và kết quả mong đợi cần xác nhận từng mục
+2. [Phân quyền / biên] Kiểm thử bằng vai trò nghiệp vụ thực tế (không chỉ quản trị viên) về menu, phạm vi dữ liệu và chặn thao tác trái phép
+3. [UI / quy ước] (Khi có thay đổi giao diện) Tuân thủ quy ước frontend của dự án ở các chủ đề và màn hình hẹp
+4. [Bàn giao] Tất cả kiểm tra bắt buộc đều đạt, review độc lập không còn mục chặn, bản xem trước PR truy cập được kèm báo cáo bàn giao và bằng chứng kiểm chứng
+```

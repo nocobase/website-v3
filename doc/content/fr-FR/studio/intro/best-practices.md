@@ -1,6 +1,6 @@
 ---
 title: Guide des bonnes pratiques
-metaDescription: Séparez clairement My Sessions et My Tasks, suivez le cycle en trois étapes conception, exécution et acceptation, et rédigez des fiches de tâches autonomes pour NocoBase Studio.
+metaDescription: Séparez clairement My Sessions et My Tasks, anticipez les délais de livraison, combinez agents locaux et acceptation Studio, traitez les petites tâches en lot et réutilisez nos modèles de tâches.
 ---
 
 <p class="sbp-lead">Une collaboration efficace dans Studio repose sur une frontière nette : <strong>My Sessions sert à discuter des besoins, arrêter les plans et assister l'acceptation ; My Tasks est strictement dédié à l'exécution.</strong> Traitez chaque tâche comme un sous-agent purement exécutant, et le développement quotidien se réduit à une boucle rapide en trois étapes.</p>
@@ -52,17 +52,17 @@ Savoir quand échanger dans [My Sessions](../join/runner-agent.md) et quand dél
 
 ## Flux de développement simplifié en trois étapes
 
-Plus de jalons lourds ni de passages de relais manuels — le développement quotidien tient en trois étapes claires (voir [Aperçus de PR](../configure/pr-previews.md) et [Accepter et fusionner](../use/accept.md)) :
+Le développement quotidien suit trois étapes claires (voir [Aperçus de PR](../configure/pr-previews.md) et [Accepter et fusionner](../use/accept.md)) :
 
 <div class="sbp-steps">
   <div class="sbp-step">
     <div class="sbp-step-num">01</div>
     <div class="sbp-step-body">
       <div class="sbp-step-head">
-        <div class="sbp-step-title">Conception avec l'agent</div>
+        <div class="sbp-step-title">Conception de la solution</div>
         <span class="sbp-badge sbp-badge-primary">My Sessions</span>
       </div>
-      <p>Discutez des besoins, des limites et du plan d'implémentation avec un agent dans <strong>My Sessions</strong>, en joignant un prototype léger conforme aux conventions frontend NocoBase lorsqu'il y a des changements d'interface. <strong>Vérifiez que le plan d'implémentation est complet et sans aucun point en suspens</strong> avant de rédiger la fiche autonome, les critères d'acceptation et de démarrer les tâches.</p>
+      <p>Discutez des besoins, des limites et du plan d'implémentation avec un agent dans <strong>My Sessions</strong>, en joignant un prototype léger conforme aux conventions frontend de votre projet lorsqu'il y a des changements d'interface. <strong>Vérifiez que le plan est complet et sans aucun point en suspens</strong> avant de rédiger la fiche autonome, les critères d'acceptation et de démarrer les tâches.</p>
     </div>
   </div>
   <div class="sbp-step">
@@ -72,14 +72,14 @@ Plus de jalons lourds ni de passages de relais manuels — le développement quo
         <div class="sbp-step-title">Exécution par l'agent</div>
         <span class="sbp-badge sbp-badge-info">My Tasks</span>
       </div>
-      <p>Démarrez la tâche afin que l'Agent coordinateur orchestre le code, les contrôles et l'aperçu de manière autonome. Évitez le bavardage pendant l'exécution — si la tâche passe à <strong>Blocked</strong> ou nécessite un ajustement en cours de route, répondez par une directive précise ; tranchez d'abord les questions complexes dans <strong>My Sessions</strong>.</p>
+      <p>Démarrez la tâche afin que l'Agent coordinateur orchestre le code, les contrôles et l'aperçu de manière autonome. Évitez le bavardage pendant l'exécution — si la tâche passe à <strong>Blocked</strong> et nécessite une décision, évaluez d'abord les options dans <strong>My Sessions</strong>, puis répondez dans la tâche avec une directive précise.</p>
     </div>
   </div>
   <div class="sbp-step">
     <div class="sbp-step-num">03</div>
     <div class="sbp-step-body">
       <div class="sbp-step-head">
-        <div class="sbp-step-title">Acceptation assistée par agent</div>
+        <div class="sbp-step-title">Auto-contrôle et validation humaine</div>
         <span class="sbp-badge sbp-badge-success">My Tasks &amp; My Sessions</span>
       </div>
       <p>L'acceptation passe par deux filtres — d'abord l'auto-contrôle de l'agent dans la tâche, puis la validation humaine dans l'aperçu :</p>
@@ -90,7 +90,7 @@ Plus de jalons lourds ni de passages de relais manuels — le développement quo
         </div>
         <div class="sbp-substep">
           <div class="sbp-substep-label">Filtre 2 · Validation humaine en aperçu (assistée par agent)</div>
-          <p>Testez les pages réelles et les parcours métier dans l'<strong>environnement d'aperçu</strong> ; faites-vous assister par un agent dans <strong>My Sessions</strong> pour diagnostiquer les cas limites, puis fusionnez une fois confirmé.</p>
+          <p>Vérifiez que l'aperçu correspond au dernier commit, puis testez les parcours clés et permissions avec de <strong>vrais rôles métier</strong> (en vous appuyant sur <strong>My Sessions</strong> pour diagnostiquer les cas limites). En cas de renvoi pour correction, indiquez <strong>le compte utilisé, les étapes suivies, le résultat observé et le résultat attendu</strong>, puis fusionnez une fois confirmé.</p>
         </div>
       </div>
     </div>
@@ -99,7 +99,7 @@ Plus de jalons lourds ni de passages de relais manuels — le développement quo
 
 ## Quatre règles essentielles pour concevoir la solution
 
-<p class="sbp-desc">La qualité d'exécution est plafonnée par la qualité de l'entrée préparée à l'étape 1. Respectez ces quatre règles :</p>
+<p class="sbp-desc">La qualité d'exécution dépend fortement de la fiche préparée à l'étape 1. Vérifiez ces quatre règles avant de démarrer une tâche :</p>
 
 <div class="sbp-grid-2">
   <div class="sbp-rule">
@@ -138,22 +138,70 @@ Plus de jalons lourds ni de passages de relais manuels — le développement quo
   <div class="sbp-rule">
     <div class="sbp-rule-head">
       <span class="sbp-rule-num">Règle 04</span>
-      <div class="sbp-rule-title">Respecter les conventions frontend NocoBase dans les prototypes</div>
+      <div class="sbp-rule-title">Respecter les conventions frontend du projet dans les prototypes</div>
     </div>
-    <p>Alignez les prototypes sur le système d'interface existant dès le départ pour éviter les ruptures visuelles, les composants redondants et les reprises.</p>
-    <div class="sbp-pills" aria-label="Conventions frontend NocoBase">
+    <p>Alignez les prototypes sur le système d'interface existant de votre projet dès le départ pour éviter les ruptures visuelles, les composants redondants et les reprises. Pour les applications NocoBase, cela implique généralement :</p>
+    <div class="sbp-pills" aria-label="Exemples de conventions frontend">
       <span class="sbp-pill">Composants shadcn/ui</span>
-      <span class="sbp-pill">Tokens sémantiques</span>
-      <span class="sbp-pill">Action principale unique dans PageHeader</span>
-      <span class="sbp-pill">DataTable + menu … par ligne</span>
-      <span class="sbp-pill">Sheet / Dialog / AlertDialog</span>
+      <span class="sbp-pill">Tokens de thème sémantiques</span>
+      <span class="sbp-pill">Mises en page existantes</span>
+      <span class="sbp-pill">Formulaires et tableaux standards</span>
+      <span class="sbp-pill">Usage cohérent Dialog / Sheet</span>
     </div>
     <div class="sbp-dodont">
-      <div><span class="sbp-ok">À faire</span>Réutiliser les mises en page, composants et tokens standards pour traduire le prototype sans perte.</div>
+      <div><span class="sbp-ok">À faire</span>Réutiliser les mises en page, composants et tokens existants pour limiter les écarts et les reprises.</div>
       <div><span class="sbp-no">À éviter</span>Inventer un style sur mesure en conflit avec le reste de l'application.</div>
     </div>
   </div>
 </div>
+
+## Scénarios pratiques et délais d'exécution
+
+<p class="sbp-desc">Comprendre pourquoi une tâche Studio prend plus de temps — et combiner les agents de code locaux avec <strong>My Sessions</strong> selon la phase du projet — réduit l'attente et les reprises.</p>
+
+### Pourquoi une tâche Studio prend plus de temps
+
+Un agent de code local s'arrête dès qu'il a produit du code pour une personne. Une tâche standard dans Studio automatise en arrière-plan toute la chaîne de livraison d'équipe (voir [Workflows](../project/workflows.md)) :
+
+- **Chaîne de livraison automatisée** : préparation d'une branche isolée et chargement des Skills et de la mémoire projet, conception préalable si nécessaire, implémentation avec correction automatique des contrôles échoués, **revue croisée indépendante par un modèle d'un autre fournisseur**, déploiement d'un aperçu de PR en direct, puis auto-contrôle selon les critères d'acceptation et rapport de livraison.
+- **Ce que vous y gagnez** : un délai asynchrone plus long par tâche offre une exécution parallèle sans surveillance constante et une fiabilité de niveau équipe, permettant aux humains de se concentrer sur la conception et la validation.
+- **Accélérer les petits changements** : basculez les modifications à faible risque (libellés, textes) sur le workflow **Lightweight** dans les propriétés de la tâche, et activez **No preview required** lorsqu'aucun aperçu UI n'est utile (voir [Aperçus de PR](../configure/pr-previews.md)).
+
+### Poser les bases avec un agent local, puis valider dans Studio
+
+Chaque phase du projet demande un équilibre différent entre réactivité immédiate et gouvernance :
+
+- **Construction initiale (0 à 1) et exploration intensive** : le socle technique, les mises en page principales et les prototypes rapides profitent de l'itération instantanée avec un agent de code local. Une fois la base fonctionnelle, poussez-la sur le dépôt et ouvrez une PR pour laisser Studio gérer les contrôles automatisés, la revue indépendante et l'acceptation via l'aperçu de PR (voir [Modèle de tâche d'acceptation pour une PR existante](#modèle-de-tâche-dacceptation-pour-une-pr-existante)).
+- **Itérations continues (1 à N) et travail d'équipe** : une fois la fondation stabilisée, menez les évolutions quotidiennes, corrections de bugs et tâches parallèles dans la boucle Studio **My Sessions → My Tasks → Acceptation en aperçu**. Vous pouvez aussi connecter votre agent local via `nb-studio` pour consulter et créer des tâches (voir [Utiliser un agent de code local](../join/local-agent.md)).
+
+### Découper les grands besoins en boucles métier vérifiables séparément
+
+Évitez d'empiler tout un module dans une seule tâche géante (PR trop volumineuses, allers-retours de revue, aperçu difficile à vérifier) autant que de découper mécaniquement par couche technique (« tâche 1 backend, tâche 2 frontend », qui empêche de valider la tâche 1 en aperçu et met la tâche 2 en attente).
+
+- **Découper par tranches verticales vérifiables** : chaque tâche doit idéalement livrer une petite boucle complète, démontrable et validable de façon autonome dans l'aperçu en direct.
+- **Enchaîner l'ordre par prérequis et paralléliser ce qui ne se chevauche pas** : définissez des **dépendances préalables** dans les propriétés de la tâche lorsque l'ordre importe (voir [Soumettre une demande](../use/raise-a-request.md)), et ne lancez en parallèle que les tâches qui modifient des fichiers distincts.
+
+### Confier le traitement par lot des petites tâches à un agent
+
+Après une passe de recette, de nombreuses petites retouches s'accumulent souvent (textes, alignements, filtres). Plutôt que de saisir et suivre chaque fiche manuellement, confiez toute la liste à un agent dans **My Sessions** (ou à un agent local connecté via `nb-studio`) :
+
+- **Regrouper dans une seule tâche les retouches d'une même page ou d'un même module** : évite d'ouvrir plusieurs PR concurrentes sur les mêmes fichiers, source de conflits de fusion répétés et de temps de revue/aperçu multipliés.
+- **Découper en lot les éléments indépendants pour les exécuter en parallèle** : laissez l'agent rédiger les descriptions et critères d'acceptation puis créer les tâches en une fois, en associant le workflow **Lightweight** aux retouches mineures ; demandez ensuite à l'agent dans **My Sessions** de synthétiser l'avancement et les tâches prêtes pour validation depuis la liste liée.
+
+### En cas de tâche bloquée, demander une solution à l'agent dans My Sessions
+
+Lorsqu'une tâche passe à **Blocked** avec une carte **Needs you** et que vous hésitez sur l'impact métier, les arbitrages techniques ou la cause d'une erreur, évitez de renvoyer une question ouverte dans les commentaires de la tâche : chaque aller-retour relance l'orchestration complète et allonge l'attente.
+
+- **Consulter avec le contexte complet** : cliquez sur **Ask Agent** en haut à droite de la page de tâche (préchargé avec le contexte de la tâche ; voir [Suivre l'avancement](../use/follow-progress.md)), ou saisissez `#<ID-tâche>` dans votre session dédiée pour y rattacher la tâche bloquée.
+- **Trancher d'abord, donner la consigne ensuite** : demandez à l'agent de session de lire le code et les journaux d'exécution, d'expliquer le blocage et de comparer les options ; une fois votre choix arrêté, renvoyez une directive claire dans la tâche bloquée.
+
+### Capitaliser les règles durables dans Skills, la base de connaissances et Project Memory
+
+Répéter les mêmes normes de code et contraintes métier dans chaque fiche de tâche fait perdre du temps et expose aux oublis. Placez chaque règle durable au bon endroit pour qu'elle s'applique automatiquement aux tâches suivantes :
+
+- **Normes de code, d'UI et de revue** : enregistrez-les dans [Skills](../project/skills.md) et montez-les comme compétences permanentes du projet afin de ne plus les rappeler dans chaque tâche.
+- **Politiques métier et documents de référence** : maintenez-les dans la [base de connaissances](../project/knowledge-base.md), accessible à la fois à l'équipe et aux agents avec gestion des droits.
+- **Contraintes précises arrêtées en développement ou en recette** : consignez-les dans [Project Memory](../project/project-memory.md) avec les PR pour conserver le contexte d'un membre ou d'un modèle à l'autre, et nettoyez périodiquement les entrées obsolètes.
 
 ## Communiquer dans les tâches : directives vs questions ouvertes
 
@@ -184,20 +232,27 @@ Plus de jalons lourds ni de passages de relais manuels — le développement quo
         <td class="sbp-bad"><span class="sbp-mark-bad">✕</span>« Peux-tu aussi voir s'il est possible d'ajouter un export par lot ? Si c'est trop lourd, laisse tomber. »</td>
         <td class="sbp-good"><span class="sbp-mark-good">✓</span>Décider dans <strong>My Sessions</strong> s'il faut l'inclure ou créer une tâche dédiée ; s'il est inclus, préciser : « Ajouter un bouton d'export CSV dans la barre d'outils de la liste, exportant uniquement les lignes filtrées avec la même permission que la consultation de la liste. »</td>
       </tr>
+      <tr>
+        <td>Décision sur blocage</td>
+        <td class="sbp-bad"><span class="sbp-mark-bad">✕</span>« C'est bloqué — entre l'option A et l'option B, laquelle impacte le moins les API existantes ? Je ne suis pas sûr. »</td>
+        <td class="sbp-good"><span class="sbp-mark-good">✓</span>Comparer d'abord les options dans <strong>My Sessions</strong>, puis répondre avec la décision : « Retenir l'option A : conserver les champs API existants pour la rétrocompatibilité, rendre le nouveau champ facultatif et ajouter des tests unitaires. »</td>
+      </tr>
     </tbody>
   </table>
 </div>
 
 ## Modèle réutilisable de description de tâche
 
-<p class="sbp-desc">Une fois la conception finalisée sans point ouvert dans <strong>My Sessions</strong>, utilisez ce modèle pour garder un contexte complet et fournir des critères clairs à l'auto-contrôle du filtre 1.</p>
+### Modèle de tâche de développement standard
 
-```markdown title="Modèle de description de tâche (Markdown)"
+Une fois la conception finalisée sans point ouvert dans **My Sessions**, utilisez ce modèle pour garder un contexte complet et fournir des critères clairs à l'auto-contrôle du filtre 1.
+
+```markdown title="Modèle de tâche de développement standard (Markdown)"
 ## Contexte et objectif
 - Problème à résoudre et résultat attendu (une phrase sur la valeur principale)
 
 ## Plan d'implémentation (arrêté, sans point en suspens)
-- Pages / modules / API / tables concernés : lister explicitement
+- Pages / modules / API / tables concernés : lister explicitement (les responsables métier peuvent demander à l'agent de session de compléter les chemins techniques à partir du code)
 - Règles métier clés et logique d'interaction (entièrement arrêtées, zéro TBD) :
   1. Règle 1 (champs clés, transitions d'état, permissions)
   2. Règle 2 (messages de validation, états vides, cas limites)
@@ -205,28 +260,41 @@ Plus de jalons lourds ni de passages de relais manuels — le développement quo
 ## Hors périmètre (Out of Scope)
 - Lister explicitement ce qui ne doit pas changer pour éviter toute dérive
 
-## Prototype léger (optionnel)
-- Joindre un prototype concis sur une seule page respectant les conventions frontend NocoBase (shadcn/ui, tokens sémantiques, mise en page standard)
+## Prototype léger (optionnel, en cas de changement d'interface)
+- Joindre un prototype concis sur une seule page respectant les conventions frontend du projet (pour une app NocoBase : shadcn/ui et tokens sémantiques)
 - Ne pas joindre de spécifications volumineuses, d'archives ZIP ni de liens externes restreints
 
 ## Critères d'acceptation (auto-contrôle dans la tâche + validation en aperçu)
 1. [Comportement] Comportement concret, vérifiable et résultat attendu
-2. [UI / conventions] Conforme aux conventions frontend NocoBase en thèmes clair/sombre et sur écrans étroits
+2. [UI / conventions] (En cas de changement d'interface) Conforme aux conventions frontend du projet sur tous les thèmes et écrans étroits
 3. [Cas limites / permissions] Les saisies invalides et accès non autorisés se comportent comme spécifié
-4. [Livraison] Les contrôles requis passent et l'environnement d'aperçu permet de vérifier tous les points ci-dessus
+4. [Livraison] Tous les contrôles requis passent et l'environnement d'aperçu permet de vérifier tous les points ci-dessus
 ```
 
-<div class="sbp-summary" aria-label="Résumé rapide">
-  <div class="sbp-summary-item">
-    <strong>My Sessions = Réfléchir &amp; décider</strong>
-    <span>Clarifiez les besoins, analysez les causes, arrêtez les plans et préparez l'acceptation ici.</span>
-  </div>
-  <div class="sbp-summary-item">
-    <strong>My Tasks = Sous-agent d'exécution</strong>
-    <span>Envoyez uniquement des plans arrêtés et des directives concrètes — ni bavardage ni questions ouvertes.</span>
-  </div>
-  <div class="sbp-summary-item">
-    <strong>Entrée propre = Réussite du premier coup</strong>
-    <span>Zéro point en suspens, contexte complet, ni archives lourdes ni liens bruts, prototypes alignés sur les règles UI NocoBase.</span>
-  </div>
-</div>
+### Modèle de tâche d'acceptation pour une PR existante
+
+Lorsque l'implémentation de base a déjà été réalisée en local avec un agent de code puis poussée dans une PR, créez la tâche d'acceptation selon cette structure et liez cette PR à la tâche afin que les agents **exécutent les contrôles, la revue croisée indépendante, la vérification en aperçu et les corrections directement sur la branche existante sans créer de nouvelle PR** :
+
+```markdown title="Modèle de tâche d'acceptation pour une PR existante (Markdown)"
+## PR existante et contexte
+- Dépôt et PR cibles : <dépôt> #<numéro-PR> (branche : <branche-source> -> <branche-cible>)
+- Consigne d'exécution : l'implémentation de base est déjà poussée sur cette PR ; exécuter les contrôles, la revue croisée indépendante et les corrections directement sur cette branche — ne pas créer de nouvelle branche ni réimplémenter de zéro
+- Objectif : résumer en une phrase le problème résolu et la valeur métier de cette PR
+
+## Périmètre des changements et prérequis de test
+- Pages / modules / API / tables concernés : lister les zones clés modifiées
+- Prérequis et points d'entrée de test : variables d'environnement ou données de démonstration requises, page/menu de départ et comptes de rôles de test
+- Déjà vérifié en local : ex. tests unitaires et parcours UI principaux
+- Points à vérifier dans Studio : ex. permissions multi-rôles, cas limites et test sur l'aperçu de PR
+
+## Exigences de revue et de correction
+- Points d'attention de la revue croisée : conformité aux règles métier, risques d'élévation de privilèges, compatibilité des données et régressions, conventions de code et d'interface du projet
+- Traitement des anomalies : en cas d'échec d'un contrôle requis ou de remarque bloquante en revue, corriger et pousser directement sur cette branche jusqu'à ce que tous les contrôles passent et que l'aperçu reflète le dernier commit
+- Hors périmètre (Out of Scope) : lister explicitement ce qui ne doit pas être refactorisé dans cette PR
+
+## Critères d'acceptation (auto-contrôle dans la tâche + validation en aperçu)
+1. [Comportement] Parcours métier principaux et résultats attendus à vérifier point par point
+2. [Permissions / cas limites] Vérifier les menus, la portée des données et le blocage des actions non autorisées avec de vrais rôles métier (pas uniquement administrateur)
+3. [UI / conventions] (En cas de changement d'interface) Conforme aux conventions frontend du projet sur tous les thèmes et écrans étroits
+4. [Livraison] Tous les contrôles requis passent, aucun point bloquant en revue indépendante, aperçu de PR accessible accompagné du rapport de livraison et des preuves de test
+```

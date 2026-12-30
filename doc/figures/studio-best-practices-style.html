@@ -2,6 +2,14 @@
 .prose{counter-reset:sbp-sec}
 .prose h2{display:flex;align-items:baseline;gap:10px;margin:32px 0 10px;padding-top:2px;font-size:18px;line-height:1.38;font-weight:700;color:#18181b}
 .prose h2::before{counter-increment:sbp-sec;content:"0" counter(sbp-sec);font-family:var(--f-mono);font-size:12.5px;font-weight:700;color:#2563eb;flex-shrink:0}
+.prose h3{margin:20px 0 8px;padding-left:10px;border-left:3px solid #2563eb;font-size:15px;line-height:1.45;font-weight:700;color:#18181b}
+.sbp-desc+h3{margin-top:14px}
+.prose h3+p{margin:0 0 8px;font-size:13.5px;line-height:1.68;color:#52525b}
+.prose h3+p strong{color:#18181b}
+.prose h3+p a,.prose h3+p+ul a,.prose h3+ul a{color:#2563eb}
+.prose h3+p+ul,.prose h3+ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;line-height:1.68;color:#18181b}
+.prose h3+p+ul li,.prose h3+ul li{margin:0 0 5px}
+.prose h3+p+ul li:last-child,.prose h3+ul li:last-child{margin-bottom:0}
 .sbp-lead{margin:4px 0 18px;padding-bottom:18px;border-bottom:1px solid #e4e4e7;font-size:15px;line-height:1.7;color:#52525b}
 .sbp-lead strong{color:#18181b;font-weight:600}
 .sbp-desc,.prose h2+p{margin:0 0 14px;font-size:13.5px;line-height:1.65;color:#52525b}
@@ -71,13 +79,8 @@
 .sbp-mark-bad{color:#dc2626;font-weight:700;margin-right:4px}
 .sbp-mark-good{color:#16a34a;font-weight:700;margin-right:4px}
 
-.sbp-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0 8px}
-.sbp-summary-item{background:#f4f4f5;border:1px solid #e4e4e7;border-radius:10px;padding:14px 16px}
-.sbp-summary-item strong{display:block;font-size:13px;font-weight:700;color:#18181b;margin-bottom:4px}
-.sbp-summary-item span{display:block;font-size:12.5px;line-height:1.6;color:#52525b}
-
 @media(max-width:620px){
-  .sbp-grid-2,.sbp-substeps,.sbp-summary{grid-template-columns:1fr}
+  .sbp-grid-2,.sbp-substeps{grid-template-columns:1fr}
   .sbp-table-wrap{border:0;background:transparent;overflow:visible}
   .prose .sbp-table,.prose .sbp-table tbody,.prose .sbp-table tr,.prose .sbp-table td{display:block;width:100%;min-width:0}
   .prose .sbp-table thead{display:none}

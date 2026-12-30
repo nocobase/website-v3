@@ -1,6 +1,6 @@
 ---
 title: Best practices guide
-metaDescription: Separate My Sessions and My Tasks, follow the three-step design, execution, and acceptance flow, and prepare self-contained task briefs for NocoBase Studio.
+metaDescription: Separate My Sessions and My Tasks, set turnaround expectations, combine local Coding Agents with Studio acceptance, batch small tasks, and reuse development and PR acceptance templates.
 ---
 
 <p class="sbp-lead">Effective collaboration in Studio relies on a clear boundary: <strong>My Sessions is for discussing requirements, finalizing plans, and assisting with acceptance; My Tasks is strictly for execution.</strong> Treat every task as an execution-only sub-agent, and daily development narrows into a fast three-step loop.</p>
@@ -52,17 +52,17 @@ Knowing when to talk in [My Sessions](../join/runner-agent.md) and when to dispa
 
 ## Simplified three-step development flow
 
-No bulky stage gates or manual handoffs—daily development simplifies to three clear steps (see [PR Previews](../configure/pr-previews.md) and [Accept and merge](../use/accept.md)):
+Daily development follows three clear steps (see [PR Previews](../configure/pr-previews.md) and [Accept and merge](../use/accept.md)):
 
 <div class="sbp-steps">
   <div class="sbp-step">
     <div class="sbp-step-num">01</div>
     <div class="sbp-step-body">
       <div class="sbp-step-head">
-        <div class="sbp-step-title">Agent solution design</div>
+        <div class="sbp-step-title">Solution design</div>
         <span class="sbp-badge sbp-badge-primary">My Sessions</span>
       </div>
-      <p>Discuss requirements, boundaries, and the implementation plan with an Agent in <strong>My Sessions</strong>, attaching a lightweight prototype following NocoBase frontend conventions when UI changes apply. <strong>Confirm the implementation plan is complete with zero open items</strong> before writing the self-contained brief, acceptance criteria, and starting tasks.</p>
+      <p>Discuss requirements, boundaries, and the plan with an Agent in <strong>My Sessions</strong>, attaching a lightweight prototype aligned with your project's frontend conventions when UI changes apply. <strong>Confirm the plan is complete with zero open items</strong> before writing the self-contained brief, acceptance criteria, and starting tasks.</p>
     </div>
   </div>
   <div class="sbp-step">
@@ -72,14 +72,14 @@ No bulky stage gates or manual handoffs—daily development simplifies to three 
         <div class="sbp-step-title">Agent execution</div>
         <span class="sbp-badge sbp-badge-info">My Tasks</span>
       </div>
-      <p>Start the task so the Lead Agent coordinates coding, checks, and preview builds autonomously. Avoid casual chatter during execution—if the task enters <strong>Blocked</strong> or needs a mid-run change, reply with a specific directive; settle complex questions in <strong>My Sessions</strong> first.</p>
+      <p>Start the task so the Lead Agent coordinates coding, checks, and preview builds autonomously. Avoid casual chatter during execution—if the task enters <strong>Blocked</strong> and needs a decision, work out the options in <strong>My Sessions</strong> first, then reply to the task with a clear directive.</p>
     </div>
   </div>
   <div class="sbp-step">
     <div class="sbp-step-num">03</div>
     <div class="sbp-step-body">
       <div class="sbp-step-head">
-        <div class="sbp-step-title">Agent acceptance</div>
+        <div class="sbp-step-title">Self-check and human acceptance</div>
         <span class="sbp-badge sbp-badge-success">My Tasks &amp; My Sessions</span>
       </div>
       <p>Acceptance runs through two gates—Agent self-check inside the task first, human sign-off in preview second:</p>
@@ -90,7 +90,7 @@ No bulky stage gates or manual handoffs—daily development simplifies to three 
         </div>
         <div class="sbp-substep">
           <div class="sbp-substep-label">Gate 2 · Human preview review (Agent-assisted)</div>
-          <p>Verify real pages and business flows in the <strong>preview environment</strong>; use <strong>My Sessions</strong> with an Agent when diagnosing edge cases, then merge once confirmed.</p>
+          <p>Confirm the preview reflects the latest commit, then test core flows and permissions as <strong>real business roles</strong> (using <strong>My Sessions</strong> when diagnosing edge cases). If sending a task back, state the <strong>account used, steps taken, actual result, and expected result</strong>; merge once verified.</p>
         </div>
       </div>
     </div>
@@ -99,7 +99,7 @@ No bulky stage gates or manual handoffs—daily development simplifies to three 
 
 ## Four essential guidelines for solution design
 
-<p class="sbp-desc">Execution quality is capped by the input handed over in step 1. Keep these four rules intact:</p>
+<p class="sbp-desc">Execution quality depends heavily on the brief handed over in step 1. Check these four rules before starting a task:</p>
 
 <div class="sbp-grid-2">
   <div class="sbp-rule">
@@ -138,22 +138,70 @@ No bulky stage gates or manual handoffs—daily development simplifies to three 
   <div class="sbp-rule">
     <div class="sbp-rule-head">
       <span class="sbp-rule-num">Rule 04</span>
-      <div class="sbp-rule-title">Follow NocoBase frontend conventions in prototypes</div>
+      <div class="sbp-rule-title">Follow your project's frontend conventions in prototypes</div>
     </div>
-    <p>Align prototypes with the existing UI system from day one to avoid mismatched styles, custom wrappers, or rework.</p>
-    <div class="sbp-pills" aria-label="NocoBase frontend conventions">
+    <p>Align prototypes with your existing UI system from the start to avoid mismatched styles, duplicate components, or rework. For NocoBase apps, this typically means reusing:</p>
+    <div class="sbp-pills" aria-label="Example project frontend conventions">
       <span class="sbp-pill">shadcn/ui primitives</span>
-      <span class="sbp-pill">Semantic tokens</span>
-      <span class="sbp-pill">Single PageHeader action</span>
-      <span class="sbp-pill">DataTable + … row menu</span>
-      <span class="sbp-pill">Sheet / Dialog / AlertDialog</span>
+      <span class="sbp-pill">Semantic theme tokens</span>
+      <span class="sbp-pill">Existing page layouts</span>
+      <span class="sbp-pill">Standard form &amp; table patterns</span>
+      <span class="sbp-pill">Consistent Dialog / Sheet usage</span>
     </div>
     <div class="sbp-dodont">
-      <div><span class="sbp-ok">Do</span>Reuse standard layouts, primitives, and theme tokens so code translates cleanly.</div>
+      <div><span class="sbp-ok">Do</span>Reuse existing layouts, component primitives, and theme tokens to cut implementation drift and rework.</div>
       <div><span class="sbp-no">Avoid</span>Inventing bespoke styling that conflicts with the rest of the application.</div>
     </div>
   </div>
 </div>
+
+## Practical scenarios and turnaround expectations
+
+<p class="sbp-desc">Understanding why a single Studio task takes longer—and combining local Coding Agents with <strong>My Sessions</strong> at the right stage—reduces wait times and rework.</p>
+
+### Why a Studio task takes longer
+
+A local Coding Agent stops once it finishes writing code for one person. A standard Studio task automates the full team delivery pipeline in the background (see [Workflows](../project/workflows.md)):
+
+- **End-to-end automated pipeline**: Sets up an isolated branch, loads project skills and memory, drafts a plan when needed, implements changes and automatically fixes failed repository checks, runs an **independent cross-model review from another provider**, deploys a live PR preview, and self-checks against acceptance criteria before compiling the delivery report.
+- **What you gain**: Longer asynchronous turnaround per task buys hands-off parallel execution and team-grade delivery reliability, freeing people to focus on design and acceptance.
+- **How to speed up small changes**: Switch low-risk edits (such as copy or label updates) to the **Lightweight** workflow in task properties, and enable **No preview required** when no live UI preview is needed (see [PR Previews](../configure/pr-previews.md)).
+
+### Build the foundation with a local Coding Agent, then accept in Studio
+
+Different stages need different balances of instant feedback and governance—you do not have to force every stage into one mode:
+
+- **0-to-1 foundation and heavy exploration**: Initial scaffolding, core page layouts, and rapid prototyping benefit from real-time iteration with a local Coding Agent. Once the foundation is working, push it to the repository and open a PR so Studio handles automated checks, independent cross-model review, and live PR preview acceptance (see the [Existing PR acceptance task template](#existing-pr-acceptance-task-template)).
+- **1-to-N ongoing delivery and team collaboration**: Once the base is stable, run everyday features, bug fixes, and parallel team work through Studio's **My Sessions → My Tasks → Preview acceptance** loop. You can also connect your local Coding Agent to Studio via `nb-studio` to check tasks and create issues (see [Use a local Coding Agent](../join/local-agent.md)).
+
+### Split large work into independently verifiable business slices
+
+Avoid packing an entire module into one huge task (oversized PRs, repeated review rejections, hard-to-verify previews) or splitting mechanically by layer ("Task 1 backend, Task 2 frontend", where Task 1 cannot be verified end to end and Task 2 sits waiting).
+
+- **Slice by end-to-end verifiable loops**: Aim for each task to deliver a small, complete user-facing slice that can be demonstrated and accepted on its own in a live preview.
+- **Chain order with prerequisites, parallelize only non-overlapping work**: When one slice depends on another, configure **prerequisites** in task properties (see [Raise a request](../use/raise-a-request.md)), and run tasks in parallel only when they touch separate files.
+
+### Batch small tasks with an Agent
+
+After a round of testing, small fixes often pile up (copy tweaks, alignment polish, extra filters). Instead of filling out forms and tracking each one by hand, hand the whole list to an Agent in **My Sessions** (or a local Coding Agent connected via `nb-studio`):
+
+- **Group edits touching the same page or module into one task**: Avoid opening multiple concurrent PRs against the same files, which causes repeated merge conflicts and multiplies review and preview build time.
+- **Split independent items in bulk for parallel execution**: Let the Agent draft briefs and acceptance criteria and create the tasks in one batch, pairing low-risk tweaks with the **Lightweight** workflow; then ask the Agent in **My Sessions** to summarize status and items awaiting acceptance across the linked task list.
+
+### Ask an Agent in My Sessions when a task is blocked
+
+When a task enters **Blocked** with a **Needs you** card and you are unsure about business impact, implementation trade-offs, or root causes, do not reply with an open question in the task thread—each round-trip inside a task re-triggers orchestration and adds long waits.
+
+- **Consult with full task context**: Click **Ask Agent** in the top-right corner of the task page (preloaded with that task's context; see [Follow progress](../use/follow-progress.md)), or type `#<task-ID>` in your topic session to pull the blocked task in.
+- **Decide first, instruct second**: Have the session Agent read the code and run logs, explain the blocker, and compare options with trade-offs; once you decide, post a clear directive back to the blocked task.
+
+### Capture recurring rules in Skills, Knowledge Base, and Project Memory
+
+Repeating the same coding standards and business constraints in every task brief wastes effort and invites omissions. Store lasting rules where future tasks pick them up automatically:
+
+- **Coding, UI, and review standards**: Save them as [Skills](../project/skills.md) and attach them as standing project skills so you do not have to restate conventions per task.
+- **Long-term policies and reference docs**: Maintain them in the [Knowledge Base](../project/knowledge-base.md) for shared human and Agent access with clear permissions.
+- **Settled rules and pitfalls from delivery**: Capture them in [Project Memory](../project/project-memory.md) alongside PRs so context carries over across owners and models, and prune outdated entries periodically.
 
 ## Communicating inside tasks: directives vs. open questions
 
@@ -184,20 +232,27 @@ No bulky stage gates or manual handoffs—daily development simplifies to three 
         <td class="sbp-bad"><span class="sbp-mark-bad">✕</span>"Could you also see if batch export can be added? Skip it if it is too much work."</td>
         <td class="sbp-good"><span class="sbp-mark-good">✓</span>Decide in <strong>My Sessions</strong> whether to include it or split a task; if included, state: "Add a CSV export button to the list toolbar exporting only filtered rows with list view permission."</td>
       </tr>
+      <tr>
+        <td>Blocked decision</td>
+        <td class="sbp-bad"><span class="sbp-mark-bad">✕</span>"This is blocked—between Option A and Option B, which affects existing APIs less? I'm not sure."</td>
+        <td class="sbp-good"><span class="sbp-mark-good">✓</span>Compare options in <strong>My Sessions</strong> first, then reply with the decision: "Use Option A: keep existing API fields for backward compatibility, make the new field optional, and add unit tests."</td>
+      </tr>
     </tbody>
   </table>
 </div>
 
 ## Reusable task description template
 
-<p class="sbp-desc">After finalizing the design in <strong>My Sessions</strong> with zero open items, use this template so context is complete and Gate 1 self-checks have clear criteria.</p>
+### Standard development task template
 
-```markdown title="Task description template (Markdown)"
+After finalizing the design in **My Sessions** with zero open items, use this template so context is complete and Gate 1 self-checks have clear criteria.
+
+```markdown title="Standard task description template (Markdown)"
 ## Background and goal
 - Problem to solve and expected outcome (one sentence on core value)
 
 ## Implementation plan (finalized, no open items)
-- Affected pages / modules / APIs / tables: list explicitly
+- Affected pages / modules / APIs / tables: list explicitly (non-engineering owners can ask the session Agent to fill in technical paths from the codebase)
 - Core business rules and interaction logic (fully settled, zero TBD items):
   1. Rule 1 (key fields, state transitions, permissions)
   2. Rule 2 (validation messages, empty states, edge cases)
@@ -205,28 +260,41 @@ No bulky stage gates or manual handoffs—daily development simplifies to three 
 ## Out of scope
 - Explicitly list what will not change to prevent scope drift
 
-## Lightweight prototype (optional)
-- Attach a concise single-page prototype following NocoBase frontend conventions (shadcn/ui, semantic tokens, standard layout)
+## Lightweight prototype (optional, when UI changes apply)
+- Attach a concise single-page prototype following your project's frontend conventions (for NocoBase apps, shadcn/ui components and semantic tokens)
 - Do not attach bulky PRDs, ZIP archives, or restricted external links
 
 ## Acceptance criteria (task self-check + preview verification)
 1. [Behavior] Concrete, verifiable behavior and expected outcome
-2. [UI / conventions] Follows NocoBase frontend conventions across light/dark themes and narrow viewports
+2. [UI / conventions] (When UI changes apply) Follows your project's frontend conventions across themes and narrow viewports
 3. [Edge cases / permissions] Invalid input and unauthorized access behave as specified
 4. [Delivery] Required checks pass and the preview environment verifies all items above
 ```
 
-<div class="sbp-summary" aria-label="Quick summary">
-  <div class="sbp-summary-item">
-    <strong>My Sessions = Think &amp; decide</strong>
-    <span>Discuss requirements, investigate issues, finalize plans, and assist acceptance here.</span>
-  </div>
-  <div class="sbp-summary-item">
-    <strong>My Tasks = Execution sub-agent</strong>
-    <span>Send finalized plans and concrete directives only—no chatter or open questions.</span>
-  </div>
-  <div class="sbp-summary-item">
-    <strong>Clean input = Right first time</strong>
-    <span>Zero open items, complete context, no bulky archives or raw links, prototypes aligned with NocoBase UI rules.</span>
-  </div>
-</div>
+### Existing PR acceptance task template
+
+After finishing initial implementation locally with a local Coding Agent and pushing a PR, create an acceptance task with this structure and link that PR to the task so Agents **run checks, independent cross-model review, preview verification, and fixes directly on the existing PR branch without opening a duplicate PR**:
+
+```markdown title="Existing PR acceptance task template (Markdown)"
+## Existing PR and background
+- Target repository and PR: <repo> #<PR-number> (branch: <head-branch> -> <base-branch>)
+- Execution directive: Base implementation is already pushed to this PR; run checks, independent cross-model review, and fixes directly on this PR branch—do not create a new branch or re-implement from scratch
+- Goal: One sentence stating the problem this PR solves and its business value
+
+## Scope of changes and verification setup
+- Affected pages / modules / APIs / tables: list the key areas changed
+- Verification prerequisites and entry points: required environment variables or seed data, starting page/menu, and test role accounts
+- Verified locally: e.g. unit tests and core local UI flows
+- Needs Studio verification: e.g. multi-role permissions, edge-case inputs, and live PR preview checks
+
+## Review and fix requirements
+- Cross-model review focus: business rule accuracy, permission escalation risks, data compatibility and regressions, project code and UI conventions
+- Issue handling: If required checks fail or review flags blocking issues, fix and push directly to this PR branch until checks pass and the preview reflects the latest commit
+- Out of scope: Explicitly list items not to refactor in this PR to prevent scope creep
+
+## Acceptance criteria (task self-check + preview verification)
+1. [Behavior] Concrete core flows and expected outcomes to verify item by item
+2. [Permissions / edge cases] Verify menus, data scope, and blocked unauthorized actions using real business roles (not only admin)
+3. [UI / conventions] (When UI changes apply) Follows your project's frontend conventions across themes and narrow viewports
+4. [Delivery] Required checks pass, independent review has no blocking items, and the live PR preview is accessible with a delivery report and evidence
+```

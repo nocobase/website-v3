@@ -1,13 +1,13 @@
 ---
 title: 最佳实践指南
-metaDescription: 明确「我的会话」与「我的任务」的分工，按方案设计、执行、验收三步推进 NocoBase Studio 开发，并避开任务沟通与方案准备中的常见误区。
+metaDescription: 明确「我的会话」与「我的任务」的分工，理解 Studio 交付耗时预期，搭配本地 Coding Agent、批量任务与复用模板高效推进开发与验收。
 ---
 
-<p class="sbp-lead">Studio 的高效协同建立在清晰的边界之上：<strong>「我的会话」用于聊需求、定方案与辅助验收，「我的任务」专门负责执行。</strong>把任务当做只用于执行的子 Agent，整个开发流程即可收束为轻量高效的三步闭环。</p>
+<p class="sbp-lead">Studio 的高效协同建立在清晰的边界之上：<strong>「我的会话」用于聊需求、定方案与辅助验收，「我的任务」专门负责执行。</strong>把任务当作只用于执行的子 Agent，整个开发流程即可收束为轻量高效的三步闭环。</p>
 
 ## 两大核心工作区：各司其职，不越界
 
-分清什么时候该在「[我的会话](../join/runner-agent.md)」里对话，什么时候该交给「[我的任务](../use/my-tasks.md)」去跑，是用好 Studio 的第一前提。
+分清什么时候该在「[我的会话](../join/runner-agent.md)」里对话，什么时候该交给「[我的任务](../use/my-tasks.md)」执行，是用好 Studio 的第一前提。
 
 <div class="sbp-grid-2">
   <div class="sbp-card sbp-card-session">
@@ -41,7 +41,7 @@ metaDescription: 明确「我的会话」与「我的任务」的分工，按方
 </div>
 
 <div class="sbp-callout" role="note">
-  <div class="sbp-callout-title">核心原则：把任务当做「只用于执行的子 Agent」，不要在任务里聊需求</div>
+  <div class="sbp-callout-title">核心原则：把任务当作「只用于执行的子 Agent」，不要在任务里聊需求</div>
   <p>任务本身偏异步执行与多步编排。如果在任务里聊需求、分析琐碎问题或抛出开放式疑问，不仅<strong>每次响应链路都很长、一来一回非常耗时</strong>，而且在需求未收敛时直接驱动执行，<strong>结果还不一定对</strong>，容易陷入反复返工。</p>
   <p><strong>正确做法：</strong>凡是真正需要对话、澄清、排查或权衡的事情，一律回到「我的会话」聊清楚；回到任务时，只给出清晰确定的执行指令。</p>
 </div>
@@ -52,17 +52,17 @@ metaDescription: 明确「我的会话」与「我的任务」的分工，按方
 
 ## 简化的三步开发流程
 
-不再需要繁琐的阶段审批与手工流转，现在的日常开发直接简化为三个清晰步骤（详见 [PR 预览](../configure/pr-previews.md) 与 [验收与合并](../use/accept.md)）：
+日常开发按三个清晰步骤循环推进（详见 [PR 预览](../configure/pr-previews.md) 与 [验收与合并](../use/accept.md)）：
 
 <div class="sbp-steps">
   <div class="sbp-step">
     <div class="sbp-step-num">01</div>
     <div class="sbp-step-body">
       <div class="sbp-step-head">
-        <div class="sbp-step-title">Agent 方案设计</div>
+        <div class="sbp-step-title">方案设计</div>
         <span class="sbp-badge sbp-badge-primary">我的会话</span>
       </div>
-      <p>在「我的会话」中与 Agent 充分讨论需求、梳理边界与实施方案，必要时产出一份轻量且符合 NocoBase 前端规范的简易原型。<strong>确保实施方案已写清楚、没有任何「待确认」事项后</strong>，再整理出上下文完整、验收标准清晰的任务描述，拆解并派发至「我的任务」。</p>
+      <p>在「我的会话」中与 Agent 充分讨论需求、梳理边界与实施方案，涉及界面改动时可先产出一份符合项目前端规范的轻量原型。<strong>确保方案已写清楚、没有「待确认」事项后</strong>，再整理出上下文完整、验收标准清晰的任务描述，拆解并派发至「我的任务」。</p>
     </div>
   </div>
   <div class="sbp-step">
@@ -72,14 +72,14 @@ metaDescription: 明确「我的会话」与「我的任务」的分工，按方
         <div class="sbp-step-title">Agent 执行</div>
         <span class="sbp-badge sbp-badge-info">我的任务</span>
       </div>
-      <p>任务启动后交由调度 Agent 自动编排与派活，执行 Agent 独立完成编码、自测、检查上报与预览环境构建。执行期间减少无效闲聊——若任务进入「阻塞中」需要决策，或需中途补充调整，仅给出具体明确的指令；复杂问题则回到「我的会话」讨论后再下达指令。</p>
+      <p>任务启动后交由调度 Agent 自动编排与派活，执行 Agent 独立完成编码、自测、检查与预览环境构建。执行期间避免反复追问——若任务进入「阻塞中」需要决策，先回「我的会话」确认方案，再回到任务给出明确指令。</p>
     </div>
   </div>
   <div class="sbp-step">
     <div class="sbp-step-num">03</div>
     <div class="sbp-step-body">
       <div class="sbp-step-head">
-        <div class="sbp-step-title">Agent 验收</div>
+        <div class="sbp-step-title">自检与人工验收</div>
         <span class="sbp-badge sbp-badge-success">我的任务 &amp; 我的会话</span>
       </div>
       <p>验收分为前后两道关卡，先由任务内 Agent 把关，再由人在预览环境做最终确认：</p>
@@ -90,7 +90,7 @@ metaDescription: 明确「我的会话」与「我的任务」的分工，按方
         </div>
         <div class="sbp-substep">
           <div class="sbp-substep-label">第 2 关 · 预览环境终验（可 Agent 辅助）</div>
-          <p>负责人打开<strong>预览环境</strong>做真实页面与业务验收；需要排查异常或核对细节时，可在「我的会话」中让 Agent 辅助验证，确认无误后合并完成。</p>
+          <p>确认预览对应最新提交后，切到<strong>真实业务角色</strong>实测核心流程与权限，必要时在「我的会话」让 Agent 辅助排查；发现偏差退回修改时，写清<strong>所用账号、操作步骤、实际结果与期望结果</strong>，确认无误再合并。</p>
         </div>
       </div>
     </div>
@@ -99,7 +99,7 @@ metaDescription: 明确「我的会话」与「我的任务」的分工，按方
 
 ## 方案设计的四个核心注意事项
 
-<p class="sbp-desc">决定执行质量上限的，往往不是代码怎么写，而是第一步方案设计交给任务的「输入质量」。以下四条务必守住：</p>
+<p class="sbp-desc">执行质量很大程度取决于派发前的输入质量，启动任务前重点确认以下四点：</p>
 
 <div class="sbp-grid-2">
   <div class="sbp-rule">
@@ -118,10 +118,10 @@ metaDescription: 明确「我的会话」与「我的任务」的分工，按方
       <span class="sbp-rule-num">注意 02</span>
       <div class="sbp-rule-title">实施方案写清无「待确认」，<span style="white-space:nowrap">拒绝大文档与 ZIP</span></div>
     </div>
-    <p>开始任务前，实施方案必须完全拍板、不留任何「待确认 / TBD」项，并把核心逻辑、字段规则与验收标准直接写在任务描述正文里；视觉或交互可附一份简易原型。</p>
+    <p>开始任务前，方案必须全部确定、不留任何「待确认 / TBD」项，并把核心逻辑、字段规则与验收标准直接写在任务描述正文里；视觉或交互可附一份简易原型。</p>
     <div class="sbp-dodont">
-      <div><span class="sbp-ok">推荐</span>正文直接写清已落定的实施方案（零待确认）+ 轻量单页原型附件，确认无歧义再开始任务。</div>
-      <div><span class="sbp-no">避免</span>带着「待定 / 待确认」启动任务，或直接甩几十页庞大文档附件 / <code>.zip</code> 包让任务自行理解。</div>
+      <div><span class="sbp-ok">推荐</span>正文写清已确定的实施方案（无待确认项）+ 轻量单页原型附件，确认无歧义再开始任务。</div>
+      <div><span class="sbp-no">避免</span>带着「待定 / 待确认」启动任务，或直接附带几十页文档附件 / <code>.zip</code> 压缩包让任务自行整理。</div>
     </div>
   </div>
   <div class="sbp-rule">
@@ -138,22 +138,70 @@ metaDescription: 明确「我的会话」与「我的任务」的分工，按方
   <div class="sbp-rule">
     <div class="sbp-rule-head">
       <span class="sbp-rule-num">注意 04</span>
-      <div class="sbp-rule-title">原型设计要遵循 NocoBase 前端规范</div>
+      <div class="sbp-rule-title">原型设计遵循项目既有前端规范</div>
     </div>
-    <p>原型阶段就与现有界面体系对齐，避免执行落地时出现样式割裂、组件重造或反复返工。</p>
-    <div class="sbp-pills" aria-label="NocoBase 前端规范要点">
+    <p>原型阶段就与项目现有的界面体系对齐，避免落地时出现样式割裂、重复造组件或反复返工。以 NocoBase 应用为例，通常复用以下约定：</p>
+    <div class="sbp-pills" aria-label="项目前端规范示例">
       <span class="sbp-pill">shadcn/ui 组件</span>
-      <span class="sbp-pill">语义化 Token</span>
-      <span class="sbp-pill">PageHeader 单主操作</span>
-      <span class="sbp-pill">DataTable + 行内 … 菜单</span>
-      <span class="sbp-pill">Sheet / Dialog / AlertDialog</span>
+      <span class="sbp-pill">语义化主题 Token</span>
+      <span class="sbp-pill">既有页面布局</span>
+      <span class="sbp-pill">统一表单与表格交互</span>
+      <span class="sbp-pill">弹窗 / 抽屉规范</span>
     </div>
     <div class="sbp-dodont">
-      <div><span class="sbp-ok">推荐</span>复用既有布局、组件与主题 Token 出简易原型，实现零翻译损耗。</div>
-      <div><span class="sbp-no">避免</span>脱离规范另起炉灶画定制样式，导致实现与全站风格冲突。</div>
+      <div><span class="sbp-ok">推荐</span>复用项目既有布局、组件库与主题 Token 出简易原型，减少从原型到实现的偏差与返工。</div>
+      <div><span class="sbp-no">避免</span>脱离项目规范另行设计定制样式，导致实现与现有界面风格冲突。</div>
     </div>
   </div>
 </div>
+
+## 实战场景与耗时预期
+
+<p class="sbp-desc">理解 Studio 为什么单次任务耗时更长，并在不同阶段搭配本地 Coding Agent 与「我的会话」，能显著减少等待感与返工。</p>
+
+### 为什么 Studio 单任务耗时更长
+
+本地 Coding Agent 只完成**单人编码**这一步，改完即停；Studio 的标准任务会在后台自动跑完一整条团队交付链路（详见[工作流程](../project/workflows.md)）：
+
+- **自动闭环执行**：准备隔离分支并加载项目技能与记忆，按需先做方案设计，随后编码、跑通仓库检查（检查失败时自动交回修复），再由**另一家厂商的模型做独立交叉评审**并处理问题，最后部署在线 PR 预览、按验收标准自检并生成交付报告。
+- **换取的价值**：用单次更长的异步耗时，换来无需人工盯终端的并发执行与团队级交付可靠性，人可以把精力集中在定方案和验收上。
+- **提速方式**：范围小、风险低的改动（如文案或字段名调整）可在任务属性中切到**精简流程**；不需要运行界面的改动可勾选**不需要预览环境**（见 [PR 预览](../configure/pr-previews.md)）。
+
+### 基础搭建先用本地 Coding Agent，再用 Studio 验收
+
+不同研发阶段对反馈速度与治理深度的诉求不同，不必把所有环节都塞进同一种方式：
+
+- **0 到 1 基础搭建与强探索期**：架构骨架、核心页面布局和原型试错需要高频即时交互，优先用本地 Coding Agent 快速跑通基础搭建；成型后推入仓库并提 PR，交由 Studio 执行自动检查、独立交叉评审与在线 PR 预览验收（可直接套用文末的[已有 PR 的验收任务模板](#已有-pr-的验收任务模板)）。
+- **1 到 N 持续迭代与团队协作**：底座稳定后的日常需求、缺陷修复和多人并行开发，全面转入 Studio 的「我的会话定方案 → 我的任务并行执行 → 预览验收」闭环；也可以把本地 Coding Agent 通过 `nb-studio` 接入 Studio 来查任务与建单（见[在本地 Coding Agent 中使用](../join/local-agent.md)）。
+
+### 按可独立验收的业务闭环拆任务
+
+大需求既不要全塞进一个巨型任务（PR 过大、评审反复打回、预览难以逐项核对），也不要机械拆成「任务 1 写后端、任务 2 写前端」（单独的后端任务无法在预览里验业务效果，前端还要干等）。
+
+- **按可独立验证的垂直闭环拆单**：每个任务尽量对应一个能在预览环境独立演示和验收的完整小闭环。
+- **有先后顺序用前置依赖，互不冲突再并行**：前后强依赖的拆分项在任务属性中设置**前置依赖**（见[提出需求](../use/raise-a-request.md)），不改同一批文件的任务再并行推进。
+
+### 零碎任务交给 Agent 批量归类与处理
+
+验收一轮后常会冒出一批小问题（文案修正、样式微调、筛选项补充等），逐个手工建单和盯进度效率很低，直接把完整清单交给「我的会话」里的 Agent（或接入 `nb-studio` 的本地 Coding Agent）统一处理：
+
+- **同页面/同模块的碎改动合并成 1 个任务**：避免同时开多个 PR 修改同一批文件导致频繁合并冲突，也省去重复的评审与预览构建耗时。
+- **跨模块、互不干扰的碎任务批量拆单并行**：让 Agent 一次整理好描述与验收标准并批量建单，低风险小改搭配**精简流程**提速；后续直接在「我的会话」右侧任务列表让 Agent 统一汇总进展与待验收项，不用逐条翻找。
+
+### 遇到任务阻塞，回「我的会话」问 Agent 怎么解
+
+当任务进入「阻塞中」并弹出「需要你」卡片时，如果对业务规则影响、代码实现或报错根因拿不准，不要在任务评论区直接反问——在任务里一问一答会重新触发完整编排，等待时间很长。
+
+- **一键带上下文咨询**：点任务页右上角**问 Agent**（自动带入当前任务上下文，见[跟进进展](../use/follow-progress.md)），或在原话题会话里输入 `#任务编号` 把阻塞任务拉入讨论。
+- **先求解、再下令**：让会话里的 Agent 读代码和运行记录、解释卡点并列出备选方案与利弊；确定方案后，再把清晰结论回复到阻塞任务中解除阻塞。
+
+### 把长期规则沉淀到技能、知识库与项目记忆
+
+反复在每个任务描述里重申同一套规范和业务约束，既耗时又容易遗漏。按规则的复用范围沉淀到对应位置，后续任务就会自动生效：
+
+- **编码、UI 与评审规范**：沉淀到[技能](../project/skills.md)并挂载为项目常驻技能，无需每次在任务里重复交代写法。
+- **长期业务制度与参考文档**：维护在[知识库](../project/knowledge-base.md)，供成员与 Agent 共同查阅并控制权限。
+- **开发与验收中确定的细节约束**：随 PR 沉淀进[项目记忆](../project/project-memory.md)，换人或换模型也能延续上下文，并定期清理过期条目。
 
 ## 任务内沟通示范：明确指令 vs 疑问讨论
 
@@ -182,7 +230,12 @@ metaDescription: 明确「我的会话」与「我的任务」的分工，按方
       <tr>
         <td>中途范围变更</td>
         <td class="sbp-bad"><span class="sbp-mark-bad">✕</span>「顺便看看能不能加上批量导出？如果麻烦的话先不做也行。」</td>
-        <td class="sbp-good"><span class="sbp-mark-good">✓</span>先在「我的会话」拍板是否拆任务；若纳入本次则直接明确：「列表工具栏新增 CSV 导出按钮，仅导出当前筛选结果；权限与查看列表一致。」</td>
+        <td class="sbp-good"><span class="sbp-mark-good">✓</span>先在「我的会话」确定是否拆任务；若纳入本次则直接明确：「列表工具栏新增 CSV 导出按钮，仅导出当前筛选结果；权限与查看列表一致。」</td>
+      </tr>
+      <tr>
+        <td>任务阻塞决策</td>
+        <td class="sbp-bad"><span class="sbp-mark-bad">✕</span>「这里卡住了，你说方案 A 和方案 B 哪个对现有接口影响小？我也不太确定。」</td>
+        <td class="sbp-good"><span class="sbp-mark-good">✓</span>先回「我的会话」评估完方案，再直接回复决定：「采用方案 A：保留原接口字段兼容历史数据，新字段设为可选并补充单元测试。」</td>
       </tr>
     </tbody>
   </table>
@@ -190,43 +243,58 @@ metaDescription: 明确「我的会话」与「我的任务」的分工，按方
 
 ## 可直接复用的任务描述模板
 
-<p class="sbp-desc">在「我的会话」完成方案设计、确认无待确认项后，按此结构整理并派发任务，既保证上下文零遗漏，又能让任务内第一关验收有据可依。</p>
+### 常规开发任务模板
 
-```markdown title="高质量任务说明模板（Markdown）"
+在「我的会话」完成方案设计、确认无待确认项后，按此结构整理并派发任务，既保证上下文零遗漏，又能让任务内第一关验收有据可依。
+
+```markdown title="常规开发任务说明模板（Markdown）"
 ## 背景与目标
 - 解决什么问题、期望达成什么结果（一句话说清核心价值）
 
-## 实施方案（已拍板，无待确认项）
-- 涉及页面 / 模块 / 接口 / 数据表：明确列出，不靠猜测
-- 核心业务规则与交互逻辑（全部定死，不留「待确认 / TBD」）：
+## 实施方案（已确定，无待确认项）
+- 涉及页面 / 模块 / 接口 / 数据表：明确列出（非研发成员可先让会话 Agent 结合代码补充）
+- 核心业务规则与交互逻辑（全部明确，不留「待确认 / TBD」）：
   1. 规则一（含关键字段、状态流转、权限边界）
   2. 规则二（含异常提示、空状态、边界情况）
 
 ## 不包含范围（Out of Scope）
 - 明确本次不改动的内容，防止任务自行发散
 
-## 简易原型（可选）
-- 附上轻量的单页原型附件（遵循 NocoBase 前端规范：shadcn/ui 组件、语义化 Token、统一布局与交互）
-- 不附加庞大 PRD 文档、ZIP 压缩包或外部受限链接
+## 简易原型（可选，涉及界面时）
+- 附上轻量的单页原型附件（遵循项目既有前端规范，如 NocoBase 应用使用 shadcn/ui 组件与语义化 Token）
+- 不附带庞大 PRD 文档、ZIP 压缩包或受限外部链接
 
 ## 验收标准（任务内先自检 + 预览环境终验）
 1. [功能] 具体可验证的行为与预期结果
-2. [交互/规范] 符合 NocoBase 前端规范，亮暗主题与窄屏展示正常
+2. [交互/规范]（涉及界面时）符合项目既有前端规范，主题与窄屏展示正常
 3. [边界/权限] 异常输入与无权限场景处理符合约定
-4. [交付] 必要检查通过，预览环境可正常打开并验证上述条目
+4. [交付] 必需检查全部通过，预览环境可正常打开并验证上述条目
 ```
 
-<div class="sbp-summary" aria-label="核心口诀">
-  <div class="sbp-summary-item">
-    <strong>我的会话 = 思考与拍板</strong>
-    <span>聊需求、分析问题、定方案、辅助验收，把不确定性全部消化在这里。</span>
-  </div>
-  <div class="sbp-summary-item">
-    <strong>我的任务 = 独立子 Agent</strong>
-    <span>只接收清晰方案与明确指令，不聊琐碎、不发疑问句，减少等待与返工。</span>
-  </div>
-  <div class="sbp-summary-item">
-    <strong>高质量输入 = 一次做对</strong>
-    <span>方案写清无待确认、上下文零遗漏、不扔大包和外链、原型严格对齐 NocoBase 前端规范。</span>
-  </div>
-</div>
+### 已有 PR 的验收任务模板
+
+用本地 Coding Agent 完成基础搭建或功能开发并推送 PR 后，按此结构建单并将该 PR 关联到任务，明确要求 Agent **基于现有 PR 分支做检查、交叉评审、预览验证与问题修复，不要另开新 PR**：
+
+```markdown title="已有 PR 的验收任务模板（Markdown）"
+## 已有 PR 与改动背景
+- 目标仓库与 PR：<仓库名> #<PR 编号>（分支：<源分支> -> <目标分支>）
+- 执行要求：本地已完成基础开发并推送 PR，本次基于该 PR 分支直接推进检查、独立交叉评审与验收，不要另建新分支或重复开发
+- 改动目标：一句话说明本次 PR 解决的问题与业务价值
+
+## 改动范围与验证前提
+- 涉及页面 / 模块 / 接口 / 数据表：列出核心改动范围
+- 验证前提与测试入口：说明所需环境变量或演示数据、验收起始页面/菜单及测试角色账号
+- 本地已验证：例如已跑通单元测试与基础页面流程
+- 重点待验：例如多角色权限、边界输入、PR 预览部署与实测
+
+## 评审与修复要求
+- 交叉评审重点：业务规则一致性、权限越权风险、数据兼容与回归风险、项目代码与界面规范
+- 缺陷处理：如自动检查失败或交叉评审发现阻塞问题，直接在当前 PR 分支修复并推送更新，直至检查通过且预览反映最新提交
+- 不包含范围（Out of Scope）：明确不在本次 PR 内顺手改造的内容，避免扩大改动面
+
+## 验收标准（任务内自检 + 预览环境终验）
+1. [功能] 列出需逐条验证的核心业务流程与预期结果
+2. [权限/边界] 使用真实业务角色（非仅管理员）验证菜单、数据范围与越权拦截
+3. [UI/规范]（涉及界面时）符合项目既有前端规范，主题与窄屏显示正常
+4. [交付] 必需检查全部通过、独立评审无阻塞项，PR 预览环境可访问并附交付报告与验证证据
+```

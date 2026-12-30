@@ -51,7 +51,7 @@ pnpm nocobase plugin register wecom     # 企业微信
 2. 重启应用（无需执行数据库迁移）。
 3. 回到 **系统设置 › 身份认证** 点 **`+`** 选择该平台，填入外部应用凭证并按页面展示的地址完成外部后台配置，点击 **测试连接** 验证通过后点 **添加并启用**，立即热生效。
 
-![系统设置 › 身份认证配置飞书 / Lark：1 平台与应用凭证、2 回调地址与客户端免登、3 测试连接与启停开关](https://static-docs.nocobase.com/v3/manual/foundation/authentication-im-platform-20261229-zh.webp)
+![系统设置 › 身份认证配置飞书 / Lark：1 测试连接与启停开关、2 回调地址、3 平台与应用凭证、4 客户端内自动登录](https://static-docs.nocobase.com/v3/manual/foundation/authentication-im-platform-20261229-zh.webp)
 
 ### 三平台配置要点
 
@@ -93,9 +93,9 @@ auth:
       origin: https://app.contoso.com
 ```
 
-4. 在 **系统设置 › 身份认证** 点 **`+`** › **通行密钥（Passkey）**，可选填写 **浏览器显示的名称**（留空取应用名），点 **添加并启用**。登录页随即出现 **使用通行密钥登录**。
+4. 在 **系统设置 › 身份认证** 点 **`+`** › **通行密钥（Passkey）**，可选填写 **浏览器显示的名称**（留空取应用名），点 **添加并启用**。登录页随即出现 **使用通行密钥登录**；第三方与通行密钥入口达到三个时，登录页只显示图标。
 
-![应用登录页：1 账号密码表单、2 使用通行密钥登录入口、3 飞书、钉钉与企业微信登录按钮](https://static-docs.nocobase.com/v3/manual/foundation/authentication-login-20261229-zh.webp)
+![应用登录页：1 账号密码表单、2 飞书、钉钉与企业微信登录按钮、3 通行密钥登录入口](https://static-docs.nocobase.com/v3/manual/foundation/authentication-login-20261229-zh.webp)
 
 ### 使用约束
 

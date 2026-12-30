@@ -44,6 +44,7 @@ To add extra columns such as Employee ID or hire date to the Users screen, ask y
 ## Related docs
 
 - Manage departments, titles, and reporting lines: [Organization](organization.md)
+- Sync accounts and departments from LDAP / Active Directory: [User sync](user-sync.md)
 - Configure page, action, and row-level permissions: [Roles & permissions](roles-and-permissions.md)
 - Configure sign-in methods, self-registration, and device management: [Authentication](authentication.md)
 - Developer reference: [Develop › Authentication](../../develop/app/server/authentication.md)

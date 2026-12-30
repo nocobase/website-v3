@@ -46,6 +46,7 @@ Tambahkan login SSO Feishu ke aplikasi ini. Hanya izinkan anggota yang sudah diu
 ## Dokumentasi terkait
 
 - Mengelola akun, undangan, dan pencabutan sesi oleh admin: [Pengguna](users.md)
+- Menyinkronkan pengguna dan departemen lebih awal dari LDAP / Active Directory: [Sinkronisasi pengguna](user-sync.md)
 - Mengonfigurasi pengiriman email untuk undangan dan reset kata sandi: [Notifikasi](notifications.md)
 - Menerbitkan kredensial dengan cakupan terbatas untuk skrip dan integrasi: [API key](api-keys.md)
 - Referensi pengembang: [Pengembangan › Autentikasi](../../develop/app/server/authentication.md)

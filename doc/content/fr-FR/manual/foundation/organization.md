@@ -63,5 +63,6 @@ Les responsables commerciaux peuvent consulter les commandes de leur départemen
 ## Documentation associée
 
 - Gérer les comptes membres et les rôles : [Utilisateurs](users.md)
+- Synchroniser les départements et les départements principaux depuis LDAP / Active Directory : [Synchronisation des utilisateurs](user-sync.md)
 - Configurer les périmètres de lignes par département : [Rôles et permissions](roles-and-permissions.md)
 - Référence développeur : [Développer › Service tokens](../../develop/reference/service-tokens.md)

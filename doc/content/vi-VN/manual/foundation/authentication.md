@@ -46,6 +46,7 @@ Thêm đăng nhập Feishu SSO cho ứng dụng này. Chỉ cho phép những th
 ## Tài liệu liên quan
 
 - Quản lý tài khoản, lời mời và thu hồi phiên từ phía quản trị: [Người dùng](users.md)
+- Đồng bộ trước người dùng và phòng ban từ LDAP / Active Directory: [Đồng bộ người dùng](user-sync.md)
 - Cấu hình gửi email cho lời mời và đặt lại mật khẩu: [Thông báo](notifications.md)
 - Cấp khóa giới hạn phạm vi cho script và tích hợp: [API keys](api-keys.md)
 - Tài liệu dành cho nhà phát triển: [Phát triển › Xác thực](../../develop/app/server/authentication.md)

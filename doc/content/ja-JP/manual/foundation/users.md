@@ -44,6 +44,7 @@ metaDescription: 「System settings › Users」でメンバーアカウント�
 ## 関連ドキュメント
 
 - 部署・兼任・レポートラインの管理：[組織構造](organization.md)
+- LDAP / Active Directory からのアカウントと部署の同期：[ユーザー同期](user-sync.md)
 - 画面・業務操作・行レベル権限の設定：[ロールと権限](roles-and-permissions.md)
 - ログイン方式・セルフ登録・端末管理：[認証](authentication.md)
 - 開発者向けリファレンス：[開発 › 認証](../../develop/app/server/authentication.md)

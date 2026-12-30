@@ -34,7 +34,7 @@
     {
       "type": "page",
       "path": "user-sync-source",
-      "title": "ユーザー同期ソース"
+      "title": "ユーザー同期の同期元"
     }
   ]
 }

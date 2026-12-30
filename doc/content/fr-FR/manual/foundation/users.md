@@ -44,6 +44,7 @@ Pour ajouter des colonnes supplémentaires telles que le matricule employé ou l
 ## Documentation associée
 
 - Gérer les départements, intitulés de poste et lignes hiérarchiques : [Organisation](organization.md)
+- Synchroniser les comptes et les départements depuis LDAP / Active Directory : [Synchronisation des utilisateurs](user-sync.md)
 - Configurer les permissions de pages, d'actions et par ligne : [Rôles et permissions](roles-and-permissions.md)
 - Configurer les méthodes de connexion, l'auto-inscription et la gestion des appareils : [Authentification](authentication.md)
 - Référence développeur : [Développer › Authentification](../../develop/app/server/authentication.md)

@@ -63,5 +63,6 @@ Manajer penjualan dapat melihat pesanan di departemen dan subdepartemennya; pesa
 ## Dokumentasi terkait
 
 - Kelola akun anggota dan peran: [Pengguna](users.md)
+- Menyinkronkan departemen dan departemen utama dari LDAP / Active Directory: [Sinkronisasi pengguna](user-sync.md)
 - Konfigurasi cakupan baris berbasis departemen: [Peran dan izin](roles-and-permissions.md)
 - Referensi pengembang: [Pengembangan › Service token](../../develop/reference/service-tokens.md)

@@ -29,7 +29,7 @@ Setelah selesai, installer menampilkan alamat akses, akun administrator (`admin`
 
 ## Akses dari komputer lain
 
-Secara default, hanya server itu sendiri yang dapat membuka NocoITAM. Agar tim Anda dapat mengaksesnya, pasang reverse proxy seperti Nginx di depan port tersebut dan cantumkan domain Anda pada `--origin`; lihat [Konfigurasi reverse proxy](../../core/deployment/reverse-proxy.md). Tanpa proxy, gunakan `--host 0.0.0.0 --origin http://<alamat server>:<port>`.
+Secara default, hanya server itu sendiri yang dapat membuka NocoITAM. Agar tim Anda dapat mengaksesnya, pasang reverse proxy seperti Nginx di depan port tersebut dan cantumkan domain Anda pada `--origin`; lihat [Konfigurasi reverse proxy dan HTTPS](../../manual/operations/deployment/reverse-proxy.md). Tanpa proxy, gunakan `--host 0.0.0.0 --origin http://<alamat server>:<port>`.
 
 ## File dan data
 

@@ -3,7 +3,7 @@ title: "アップグレード"
 description: 二次開発のあと、NocoITAM の新しいバージョンをマージする方法、NocoBase の基盤をアップグレードする方法、アップグレード時に残すファイルとデータを説明します。
 ---
 
-二次開発を始めると、あなたのコードと NocoITAM の公式リポジトリ（以下、上流）はそれぞれ別に進んでいきます。このページでは、自分の変更を残したまま上流の新しいバージョンをマージする方法を説明します。新しいビルドをデプロイするだけの場合は、[デプロイ](../../core/deployment/choose-a-deployment-method.md) を参照してください。
+二次開発を始めると、あなたのコードと NocoITAM の公式リポジトリ（以下、上流）はそれぞれ別に進んでいきます。このページでは、自分の変更を残したまま上流の新しいバージョンをマージする方法を説明します。新しいビルドをデプロイするだけの場合は、[デプロイ](../../manual/operations/deployment/overview.md) を参照してください。
 
 **バージョンとタグ**
 
@@ -17,7 +17,7 @@ Docker で NocoITAM をインストールし、コードを変更していない
 
 NocoITAM の各バージョンは、NocoBase のアプリテンプレートのバージョンに基づいています。これは `package.json` の `nocobase.defaultTemplateVersion` に記録されており、NocoITAM 自身のバージョン番号とは別のものです。上流の新しいバージョンをマージすれば、基盤も一緒にアップグレードされます。これがおすすめの方法です。
 
-新しい NocoBase の修正が急ぎで必要なのに上流がまだアップグレードしていない場合は、先に自分でアップグレードできます。方法は [NocoBase Core をアップグレードする](../../core/developing-apps/upgrade-nocobase-core.md) を参照してください。コーディングエージェントに任せる場合は「NocoBase をアップグレードして」と伝えるだけです。その後に上流をマージするときは、次の点に注意します。
+新しい NocoBase の修正が急ぎで必要なのに上流がまだアップグレードしていない場合は、先に自分でアップグレードできます。方法は [バージョンアップグレード](../../manual/operations/upgrade.md) を参照してください。コーディングエージェントに任せる場合は「NocoBase をアップグレードして」と伝えるだけです。その後に上流をマージするときは、次の点に注意します。
 
 - `package.json`、`pnpm-lock.yaml`、フレームワークのコード（`client/routing/`、`client/layouts/` など）が競合することがあります。依存関係のバージョンと `defaultTemplateVersion` は両方のうち高い方を採用し、ロックファイルは `pnpm install` で作り直します。
 - アップグレード後は、通常のチェックに加えて、資産管理エージェント、MDM 同期、承認、通知が正常に動くことを確認し、`pnpm exec vitest run tests/server/authorization-assignment-safety.test.ts` を実行します。

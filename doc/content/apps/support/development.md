@@ -71,7 +71,7 @@ packages/                      Local plugins
 tests/                         Logic tests, component tests and browser tests
 ```
 
-These folders are the general structure of a NocoBase 3 application; see [Project structure](../../core/developing-apps/project-structure.md). For the general way to write pages, APIs, permissions and tests, see [Application development overview](../../core/developing-apps/overview.md).
+These folders are the general structure of a NocoBase 3 application; see [Project structure](../../develop/app/start/project-structure.md). For the general way to write pages, APIs, permissions and tests, see [Developer overview](../../develop/index.md).
 
 **Common commands**
 

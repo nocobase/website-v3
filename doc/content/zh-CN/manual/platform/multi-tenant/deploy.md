@@ -46,7 +46,7 @@ minimumEdition: enterprise
 ### 升级多租户平台端
 
 1. 先做一次平台立即备份，并完整备份部署目录中的 `storage/` 与 `config.yml`。
-2. 将 `docker-compose.yml` 中的平台镜像更新为目标新版本并执行 `docker compose -p multi-tenant up -d --wait --wait-timeout 180`（启动时自动完成平台数据库迁移）。
+2. `docker-compose.yml` 中的平台镜像使用 `latest` 标签，先执行 `docker compose -p multi-tenant pull` 拉取新版本，再执行 `docker compose -p multi-tenant up -d --wait --wait-timeout 180`（启动时自动完成平台数据库迁移）。
 3. 若接入了远程节点，依次让节点进入维护模式、执行守护进程更新命令后再退出维护（见[部署节点](nodes.md#维护远程节点)）。
 
 > 升级平台端**不会**自动升级已开通的租户应用；租户版本升级请在[版本与升级](releases.md)中按批次推进。

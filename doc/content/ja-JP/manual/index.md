@@ -33,4 +33,3 @@ NocoBase アプリを作成すると、以下の企業向けモジュールを�
 - [アプリの作成と起動](start/create-and-start.md)
 - [アプリ画面を知る](start/app-interface.md)
 - [開発マニュアル](../develop/index.md)（プロジェクト構造、フレームワーク API、プラグイン開発）
-- [FAQ](../guides/faq/index.md)

@@ -48,4 +48,3 @@ Lakukan verifikasi dengan membuka langsung file yang dihasilkan—periksa baris 
 
 - Simpan file yang dihasilkan atau lampiran: [Penyimpanan file](file-storage.md)
 - Terapkan akses tingkat rekaman dan bidang: [Peran dan izin](roles-and-permissions.md)
-- Referensi pengembang: [Develop › Template printing](../../core/using-plugins/automation/template-print.md)

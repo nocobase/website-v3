@@ -69,7 +69,7 @@ Install and register plugins in the **application source repository** and rebuil
 | **Message Broker** | Transactional domain events, external messaging | `@nocobase/app-plugin-message-broker-rabbitmq` | Keep open-source `@nocobase/app-plugin-message-broker`; verifies pre-created exchanges and queues at startup |
 | **Automatic Snowflake worker IDs** | Numeric primary keys across replicas | `@nocobase/app-plugin-snowflake-worker` | Allocates 32 `workerId` slots (`0`–`31`) via the default server database; keep NTP clocks synchronized |
 
-For plugin registration ordering and full `config.yml` schemas, see [Develop › Multi-instance deployment](../../../core/deployment/multi-instance-deployment.md).
+For plugin registration ordering and full `config.yml` schemas, see [Develop › Deployment](../../../develop/app/deployment.md).
 
 ### Runtime configuration sync and node consistency
 
@@ -139,4 +139,4 @@ Install and register the required Enterprise distributed plugins, disable auto-m
 - Deploy, roll out, and package Helm charts on Kubernetes: [Kubernetes and Helm deployment](kubernetes.md)
 - Layered configuration, runtime store, and `secrets.keys` rotation: [Application configuration](../configuration.md)
 - Single-instance deployment basics and reverse proxy HTTPS: [Production deployment](../deployment/overview.md), [Reverse proxy and HTTPS](../deployment/reverse-proxy.md)
-- Code-level multi-instance and distributed plugin reference: [Develop › Multi-instance deployment](../../../core/deployment/multi-instance-deployment.md)
+- Code-level multi-instance and distributed plugin reference: [Develop › Deployment](../../../develop/app/deployment.md)

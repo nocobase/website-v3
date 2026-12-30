@@ -74,4 +74,4 @@ Aktifkan akses kunci API untuk Pesanan Penjualan: izinkan membaca daftar pesanan
 - Verifikasi izin efektif kunci: [Peran & izin](roles-and-permissions.md)
 - Menggunakan kunci API pada CI headless dengan CLI: [CLI aplikasi](cli-and-mcp.md)
 - Variabel lingkungan & penguncian konfigurasi: [Konfigurasi](../operations/configuration.md)
-- Referensi pengembang: [Pengembangan › Kunci API](../../core/using-plugins/authentication/api-keys.md)
+- Referensi pengembang: [Pengembangan › Autentikasi](../../develop/app/server/authentication.md)

@@ -57,4 +57,4 @@ Ich bevorzuge ein kompakteres Tabellenlayout: Reduziere die Standard-Zeilenhöhe
 - Vier-Bereiche-Standardshell und Menüstruktur: [Seiten und Menüs](pages-and-menus.md)
 - Live-Branding, Standard-Theme und Seitenleistenstile: [Erscheinungsbild](appearance.md)
 - Ansichten vor der Umsetzung als HTML-Prototyp entwerfen: [Kontinuierliche Entwicklung](../agent/workflow.md)
-- Entwicklerreferenz zu Komponentenkonventionen und Layouts: [Entwickeln › UI-Komponenten und Interaktionen](../../core/developing-apps/pages-and-interactions.md) · [Entwickeln › Seitenlayouts](../../core/developing-apps/page-layouts.md)
+- Entwicklerreferenz zu Komponentenkonventionen und Layouts: [Entwickeln › Frontend-Komponenten](../../develop/app/client/components.md) · [Entwickeln › Seiten und Menüs](../../develop/app/client/pages-and-menus.md)

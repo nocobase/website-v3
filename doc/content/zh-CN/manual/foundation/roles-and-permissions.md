@@ -75,4 +75,4 @@ NocoBase 默认对未声明权限的页面仅开放给系统管理员，行级�
 - 按部门自动计算数据范围：[组织架构](organization.md)
 - 签发个人密钥与系统密钥：[API 密钥](api-keys.md)
 - 区分隐藏菜单与收回权限：[页面与菜单](pages-and-menus.md)
-- 面向开发者的授权模型与策略 API：[开发 › 权限管理](../../core/using-plugins/authorization/permissions.md)
+- 面向开发者的授权模型与策略 API：[开发 › 授权](../../develop/app/server/authorization.md)

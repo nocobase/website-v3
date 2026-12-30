@@ -57,4 +57,4 @@ Saya lebih suka tata letak tabel yang lebih padat: perkecil tinggi baris daftar 
 - Kerangka bawaan empat area dan pengelolaan menu: [Halaman dan menu](pages-and-menus.md)
 - Branding langsung, tema bawaan, dan gaya sidebar: [Tampilan](appearance.md)
 - Buat prototipe layar dalam HTML sebelum implementasi: [Pengembangan berkelanjutan](../agent/workflow.md)
-- Referensi pengembang untuk konvensi komponen dan tata letak: [Develop › UI components and interactions](../../core/developing-apps/pages-and-interactions.md) · [Develop › Page layouts](../../core/developing-apps/page-layouts.md)
+- Referensi pengembang untuk konvensi komponen dan tata letak: [Pengembangan › Komponen frontend](../../develop/app/client/components.md) · [Pengembangan › Halaman dan menu](../../develop/app/client/pages-and-menus.md)

@@ -89,7 +89,7 @@ Khi thực sự cần thay đổi mã nguồn, mọi thay đổi đối với m�
 - **Không sửa các tệp được sinh tự động**: thư mục `database/main/collections/` được sinh ra từ các migration.
 - **Kiểm thử**: kiểm thử cả `up` và `down` của migration trên cơ sở dữ liệu thật.
 
-Về cách viết migration, xem [Tạo bảng và khởi tạo dữ liệu](../../core/developing-apps/data-models-and-migrations.md).
+Về cách viết migration, xem [Migration cơ sở dữ liệu](../../develop/app/database/migrations.md).
 
 **Thêm một trường dữ liệu**, lấy ví dụ thêm một trường mới cho thiết bị:
 

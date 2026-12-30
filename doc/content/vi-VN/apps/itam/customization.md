@@ -26,13 +26,13 @@ Một kỹ năng tích hợp sẵn sau khi bạn đã chỉnh sửa sẽ không 
 
 **Quy tắc cần nhớ trước khi sửa mã nguồn**
 
-- **Văn bản giao diện phải đi qua bản dịch**: mọi chuỗi hiển thị trên giao diện nằm trong `client/locales/`, mỗi ngôn ngữ trong 12 ngôn ngữ có một tệp riêng. Xem [Bản địa hóa](../../core/developing-apps/localization.md).
-- **API tự bảo vệ bảo mật của mình**: mọi API `/api` mới đều phải tự kiểm tra đăng nhập và phân quyền, được khai báo trong tài liệu API và sử dụng cấu trúc lỗi tiêu chuẩn. Logic nghiệp vụ được đặt trong các dịch vụ tại `server/providers/itam/`. Xem [Định tuyến HTTP và API](../../core/developing-apps/apis-and-services.md) và [Xác thực, phân quyền và phạm vi dữ liệu](../../core/developing-apps/authentication-and-permissions.md).
+- **Văn bản giao diện phải đi qua bản dịch**: mọi chuỗi hiển thị trên giao diện nằm trong `client/locales/`, mỗi ngôn ngữ trong 12 ngôn ngữ có một tệp riêng. Xem [Đa ngôn ngữ](../../develop/app/client/i18n.md).
+- **API tự bảo vệ bảo mật của mình**: mọi API `/api` mới đều phải tự kiểm tra đăng nhập và phân quyền, được khai báo trong tài liệu API và sử dụng cấu trúc lỗi tiêu chuẩn. Logic nghiệp vụ được đặt trong các dịch vụ tại `server/providers/itam/`. Xem [Định tuyến](../../develop/app/server/routes.md) và [Phân quyền](../../develop/app/server/authorization.md).
 - **Kiểm thử nằm trong `tests/`**: kiểm thử mọi API trong các tình huống đã đăng nhập, chưa đăng nhập và không đủ quyền.
 
 **Thêm trang mới**
 
-1. Tạo thành phần trang trong `client/pages/itam/` và export mặc định (default export); xem [Trang, định tuyến và điều hướng](../../core/developing-apps/pages-routes-and-navigation.md).
+1. Tạo thành phần trang trong `client/pages/itam/` và export mặc định (default export); xem [Trang và menu](../../develop/app/client/pages-and-menus.md).
 2. Khai báo route và vị trí hiển thị trên menu trong `client/routes.ts`. Trang có mục menu sẽ tự động trở thành một quyền truy cập trang, định danh theo tên route.
 3. Nếu trang cần dữ liệu từ máy chủ, hãy thêm API trong `server/routes/itam/` và đặt logic nghiệp vụ vào một dịch vụ.
 4. Cấp quyền hiển thị trang cho các vai trò CNTT: quyền vai trò trên các hệ thống hiện có không bị ghi đè lại, nên bạn hãy thêm trang vào `ADDED_PAGES` trong `server/providers/itam/reconcile-grants.ts` để tự động bổ sung khi khởi động, hoặc để quản trị viên tích chọn trong **System settings › Roles & permissions**.

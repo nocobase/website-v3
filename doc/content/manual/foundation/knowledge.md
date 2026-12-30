@@ -61,4 +61,4 @@ Have our online support assistant search the "Product Docs" knowledge space befo
 - Configure space actions and global index permissions: [Roles and permissions](roles-and-permissions.md)
 - Configure file storage disks and upload limits: [File storage](file-storage.md)
 - Check pre-installed plugin status: [Plugins](plugins.md)
-- Developer guide for custom spaces and embedding: [Develop › Knowledge plugin](../../core/using-plugins/agents-and-knowledge/knowledge.md)
+- Developer reference: [Develop › Service tokens](../../develop/reference/service-tokens.md)

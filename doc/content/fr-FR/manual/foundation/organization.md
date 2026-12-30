@@ -64,4 +64,4 @@ Les responsables commerciaux peuvent consulter les commandes de leur départemen
 
 - Gérer les comptes membres et les rôles : [Utilisateurs](users.md)
 - Configurer les périmètres de lignes par département : [Rôles et permissions](roles-and-permissions.md)
-- Références développeur : [Développer › Départements et membres](../../core/using-plugins/departments/members.md) · [Organigramme et rattachements](../../core/using-plugins/departments/org-chart-and-reporting.md)
+- Référence développeur : [Développer › Service tokens](../../develop/reference/service-tokens.md)

@@ -17,7 +17,7 @@ Jika Anda memasang NocoCRM menggunakan Docker dan tidak mengubah kodenya, lihat 
 
 Setiap versi NocoCRM dibangun di atas versi templat aplikasi NocoBase tertentu yang tercatat pada `nocobase.defaultTemplateVersion` di `package.json`. Versi ini terpisah dari nomor versi NocoCRM sendiri. Menggabungkan versi upstream baru akan sekaligus meng-upgrade fondasinya, dan itulah cara yang disarankan.
 
-Jika Anda sangat membutuhkan perbaikan dari NocoBase versi lebih baru sementara upstream belum melakukan upgrade, Anda dapat meng-upgrade sendiri terlebih dahulu; lihat [Upgrade NocoBase Core](../../core/developing-apps/upgrade-nocobase-core.md). Saat menyerahkannya ke agen coding, cukup katakan "upgrade NocoBase". Nantinya, ketika Anda menggabungkan upstream:
+Jika Anda sangat membutuhkan perbaikan dari NocoBase versi lebih baru sementara upstream belum melakukan upgrade, Anda dapat meng-upgrade sendiri terlebih dahulu; lihat [Upgrade versi](../../manual/operations/upgrade.md). Saat menyerahkannya ke agen coding, cukup katakan "upgrade NocoBase". Nantinya, ketika Anda menggabungkan upstream:
 
 - `package.json`, `pnpm-lock.yaml`, dan kode framework (`client/routing/`, `client/layouts/`, dan sebagainya) mungkin mengalami konflik. Ambil versi yang lebih tinggi dari kedua sisi untuk versi dependensi dan `defaultTemplateVersion`, lalu buat ulang lockfile dengan `pnpm install`.
 - Setelah upgrade, selain pemeriksaan rutin, pastikan Agen, email, persetujuan, dan notifikasi berfungsi dengan baik, lalu jalankan `pnpm exec vitest run tests/logic/authorization-assignment-safety.test.ts`.
@@ -48,7 +48,7 @@ Jika Anda sangat membutuhkan perbaikan dari NocoBase versi lebih baru sementara 
    ```
 
 6. **Verifikasi**: jalankan `pnpm typecheck` dan `pnpm test`, lalu jalankan aplikasi dan pastikan proses masuk, halaman dan field yang Anda kustomisasi, serta fitur versi baru semuanya berfungsi.
-7. Setelah semuanya beres, gabungkan cabang tersebut kembali ke cabang utama Anda dan lakukan [deployment](../../core/deployment/choose-a-deployment-method.md) seperti biasa.
+7. Setelah semuanya beres, gabungkan cabang tersebut kembali ke cabang utama Anda dan lakukan [deployment](../../manual/operations/deployment/overview.md) seperti biasa.
 
 Agar penggabungan di masa mendatang lebih mulus:
 

@@ -57,4 +57,4 @@ metaDescription: "NocoBase 3 で 9 種のクラウド・ローカル LLM プロ�
 - モデル単価の設定とチーム利用量レポートを確認する：[利用量と料金](usage.md)
 - 埋め込み・リランクモデルでセマンティック検索を有効化する：[ナレッジベース](knowledge.md)
 - `secrets.keys` の暗号化とローテーション：[アプリ設定](../operations/configuration.md)
-- 開発者向けモデルゲートウェイ呼び出しリファレンス：[開発 › Agents プラグイン](../../core/using-plugins/agents-and-knowledge/agents.md)
+- 開発者向けリファレンス：[開発 › サービストークン一覧](../../develop/reference/service-tokens.md)

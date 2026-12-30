@@ -73,4 +73,4 @@ Markiere „Vertrag stornieren“ als Hochrisiko- und humanOnly-Aktion für die 
 - Abteilungsbasierte Zeilenbereiche einrichten: [Organisation](organization.md)
 - Persönliche und System-Zugangsdaten: [API-Schlüssel](api-keys.md)
 - Menüs ausblenden vs. Zugriff entziehen: [Seiten und Menüs](pages-and-menus.md)
-- Entwicklerreferenz: [Entwickeln › Berechtigungen](../../core/using-plugins/authorization/permissions.md)
+- Entwicklerreferenz: [Entwickeln › Autorisierung](../../develop/app/server/authorization.md)

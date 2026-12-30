@@ -1,6 +1,5 @@
 // The data of the files the shared integration writes next to the pages: one llms.txt per language and a .md copy of every page.
 import { stripFigures } from './figures.mjs';
-import { DEPRECATED_SECTIONS } from './seo.mjs';
 
 const commercialInfo = (page, editions) => (page?.minimumEdition === 'professional' || page?.minimumEdition === 'enterprise') && editions ? editions[page.minimumEdition] : null;
 
@@ -46,7 +45,7 @@ export function docsFiles(site) {
       path: `${prefix}llms.txt`,
       title,
       summary: pageOf('index')?.metaDescription || title,
-      sections: site.sections(lang.code).filter(s => !DEPRECATED_SECTIONS.has(s.id)).map(s => ({ title: s.title, groups: llmsGroups(s.tree, pageOf, editions) })).filter(s => s.groups.length),
+      sections: site.sections(lang.code).map(s => ({ title: s.title, groups: llmsGroups(s.tree, pageOf, editions) })).filter(s => s.groups.length),
     });
     for (const page of site.pages.filter(p => p.lang === lang.code)) {
       const info = !page.placeholder ? commercialInfo(page, editions) : null;

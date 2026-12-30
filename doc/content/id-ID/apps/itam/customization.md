@@ -26,13 +26,13 @@ Skill bawaan yang telah Anda ubah tidak lagi diperbarui saat upgrade; skill yang
 
 **Aturan sebelum mengubah kode**
 
-- **Teks melewati sistem terjemahan**: setiap teks antarmuka berada di `client/locales/`, satu file untuk masing-masing dari 12 bahasa. Lihat [Lokalisasi](../../core/developing-apps/localization.md).
-- **API menangani keamanannya sendiri**: setiap API `/api` baru harus melakukan pemeriksaan masuk dan izinnya sendiri, dideklarasikan dalam dokumen API, dan menggunakan struktur galat standar. Logika bisnis diletakkan pada layanan di `server/providers/itam/`. Lihat [Rute HTTP dan API](../../core/developing-apps/apis-and-services.md) serta [Autentikasi, izin, dan cakupan data](../../core/developing-apps/authentication-and-permissions.md).
+- **Teks melewati sistem terjemahan**: setiap teks antarmuka berada di `client/locales/`, satu file untuk masing-masing dari 12 bahasa. Lihat [Internasionalisasi](../../develop/app/client/i18n.md).
+- **API menangani keamanannya sendiri**: setiap API `/api` baru harus melakukan pemeriksaan masuk dan izinnya sendiri, dideklarasikan dalam dokumen API, dan menggunakan struktur galat standar. Logika bisnis diletakkan pada layanan di `server/providers/itam/`. Lihat [Rute](../../develop/app/server/routes.md) serta [Otorisasi](../../develop/app/server/authorization.md).
 - **Pengujian berada di `tests/`**: uji API dalam kondisi sudah masuk, belum masuk, dan tanpa izin.
 
 **Menambahkan halaman**
 
-1. Buat komponen halaman di `client/pages/itam/` dan ekspor sebagai default; lihat [Halaman, rute, dan navigasi](../../core/developing-apps/pages-routes-and-navigation.md).
+1. Buat komponen halaman di `client/pages/itam/` dan ekspor sebagai default; lihat [Halaman dan menu](../../develop/app/client/pages-and-menus.md).
 2. Deklarasikan rute beserta posisinya di menu pada `client/routes.ts`. Halaman yang memiliki item menu otomatis menjadi izin akses halaman, yang diidentifikasi dengan nama rutenya.
 3. Jika halaman memerlukan data dari server, tambahkan API di `server/routes/itam/` dan letakkan logika bisnisnya di dalam layanan.
 4. Izinkan peran TI melihat halaman tersebut: izin peran pada sistem yang sudah berjalan tidak ditulis ulang, jadi tambahkan halaman ke `ADDED_PAGES` di `server/providers/itam/reconcile-grants.ts` agar otomatis ditambahkan saat mulai, atau minta administrator mencentangnya di **System settings › Roles & permissions**.

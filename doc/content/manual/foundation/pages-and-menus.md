@@ -52,4 +52,4 @@ Switch the default left sidebar layout to a top horizontal navigation bar with a
 - Tour the four default areas: [Application interface](../start/app-interface.md)
 - Branding, default themes, and sidebar styles: [Appearance](appearance.md)
 - Page and business operation permissions: [Roles & permissions](roles-and-permissions.md)
-- Developer reference: [Develop › Pages, routes, and navigation](../../core/developing-apps/pages-routes-and-navigation.md)
+- Developer reference: [Develop › Pages and menus](../../develop/app/client/pages-and-menus.md)

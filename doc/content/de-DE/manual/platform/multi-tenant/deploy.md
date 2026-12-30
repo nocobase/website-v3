@@ -47,7 +47,7 @@ Beide Endpunkte erfordern keine Anmeldung und liefern im gesunden Zustand `200`,
 ### Multi-Tenant-Plattform aktualisieren
 
 1. Stoßen Sie ein aktuelles Plattform-Backup an und sichern Sie zusätzlich `storage/` und `config.yml` aus dem Deployment-Verzeichnis.
-2. Aktualisieren Sie den Image-Tag der Plattform in `docker-compose.yml` und führen Sie `docker compose -p multi-tenant up -d --wait --wait-timeout 180` aus (Datenbankmigrationen der Plattform laufen beim Start automatisch).
+2. Das Plattform-Image in `docker-compose.yml` verwendet den Tag `latest`: Führen Sie `docker compose -p multi-tenant pull` und danach `docker compose -p multi-tenant up -d --wait --wait-timeout 180` aus (Datenbankmigrationen der Plattform laufen beim Start automatisch).
 3. Versetzen Sie Remote-Knoten nacheinander in den Wartungsmodus, aktualisieren Sie `nocobase-daemon` und beenden Sie den Wartungsmodus anschließend wieder (siehe [Deployment-Knoten](nodes.md#maintain-remote-nodes)).
 
 > Ein Upgrade der Plattform aktualisiert Mandanten-Apps von Kunden **niemals** automatisch; planen Sie Mandanten-Upgrades kontrolliert in Batches unter [Releases & Upgrades](releases.md).

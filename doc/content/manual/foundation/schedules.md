@@ -52,4 +52,4 @@ Show it as a business task under Schedules, allow admins to pause and run it man
 - Assign schedule permissions: [Roles & permissions](roles-and-permissions.md)
 - Audit schedule actions: [Audit logs](audit-logs.md)
 - Multi-instance Redis and cluster setup: [Cluster deployment](../operations/cluster/overview.md) · [Configuration](../operations/configuration.md)
-- Developer references: [Develop › Scheduler](../../core/using-plugins/automation/scheduler.md) · [Background tasks](../../core/developing-apps/background-tasks.md)
+- Developer references: [Develop › Scheduler](../../develop/app/server/scheduler.md) · [Background jobs](../../develop/app/server/jobs.md)

@@ -7,7 +7,7 @@ description: 从源码构建 NocoITAM 并部署到服务器，设置默认语言
 
 ## 构建和部署
 
-像部署其他 NocoBase 应用一样部署 NocoITAM，见[选择部署方式](../../core/deployment/choose-a-deployment-method.md)。推荐[使用 PM2 部署（app-installer）](../../core/tutorials/deploy-with-app-installer.md)；放在 Nginx 或其他代理后面时，见[配置反向代理](../../core/deployment/reverse-proxy.md)。也可以交给编程 Agent 完成。
+像部署其他 NocoBase 应用一样部署 NocoITAM，见[生产部署概览](../../manual/operations/deployment/overview.md)。推荐[使用 PM2 部署（app-installer）](../../manual/operations/deployment/pm2.md)；放在 Nginx 或其他代理后面时，见[配置反向代理与 HTTPS](../../manual/operations/deployment/reverse-proxy.md)。也可以交给编程 Agent 完成。
 
 正式使用的系统在一个新的数据库上启动，不带演示数据，所以不要设置 `APP_SAMPLE_DATA`。要使用 PostgreSQL 或 MySQL，在构建前配置好，见[使用 PostgreSQL 或 MySQL](#使用-postgresql-或-mysql)。
 
@@ -32,5 +32,5 @@ NocoITAM 默认把数据存在 SQLite 中，也可以运行在 PostgreSQL 和 My
    ```
 
    构建产物带有 SQLite 和 PostgreSQL 驱动；MySQL 驱动只在开发和测试时安装，`--dialect mysql` 会同时把它移入构建所带的依赖。如果 `config.yml` 已经存在，`--force` 会连同其中的加密密钥一起替换它，所以要在保存任何密钥之前做这一步。
-3. 按[使用不同数据库创建应用](../../core/developing-apps/database-configuration.md#postgresql)在 `config.yml` 中填好连接，再用 `pnpm nocobase config check` 检查。在服务器上，环境变量 `DB_DIALECT`、`DB_HOST`、`DB_PORT`、`DB_DATABASE`、`DB_USERNAME` 和 `DB_PASSWORD` 会覆盖 `config.yml`。
+3. 按[数据库连接配置](../../develop/app/database/connections-and-dialects.md#postgresql)在 `config.yml` 中填好连接，再用 `pnpm nocobase config check` 检查。在服务器上，环境变量 `DB_DIALECT`、`DB_HOST`、`DB_PORT`、`DB_DATABASE`、`DB_USERNAME` 和 `DB_PASSWORD` 会覆盖 `config.yml`。
 4. 启动 NocoITAM，或构建并部署。第一次启动时会建好数据表。

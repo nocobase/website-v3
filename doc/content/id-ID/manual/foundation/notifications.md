@@ -56,4 +56,4 @@ Cegah peringatan duplikat pada peristiwa berulang, dan izinkan admin menyesuaika
 
 - Kotak surat pribadi dan tim: [Email](mail.md)
 - Atur izin notifikasi: [Peran dan izin](roles-and-permissions.md)
-- Referensi pengembang: [Develop › Notifications](../../core/using-plugins/notifications/notification.md) · [Providers](../../core/using-plugins/notifications/providers.md) · [In-app](../../core/using-plugins/notifications/in-app.md) · [Web push](../../core/using-plugins/notifications/web-push.md)
+- Referensi pengembang: [Pengembangan › Notifikasi](../../develop/app/server/notifications.md)

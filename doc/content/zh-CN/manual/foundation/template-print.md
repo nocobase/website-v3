@@ -48,4 +48,3 @@ metaDescription: 了解 NocoBase 的模板打印能力：用 Word、Excel、PPT 
 
 - 存储生成的文档或归档附件：[文件存储](file-storage.md)
 - 控制打印时的记录与字段可见范围：[角色与权限](roles-and-permissions.md)
-- 面向开发者的接入规范与约束：[开发 › 模板打印](../../core/using-plugins/automation/template-print.md)

@@ -57,4 +57,4 @@ I prefer a denser table layout: tighten the default list row height, make header
 - Four-region default shell and menu organization: [Pages and menus](pages-and-menus.md)
 - Live branding, default theme, and sidebar styles: [Appearance](appearance.md)
 - Prototype screens in HTML before implementation: [Continuous development](../agent/workflow.md)
-- Developer reference for component conventions and layouts: [Develop › UI components and interactions](../../core/developing-apps/pages-and-interactions.md) · [Develop › Page layouts](../../core/developing-apps/page-layouts.md)
+- Developer reference for component conventions and layouts: [Develop › Frontend components](../../develop/app/client/components.md) · [Develop › Pages and menus](../../develop/app/client/pages-and-menus.md)

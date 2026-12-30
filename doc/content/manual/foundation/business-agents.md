@@ -109,4 +109,4 @@ Add a collapsible persona avatar ("Sales Copilot") floating at the bottom-right 
 - Track team-wide token consumption and dynamic cost estimates: [Usage and pricing](usage.md)
 - Customize frontend components and interaction layouts: [UI component library](ui-components.md)
 - Expose app APIs to external AI clients: [CLI and MCP](cli-and-mcp.md)
-- Developer guide for custom agents, contexts, and tools: [Develop › Agents plugin](../../core/using-plugins/agents-and-knowledge/agents.md)
+- Developer reference: [Develop › Service tokens](../../develop/reference/service-tokens.md)

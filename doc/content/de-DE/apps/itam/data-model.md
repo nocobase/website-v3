@@ -89,7 +89,7 @@ Wenn tatsächlich Code geändert werden muss, beginnt jede Änderung am Datenmod
 - **Generierte Dateien nicht bearbeiten**: `database/main/collections/` wird automatisch aus den Migrationen erzeugt.
 - **Testen**: Prüfen Sie `up` und `down` einer Migration stets gegen eine echte Datenbank.
 
-Wie Sie Migrationen schreiben, erfahren Sie unter [Tabellen erstellen und Daten initialisieren](../../core/developing-apps/data-models-and-migrations.md).
+Wie Sie Migrationen schreiben, erfahren Sie unter [Datenbankmigrationen](../../develop/app/database/migrations.md).
 
 **Ein Feld hinzufügen** – am Beispiel eines neuen Gerätefelds:
 

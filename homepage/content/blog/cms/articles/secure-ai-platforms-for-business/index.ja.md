@@ -48,7 +48,7 @@ NocoBase は、企業が AI を活用して業務システムを構築、運用�
 
 NocoBase 3 は、2 つの主要製品を提供しています。
 
-- [**NocoBase Core**](https://www.nocobase.com/core/)：AI による開発のためのオープンソースのアプリケーション基盤です。データモデル、ロールベースの権限管理、認証、ワークフロー、承認、AI 連携などの基本機能を提供します。AI エージェントは共通機能を繰り返し開発する必要がなく、企業固有の業務ロジックに集中できます。
+- [**NocoBase 3 アプリケーション基盤**](https://www.nocobase.com/ja-JP/features/)：AI による開発のためのオープンソースのアプリケーション基盤です。データモデル、ロールベースの権限管理、認証、ワークフロー、承認、AI 連携などの基本機能を提供します。AI エージェントは共通機能を繰り返し開発する必要がなく、企業固有の業務ロジックに集中できます。
 
 ![nocobase-01-core-business-application-m1x2jt.png](https://static-docs.nocobase.com/nocobase-01-core-business-application-m1x2jt.png)
 

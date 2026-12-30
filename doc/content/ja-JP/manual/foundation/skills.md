@@ -58,4 +58,4 @@ order-approval-check という業務スキルを作成してください。承�
 - スキルを読み込む業務エージェントを管理する：[業務エージェント](business-agents.md)
 - 人と Agent が権限内で検索する参照資料：[ナレッジベース](knowledge.md)
 - スキルファイルを保存するストレージ設定：[ファイルストレージ](file-storage.md)
-- 開発者向けスキルスコープ連携リファレンス：[開発 › Agents プラグイン](../../core/using-plugins/agents-and-knowledge/agents.md)
+- 開発者向けリファレンス：[開発 › サービストークン一覧](../../develop/reference/service-tokens.md)

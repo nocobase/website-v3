@@ -7,7 +7,7 @@ Deploy from the source code when you have changed NocoSupport's code. Otherwise 
 
 ## Build and deploy
 
-Deploy NocoSupport as you would any other NocoBase application; see [Choose a deployment method](../../core/deployment/choose-a-deployment-method.md). The recommended way is [Deploy with PM2 (app-installer)](../../core/tutorials/deploy-with-app-installer.md); behind Nginx or another proxy, see [Configure a reverse proxy](../../core/deployment/reverse-proxy.md). You can also hand this to a coding agent.
+Deploy NocoSupport as you would any other NocoBase application; see [Production deployment overview](../../manual/operations/deployment/overview.md). The recommended way is [Deploy with PM2 (app-installer)](../../manual/operations/deployment/pm2.md); behind Nginx or another proxy, see [Configure reverse proxy and HTTPS](../../manual/operations/deployment/reverse-proxy.md). You can also hand this to a coding agent.
 
 A system for real use starts on a new database without the demo data, so do not set `APP_SAMPLE_DATA`. To run on PostgreSQL or MySQL, set it up before you build; see [Use PostgreSQL or MySQL](#use-postgresql-or-mysql).
 
@@ -34,5 +34,5 @@ NocoSupport stores its data in SQLite by default and also runs on PostgreSQL and
    ```
 
    A build carries the SQLite and PostgreSQL drivers; for MySQL, this command also moves its driver into the dependencies a build carries. If `config.yml` already exists, `--force` replaces it, together with its encryption keys, so do this before you store any keys.
-3. Fill in the connection in `config.yml` as in [Create an app with a different database](../../core/developing-apps/database-configuration.md#postgresql), then check it with `pnpm nocobase config check`. On a server, the environment variables `DB_DIALECT`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` and `DB_PASSWORD` override `config.yml`.
+3. Fill in the connection in `config.yml` as in [Database connections and dialects](../../develop/app/database/connections-and-dialects.md#postgresql), then check it with `pnpm nocobase config check`. On a server, the environment variables `DB_DIALECT`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` and `DB_PASSWORD` override `config.yml`.
 4. Start NocoSupport, or build and deploy it. The first start creates the tables.

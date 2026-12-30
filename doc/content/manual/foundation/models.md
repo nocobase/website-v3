@@ -57,4 +57,4 @@ Add automated risk scanning to our contract review module: whenever a new contra
 - Maintain model rates and inspect team consumption: [Usage and pricing](usage.md)
 - Enable semantic search with embedding and rerank models: [Knowledge base](knowledge.md)
 - Manage `secrets.keys` encryption and rotation: [Application configuration](../operations/configuration.md)
-- Developer reference for the unified model gateway: [Develop › Agents plugin](../../core/using-plugins/agents-and-knowledge/agents.md)
+- Developer reference: [Develop › Service tokens](../../develop/reference/service-tokens.md)

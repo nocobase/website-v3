@@ -330,4 +330,3 @@ Jika Anda ingin menggunakan ulang deployment ini di staging, praproduksi, dan pr
 - Hosting multi-instans di server Linux konvensional: [Klaster PM2 dan Docker Compose](pm2-and-docker.md)
 - Lapisan konfigurasi, variabel lingkungan, dan kunci utama: [Konfigurasi aplikasi](../configuration.md)
 - Header reverse proxy, HTTPS, dan WebSocket: [Reverse proxy dan HTTPS](../deployment/reverse-proxy.md)
-- Referensi Kubernetes untuk pengembang: [Develop › Deploy with Kubernetes](../../../core/deployment/deploy-with-kubernetes.md)

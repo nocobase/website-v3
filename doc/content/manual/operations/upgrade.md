@@ -53,7 +53,7 @@ Let the Coding Agent handle the merge, and keep human oversight on four points:
 
 ## Manual upgrade reference
 
-If you prefer to upgrade without a Coding Agent or want to see the underlying commands, expand the summary below or read the full guide in [Develop › Upgrade NocoBase](../../core/developing-apps/upgrade-nocobase-core.md).
+If you prefer to upgrade without a Coding Agent or want to see the underlying commands, expand the summary below.
 
 <details>
 <summary>Manual upgrade steps (click to expand)</summary>
@@ -77,4 +77,3 @@ If you prefer to upgrade without a Coding Agent or want to see the underlying co
 - Build and deploy new releases: [Production deployment](deployment/overview.md)
 - Enable or update individual plugins: [Plugins](../foundation/plugins.md)
 - Check `config.yml` and runtime settings: [Configuration](configuration.md)
-- Complete developer upgrade walkthrough: [Develop › Upgrade NocoBase](../../core/developing-apps/upgrade-nocobase-core.md)

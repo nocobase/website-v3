@@ -57,7 +57,7 @@ database/main/seeds/           初始数据：设置、分类、型号、软件�
 tests/                         逻辑测试、组件测试和浏览器测试
 ```
 
-这些目录是 NocoBase 3 应用的通用结构，见[项目结构](../../core/developing-apps/project-structure.md)；页面、接口、权限和测试的通用写法，见[应用开发概览](../../core/developing-apps/overview.md)。
+这些目录是 NocoBase 3 应用的通用结构，见[项目结构](../../develop/app/start/project-structure.md)；页面、接口、权限和测试的通用写法，见[开发概览](../../develop/index.md)。
 
 **常用命令**
 

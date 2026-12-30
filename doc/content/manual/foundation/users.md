@@ -46,4 +46,4 @@ To add extra columns such as Employee ID or hire date to the Users screen, ask y
 - Manage departments, titles, and reporting lines: [Organization](organization.md)
 - Configure page, action, and row-level permissions: [Roles & permissions](roles-and-permissions.md)
 - Configure sign-in methods, self-registration, and device management: [Authentication](authentication.md)
-- Developer reference: [Develop › Users](../../core/using-plugins/authentication/users.md)
+- Developer reference: [Develop › Authentication](../../develop/app/server/authentication.md)

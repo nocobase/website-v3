@@ -33,4 +33,3 @@ Setiap aplikasi NocoBase dilengkapi modul enterprise berikut yang siap digunakan
 - [Membuat dan menjalankan aplikasi](start/create-and-start.md)
 - [Antarmuka aplikasi](start/app-interface.md)
 - [Pengembangan](../develop/index.md) (struktur proyek, API framework, dan pembuatan plugin)
-- [FAQ](../guides/faq/index.md)

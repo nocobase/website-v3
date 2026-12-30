@@ -78,7 +78,7 @@ Coding Agent を使えば、CRM、購買、チケット管理システムの初�
 
 ![image](https://static-docs.nocobase.com/image-oxqk94.png)
 
-そのために NocoBase は 2 つの中核部分を用意しています。[NocoBase Core](https://www.nocobase.com/core/) はオープンソースのアプリケーション基盤で、データ管理、ロール権限、ワークフロー、承認、デプロイなどの共通機能を提供します。Coding Agent は毎回システム基盤を作り直すことなく、個別の業務機能に集中できます。[NocoBase Studio](https://www.nocobase.com/studio/) は、人と Agent の開発協業を支えます。複数の Agent による開発、テスト、レビューを調整し、検査、人による受け入れ、リリース承認を一つのプロセスにまとめることで、未承認の変更が本番環境へ入るのを防ぎます。
+そのために NocoBase は 2 つの中核部分を用意しています。[NocoBase 3](https://www.nocobase.com/ja-JP/features/) はオープンソースのアプリケーション基盤で、データ管理、ロール権限、ワークフロー、承認、デプロイなどの共通機能を提供します。Coding Agent は毎回システム基盤を作り直すことなく、個別の業務機能に集中できます。[NocoBase Studio](https://www.nocobase.com/studio/) は、人と Agent の開発協業を支えます。複数の Agent による開発、テスト、レビューを調整し、検査、人による受け入れ、リリース承認を一つのプロセスにまとめることで、未承認の変更が本番環境へ入るのを防ぎます。
 
 ![image](https://static-docs.nocobase.com/image-mxxyt2.png)
 
@@ -373,7 +373,7 @@ Cherry Studio は Windows、macOS、Linux 対応のデスクトップ AI ワー�
 - [社内ツール向けオープンソース AI Agent プラットフォーム 8 選](/ja/blog/8-open-source-ai-agent-platforms-for-internal-tools/)
 - [GitHub のオープンソース AI 社内ツール 5 選](/ja/blog/top-5-open-source-ai-internal-tools-on-github/)
 - [NocoBase で既存の企業システムに AI を導入する方法](/ja/blog/add-ai-to-existing-enterprise-systems-with-nocobase/)
-- [NocoBase Core：業務システムのアプリケーション基盤](/ja/core/)
+- [NocoBase 3 の機能：業務システムのアプリケーション基盤](/ja/features/)
 - [NocoBase Studio：人と Agent の協業開発と承認付きリリース](/ja/studio/)
 - [NocoBase Solutions：オープンソース業務アプリ](/ja/solutions/)
 - [プランと料金](/ja/pricing/)

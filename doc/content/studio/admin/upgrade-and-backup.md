@@ -29,10 +29,10 @@ Replace the database username and database name to match your environment. To ke
 
 ## Upgrade Studio
 
-Once you have the target image tag (see [Deploy Studio](../setup/install.md)), upgrade the server as follows:
+The Compose file uses the `latest` tag by default (see [Deploy Studio](../setup/install.md)), so an upgrade only needs a new pull:
 
-1. Complete a full backup of the database, configuration, encryption keys, and persistent files.
-2. Update `services.studio.image` in your Compose file to the target image tag.
+1. Complete a full backup of the database, configuration, encryption keys, and persistent files, and note the current Studio version in case you need to roll back.
+2. Check that `services.studio.image` in your Compose file uses the `latest` tag. Use a version tag only when you need a specific version.
 3. Pull the new image and recreate the Studio container:
 
 ```bash

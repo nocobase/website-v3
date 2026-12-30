@@ -3,7 +3,7 @@ title: "Upgrade"
 description: "Setelah mengustomisasi NocoSupport, cara menggabungkan versi barunya dan meng-upgrade platform NocoBase, serta file dan data mana saja yang harus dipertahankan saat upgrade."
 ---
 
-Setelah Anda mengustomisasi NocoSupport, kode Anda dan repositori resmi NocoSupport (selanjutnya disebut upstream) berkembang secara terpisah. Halaman ini menjelaskan cara menggabungkan versi baru dari upstream sambil mempertahankan perubahan Anda sendiri. Jika hanya ingin melakukan deployment hasil build baru, lihat [Deployment](../../core/deployment/choose-a-deployment-method.md).
+Setelah Anda mengustomisasi NocoSupport, kode Anda dan repositori resmi NocoSupport (selanjutnya disebut upstream) berkembang secara terpisah. Halaman ini menjelaskan cara menggabungkan versi baru dari upstream sambil mempertahankan perubahan Anda sendiri. Jika hanya ingin melakukan deployment hasil build baru, lihat [Deployment](../../manual/operations/deployment/overview.md).
 
 **Upgrade instalasi Docker**
 
@@ -17,7 +17,7 @@ Setiap versi NocoSupport diberi tag di repositori dalam format `v1.0.0-beta.N`; 
 
 Setiap versi NocoSupport dibangun di atas versi templat aplikasi NocoBase tertentu yang tercatat pada `nocobase.defaultTemplateVersion` di `package.json`, terpisah dari nomor versi NocoSupport sendiri. Saat Anda menggabungkan versi upstream baru, platform akan ikut di-upgrade; inilah cara yang disarankan.
 
-Jika Anda sangat membutuhkan perbaikan pada versi NocoBase yang lebih baru sementara upstream belum melakukan upgrade, Anda dapat meng-upgrade sendiri terlebih dahulu; lihat [Upgrade NocoBase Core](../../core/developing-apps/upgrade-nocobase-core.md). Saat menyerahkannya ke agen coding, cukup katakan "upgrade NocoBase". Nantinya saat Anda menggabungkan upstream:
+Jika Anda sangat membutuhkan perbaikan pada versi NocoBase yang lebih baru sementara upstream belum melakukan upgrade, Anda dapat meng-upgrade sendiri terlebih dahulu; lihat [Upgrade versi](../../manual/operations/upgrade.md). Saat menyerahkannya ke agen coding, cukup katakan "upgrade NocoBase". Nantinya saat Anda menggabungkan upstream:
 
 - `package.json`, `pnpm-lock.yaml`, dan kode framework (`client/routing/`, `client/layouts/`, dan sebagainya) mungkin mengalami konflik. Untuk versi dependensi dan `defaultTemplateVersion`, ambil versi yang lebih tinggi dari kedua sisi, lalu buat ulang lock file dengan `pnpm install`.
 - Setelah upgrade, selain pemeriksaan rutin, pastikan pengiriman dan penerimaan email, saluran chat, Agen, perhitungan SLA, serta notifikasi berjalan dengan baik, lalu jalankan `pnpm exec vitest run tests/server/authorization-assignment-safety.test.ts`.

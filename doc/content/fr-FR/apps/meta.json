@@ -507,6 +507,192 @@
     {
       "type": "page",
       "path": "support/faq"
+    },
+    {
+      "type": "group",
+      "title": "Prise en main",
+      "pages": [
+        {
+          "type": "page",
+          "path": "reach/index"
+        },
+        {
+          "type": "page",
+          "path": "reach/get-started"
+        },
+        {
+          "type": "page",
+          "path": "reach/docker"
+        },
+        {
+          "type": "page",
+          "path": "reach/deploy-from-source"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Travail de croissance",
+      "pages": [
+        {
+          "type": "page",
+          "path": "reach/insights"
+        },
+        {
+          "type": "page",
+          "path": "reach/opportunities"
+        },
+        {
+          "type": "page",
+          "path": "reach/tasks"
+        },
+        {
+          "type": "page",
+          "path": "reach/execution-and-review"
+        },
+        {
+          "type": "page",
+          "path": "reach/articles"
+        },
+        {
+          "type": "page",
+          "path": "reach/results"
+        },
+        {
+          "type": "page",
+          "path": "reach/inbox"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Données et recherche",
+      "pages": [
+        {
+          "type": "page",
+          "path": "reach/traffic-and-events"
+        },
+        {
+          "type": "page",
+          "path": "reach/pages-and-audit"
+        },
+        {
+          "type": "page",
+          "path": "reach/search-performance"
+        },
+        {
+          "type": "page",
+          "path": "reach/keywords"
+        },
+        {
+          "type": "page",
+          "path": "reach/ai-search"
+        },
+        {
+          "type": "page",
+          "path": "reach/competitors-trends-backlinks"
+        },
+        {
+          "type": "page",
+          "path": "reach/github-and-downloads"
+        },
+        {
+          "type": "page",
+          "path": "reach/community"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "IA et agents",
+      "pages": [
+        {
+          "type": "page",
+          "path": "reach/agents"
+        },
+        {
+          "type": "page",
+          "path": "reach/assistant"
+        },
+        {
+          "type": "page",
+          "path": "reach/daily-analysis"
+        },
+        {
+          "type": "page",
+          "path": "reach/playbooks"
+        },
+        {
+          "type": "page",
+          "path": "reach/skills"
+        },
+        {
+          "type": "page",
+          "path": "reach/project-knowledge"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Connexion des données",
+      "pages": [
+        {
+          "type": "page",
+          "path": "reach/connections"
+        },
+        {
+          "type": "page",
+          "path": "reach/google"
+        },
+        {
+          "type": "page",
+          "path": "reach/dataforseo"
+        },
+        {
+          "type": "page",
+          "path": "reach/other-sources"
+        },
+        {
+          "type": "page",
+          "path": "reach/publishing-targets"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Administration",
+      "pages": [
+        {
+          "type": "page",
+          "path": "reach/members-and-keys"
+        },
+        {
+          "type": "page",
+          "path": "reach/projects-network-schedules"
+        },
+        {
+          "type": "page",
+          "path": "reach/demo-data"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Développement",
+      "pages": [
+        {
+          "type": "page",
+          "path": "reach/development"
+        },
+        {
+          "type": "page",
+          "path": "reach/upgrading"
+        }
+      ]
+    },
+    {
+      "type": "page",
+      "path": "reach/faq"
     }
   ]
 }

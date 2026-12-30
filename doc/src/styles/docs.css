@@ -523,6 +523,9 @@ figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
 /* NocoITAM's banner: the same drawing in its emerald (brand #047857), so the figure follows it */
 .crm-banner.itam-banner { --agent: #059669; }
 .crm-banner.support-banner { --agent: #002ad1; }
+.crm-banner.reach-banner { --agent: #7c6cff; }
+/* NocoReach's logo has a square mark, so it needs more height for its name to match the others */
+.crm-banner.reach-banner .cb-text img { height: 28px; }
 /* A narrow banner (the docs column beside both sidebars) keeps the Chinese slogan on two lines */
 @container (max-width: 640px) { .crm-banner .cb-text p { font-size: 22px; } }
 @media (max-width: 760px) {

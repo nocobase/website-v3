@@ -63,6 +63,14 @@ Support-Desk mit Business-Agenten, die Anfragen triagieren, analysieren und Antw
 
 </section>
 
+<section class="doc-home-card">
+
+### [NocoReach](apps/reach/index.md)
+
+Wachstumsplattform, auf der KI täglich Chancen findet und Agenten sie umsetzen.
+
+</section>
+
 </div>
 
 </section>

@@ -63,6 +63,14 @@ Hệ thống hỗ trợ khách hàng với các agent nghiệp vụ phân loại
 
 </section>
 
+<section class="doc-home-card">
+
+### [NocoReach](apps/reach/index.md)
+
+Vận hành tăng trưởng: AI tìm cơ hội mỗi ngày, agent thực hiện.
+
+</section>
+
 </div>
 
 </section>

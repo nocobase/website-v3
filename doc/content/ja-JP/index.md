@@ -63,6 +63,14 @@ IT 資産管理。業務エージェントがデバイス、調達、ライセ�
 
 </section>
 
+<section class="doc-home-card">
+
+### [NocoReach](apps/reach/index.md)
+
+AI が毎日成長機会を見つけ、Agent が実行する成長運用プラットフォーム。
+
+</section>
+
 </div>
 
 </section>

@@ -6,6 +6,10 @@
       "title": "Studio とは"
     },
     {
+      "type": "page",
+      "path": "intro/best-practices"
+    },
+    {
       "type": "group",
       "title": "クイックスタート",
       "pages": [

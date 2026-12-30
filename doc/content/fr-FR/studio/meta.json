@@ -6,6 +6,10 @@
       "title": "Qu'est-ce que Studio"
     },
     {
+      "type": "page",
+      "path": "intro/best-practices"
+    },
+    {
       "type": "group",
       "title": "Démarrage rapide",
       "pages": [

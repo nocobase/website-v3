@@ -6,6 +6,10 @@
       "title": "Studio 是什么"
     },
     {
+      "type": "page",
+      "path": "intro/best-practices"
+    },
+    {
       "type": "group",
       "title": "快速开始",
       "pages": [

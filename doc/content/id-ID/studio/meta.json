@@ -6,6 +6,10 @@
       "title": "Apa itu Studio"
     },
     {
+      "type": "page",
+      "path": "intro/best-practices"
+    },
+    {
       "type": "group",
       "title": "Mulai cepat",
       "pages": [

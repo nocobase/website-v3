@@ -6,6 +6,10 @@
       "title": "Apa itu Studio"
     },
     {
+      "type": "page",
+      "path": "intro/best-practices"
+    },
+    {
       "type": "group",
       "title": "Mulai cepat",
       "pages": [
@@ -92,10 +96,6 @@
         {
           "type": "page",
           "path": "use/multi-role-workflow"
-        },
-        {
-          "type": "page",
-          "path": "intro/best-practices"
         }
       ]
     },

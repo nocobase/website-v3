@@ -6,6 +6,10 @@
       "title": "What is Studio"
     },
     {
+      "type": "page",
+      "path": "intro/best-practices"
+    },
+    {
       "type": "group",
       "title": "Quick start",
       "pages": [
@@ -92,10 +96,6 @@
         {
           "type": "page",
           "path": "use/multi-role-workflow"
-        },
-        {
-          "type": "page",
-          "path": "intro/best-practices"
         }
       ]
     },

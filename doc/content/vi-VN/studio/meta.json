@@ -6,6 +6,10 @@
       "title": "Studio là gì"
     },
     {
+      "type": "page",
+      "path": "intro/best-practices"
+    },
+    {
       "type": "group",
       "title": "Bắt đầu nhanh",
       "pages": [
@@ -92,10 +96,6 @@
         {
           "type": "page",
           "path": "use/multi-role-workflow"
-        },
-        {
-          "type": "page",
-          "path": "intro/best-practices"
         }
       ]
     },

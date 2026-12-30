@@ -5,7 +5,7 @@ notes: |-
   vibe coding = Vibe Coding；self-hosted = selbst gehostet；at a glance = auf einen Blick
   页面用语：partner = Partner；consultant = Berater；channel distribution = Vertrieb；My issues 等产品界面名称照英文
 title: NocoBase-Partnerprogramm — Mehr Kundenprojekte mit einem Agenten-Team liefern
-description: "Werden Sie NocoBase-Partner: 15–40 % Vertriebsprovision, lebenslang kumuliert, und 100 % Ihres Serviceumsatzes. Auf dem Open-Source-Fundament NocoBase, ergänzt um Studio und Open-Source-Apps, bringen Agenten-Teams mehrere Kundenprojekte parallel voran."
+description: "Werden Sie NocoBase-Partner: 10–35 % Vertriebsprovision, lebenslang kumuliert, und 100 % Ihres Serviceumsatzes. Auf dem Open-Source-Fundament NocoBase, ergänzt um Studio und Open-Source-Apps, bringen Agenten-Teams mehrere Kundenprojekte parallel voran."
 strings:
   "000": Partnerprogramm
   "001": KI hat die Softwarelieferung neu definiert. <span class="m">Machen Sie daraus Ihr Geschäft.</span>
@@ -52,7 +52,7 @@ strings:
   "042": Eins wählen oder kombinieren.
   "043": Vertrieb
   "044": Kommerzielle NocoBase-Lizenzen empfehlen und weiterverkaufen, mit gestaffelter Provision.
-  "045": 15–40 % Provision je nach kumuliertem Umsatz
+  "045": 10–35 % Provision je nach kumuliertem Umsatz
   "046": "Lebenslange Kumulierung: Ihre Stufe wird nie zurückgesetzt und sinkt nie"
   "047": Einmalige Dauerlizenz ohne Nutzerlimit erleichtert die Freigabe beim Kunden
   "048": Mit Vertriebsmaterial, Demo-Umgebungen und Battlecards
@@ -109,7 +109,7 @@ strings:
   "100": Eigenes Schulungs- und Zertifizierungsprogramm
   "101": Provision
   "102": Aktiviert mit Ihrem ersten Lizenzverkauf
-  "103": Gestaffelt nach kumuliertem Umsatz, von 15 % bis 40 %, sinkt nie
+  "103": Gestaffelt nach kumuliertem Umsatz, von 10 % bis 35 %, sinkt nie
   "104": Partnerzertifikat
   "105": Eintrag im Verzeichnis
   "106": Community-Support
@@ -219,7 +219,7 @@ strings:
   "210": Vier Wege zur Partnerschaft. Frei kombinierbar.
   "211": Vertrieb
   "212": Verkaufen Sie kommerzielle NocoBase-Lizenzen und erhalten Sie eine gestaffelte Provision auf Ihren kumulierten Umsatz.
-  "213": 15–40 % Provision, sinkt nie
+  "213": 10–35 % Provision, sinkt nie
   "214": "Einmalzahlung, unbefristete Nutzung, unbegrenzte Nutzer: leicht zu beschaffen"
   "215": Mit Vertriebsmaterial, Demo-Umgebungen und Wettbewerbsvergleichen
   "216": Dienstleistungen
@@ -242,7 +242,7 @@ strings:
   "233": Kostenlos registrieren und mit dem Verkauf beginnen. Mit einer Professional-Lizenz können Sie sich als offizieller Partner bewerben.
   "234": Kostenlos registrieren, Vertriebsvereinbarung unterzeichnen
   "235": Professional-Lizenz besitzen, Partnervereinbarung unterzeichnen
-  "236": 15–40 %, sinkt nie
+  "236": 10–35 %, sinkt nie
   "237": Vertriebsunterstützung
   "238": Verkaufspräsentationen, Fallstudien, Wettbewerbsanalysen und Demo-Umgebungen
   "239": Unser Team auf Anfrage bei wichtigen Demos

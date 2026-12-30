@@ -3,8 +3,8 @@ meta:
     zh: NocoBase 合作伙伴计划 — 用 Agent 团队交付更多客户项目
     en: NocoBase Partner Program — Deliver More Client Projects with an Agent Team
   description:
-    zh: 成为 NocoBase 合作伙伴：渠道佣金 15%–40% 终身累计，服务收入 100% 归你。基于开源底座 NocoBase，配套 Studio 和开源应用，用 Agent 团队并行推进多个客户项目。
-    en: "Become a NocoBase partner: 15%–40% lifetime cumulative channel commission and 100% of your service revenue. Build on the open-source NocoBase foundation, with Studio and open-source apps alongside, so agent teams move multiple client projects in parallel."
+    zh: 成为 NocoBase 合作伙伴：渠道佣金 10%–35% 终身累计，服务收入 100% 归你。基于开源底座 NocoBase，配套 Studio 和开源应用，用 Agent 团队并行推进多个客户项目。
+    en: "Become a NocoBase partner: 10%–35% lifetime cumulative channel commission and 100% of your service revenue. Build on the open-source NocoBase foundation, with Studio and open-source apps alongside, so agent teams move multiple client projects in parallel."
 items:
   "000":
     en: Partner Program
@@ -218,8 +218,8 @@ items:
     where: sec
     unused: true
   "045":
-    en: 15%–40% commission based on lifetime cumulative sales
-    zh: 佣金比例 15%–40%，按历史累计销售额定级
+    en: 10%–35% commission based on lifetime cumulative sales
+    zh: 佣金比例 10%–35%，按历史累计销售额定级
     where: sec
     unused: true
   "046":
@@ -501,8 +501,8 @@ items:
     zh: 卖出首笔商业授权后激活
     where: sec
   "103":
-    en: Tiered by lifetime sales, 15% up to 40%, never decreasing
-    zh: 按终身累计销售额分级，15% 起，最高 40%，只升不降
+    en: Tiered by lifetime sales, 10% up to 35%, never decreasing
+    zh: 按终身累计销售额分级，10% 起，最高 35%，只升不降
     where: sec
     unused: true
   "104":
@@ -975,8 +975,8 @@ items:
     zh: 销售 NocoBase 商业授权，按累计销售额拿阶梯佣金。
     where: models
   "213":
-    en: 15%–40% commission, never decreases
-    zh: 15%–40% 佣金，只升不降
+    en: 10%–35% commission, never decreases
+    zh: 10%–35% 佣金，只升不降
     where: models
   "214":
     en: "One payment, perpetual use, unlimited seats: an easy purchase"
@@ -1067,8 +1067,8 @@ items:
     zh: 持有专业版授权，签署合作伙伴协议
     where: tiers
   "236":
-    en: 15%–40%, never decreases
-    zh: 15%–40%，只升不降
+    en: 10%–35%, never decreases
+    zh: 10%–35%，只升不降
     where: tiers
   "237":
     en: Sales support

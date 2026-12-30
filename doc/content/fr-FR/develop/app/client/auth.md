@@ -52,6 +52,7 @@ Les hooks d'action sont exportés à la fois par `@nocobase/app-plugin-authentic
 ```tsx
 import {
   usePasswordResetCapability,
+  usePasswordSignInAvailable,
   useSignUpAvailable,
 } from '@nocobase/app-plugin-authentication/client';
 import {
@@ -59,6 +60,7 @@ import {
   usePasswordLogin,
 } from '@nocobase/app-plugin-authentication/client/actions';
 
+const passwordSignInAvailable = usePasswordSignInAvailable(); // booléen, suit l'interrupteur en ligne
 const signUpAvailable = useSignUpAvailable(); // booléen issu de config.public
 const resetCapability = usePasswordResetCapability(); // objet de requête, et NON un booléen !
 const canResetPassword = resetCapability.data?.passwordResetAvailable === true;
@@ -68,14 +70,14 @@ const resolveAuthError = useAuthenticationErrorResolver();
 ```
 
 - **Ne traitez pas `usePasswordResetCapability()` comme un booléen** : il interroge `GET authentication/capabilities` (cache `WeakMap` de 60 secondes par `ApiClient`) et retourne `{ data?: { passwordResetAvailable: boolean }, isPending, isError, refetch }`. Vérifiez toujours `resetCapability.data?.passwordResetAvailable === true`.
-- Parmi les autres hooks d'action disponibles figurent `usePasswordRegistration()`, `usePasswordResetRequest()` et `usePasswordReset()`.
+- Lorsque la connexion par mot de passe est désactivée en ligne, `usePasswordSignInAvailable()` renvoie `false` ; une page de connexion personnalisée doit alors masquer le formulaire de mot de passe. L'état de la vérification à deux facteurs intégrée se lit avec `useTwoFactorChallenge()`. Parmi les autres hooks d'action disponibles figurent `usePasswordRegistration()`, `usePasswordResetRequest()` et `usePasswordReset()`.
 
 ### Méthodes de connexion dynamiques, authentificateurs et extensions de plugins
 
 La page de connexion par défaut (`client/pages/auth/login.tsx`) utilise `useAuthenticatorSignInMethods()` et `useAuthenticatorSignInButtons()` pour récupérer les authentificateurs actifs sur le serveur (`GET authentication/signIn`), afficher sous forme de toast les erreurs de callback OAuth `?error=...` et déclencher le SSO intégré (`inApp.match()` / `inApp.signIn()`).
 
 - **Quand passer `authentication({ signInButtons, signInMethods })`** : omettez ces deux options lorsque vous utilisez les hooks de connexion dynamiques afin que les authentificateurs activés dans les Paramètres système apparaissent automatiquement. Ne les renseignez que si votre application fige une liste statique sur sa page de connexion.
-- **Enregistrer des authentificateurs personnalisés** : les plugins s'enregistrent dans `clientAuthenticatorTypesToken` durant `boot()` (`clientPlugin`, `signInForm`, `onSignInClick`, `inApp`, `accountSecurityPanel`, `settingsForm`) et augmentent le typage de `AuthClient` :
+- **Enregistrer des authentificateurs personnalisés, des emplacements réservés et des plugins client Better Auth** : les plugins enregistrent leurs types d'authentificateurs dans `clientAuthenticatorTypesToken` durant `boot()` (`clientPlugin`, `signInForm`, `onSignInClick`, `inApp`, `accountSecurityPanel`, `settingsForm`) et augmentent le typage de `AuthClient`. Pour les plugins préinstallés mais non enregistrés par défaut, comme les passkeys et les plugins Professional pour plateformes de travail, `authenticatorPlaceholdersToken` permet de proposer une commande d'activation d'une ligne à copier dans le menu `+` de **System settings › Authentication** ; une fois le plugin serveur enregistré, le formulaire complet la remplace :
 
 ```ts
 declare module '@nocobase/app-plugin-authentication/client' {

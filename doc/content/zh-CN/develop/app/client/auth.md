@@ -52,6 +52,7 @@ export function AccountMenuFooter() {
 ```tsx
 import {
   usePasswordResetCapability,
+  usePasswordSignInAvailable,
   useSignUpAvailable,
 } from '@nocobase/app-plugin-authentication/client';
 import {
@@ -59,6 +60,7 @@ import {
   usePasswordLogin,
 } from '@nocobase/app-plugin-authentication/client/actions';
 
+const passwordSignInAvailable = usePasswordSignInAvailable(); // boolean，随在线开关实时变化
 const signUpAvailable = useSignUpAvailable(); // boolean，读取 config.public
 const resetCapability = usePasswordResetCapability(); // 查询对象，不是 boolean！
 const canResetPassword = resetCapability.data?.passwordResetAvailable === true;
@@ -68,14 +70,14 @@ const resolveAuthError = useAuthenticationErrorResolver();
 ```
 
 - **切勿直接把 `usePasswordResetCapability()` 当布尔判断**：该 Hook 请求 `GET authentication/capabilities`（按 `ApiClient` 弱引用缓存 60 秒）并返回查询对象 `{ data?: { passwordResetAvailable: boolean }, isPending, isError, refetch }`，直接写 `if (resetCapability)` 恒为真，必须判 `resetCapability.data?.passwordResetAvailable === true`。
-- 同系列还提供 `usePasswordRegistration()`、`usePasswordResetRequest()` 与 `usePasswordReset()`。
+- 密码登录被在线关闭时，`usePasswordSignInAvailable()` 返回 `false`，自定义登录页应据此隐藏密码表单；内置两步验证挑战状态可通过 `useTwoFactorChallenge()` 读取。同系列还提供 `usePasswordRegistration()`、`usePasswordResetRequest()` 与 `usePasswordReset()`。
 
 ### 动态登录方式、认证器注册与插件扩展
 
 默认模板的登录页（`client/pages/auth/login.tsx`）通过 `useAuthenticatorSignInMethods()` 与 `useAuthenticatorSignInButtons()` 自动拉取服务端已启用的认证器列表（`GET authentication/signIn`），并处理 OAuth 回调 `?error=...` 提示与企业内嵌免登（`inApp.match()` / `inApp.signIn()`）。
 
 - **何时配置 `authentication({ signInButtons, signInMethods })`**：使用默认动态登录页时，**保持省略即可**，管理员在后台启用新认证器会自动出现在登录页；只有在应用重写了硬编码固定登录方式列表时，才需通过这两个插件选项声明静态清单。
-- **扩展自定义认证器与 Better Auth 客户端插件**：插件在 `boot()` 阶段向 `clientAuthenticatorTypesToken` 注册认证器类型（可提供 `clientPlugin`、`signInForm`、`onSignInClick`、`inApp`、`accountSecurityPanel`、`settingsForm`），并通过模块增强扩展 `AuthClient` 类型：
+- **扩展自定义认证器、占位提示与 Better Auth 客户端插件**：插件在 `boot()` 阶段向 `clientAuthenticatorTypesToken` 注册认证器类型（可提供 `clientPlugin`、`signInForm`、`onSignInClick`、`inApp`、`accountSecurityPanel`、`settingsForm`），并通过模块增强扩展 `AuthClient` 类型；对于预装但默认未注册的认证器插件（如 Passkey 与专业版办公平台插件），可通过 `authenticatorPlaceholdersToken` 在 **系统设置 › 身份认证** 的 `+` 菜单中提供一行可复制的激活命令，待服务端插件注册后自动切换为完整表单：
 
 ```ts
 declare module '@nocobase/app-plugin-authentication/client' {

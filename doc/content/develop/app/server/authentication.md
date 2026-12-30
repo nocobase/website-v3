@@ -1,6 +1,6 @@
 ---
 title: Authentication
-metaDescription: "Integrate four-tier route authentication guards, declarative hot-reloading auth.authenticators (including built-in two-factor authentication), API keys and service accounts, user management and user scope pickers, plus LDAP, verification codes, and Enterprise platform SSO in NocoBase 3."
+metaDescription: "Integrate four-tier route authentication guards, declarative hot-reloading auth.authenticators (including built-in two-factor authentication, the passkey plugin, and the Professional Feishu, DingTalk, and WeCom plugins), API keys and service accounts, user management and user scope pickers, plus LDAP, verification codes, and Enterprise platform SSO in NocoBase 3."
 ---
 
 The default NocoBase 3 template splits authentication, API keys, and member management into three pre-installed, enabled core plugins that answer "who is making the request" and "which credential are they using". After sign-in, page entry, actions, and row-level data boundaries are handled by [Authorization](authorization.md).
@@ -163,7 +163,7 @@ export default auth;
 
 Core behaviors of declarative authenticators:
 
-- **Built-in types and live reload**: Built-in support covers `username`, `two-factor` (TOTP two-factor authentication, ships with the `twoFactor` table migration, disabled by default, toggleable in **System settings › Authentication**), `device-authorization` (for CLI sign-in via `/device`, enabled by default with migrations included), `bearer`, `social` (`github`, `google`, `microsoft`, `apple`, `gitlab`, `discord`, `slack`, `wechat`, `line`), `oidc`, and `api-key` registered by `@nocobase/app-plugin-api-keys`. Editing `auth.authenticators.*` in `config.yml`, environment variables, or **System settings › Authentication** triggers `Auth.reconfigure()` live without restarting.
+- **Built-in types and live reload**: Built-in support covers `username`, `two-factor` (TOTP two-factor authentication, ships with the `twoFactor` table migration, disabled by default, toggleable in **System settings › Authentication**), `device-authorization` (for CLI sign-in via `/device`, enabled by default with migrations included), `bearer`, `social` (`github`, `google`, `microsoft`, `apple`, `gitlab`, `discord`, `slack`, `wechat`, `line`), `oidc`, and `api-key` registered by `@nocobase/app-plugin-api-keys`. Changing `auth.authenticators.*` or toggling `auth.emailAndPassword.enabled` in `config.yml`, environment variables, or the two-pane **System settings › Authentication** page (**Authenticators** / **Sessions & security**) triggers `Auth.reconfigure()` live without restarting. Turning off or deleting the last method that can sign people in on its own is rejected with `400 AUTHENTICATION_LAST_SIGN_IN_METHOD`.
 - **Precedence and fault isolation**: Code-level `auth.plugins` and `auth.socialProviders` always take precedence over declarative entries with the same ID. If a single declarative authenticator has invalid configuration, that broken entry is isolated and skipped without disrupting password sign-in.
 - **Managed account linking**: Managed social and OIDC authenticators never auto-merge existing accounts solely by email during sign-in; linking is created only when an already signed-in user explicitly connects an account in `/me/security`.
 
@@ -179,10 +179,11 @@ Core behaviors of declarative authenticators:
 
 In multi-instance deployments, whenever [Cache](cache.md) is configured with a shared driver (such as Enterprise Redis where `caching.describe().sharing === 'shared'`), `AuthenticationProvider` automatically attaches `secondaryStorage` to Better Auth, and cookie prefixes are automatically isolated by application name, base path, and port. Never install Better Auth's `openAPI()` plugin on the server, as it exposes `/api/auth/reference` without authentication.
 
-### Extending with custom authenticators and native Better Auth plugins
+### Extending with custom authenticators, passkeys, and native Better Auth plugins
 
 - **Recommended: register custom declarative authenticator types**: Plugins declare config variants via `defineAuthenticatorVariant()` (from `@nocobase/app-plugin-authentication/server`), register the server builder in `boot()` with `authenticatorTypesToken.register(...)`, and register the client adapter via `clientAuthenticatorTypesToken` to integrate seamlessly with live reload and the authentication settings page.
-- **Integrating unbuilt-in native Better Auth plugins**: When enabling official Better Auth plugins not yet built in as declarative types (such as `passkey()`), configure them as a pair in `server/config/auth.ts` (`auth.plugins`) and `client/config/auth.ts`, and write explicit table or column migrations in `database/main/migrations/`. Never modify plugin-owned migrations or let Better Auth alter tables automatically (two-factor authentication is already built in as `type: 'two-factor'`, so you no longer need to wire `twoFactor()` manually or write migrations for it).
+- **Passkey plugin (`@nocobase/app-plugin-auth-passkey`)**: Preinstalled in the default template but not registered (`pluginPolicy: "preinstall-only"`). Run `pnpm nocobase plugin register auth-passkey` to add it to `server/plugins.ts` and `client/plugins.ts`, restart, and confirm that the `202612290002_create_passkey` migration has run. You can then add a `type: 'passkey'` authenticator with `+` in **System settings › Authentication**, or configure `rpName`, `rpID`, and `origin` under `auth.authenticators.passkey` in `config.yml`. Only `rpName` can be changed on the page or through the API; `rpID` and `origin` are deployment settings. Passkeys do not count as the last standalone sign-in method, skip 2FA at sign-in, and cannot be accessed with API keys. You do not need to call `passkey()` in your app or write a migration.
+- **Integrating native Better Auth plugins that are not built in**: Only when you need an official Better Auth extension that has no declarative plugin yet, configure it as a pair in `server/config/auth.ts` (`auth.plugins`) and `client/config/auth.ts`, and write explicit table or column migrations in `database/main/migrations/`. Never modify plugin-owned migrations or let Better Auth alter tables automatically (two-factor authentication is built in as `type: 'two-factor'`, and passkeys are provided by `@nocobase/app-plugin-auth-passkey`).
 
 ## API keys and service accounts
 
@@ -292,6 +293,14 @@ const userIds = await container
 - **Personal preferences and frontend pairing**: When background jobs send notifications or emails, read the recipient's preferred language via `resolveUserLocale(...)` exported from `@nocobase/app-plugin-users/server`. On the frontend, use `<UserScopePicker />` from `@nocobase/app-plugin-users/client` and `useUserPreference(key, { defaultValue })` from `@nocobase/app-plugin-users/client/preferences`.
 
 ## Optional and Enterprise authentication extensions
+
+### Professional workplace sign-in and notifications (Feishu / DingTalk / WeCom)
+
+The Professional and Enterprise app templates preinstall `@nocobase/app-plugin-feishu` (`type: 'feishu'`), `@nocobase/app-plugin-dingtalk` (`type: 'dingtalk'`), and `@nocobase/app-plugin-wecom` (`type: 'wecom'`). All three are `edition: "pro"` and `pluginPolicy: "preinstall-only"`. They create no tables, and until they are registered, `@nocobase/im-platform` shows their activation commands in the `+` menu of the authentication settings page.
+
+- **Registration and configuration**: Run `pnpm nocobase plugin register feishu`, `dingtalk`, or `wecom` (this registers both the server and client entries) and restart. Then configure them online in **System settings › Authentication**, where changes apply live, or declare them under `auth.authenticators.<name>` in `config.yml` and inject secrets (`appSecret` / `clientSecret` / `secret`) from environment variables with `defineAuthConfig({ env: ... })`.
+- **Multiple apps and in-app sign-in**: Each platform supports several authenticators (`multiple: true`), but only one per platform can sign people in automatically inside the client (`inApp.enabled: true` for Feishu and WeCom, `inApp.mode: 'oauth' | 'microapp'` for DingTalk). DingTalk requires `corpId` when `signUp: 'create'` or `inApp.mode: 'microapp'` is set.
+- **Matching notification channels**: Each plugin also registers a notification channel of the same type (`type` of `notification.channels.<name>` is `feishu` / `dingtalk` / `wecom`, with the `authenticator` field naming the authenticator). The channel reuses the authenticator's credentials, and an authenticator cannot be deleted while a channel refers to it.
 
 ### LDAP and Active Directory
 

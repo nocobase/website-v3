@@ -1,6 +1,6 @@
 ---
 title: 認証
-metaDescription: "NocoBase 3 サーバー側での 4 段階ルート認証ガード、宣言的ホットリロード対応の auth.authenticators（組み込み二要素認証を含む）、API キーとサービスアカウント、ユーザー管理とユーザースコープ選択、LDAP、検証コード、Enterprise プラットフォーム SSO 拡張の統合方法を解説します。"
+metaDescription: "NocoBase 3 サーバー側での 4 段階ルート認証ガード、宣言的ホットリロード対応の auth.authenticators（組み込みの二要素認証、パスキープラグイン、プロフェッショナル版の Feishu/DingTalk/WeCom プラグインを含む）、API キーとサービスアカウント、ユーザー管理とユーザースコープ選択、LDAP、検証コード、Enterprise プラットフォーム SSO 拡張の統合方法を解説します。"
 ---
 
 NocoBase 3 のデフォルトテンプレートでは、本人認証、API キー、メンバー管理をプリインストール有効化された 3 つのコアプラグインに分割し、「リクエスト元は誰か」および「どの認証情報でアクセスしているか」を担います。ログイン後のページ入場、操作、行レベルのデータ境界は [認可](authorization.md) が担当します。
@@ -163,7 +163,7 @@ export default auth;
 
 宣言的認証器の主な挙動は次のとおりです。
 
-- **組み込み種別とライブ反映**：組み込みで `username`、`two-factor`（TOTP 二要素認証、`twoFactor` テーブルマイグレーション同梱、既定は無効、管理者は **システム設定 › 認証** から有効化可能）、`device-authorization`（CLI が `/device` 経由でログインするための方式、既定で有効かつマイグレーション同梱）、`bearer`、`social`（`github`、`google`、`microsoft`、`apple`、`gitlab`、`discord`、`slack`、`wechat`、`line`）、`oidc`、および `@nocobase/app-plugin-api-keys` が登録する `api-key` をサポートします。`config.yml`、環境変数、または **システム設定 › 認証** で `auth.authenticators.*` を変更すると、`Auth.reconfigure()` により再起動なしで即座に反映されます。
+- **組み込み種別とライブ反映**：組み込みで `username`、`two-factor`（TOTP 二要素認証、`twoFactor` テーブルマイグレーション同梱、既定は無効、管理者は **システム設定 › 認証** から有効化可能）、`device-authorization`（CLI が `/device` 経由でログインするための方式、既定で有効かつマイグレーション同梱）、`bearer`、`social`（`github`、`google`、`microsoft`、`apple`、`gitlab`、`discord`、`slack`、`wechat`、`line`）、`oidc`、および `@nocobase/app-plugin-api-keys` が登録する `api-key` をサポートします。`config.yml`、環境変数、または **システム設定 › 認証** の 2 ペイン画面（**Authenticators** / **Sessions & security**）で `auth.authenticators.*` を変更したり、`auth.emailAndPassword.enabled` を切り替えたりすると、`Auth.reconfigure()` により再起動なしで即座に反映されます。単独でログインできる最後の方式を無効化または削除しようとすると、`400 AUTHENTICATION_LAST_SIGN_IN_METHOD` で拒否されます。
 - **優先順位と障害分離**：コード側の `auth.plugins` と `auth.socialProviders` は同じ ID を持つ宣言的エントリより常に優先されます。単一の宣言的認証器に設定エラーがあっても、破損したエントリだけが分離スキップされ、メール・パスワードログインは影響を受けません。
 - **管理対象アカウントの紐付け原則**：管理対象のソーシャル認証器や OIDC 認証器は、ログイン時にメールアドレスの一致だけで既存アカウントを自動統合しません。ログイン済みユーザーが `/me/security` から明示的に連携した場合のみ紐付けが行われます。
 
@@ -179,10 +179,11 @@ export default auth;
 
 マルチインスタンス構成では、[キャッシュ](cache.md) に共有ドライバー（Enterprise の Redis など、`caching.describe().sharing === 'shared'`）が設定されていれば、`AuthenticationProvider` が自動的に Better Auth へ `secondaryStorage` を接続します。Cookie プレフィックスもアプリ名、ベースパス、ポートごとに自動分離されます。Better Auth の `openAPI()` プラグインは未認証で `/api/auth/reference` を公開してしまうため、サーバー側には絶対に導入しないでください。
 
-### カスタム認証器とネイティブ Better Auth プラグインの拡張
+### カスタム認証器、パスキー、ネイティブ Better Auth プラグインの拡張
 
 - **推奨：カスタム宣言的認証器タイプを登録する**：プラグイン側で `defineAuthenticatorVariant()`（`@nocobase/app-plugin-authentication/server`）により設定バリアントを宣言し、サーバー側 `boot()` で `authenticatorTypesToken.register(...)` を使ってビルダーを登録、クライアント側で `clientAuthenticatorTypesToken` により対応アダプターを登録することで、ライブホットリロードと認証設定ページへ統合できます。
-- **未組み込みのネイティブ Better Auth プラグインを導入する**：`passkey()` のように宣言的タイプとして未組み込みの公式 Better Auth プラグインを有効化する場合は、`server/config/auth.ts` の `auth.plugins` と `client/config/auth.ts` にペアで設定し、`database/main/migrations/` に必要なテーブルやカラムのマイグレーションを手動で記述します。プラグイン同梱のマイグレーションを変更したり、Better Auth に自動でテーブルを変更させたりしないでください（二要素認証はすでに `type: 'two-factor'` として組み込まれているため、`twoFactor()` を手動導入したりマイグレーションを自作したりする必要はありません）。
+- **パスキープラグイン**（`@nocobase/app-plugin-auth-passkey`）：既定テンプレートにプリインストールされていますが、登録はされていません（`pluginPolicy: "preinstall-only"`）。`pnpm nocobase plugin register auth-passkey` を実行すると `server/plugins.ts` と `client/plugins.ts` に追加されます。再起動して `202612290002_create_passkey` マイグレーションの実行を確認したら、**システム設定 › 認証** の `+` から `type: 'passkey'` の認証器を追加するか、`config.yml` の `auth.authenticators.passkey` で `rpName`、`rpID`、`origin` を設定します。画面と API で変更できるのは `rpName` だけで、`rpID` と `origin` はデプロイ設定でのみ指定できます。パスキーは「単独でログインできる最後の方式」には数えられず、ログイン時に 2FA を要求せず、API キーからはアクセスできません。アプリ側で `passkey()` を呼び出したり、マイグレーションを自作したりする必要はありません。
+- **未組み込みのネイティブ Better Auth プラグインを導入する**：宣言的プラグインとしてまだ提供されていない公式 Better Auth 拡張が必要な場合に限り、`server/config/auth.ts` の `auth.plugins` と `client/config/auth.ts` にペアで設定し、`database/main/migrations/` に必要なテーブルやカラムのマイグレーションを手動で記述します。プラグイン同梱のマイグレーションを変更したり、Better Auth に自動でテーブルを変更させたりしないでください（二要素認証は `type: 'two-factor'` として組み込み済みで、パスキーは `@nocobase/app-plugin-auth-passkey` が提供します）。
 
 ## API キーとサービスアカウント
 
@@ -292,6 +293,14 @@ const userIds = await container
 - **個人設定とフロントエンド連携**：バックグラウンドジョブから通知やメールを送信する際は、`@nocobase/app-plugin-users/server` の `resolveUserLocale(...)` で受信者の優先言語を取得します。フロントエンドでは `@nocobase/app-plugin-users/client` の `<UserScopePicker />` と `@nocobase/app-plugin-users/client/preferences` の `useUserPreference(key, { defaultValue })` を利用できます。
 
 ## オプションおよび Enterprise 認証拡張
+
+### プロフェッショナル版の業務プラットフォーム認証と通知（Feishu / DingTalk / WeCom）
+
+プロフェッショナル版とエンタープライズ版のアプリテンプレートには、`@nocobase/app-plugin-feishu`（`type: 'feishu'`）、`@nocobase/app-plugin-dingtalk`（`type: 'dingtalk'`）、`@nocobase/app-plugin-wecom`（`type: 'wecom'`）がプリインストールされています。いずれも `edition: "pro"` かつ `pluginPolicy: "preinstall-only"` で、テーブルは作成しません。登録するまでは、`@nocobase/im-platform` が認証設定ページの `+` メニューに有効化コマンドを表示します。
+
+- **登録と設定**：`pnpm nocobase plugin register feishu`、`dingtalk`、`wecom` のいずれかを実行し（サーバーとクライアントのエントリが自動で登録されます）、再起動します。その後、**システム設定 › 認証** でオンライン設定すると即座に反映されます。`config.yml` の `auth.authenticators.<name>` で宣言し、`defineAuthConfig({ env: ... })` で環境変数からシークレット（`appSecret` / `clientSecret` / `secret`）を渡すこともできます。
+- **複数アプリとクライアント内の自動ログイン**：いずれも同じプラットフォームに複数の認証器を設定できますが（`multiple: true`）、クライアント内での自動ログインを有効にできるのはプラットフォームごとに 1 つだけです（Feishu と WeCom は `inApp.enabled: true`、DingTalk は `inApp.mode: 'oauth' | 'microapp'`）。DingTalk で `signUp: 'create'` または `inApp.mode: 'microapp'` を使う場合は `corpId` が必須です。
+- **対応する通知チャネル**：各プラグインは同じタイプの通知チャネルも登録します（`notification.channels.<name>` の `type` は `feishu` / `dingtalk` / `wecom`、`authenticator` フィールドで認証器名を指定）。チャネルは認証器の認証情報をそのまま利用し、参照されている間はその認証器を削除できません。
 
 ### LDAP と Active Directory
 

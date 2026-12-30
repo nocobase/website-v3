@@ -1,6 +1,6 @@
 ---
 title: Xác thực
-metaDescription: "Tích hợp bốn tầng guard xác thực route, auth.authenticators khai báo nạp nóng (gồm xác thực hai yếu tố tích hợp sẵn), API key và tài khoản dịch vụ, quản lý người dùng và bộ chọn phạm vi người dùng, cùng LDAP, mã xác minh và Enterprise platform SSO trong NocoBase 3."
+metaDescription: "Tích hợp bốn tầng guard xác thực route, auth.authenticators khai báo nạp nóng (gồm xác thực hai yếu tố tích hợp sẵn, plugin passkey và các plugin Feishu, DingTalk, WeCom của bản Professional), API key và tài khoản dịch vụ, quản lý người dùng và bộ chọn phạm vi người dùng, cùng LDAP, mã xác minh và Enterprise platform SSO trong NocoBase 3."
 ---
 
 Mẫu mặc định của NocoBase 3 tách xác thực, API key và quản lý thành viên thành ba plugin cốt lõi được cài sẵn và bật mặc định nhằm trả lời hai câu hỏi: "ai đang gửi yêu cầu" và "họ đang dùng thông tin xác thực nào". Sau khi đăng nhập, quyền vào trang, thao tác nghiệp vụ và ranh giới dữ liệu cấp dòng do [Phân quyền](authorization.md) đảm nhiệm.
@@ -163,7 +163,7 @@ export default auth;
 
 Các hành vi cốt lõi của authenticator dạng khai báo:
 
-- **Các loại tích hợp sẵn và nạp lại trực tiếp**: Hỗ trợ sẵn `username`, `two-factor` (xác thực hai yếu tố TOTP, đi kèm sẵn migration bảng `twoFactor`, tắt mặc định và có thể bật/tắt tại **System settings › Authentication**), `device-authorization` (phục vụ đăng nhập CLI qua `/device`, bật mặc định kèm sẵn migration), `bearer`, `social` (`github`, `google`, `microsoft`, `apple`, `gitlab`, `discord`, `slack`, `wechat`, `line`), `oidc`, và `api-key` do `@nocobase/app-plugin-api-keys` đăng ký. Chỉnh sửa `auth.authenticators.*` trong `config.yml`, biến môi trường hoặc **System settings › Authentication** sẽ kích hoạt `Auth.reconfigure()` trực tiếp mà không cần khởi động lại.
+- **Các loại tích hợp sẵn và nạp lại trực tiếp**: Hỗ trợ sẵn `username`, `two-factor` (xác thực hai yếu tố TOTP, đi kèm sẵn migration bảng `twoFactor`, tắt mặc định và có thể bật/tắt tại **System settings › Authentication**), `device-authorization` (phục vụ đăng nhập CLI qua `/device`, bật mặc định kèm sẵn migration), `bearer`, `social` (`github`, `google`, `microsoft`, `apple`, `gitlab`, `discord`, `slack`, `wechat`, `line`), `oidc`, và `api-key` do `@nocobase/app-plugin-api-keys` đăng ký. Thay đổi `auth.authenticators.*` hoặc bật/tắt `auth.emailAndPassword.enabled` trong `config.yml`, biến môi trường hoặc trang hai khung **System settings › Authentication** (**Authenticators** / **Sessions & security**) sẽ kích hoạt `Auth.reconfigure()` trực tiếp mà không cần khởi động lại. Thao tác tắt hoặc xóa phương thức cuối cùng có thể đăng nhập độc lập sẽ bị từ chối với mã `400 AUTHENTICATION_LAST_SIGN_IN_METHOD`.
 - **Độ ưu tiên và cô lập lỗi**: `auth.plugins` và `auth.socialProviders` khai báo ở mức code luôn có độ ưu tiên cao hơn các mục khai báo dữ liệu trùng ID. Nếu một mục authenticator khai báo dữ liệu bị cấu hình sai, mục lỗi đó sẽ bị cô lập và bỏ qua mà không làm gián đoạn đăng nhập mật khẩu.
 - **Liên kết tài khoản có kiểm soát**: Các authenticator mạng xã hội và OIDC được quản lý tuyệt đối không tự động gộp tài khoản sẵn có chỉ dựa trên email khi đăng nhập; liên kết chỉ được tạo khi người dùng đã đăng nhập chủ động kết nối tài khoản tại `/me/security`.
 
@@ -179,10 +179,11 @@ Các hành vi cốt lõi của authenticator dạng khai báo:
 
 Trong triển khai đa instance, bất cứ khi nào [Cache](cache.md) được cấu hình với driver dùng chung (như Enterprise Redis có `caching.describe().sharing === 'shared'`), `AuthenticationProvider` sẽ tự động gắn `secondaryStorage` cho Better Auth, và tiền tố cookie tự động được cô lập theo tên ứng dụng, base path và cổng. Tuyệt đối không cài plugin `openAPI()` của Better Auth trên máy chủ vì nó sẽ mở công khai `/api/auth/reference` không cần xác thực.
 
-### Mở rộng bằng authenticator tùy chỉnh và plugin gốc của Better Auth
+### Mở rộng bằng authenticator tùy chỉnh, passkey và plugin gốc của Better Auth
 
 - **Khuyến nghị: đăng ký loại authenticator khai báo tùy chỉnh**: Plugin khai báo biến thể cấu hình qua `defineAuthenticatorVariant()` (từ `@nocobase/app-plugin-authentication/server`), đăng ký bộ dựng phía máy chủ trong `boot()` bằng `authenticatorTypesToken.register(...)`, và đăng ký bộ chuyển đổi phía client qua `clientAuthenticatorTypesToken` để tích hợp liền mạch với nạp lại trực tiếp và trang cài đặt xác thực.
-- **Tích hợp plugin Better Auth gốc chưa tích hợp sẵn**: Khi bật các plugin chính thức của Better Auth chưa có sẵn ở dạng khai báo (như `passkey()`), hãy cấu hình thành cặp trong `server/config/auth.ts` (`auth.plugins`) và `client/config/auth.ts`, đồng thời viết migration tạo bảng hoặc cột tường minh trong `database/main/migrations/`. Không bao giờ sửa trực tiếp migration của plugin hoặc để Better Auth tự động thay đổi cấu trúc bảng (xác thực hai yếu tố đã được tích hợp sẵn dưới dạng `type: 'two-factor'`, nên bạn không còn cần gắn `twoFactor()` thủ công hay tự viết migration cho nó).
+- **Plugin passkey (`@nocobase/app-plugin-auth-passkey`)**: Được cài sẵn trong template mặc định nhưng chưa đăng ký (`pluginPolicy: "preinstall-only"`). Chạy `pnpm nocobase plugin register auth-passkey` để thêm vào `server/plugins.ts` và `client/plugins.ts`, khởi động lại rồi kiểm tra migration `202612290002_create_passkey` đã chạy. Sau đó, thêm authenticator `type: 'passkey'` bằng `+` trong **System settings › Authentication**, hoặc cấu hình `rpName`, `rpID` và `origin` dưới `auth.authenticators.passkey` trong `config.yml`. Trang cài đặt và API chỉ cho phép sửa `rpName`; `rpID` và `origin` chỉ đặt được trong cấu hình triển khai. Passkey không được tính là phương thức đăng nhập độc lập cuối cùng, không kích hoạt 2FA khi đăng nhập và không thể truy cập bằng API key. Bạn không cần gọi `passkey()` trong ứng dụng hay tự viết migration.
+- **Tích hợp plugin Better Auth gốc chưa tích hợp sẵn**: Chỉ khi cần một phần mở rộng chính thức của Better Auth chưa có dưới dạng plugin khai báo, hãy cấu hình thành cặp trong `server/config/auth.ts` (`auth.plugins`) và `client/config/auth.ts`, đồng thời viết migration tạo bảng hoặc cột tường minh trong `database/main/migrations/`. Không bao giờ sửa trực tiếp migration của plugin hoặc để Better Auth tự động thay đổi cấu trúc bảng (xác thực hai yếu tố đã tích hợp sẵn dưới dạng `type: 'two-factor'`, còn passkey do `@nocobase/app-plugin-auth-passkey` cung cấp).
 
 ## API key và tài khoản dịch vụ
 
@@ -292,6 +293,14 @@ const userIds = await container
 - **Tùy chọn cá nhân và thành phần ghép cặp phía frontend**: Khi tác vụ nền gửi thông báo hoặc email, hãy đọc ngôn ngữ ưa thích của người nhận bằng `resolveUserLocale(...)` được export từ `@nocobase/app-plugin-users/server`. Ở phía frontend, sử dụng `<UserScopePicker />` từ `@nocobase/app-plugin-users/client` và `useUserPreference(key, { defaultValue })` từ `@nocobase/app-plugin-users/client/preferences`.
 
 ## Các phần mở rộng xác thực tùy chọn và Enterprise
+
+### Đăng nhập và thông báo qua nền tảng làm việc ở bản Professional (Feishu / DingTalk / WeCom)
+
+Template ứng dụng Professional và Enterprise cài sẵn `@nocobase/app-plugin-feishu` (`type: 'feishu'`), `@nocobase/app-plugin-dingtalk` (`type: 'dingtalk'`) và `@nocobase/app-plugin-wecom` (`type: 'wecom'`). Cả ba đều có `edition: "pro"` và `pluginPolicy: "preinstall-only"`. Các plugin này không tạo bảng; trước khi được đăng ký, `@nocobase/im-platform` hiển thị lệnh kích hoạt của chúng trong menu `+` ở trang cài đặt xác thực.
+
+- **Đăng ký và cấu hình**: Chạy `pnpm nocobase plugin register feishu`, `dingtalk` hoặc `wecom` (tự động đăng ký cả phía máy chủ và client) rồi khởi động lại. Sau đó cấu hình trực tuyến trong **System settings › Authentication** với hiệu lực tức thì, hoặc khai báo dưới `auth.authenticators.<name>` trong `config.yml` và truyền khóa bí mật (`appSecret` / `clientSecret` / `secret`) từ biến môi trường bằng `defineAuthConfig({ env: ... })`.
+- **Nhiều ứng dụng và đăng nhập trong ứng dụng khách**: Mỗi nền tảng hỗ trợ nhiều authenticator (`multiple: true`), nhưng chỉ một authenticator trên mỗi nền tảng được tự động đăng nhập trong ứng dụng khách (`inApp.enabled: true` với Feishu và WeCom, `inApp.mode: 'oauth' | 'microapp'` với DingTalk). DingTalk bắt buộc có `corpId` khi dùng `signUp: 'create'` hoặc `inApp.mode: 'microapp'`.
+- **Kênh thông báo tương ứng**: Mỗi plugin đồng thời đăng ký một kênh thông báo cùng loại (`type` của `notification.channels.<name>` là `feishu` / `dingtalk` / `wecom`, trường `authenticator` ghi tên authenticator). Kênh dùng lại thông tin xác thực của authenticator đó, và không thể xóa authenticator khi vẫn còn kênh tham chiếu đến nó.
 
 ### LDAP và Active Directory
 

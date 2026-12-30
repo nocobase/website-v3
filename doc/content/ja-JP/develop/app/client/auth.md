@@ -52,6 +52,7 @@ export function AccountMenuFooter() {
 ```tsx
 import {
   usePasswordResetCapability,
+  usePasswordSignInAvailable,
   useSignUpAvailable,
 } from '@nocobase/app-plugin-authentication/client';
 import {
@@ -59,6 +60,7 @@ import {
   usePasswordLogin,
 } from '@nocobase/app-plugin-authentication/client/actions';
 
+const passwordSignInAvailable = usePasswordSignInAvailable(); // boolean（オンラインの切り替えに追従）
 const signUpAvailable = useSignUpAvailable(); // config.public 由来の boolean
 const resetCapability = usePasswordResetCapability(); // クエリオブジェクト（boolean ではない）
 const canResetPassword = resetCapability.data?.passwordResetAvailable === true;
@@ -68,14 +70,14 @@ const resolveAuthError = useAuthenticationErrorResolver();
 ```
 
 - **`usePasswordResetCapability()` を真偽値として直接判定しない**：`GET authentication/capabilities`（`ApiClient` ごとに WeakMap で 60 秒キャッシュ）のクエリオブジェクト `{ data?: { passwordResetAvailable: boolean }, isPending, isError, refetch }` を返すため、必ず `resetCapability.data?.passwordResetAvailable === true` で判定します。
-- 他に `usePasswordRegistration()`、`usePasswordResetRequest()`、`usePasswordReset()` を備えます。
+- パスワードログインがオンラインで無効化されると `usePasswordSignInAvailable()` は `false` を返すため、独自のログイン画面ではそれに合わせてパスワードフォームを非表示にします。組み込みの二要素認証チャレンジの状態は `useTwoFactorChallenge()` で取得できます。他に `usePasswordRegistration()`、`usePasswordResetRequest()`、`usePasswordReset()` を備えます。
 
 ### 動的ログイン方式、認証器登録、プラグイン拡張
 
 既定ログイン画面（`client/pages/auth/login.tsx`）は `useAuthenticatorSignInMethods()` と `useAuthenticatorSignInButtons()` でサーバー側の有効認証器（`GET authentication/signIn`）を自動取得し、OAuth コールバック `?error=...` のトースト通知やアプリ内自動 SSO（`inApp.match()` / `inApp.signIn()`）も処理します。
 
 - **`authentication({ signInButtons, signInMethods })` の使いどころ**：動的ログイン Hook を使う場合は **省略したまま** にしておけば、システム設定で有効化した認証器が自動反映されます。固定リストをハードコードした独自ログイン画面でのみ指定します。
-- **カスタム認証器と Better Auth プラグインの拡張**：プラグインの `boot()` で `clientAuthenticatorTypesToken` に認証器型（`clientPlugin`・`signInForm`・`onSignInClick`・`inApp`・`accountSecurityPanel`・`settingsForm`）を登録し、`AuthClientPluginRegistry` をモジュール拡張します。
+- **カスタム認証器、プレースホルダー、Better Auth クライアントプラグインの拡張**：プラグインの `boot()` で `clientAuthenticatorTypesToken` に認証器型（`clientPlugin`・`signInForm`・`onSignInClick`・`inApp`・`accountSecurityPanel`・`settingsForm`）を登録し、`AuthClientPluginRegistry` をモジュール拡張します。パスキーやプロフェッショナル版の業務プラットフォーム用プラグインのように、プリインストール済みでも既定では登録されていない認証器プラグインについては、`authenticatorPlaceholdersToken` を使って **システム設定 › 認証** の `+` メニューにコピー可能な 1 行の有効化コマンドを表示できます。サーバープラグインを登録すると、完全なフォームに切り替わります。
 
 ```ts
 declare module '@nocobase/app-plugin-authentication/client' {

@@ -52,6 +52,7 @@ Hook aksi diekspor dari `@nocobase/app-plugin-authentication/client` maupun `@no
 ```tsx
 import {
   usePasswordResetCapability,
+  usePasswordSignInAvailable,
   useSignUpAvailable,
 } from '@nocobase/app-plugin-authentication/client';
 import {
@@ -59,6 +60,7 @@ import {
   usePasswordLogin,
 } from '@nocobase/app-plugin-authentication/client/actions';
 
+const passwordSignInAvailable = usePasswordSignInAvailable(); // boolean, mengikuti sakelar online
 const signUpAvailable = useSignUpAvailable(); // boolean dari config.public
 const resetCapability = usePasswordResetCapability(); // objek query, BUKAN boolean!
 const canResetPassword = resetCapability.data?.passwordResetAvailable === true;
@@ -68,14 +70,14 @@ const resolveAuthError = useAuthenticationErrorResolver();
 ```
 
 - **Jangan perlakukan `usePasswordResetCapability()` sebagai boolean**: hook ini meminta `GET authentication/capabilities` (cache WeakMap 60 detik per `ApiClient`) dan mengembalikan `{ data?: { passwordResetAvailable: boolean }, isPending, isError, refetch }`. Selalu periksa `resetCapability.data?.passwordResetAvailable === true`.
-- Hook aksi tambahan mencakup `usePasswordRegistration()`, `usePasswordResetRequest()`, dan `usePasswordReset()`.
+- Saat login dengan kata sandi dinonaktifkan secara online, `usePasswordSignInAvailable()` mengembalikan `false`, dan halaman login kustom sebaiknya menyembunyikan formulir kata sandi. Status tantangan dua faktor bawaan dapat dibaca dengan `useTwoFactorChallenge()`. Hook aksi tambahan mencakup `usePasswordRegistration()`, `usePasswordResetRequest()`, dan `usePasswordReset()`.
 
 ### Metode masuk dinamis, autentikator, dan ekstensi plugin
 
 Halaman login bawaan (`client/pages/auth/login.tsx`) menggunakan `useAuthenticatorSignInMethods()` dan `useAuthenticatorSignInButtons()` untuk mengambil autentikator server yang aktif (`GET authentication/signIn`), menampilkan toast galat callback OAuth `?error=...`, serta memicu SSO dalam aplikasi (`inApp.match()` / `inApp.signIn()`).
 
 - **Kapan meneruskan `authentication({ signInButtons, signInMethods })`**: biarkan keduanya tidak diisi saat menggunakan hook login dinamis agar autentikator yang diaktifkan di System settings muncul otomatis. Teruskan hanya bila aplikasi menetapkan daftar halaman login statis secara eksplisit.
-- **Mendaftarkan autentikator kustom**: plugin mendaftar ke `clientAuthenticatorTypesToken` pada tahap `boot()` (`clientPlugin`, `signInForm`, `onSignInClick`, `inApp`, `accountSecurityPanel`, `settingsForm`) dan memperluas tipe `AuthClient`:
+- **Mendaftarkan autentikator kustom, placeholder, dan plugin klien Better Auth**: plugin mendaftarkan tipe autentikator ke `clientAuthenticatorTypesToken` pada tahap `boot()` (`clientPlugin`, `signInForm`, `onSignInClick`, `inApp`, `accountSecurityPanel`, `settingsForm`) dan memperluas tipe `AuthClient`. Untuk plugin autentikator yang sudah terpasang tetapi belum didaftarkan secara default, seperti passkey dan plugin platform kerja Professional, `authenticatorPlaceholdersToken` dapat menampilkan satu baris perintah aktivasi yang bisa disalin di menu `+` pada **System settings › Authentication**; setelah plugin server didaftarkan, formulir lengkap akan menggantikannya:
 
 ```ts
 declare module '@nocobase/app-plugin-authentication/client' {

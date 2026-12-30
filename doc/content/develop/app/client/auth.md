@@ -52,6 +52,7 @@ Action hooks are exported from both `@nocobase/app-plugin-authentication/client`
 ```tsx
 import {
   usePasswordResetCapability,
+  usePasswordSignInAvailable,
   useSignUpAvailable,
 } from '@nocobase/app-plugin-authentication/client';
 import {
@@ -59,6 +60,7 @@ import {
   usePasswordLogin,
 } from '@nocobase/app-plugin-authentication/client/actions';
 
+const passwordSignInAvailable = usePasswordSignInAvailable(); // boolean, follows the online toggle
 const signUpAvailable = useSignUpAvailable(); // boolean from config.public
 const resetCapability = usePasswordResetCapability(); // query object, NOT a boolean!
 const canResetPassword = resetCapability.data?.passwordResetAvailable === true;
@@ -68,14 +70,14 @@ const resolveAuthError = useAuthenticationErrorResolver();
 ```
 
 - **Do not treat `usePasswordResetCapability()` as a boolean**: it queries `GET authentication/capabilities` (60-second per-`ApiClient` WeakMap cache) and returns `{ data?: { passwordResetAvailable: boolean }, isPending, isError, refetch }`. Always check `resetCapability.data?.passwordResetAvailable === true`.
-- Additional action hooks include `usePasswordRegistration()`, `usePasswordResetRequest()`, and `usePasswordReset()`.
+- When password sign-in is turned off online, `usePasswordSignInAvailable()` returns `false`, and custom login pages should hide the password form accordingly. Read the state of the built-in two-factor challenge with `useTwoFactorChallenge()`. Additional action hooks include `usePasswordRegistration()`, `usePasswordResetRequest()`, and `usePasswordReset()`.
 
 ### Dynamic sign-in methods, authenticators, and plugin extensions
 
 The default login page (`client/pages/auth/login.tsx`) uses `useAuthenticatorSignInMethods()` and `useAuthenticatorSignInButtons()` to fetch active server authenticators (`GET authentication/signIn`), surface OAuth callback `?error=...` toasts, and trigger in-app SSO (`inApp.match()` / `inApp.signIn()`).
 
 - **When to pass `authentication({ signInButtons, signInMethods })`**: leave both omitted when using the dynamic login hooks so authenticators enabled in System settings appear automatically. Pass them only when an application hardcodes a fixed login page list.
-- **Registering custom authenticators**: plugins register into `clientAuthenticatorTypesToken` during `boot()` (`clientPlugin`, `signInForm`, `onSignInClick`, `inApp`, `accountSecurityPanel`, `settingsForm`) and augment `AuthClient` typing:
+- **Registering custom authenticators, placeholders, and Better Auth client plugins**: plugins register authenticator types into `clientAuthenticatorTypesToken` during `boot()` (`clientPlugin`, `signInForm`, `onSignInClick`, `inApp`, `accountSecurityPanel`, `settingsForm`) and augment `AuthClient` typing. For authenticator plugins that are preinstalled but not registered by default, such as passkeys and the Professional workplace plugins, `authenticatorPlaceholdersToken` can offer a one-line activation command to copy in the `+` menu of **System settings › Authentication**; once the server plugin is registered, the full form replaces it:
 
 ```ts
 declare module '@nocobase/app-plugin-authentication/client' {

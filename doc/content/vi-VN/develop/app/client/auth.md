@@ -52,6 +52,7 @@ Các hook thao tác được xuất từ cả `@nocobase/app-plugin-authenticati
 ```tsx
 import {
   usePasswordResetCapability,
+  usePasswordSignInAvailable,
   useSignUpAvailable,
 } from '@nocobase/app-plugin-authentication/client';
 import {
@@ -59,6 +60,7 @@ import {
   usePasswordLogin,
 } from '@nocobase/app-plugin-authentication/client/actions';
 
+const passwordSignInAvailable = usePasswordSignInAvailable(); // boolean, thay đổi theo công tắc trực tuyến
 const signUpAvailable = useSignUpAvailable(); // boolean đọc từ config.public
 const resetCapability = usePasswordResetCapability(); // đối tượng truy vấn, KHÔNG phải boolean!
 const canResetPassword = resetCapability.data?.passwordResetAvailable === true;
@@ -68,14 +70,14 @@ const resolveAuthError = useAuthenticationErrorResolver();
 ```
 
 - **Không xử lý `usePasswordResetCapability()` như một giá trị boolean**: hook này truy vấn `GET authentication/capabilities` (bộ nhớ đệm WeakMap 60 giây theo từng `ApiClient`) và trả về `{ data?: { passwordResetAvailable: boolean }, isPending, isError, refetch }`. Luôn kiểm tra `resetCapability.data?.passwordResetAvailable === true`.
-- Các hook thao tác bổ sung khác bao gồm `usePasswordRegistration()`, `usePasswordResetRequest()` và `usePasswordReset()`.
+- Khi đăng nhập bằng mật khẩu bị tắt trực tuyến, `usePasswordSignInAvailable()` trả về `false`, và trang đăng nhập tùy chỉnh nên ẩn biểu mẫu mật khẩu theo đó. Trạng thái bước xác thực hai yếu tố tích hợp sẵn có thể đọc bằng `useTwoFactorChallenge()`. Các hook thao tác bổ sung khác bao gồm `usePasswordRegistration()`, `usePasswordResetRequest()` và `usePasswordReset()`.
 
 ### Phương thức đăng nhập động, trình xác thực và mở rộng từ plugin
 
 Trang đăng nhập mặc định (`client/pages/auth/login.tsx`) dùng `useAuthenticatorSignInMethods()` và `useAuthenticatorSignInButtons()` để lấy các trình xác thực đang bật trên máy chủ (`GET authentication/signIn`), hiển thị toast lỗi từ tham số callback OAuth `?error=...`, và kích hoạt SSO trong ứng dụng (`inApp.match()` / `inApp.signIn()`).
 
 - **Khi nào nên truyền `authentication({ signInButtons, signInMethods })`**: hãy để trống cả hai khi dùng các hook đăng nhập động để những trình xác thực được bật trong Cài đặt hệ thống tự động xuất hiện. Chỉ truyền vào khi ứng dụng muốn cố định danh sách phương thức trên trang đăng nhập.
-- **Đăng ký trình xác thực tùy chỉnh**: plugin đăng ký vào `clientAuthenticatorTypesToken` trong giai đoạn `boot()` (`clientPlugin`, `signInForm`, `onSignInClick`, `inApp`, `accountSecurityPanel`, `settingsForm`) và mở rộng khai báo kiểu cho `AuthClient`:
+- **Đăng ký trình xác thực tùy chỉnh, phần giữ chỗ và plugin client của Better Auth**: plugin đăng ký loại trình xác thực vào `clientAuthenticatorTypesToken` trong giai đoạn `boot()` (`clientPlugin`, `signInForm`, `onSignInClick`, `inApp`, `accountSecurityPanel`, `settingsForm`) và mở rộng khai báo kiểu cho `AuthClient`. Với những plugin xác thực được cài sẵn nhưng mặc định chưa đăng ký, như passkey và các plugin nền tảng làm việc của bản Professional, `authenticatorPlaceholdersToken` có thể đưa một dòng lệnh kích hoạt để sao chép vào menu `+` của **System settings › Authentication**; sau khi đăng ký plugin phía máy chủ, biểu mẫu đầy đủ sẽ thay thế dòng lệnh này:
 
 ```ts
 declare module '@nocobase/app-plugin-authentication/client' {

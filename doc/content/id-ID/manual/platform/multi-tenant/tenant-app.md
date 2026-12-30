@@ -13,13 +13,7 @@ Di folder kosong atau ruang kerja aplikasi Enterprise yang sudah ada, minta agen
 > [!NOTE] Hindari deklarasi NOCOBASE_TENANT_ID ganda
 > Kapabilitas `tenant` mendeklarasikan `NOCOBASE_TENANT_ID` secara otomatis—hapus deklarasi manual sebelumnya agar proses startup tidak gagal. Platform memvalidasi deklarasi ini saat unggah dan menolak arsip yang tidak menyertakannya.
 
-Templat Enterprise standar `tenant` mencakup tenant yang **dihosting platform**: sinkronisasi lisensi online, Platform SSO, pemberian lisensi portal secara langsung, dan peningkatan versi. Fitur platform berikut juga bergantung pada dukungan protokol terkait di versi aplikasi. Templat saat ini belum menyertakannya, jadi implementasikan dan verifikasi sebelum menawarkannya kepada pelanggan:
-
-- **Deployment privat**: mengimpor dan memvalidasi lisensi offline
-- **Reset kata sandi admin awal**: menerapkan reset kata sandi admin lokal yang dikirim platform
-- **Pemecahan masalah hanya-baca**: menerima akses hanya-baca yang diaudit dari staf platform
-- **Pengguna aktif 7 hari**: melaporkan jumlahnya saat sinkronisasi lisensi
-- **Isolasi keluar untuk tenant uji**: mendeklarasikan `NOCOBASE_TEST_COPY` dan memblokir pesan keluar serta panggilan eksternal saat variabel itu disetel
+Templat Enterprise standar `tenant` mencakup tenant yang **dihosting platform**: sinkronisasi lisensi online, Platform SSO, pemberian lisensi portal secara langsung, dan peningkatan versi.
 
 ## Memisahkan modul jual dengan Multi-portal
 

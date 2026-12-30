@@ -13,13 +13,7 @@ Bitten Sie Ihren Coding-Agent in einem leeren Verzeichnis oder einem bestehenden
 > [!NOTE] Doppelte NOCOBASE_TENANT_ID-Deklarationen vermeiden
 > Die Funktion `tenant` deklariert `NOCOBASE_TENANT_ID` automatisch – entfernen Sie eventuell vorhandene manuelle Deklarationen, da der Start sonst fehlschlägt. Die Plattform prüft diese Deklaration beim Upload und lehnt Archive ohne sie ab.
 
-Die Enterprise-Standardvorlage `tenant` deckt **von der Plattform gehostete** Mandanten ab: Online-Lizenzsynchronisation, Plattform-SSO, Portal-Lizenzierung im laufenden Betrieb und Versions-Upgrades. Die folgenden Plattformfunktionen setzen zusätzlich voraus, dass die App-Version das jeweilige Protokoll unterstützt. Die Vorlage enthält sie derzeit nicht; implementieren und prüfen Sie sie, bevor Sie sie Kunden anbieten:
-
-- **Private Bereitstellung**: Offline-Lizenzen importieren und prüfen
-- **Zurücksetzen des initialen Admin-Passworts**: eine von der Plattform ausgelöste Zurücksetzung des lokalen Admin-Passworts anwenden
-- **Fehleranalyse im Nur-Lese-Modus**: protokollierten Nur-Lese-Zugriff durch Plattformpersonal zulassen
-- **Aktive Benutzer der letzten 7 Tage**: Anzahl bei der Lizenzsynchronisation melden
-- **Isolation von Testmandanten nach außen**: `NOCOBASE_TEST_COPY` deklarieren und bei gesetzter Variable ausgehende Nachrichten und externe Aufrufe blockieren
+Die Enterprise-Standardvorlage `tenant` deckt **von der Plattform gehostete** Mandanten ab: Online-Lizenzsynchronisation, Plattform-SSO, Portal-Lizenzierung im laufenden Betrieb und Versions-Upgrades.
 
 ## Verkäufliche Module mit Multi-Portal trennen
 

@@ -13,13 +13,7 @@ In an empty folder or an existing Enterprise app workspace, ask your Coding Agen
 > [!NOTE] Avoid duplicate NOCOBASE_TENANT_ID declarations
 > The `tenant` capability declares `NOCOBASE_TENANT_ID` automatically—remove any previous manual declaration or startup will fail. The platform validates this declaration on upload and rejects archives that omit it.
 
-The standard Enterprise `tenant` template covers **platform-hosted** tenants: online license sync, Platform SSO, live portal licensing, and version upgrades. The following platform features also depend on the app version supporting the corresponding protocol. The template does not currently include them, so implement and verify them before offering them to customers:
-
-- **Private deployment**: importing and validating offline licenses
-- **Initial admin password reset**: applying a local admin password reset issued by the platform
-- **Read-only troubleshooting**: accepting audited read-only access by platform staff
-- **7-day active users**: reporting the count during license sync
-- **Outbound isolation for test tenants**: declaring `NOCOBASE_TEST_COPY` and blocking outgoing messages and external calls when it is set
+The standard Enterprise `tenant` template covers **platform-hosted** tenants: online license sync, Platform SSO, live portal licensing, and version upgrades.
 
 ## Split sellable modules with Multi-portal
 

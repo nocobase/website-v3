@@ -13,13 +13,7 @@ Dans un dossier vide ou dans l'espace de travail d'une application Enterprise ex
 > [!NOTE] Évitez les déclarations en double de NOCOBASE_TENANT_ID
 > La capacité `tenant` déclare automatiquement `NOCOBASE_TENANT_ID` — supprimez toute déclaration manuelle antérieure sous peine d'échec au démarrage. La plateforme valide cette déclaration lors du téléversement et rejette les archives qui l'omettent.
 
-Le modèle Enterprise standard `tenant` couvre les locataires **hébergés par la plateforme** : synchronisation de licence en ligne, SSO plateforme, attribution des portails à chaud et mises à niveau de version. Les fonctions suivantes exigent en plus que la version de l'application prenne en charge le protocole correspondant. Le modèle ne les inclut pas actuellement : implémentez-les et vérifiez-les avant de les proposer à vos clients :
-
-- **Déploiement privé** : importer et valider les licences hors ligne
-- **Réinitialisation du mot de passe administrateur initial** : appliquer la réinitialisation du mot de passe administrateur local demandée par la plateforme
-- **Dépannage en lecture seule** : accepter l'accès audité en lecture seule du personnel de la plateforme
-- **Utilisateurs actifs sur 7 jours** : transmettre leur nombre lors de la synchronisation de licence
-- **Isolation sortante des locataires de test** : déclarer `NOCOBASE_TEST_COPY` et bloquer les messages sortants et les appels externes lorsque cette variable est définie
+Le modèle Enterprise standard `tenant` couvre les locataires **hébergés par la plateforme** : synchronisation de licence en ligne, SSO plateforme, attribution des portails à chaud et mises à niveau de version.
 
 ## Découper les modules commercialisables avec Multi-portal
 

@@ -13,13 +13,7 @@ Trong một thư mục trống hoặc không gian làm việc của ứng dụng
 > [!NOTE] Tránh khai báo trùng NOCOBASE_TENANT_ID
 > Năng lực `tenant` tự động khai báo `NOCOBASE_TENANT_ID` — hãy xóa mọi khai báo thủ công trước đó, nếu không ứng dụng sẽ lỗi khi khởi động. Nền tảng sẽ kiểm tra khai báo này lúc tải lên và từ chối các gói lưu trữ thiếu biến này.
 
-Mẫu `tenant` tiêu chuẩn của bản Enterprise hỗ trợ tenant **do nền tảng lưu trữ**: đồng bộ giấy phép trực tuyến, Platform SSO, cấp phép cổng ngay khi đang chạy và nâng cấp phiên bản. Các tính năng nền tảng sau còn phụ thuộc vào việc phiên bản ứng dụng có hỗ trợ giao thức tương ứng hay không. Mẫu hiện chưa có sẵn các tính năng này, vì vậy hãy tự triển khai và kiểm chứng trước khi cung cấp cho khách hàng:
-
-- **Triển khai riêng**: nhập và xác thực giấy phép ngoại tuyến
-- **Đặt lại mật khẩu quản trị viên ban đầu**: áp dụng yêu cầu đặt lại mật khẩu quản trị viên cục bộ do nền tảng gửi xuống
-- **Khắc phục sự cố ở chế độ chỉ đọc**: chấp nhận truy cập chỉ đọc có ghi nhật ký kiểm tra của nhân viên nền tảng
-- **Người dùng hoạt động trong 7 ngày**: báo cáo số lượng khi đồng bộ giấy phép
-- **Cách ly tenant thử nghiệm với bên ngoài**: khai báo `NOCOBASE_TEST_COPY` và chặn tin nhắn gửi đi cùng lệnh gọi ra ngoài khi biến này được đặt
+Mẫu `tenant` tiêu chuẩn của bản Enterprise hỗ trợ tenant **do nền tảng lưu trữ**: đồng bộ giấy phép trực tuyến, Platform SSO, cấp phép cổng ngay khi đang chạy và nâng cấp phiên bản.
 
 ## Tách mô-đun bán theo hợp đồng bằng Multi-portal
 

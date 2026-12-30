@@ -5,7 +5,7 @@ notes: |-
   self-hosted = auto-hébergé；make the call = trancher；at a glance = en un coup d’œil；people = les humains
   页面用语：partner = partenaire；consultant = consultant；channel distribution = distribution；My issues 等产品界面名称照英文
 title: Programme partenaires NocoBase — Livrez plus de projets clients avec une équipe d’agents
-description: "Devenez partenaire NocoBase : 15 à 40 % de commission de distribution cumulée à vie et 100 % de vos revenus de services. Sur le socle open source de NocoBase, avec Studio et des applications open source, vos équipes d’agents font avancer plusieurs projets clients en parallèle."
+description: "Devenez partenaire NocoBase : 10 à 35 % de commission de distribution cumulée à vie et 100 % de vos revenus de services. Sur le socle open source de NocoBase, avec Studio et des applications open source, vos équipes d’agents font avancer plusieurs projets clients en parallèle."
 strings:
   "000": Programme partenaires
   "001": L’IA a transformé la livraison de logiciels. <span class="m">Faites-en votre business.</span>
@@ -52,7 +52,7 @@ strings:
   "042": Choisissez-en une ou combinez-les.
   "043": Distribution
   "044": Recommandez et revendez les licences commerciales NocoBase, avec une commission par paliers.
-  "045": Commission de 15 % à 40 % selon les ventes cumulées
+  "045": Commission de 10 % à 35 % selon les ventes cumulées
   "046": "Cumul à vie : votre palier n’est jamais remis à zéro ni abaissé"
   "047": "Licence perpétuelle en paiement unique et sièges illimités : facile à faire valider par le client"
   "048": Avec supports de vente, environnements de démo et fiches concurrentielles
@@ -109,7 +109,7 @@ strings:
   "100": Programme de formation et de certification dédié
   "101": Commission
   "102": Activée dès votre première vente de licence
-  "103": Par paliers selon les ventes cumulées, de 15 % jusqu’à 40 %, jamais à la baisse
+  "103": Par paliers selon les ventes cumulées, de 10 % jusqu’à 35 %, jamais à la baisse
   "104": Certificat de partenaire
   "105": Présence dans l’annuaire
   "106": Support communautaire
@@ -219,7 +219,7 @@ strings:
   "210": Quatre façons de collaborer. À combiner librement.
   "211": Distribution
   "212": Revendez les licences commerciales NocoBase et touchez une commission progressive selon vos ventes cumulées.
-  "213": 15 à 40 % de commission, jamais revue à la baisse
+  "213": 10 à 35 % de commission, jamais revue à la baisse
   "214": "Paiement unique, usage perpétuel, utilisateurs illimités : un achat facile à valider"
   "215": Supports de vente, environnements de démonstration et comparatifs concurrentiels fournis
   "216": Prestation de services
@@ -242,7 +242,7 @@ strings:
   "233": Inscrivez-vous gratuitement et commencez à revendre. Avec une licence Professional, vous pouvez demander à devenir partenaire officiel.
   "234": Inscription gratuite, signature du contrat de distribution
   "235": Licence Professional et signature du contrat de partenariat
-  "236": 15 à 40 %, jamais revue à la baisse
+  "236": 10 à 35 %, jamais revue à la baisse
   "237": Appui commercial
   "238": Supports de vente, études de cas, analyses de la concurrence et environnements de démonstration
   "239": Notre équipe sur demande pour les démos clés

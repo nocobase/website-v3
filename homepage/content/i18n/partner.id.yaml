@@ -5,7 +5,7 @@ notes: |-
   self-hosted = self-hosted；at a glance = terlihat sekilas
   页面用语：partner = mitra；consultant = konsultan；channel distribution = distribusi；My issues 等产品界面名称照英文
 title: Program Mitra NocoBase — Kerjakan lebih banyak proyek klien dengan tim agen
-description: "Jadilah mitra NocoBase: komisi kanal 15%–40% yang terakumulasi seumur hidup dan 100% pendapatan layanan untuk Anda. Di atas fondasi open source NocoBase, dengan Studio dan aplikasi open source, tim agen menjalankan beberapa proyek klien secara paralel."
+description: "Jadilah mitra NocoBase: komisi kanal 10%–35% yang terakumulasi seumur hidup dan 100% pendapatan layanan untuk Anda. Di atas fondasi open source NocoBase, dengan Studio dan aplikasi open source, tim agen menjalankan beberapa proyek klien secara paralel."
 strings:
   "000": Program Mitra
   "001": AI mengubah cara perangkat lunak dikirimkan. <span class="m">Jadikan itu bisnis Anda.</span>
@@ -52,7 +52,7 @@ strings:
   "042": Pilih salah satu atau gabungkan.
   "043": Distribusi
   "044": Rekomendasikan dan jual kembali lisensi komersial NocoBase dengan komisi bertingkat.
-  "045": Komisi 15%–40% berdasarkan total penjualan kumulatif
+  "045": Komisi 10%–35% berdasarkan total penjualan kumulatif
   "046": Akumulasi seumur hidup, tingkat Anda tak pernah direset atau turun
   "047": Lisensi permanen sekali bayar tanpa batas pengguna memudahkan persetujuan klien
   "048": Didukung materi penjualan, lingkungan demo, dan battlecard
@@ -109,7 +109,7 @@ strings:
   "100": Program pelatihan dan sertifikasi khusus
   "101": Komisi
   "102": Aktif setelah penjualan lisensi pertama
-  "103": Bertingkat menurut penjualan kumulatif, dari 15% hingga 40%, tak pernah turun
+  "103": Bertingkat menurut penjualan kumulatif, dari 10% hingga 35%, tak pernah turun
   "104": Sertifikat mitra
   "105": Tercantum di direktori
   "106": Dukungan komunitas
@@ -219,7 +219,7 @@ strings:
   "210": Empat cara bermitra. Bebas digabungkan.
   "211": Distribusi
   "212": Jual lisensi komersial NocoBase dan dapatkan komisi berjenjang dari akumulasi penjualan.
-  "213": Komisi 15%–40%, tak pernah turun
+  "213": Komisi 10%–35%, tak pernah turun
   "214": "Sekali bayar, lisensi permanen, pengguna tanpa batas: mudah dibeli klien"
   "215": Tersedia materi penjualan, lingkungan demo, dan perbandingan pesaing
   "216": Layanan implementasi
@@ -242,7 +242,7 @@ strings:
   "233": Daftar gratis dan mulai menjual. Dengan lisensi Professional, Anda bisa mengajukan diri menjadi Mitra resmi.
   "234": Daftar gratis, tanda tangani perjanjian kanal
   "235": Punya lisensi Professional, tanda tangani perjanjian mitra
-  "236": 15%–40%, tak pernah turun
+  "236": 10%–35%, tak pernah turun
   "237": Dukungan penjualan
   "238": Materi presentasi, studi kasus, analisis pesaing, dan lingkungan demo
   "239": Bisa meminta tim kami untuk demo penting

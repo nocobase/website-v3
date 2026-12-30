@@ -1,0 +1,164 @@
+<svg class="app-host-lifecycle" viewBox="0 0 1000 596" width="100%" role="img" aria-label="Vòng đời 4 trạng thái theo nhu cầu, chống bão khởi động nguội và quản trị ngân sách bộ nhớ của App Host: phần trên minh họa chuyển đổi giữa các trạng thái dormant, stopped, starting và running với luồng thu hồi và đánh thức; phần dưới minh họa phòng vệ bão khởi động nguội, cấp phép bộ nhớ tuần tự kèm thu hồi nhàn rỗi và luân chuyển Host êm để giải phóng cache module Node." xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" style="display:block;max-width:1000px;margin:0 auto;letter-spacing:0">
+<defs>
+  <filter id="ahl-shadow-vi" x="-6%" y="-6%" width="112%" height="118%">
+    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".06"/>
+  </filter>
+  <marker id="ahl-arrow-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M2 1.5L8 5L2 8.5" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="ahl-arrow-blue-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M2 1.5L8 5L2 8.5" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="ahl-arrow-green-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M2 1.5L8 5L2 8.5" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="ahl-arrow-amber-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M2 1.5L8 5L2 8.5" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<rect width="1000" height="596" rx="14" fill="#f8fafc"/>
+
+<!-- Title -->
+<text x="500" y="38" text-anchor="middle" font-size="18.8" font-weight="700" fill="#0f172a">Vòng đời 4 trạng thái theo nhu cầu và quản trị ngân sách bộ nhớ App Host</text>
+<text x="500" y="60" text-anchor="middle" font-size="11.6" fill="#64748b">Kích hoạt theo nhu cầu, phân luồng khởi động nguội, cấp phép bộ nhớ tuần tự và luân chuyển êm cho mật độ cao</text>
+
+<!-- ========================================================= -->
+<!-- UPPER SECTION: 4-State Lifecycle Machine                  -->
+<!-- ========================================================= -->
+<g filter="url(#ahl-shadow-vi)">
+  <rect x="28" y="80" width="944" height="248" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+</g>
+<text x="46" y="105" font-size="12.6" font-weight="700" fill="#0f172a">Vòng đời hosting 4 trạng thái</text>
+<text x="260" y="105" font-size="10.1" fill="#64748b">Vòng lặp thu hồi chạy nền quét mỗi 60 giây (mặc định) để dừng ứng dụng nhàn rỗi và ngủ đông</text>
+
+<!-- Top Arch: dormant -> starting -->
+<path d="M142 152 L142 126 L618 126 L618 148" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#ahl-arrow-blue-vi)"/>
+<rect x="235" y="114" width="290" height="22" rx="11" fill="#eff6ff" stroke="#bfdbfe"/>
+<text x="380" y="128.5" text-anchor="middle" font-size="9.6" font-weight="600" fill="#1d4ed8">Yêu cầu đầu tiên (giải nén lại gói &amp; khởi động)</text>
+
+<!-- 4 State Nodes: w=168, gaps=70 => 58..226, 296..464, 534..702, 772..940 -->
+
+<!-- Node 1: dormant -->
+<rect x="58" y="152" width="168" height="86" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="5 3"/>
+<text x="68" y="175" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#334155">dormant</text>
+<rect x="136" y="161" width="82" height="18" rx="9" fill="#e2e8f0"/>
+<text x="177" y="173.5" text-anchor="middle" font-size="8.8" font-weight="600" fill="#334155">Chỉ Managed</text>
+<text x="68" y="196" font-size="9.2" fill="#475569">Xóa mã; giữ cấu hình/ổ đĩa</text>
+<text x="68" y="212" font-size="8.9" fill="#64748b">Tệp tĩnh giải nén không bật app</text>
+<text x="68" y="227" font-size="8.8" fill="#64748b">Vào sau quá hạn dormantAfterMs</text>
+
+<!-- Arrow stopped -> dormant (leftward at y=195) -->
+<text x="261" y="176" text-anchor="middle" font-size="9" font-weight="600" fill="#475569">Quá hạn</text>
+<text x="261" y="187" text-anchor="middle" font-size="9" font-weight="600" fill="#475569">ngủ đông</text>
+<line x1="292" y1="195" x2="231" y2="195" stroke="#475569" stroke-width="1.6" marker-end="url(#ahl-arrow-vi)"/>
+
+<!-- Node 2: stopped -->
+<rect x="296" y="152" width="168" height="86" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="306" y="175" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#1e293b">stopped</text>
+<rect x="380" y="161" width="76" height="18" rx="9" fill="#f1f5f9"/>
+<text x="418" y="173.5" text-anchor="middle" font-size="8.8" font-weight="600" fill="#475569">Mã trên đĩa</text>
+<text x="306" y="196" font-size="9.2" fill="#475569">Tắt runtime; giữ mã trên đĩa</text>
+<text x="306" y="212" font-size="8.9" fill="#64748b">Sẵn sàng khởi động nguội nhanh</text>
+<text x="306" y="227" font-size="9" fill="#64748b">Khởi động lỗi sẽ chặn lại 10s</text>
+
+<!-- Arrow stopped -> starting (rightward at y=195) -->
+<text x="499" y="176" text-anchor="middle" font-size="9" font-weight="600" fill="#2563eb">Yêu cầu</text>
+<text x="499" y="187" text-anchor="middle" font-size="9" font-weight="600" fill="#2563eb">đầu tiên</text>
+<line x1="468" y1="195" x2="529" y2="195" stroke="#2563eb" stroke-width="1.6" marker-end="url(#ahl-arrow-blue-vi)"/>
+
+<!-- Node 3: starting -->
+<rect x="534" y="152" width="168" height="86" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+<text x="544" y="175" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#92400e">starting</text>
+<rect x="618" y="161" width="76" height="18" rx="9" fill="#fef3c7"/>
+<text x="656" y="173.5" text-anchor="middle" font-size="8.8" font-weight="600" fill="#b45309">Cổng tuần tự</text>
+<text x="544" y="196" font-size="9.2" fill="#92400e">Đo bộ nhớ, nạp mã tuần tự</text>
+<text x="544" y="212" font-size="9.1" fill="#b45309">Tách thời gian chờ UI &amp; API</text>
+<text x="544" y="227" font-size="8.8" fill="#b45309">Chặn đánh thức lặp chống quá tải</text>
+
+<!-- Arrow starting -> running (rightward at y=195) -->
+<text x="737" y="185" text-anchor="middle" font-size="9.2" font-weight="600" fill="#16a34a">Sẵn sàng</text>
+<line x1="706" y1="195" x2="767" y2="195" stroke="#16a34a" stroke-width="1.6" marker-end="url(#ahl-arrow-green-vi)"/>
+
+<!-- Node 4: running -->
+<rect x="772" y="152" width="168" height="86" rx="10" fill="#ecfdf5" stroke="#22c55e" stroke-width="1.4"/>
+<text x="782" y="175" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#166534">running</text>
+<rect x="860" y="161" width="72" height="18" rx="9" fill="#dcfce7"/>
+<text x="896" y="173.5" text-anchor="middle" font-size="8.8" font-weight="600" fill="#15803d">Đang chạy</text>
+<text x="782" y="196" font-size="9.2" fill="#166534">Điều phối HTTP / WebSocket</text>
+<text x="782" y="212" font-size="9.1" fill="#15803d">Truy cập hợp lệ làm mới hạn</text>
+<text x="782" y="227" font-size="8.9" fill="#15803d">Miễn dừng: eager / idleTtlMs:0</text>
+
+<!-- Bottom Arch: running -> stopped -->
+<path d="M856 238 L856 276 L380 276 L380 242" fill="none" stroke="#d97706" stroke-width="1.6" marker-end="url(#ahl-arrow-amber-vi)"/>
+<rect x="436" y="264" width="364" height="22" rx="11" fill="#fffbeb" stroke="#fcd34d"/>
+<text x="618" y="278.5" text-anchor="middle" font-size="9.4" font-weight="600" fill="#92400e">Quá idleStopMs (mặc định 5 phút) hoặc thu hồi an toàn theo năng lực</text>
+
+<text x="500" y="313" text-anchor="middle" font-size="9.8" fill="#64748b">Yêu cầu HTTP đang chạy và WebSocket đang mở chặn dừng nhàn rỗi; phản hồi 401 / 403 không làm mới mốc hoạt động</text>
+
+<!-- Divider -->
+<line x1="28" y1="344" x2="972" y2="344" stroke="#e2e8f0" stroke-width="1"/>
+
+<!-- ========================================================= -->
+<!-- LOWER SECTION: Three Defense Cards (3 x 304px)            -->
+<!-- ========================================================= -->
+<text x="28" y="368" font-size="12.5" font-weight="700" fill="#1e293b">Ba lớp phòng vệ ổn định (chống bão khởi động nguội, cấp phép bộ nhớ &amp; thu hồi tuần tự, luân chuyển Host êm)</text>
+
+<!-- Defense Card 1 -->
+<g filter="url(#ahl-shadow-vi)">
+  <rect x="28" y="382" width="304" height="150" rx="12" fill="#ffffff" stroke="#fcd34d" stroke-width="1.3"/>
+</g>
+<text x="44" y="407" font-size="11.8" font-weight="700" fill="#92400e">1. Chống bão khởi động nguội</text>
+<rect x="236" y="392" width="84" height="20" rx="10" fill="#fef3c7"/>
+<text x="278" y="406" text-anchor="middle" font-size="9.3" font-weight="600" fill="#b45309">Phân luồng</text>
+
+<circle cx="50" cy="432" r="2.5" fill="#d97706"/>
+<text x="60" y="436" font-size="9.7" fill="#334155">Trình duyệt chờ 1,5s rồi trả trang chờ 503</text>
+<circle cx="50" cy="454" r="2.5" fill="#d97706"/>
+<text x="60" y="458" font-size="9.7" fill="#334155">API / WS chờ tối đa 60s; lỗi ngắt mạch 10s</text>
+<circle cx="50" cy="476" r="2.5" fill="#d97706"/>
+<text x="60" y="480" font-size="9.7" fill="#334155">Chặn đánh thức ngăn thăm dò 401/403 lặp</text>
+
+<rect x="42" y="494" width="276" height="26" rx="6" fill="#fffbeb" stroke="#fde68a"/>
+<text x="180" y="511" text-anchor="middle" font-size="8.5" font-weight="600" fill="#92400e">Chỉ lưu băm SHA-256 hữu hạn; không là cache xác thực</text>
+
+<!-- Defense Card 2 -->
+<g filter="url(#ahl-shadow-vi)">
+  <rect x="348" y="382" width="304" height="150" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
+</g>
+<text x="364" y="407" font-size="11.8" font-weight="700" fill="#1e3a8a">2. Cấp phép bộ nhớ tuần tự</text>
+<rect x="556" y="392" width="84" height="20" rx="10" fill="#dbeafe"/>
+<text x="598" y="406" text-anchor="middle" font-size="9" font-weight="600" fill="#1d4ed8">Cổng ngân sách</text>
+
+<circle cx="370" cy="432" r="2.5" fill="#2563eb"/>
+<text x="380" y="436" font-size="9.7" fill="#334155">Khởi động nguội đo tuần tự; không ép GC</text>
+<circle cx="370" cy="454" r="2.5" fill="#2563eb"/>
+<text x="380" y="458" font-size="9.7" fill="#334155">Kiểm tra heap V8 0.7, dự trữ 320 MiB &amp; RAM</text>
+<circle cx="370" cy="476" r="2.5" fill="#2563eb"/>
+<text x="380" y="480" font-size="9.7" fill="#334155">Thu hồi an toàn app nhàn rỗi LRU (tránh I/O)</text>
+
+<rect x="362" y="494" width="276" height="26" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+<text x="500" y="511" text-anchor="middle" font-size="8.6" font-weight="600" fill="#1e40af">503 APP_CAPACITY_EXCEEDED + Retry-After</text>
+
+<!-- Defense Card 3 -->
+<g filter="url(#ahl-shadow-vi)">
+  <rect x="668" y="382" width="304" height="150" rx="12" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.3"/>
+</g>
+<text x="684" y="407" font-size="11.8" font-weight="700" fill="#4c1d95">3. Luân chuyển Host êm</text>
+<rect x="862" y="392" width="94" height="20" rx="10" fill="#ede9fe"/>
+<text x="909" y="406" text-anchor="middle" font-size="9.5" font-weight="600" fill="#6d28d9">prepareRotation</text>
+
+<circle cx="690" cy="432" r="2.5" fill="#7c3aed"/>
+<text x="700" y="436" font-size="9.4" fill="#334155">Node giữ cache module; dừng app ≠ giải phóng hết</text>
+<circle cx="690" cy="454" r="2.5" fill="#7c3aed"/>
+<text x="700" y="458" font-size="9.6" fill="#334155">Luân chuyển khi dồn bản cũ + từ chối bộ nhớ</text>
+<circle cx="690" cy="476" r="2.5" fill="#7c3aed"/>
+<text x="700" y="480" font-size="9.5" fill="#334155">Xả hết yêu cầu đang chạy (mới → 503) rồi mở lại</text>
+
+<rect x="682" y="494" width="276" height="26" rx="6" fill="#f5f3ff" stroke="#ddd6fe"/>
+<text x="820" y="511" text-anchor="middle" font-size="8.6" font-weight="600" fill="#5b21b6">Khóa tiếp nhận lưu lượng trước khi xả; có giới hạn tốc độ</text>
+
+<!-- Bottom Guard Banner -->
+<rect x="28" y="546" width="944" height="36" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="500" y="568.5" text-anchor="middle" font-size="10.1" font-weight="600" fill="#92400e">Nguyên tắc ứng dụng trên Host: không lưu trạng thái nghiệp vụ ở đầu module, không mặc định tiến trình thường trực và đóng mọi timer/kết nối trong shutdown()</text>
+</svg>

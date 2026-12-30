@@ -4,7 +4,7 @@ notes: |-
   coding agent = Coding-Agent；business logic = Geschäftslogik；business systems = Geschäftssysteme；AI = KI；
   vibe coding = Vibe Coding；self-hosted = selbst gehostet；at a glance = auf einen Blick
 title: Kontakt — NocoBase
-description: Erreichen Sie NocoBase per E-Mail oder über das Formular für Vertriebsfragen und kommerzielle Services.
+description: Erreichen Sie NocoBase über das Formular oder per E-Mail, bei Fragen zu Produkt und kommerziellen Services.
 strings:
   "001": Kontakt. <span class="m">Erzählen Sie uns, was Sie bauen möchten.</span>
   "002": Für Vertriebsfragen und kommerzielle Services erreichen Sie uns hier. Technische Fragen stellen Sie am besten im <a href="https://forum.nocobase.com/" target="_blank" rel="noopener">Community-Forum</a>.
@@ -48,3 +48,7 @@ strings:
   "041": Land oder Region auswählen
   "042": "Wir sind ein Remote-Team in mehreren Ländern mit Büros in:"
   "043": 501, 1-55-8 Akabane, Kita-ku, Tokio, Japan
+  "044": Erzählen Sie uns, was Sie bauen möchten.
+  "045": Bei Fragen zu Produkt und kommerziellen Services füllen Sie das Formular aus oder schreiben Sie uns. Technische Fragen stellen Sie bitte im <a href="https://forum.nocobase.com/" target="_blank" rel="noopener">Community-Forum</a>.
+  "046": Singapur
+  "047": Japan

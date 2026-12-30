@@ -4,8 +4,8 @@ notes: |-
   coding agent = Coding-Agent；business logic = Geschäftslogik；business systems = Geschäftssysteme；AI = KI；
   vibe coding = Vibe Coding；self-hosted = selbst gehostet；at a glance = auf einen Blick
   页面用语：business agents = Fach-Agenten；business guidance = Geschäftsleitfaden；skills = Skills；record = Datensatz；disposal = Aussonderung
-title: NocoBase Solution — Open-Source-Geschäftsanwendungen, KI-gesteuert und sofort einsatzbereit
-description: NocoBase Solution ist eine Reihe agentengesteuerter Geschäftsanwendungen auf Basis von NocoBase.
+title: NocoBase Apps — Open-Source-Geschäftsanwendungen, KI-gesteuert und sofort einsatzbereit
+description: NocoBase Apps sind Open-Source-Geschäftsanwendungen auf Basis von NocoBase. Fach-Agenten übernehmen die Routinearbeit, während Menschen die wichtigen Entscheidungen treffen — sofort einsatzbereit und jederzeit mit Coding-Agenten anpassbar.
 strings:
   "000": Geschäftsanwendungen als Open Source. <span class="m">KI-gesteuert, sofort einsatzbereit.</span>
   "003": Läuft auf Ihren eigenen Servern
@@ -90,3 +90,31 @@ strings:
   "110": Eigene Systeme auf NocoBase bauen
   "111": Agenten nutzen die fertigen Bausteine von NocoBase und bauen nur, was Ihr Geschäft ausmacht.
   "112": NocoBase entdecken
+  "113": Offene Geschäftsanwendungen mit KI, sofort einsatzbereit.
+  "114": Open-Source-Geschäftsanwendungen auf dem NocoBase-Fundament. Fach-Agenten übernehmen die Routinearbeit, während Sie die wichtigen Entscheidungen treffen — sofort einsatzbereit und jederzeit mit Coding-Agenten direkt im Quellcode anpassbar.
+  "115": Vertriebs-CRM
+  "116": Open-Source-Vertriebs-CRM mit sieben integrierten Agenten, die Leads und Deals nachverfolgen, E-Mail und WhatsApp bündeln und Termine vorbereiten — Angebote und Konditionen entscheiden Sie.
+  "117": Online testen
+  "118": Docs
+  "119": IT-Asset-Management
+  "120": Open-Source-IT-Asset-Management für Geräte, Zubehör und Lizenzen. Agenten prüfen Beschaffungen vor, gleichen MDM jede Nacht ab und bereiten Onboarding-Pakete vor — die IT entscheidet.
+  "121": Kundensupport
+  "122": Open-Source-B2B-Ticketsystem für E-Mail, Chat und Portal. Agenten klassifizieren, recherchieren, gruppieren gleiche Anliegen und entwerfen Antworten — Eskalationen und Ausnahmen übernimmt Ihr Team.
+  "123": Inhalte &amp; Wachstum
+  "124": Open-Source-KI-Plattform für Growth Operations aus über 20 Datenquellen. Findet täglich lohnende Chancen mit Belegen, übergibt nach Ihrer Freigabe an Agenten und misst die Wirkung.
+  "125": Agenten erledigen die Vorarbeit. Menschen treffen die Entscheidungen.
+  "126": Klassische Software wartet darauf, dass Menschen jeden Schritt von Hand pflegen und nachverfolgen. NocoBase Apps bringen spezialisierte Fach-Agenten mit, die ereignisgesteuert starten, jede Empfehlung belegen, die Berechtigungen der Nutzer einhalten und wichtige Entscheidungen Menschen überlassen.
+  "127": Agenten
+  "128": Leitfaden
+  "129": Freigabe
+  "130": Auf Basis von NocoBase. Sofort einsatzbereit, einfach anpassbar.
+  "131": Jede Anwendung teilt die über 30 Enterprise-Funktionen und einheitlichen Konventionen von NocoBase. Setzen Sie sie direkt ein oder lassen Sie Claude Code, Codex oder Cursor Felder, Abläufe und Seiten im Quellcode anpassen — nur das Geänderte wird ausgekoppelt, der Rest bleibt aktualisierbar.
+  "132": Funktionen
+  "133": Modelle
+  "134": Rechte
+  "135": Alle Funktionen entdecken
+  "136": Kostenlos, Open Source, selbst gehostet — oder bauen Sie Ihre eigene App auf NocoBase
+  "137": Alle NocoBase Apps sind in der Community Edition kostenlos und Open Source, laufen auf Ihren eigenen Servern oder im abgeschotteten Intranet — ohne Bindung an Modelle, Datenbanken oder Coding-Tools. Sie brauchen etwas Eigenes? Bauen Sie Ihre Geschäftsanwendung direkt auf NocoBase.
+  "138": Eigene App mit Agent bauen
+  "139": Alle Funktionen
+  "140": Editionen &amp; Preise

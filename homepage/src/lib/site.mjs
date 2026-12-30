@@ -1,5 +1,6 @@
 import { renderDrawn } from '../../scripts/figs/features/product.mjs';
 import { fillShots } from '../../scripts/figs/shots.mjs';
+import { fillViews } from '../../scripts/figs/apps/index.mjs';
 // 官网的页面：收集所有页面（首页、子页面、博客、客户案例、更新日志）和它们的语言，按语言生成每个页面要渲染的内容（标题、描述、处理好语言的正文、导航页脚的参数、head 里的 canonical 和 hreflang）。
 // Astro 的页面（content/pages/）用 getPaths() 列出地址，用 renderPage() 取内容，再交给 layouts/Base.astro 输出。
 //
@@ -13,11 +14,11 @@ import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { blogPages } from './blog.mjs';
 import { changelogPages } from './changelog.mjs';
-import { ALL, BY_CODE, LANGS, LEADS_ENDPOINT, ORIGIN, ZH_EN } from './config.mjs';
+import { ALL, ATTRIBUTION_ENDPOINT, BY_CODE, LANGS, LEADS_ENDPOINT, ORIGIN, ZH_EN } from './config.mjs';
 import { Lingo, localize, unescape } from './html.mjs';
 import * as i18n from './i18n.mjs';
 import * as links from './links.mjs';
-import { collectText, languageList, makeHref, navSpec, qsModalSpec } from './nav.mjs';
+import { collectText, languageList, makeHref, navSpec, qsModalSpec, socialLinks } from './nav.mjs';
 import { headerStars } from './github-stats.mjs';
 import { featurePages } from './feature-pages.mjs';
 import { readHome, readPage } from './pages.mjs';
@@ -40,10 +41,16 @@ export class Page {
     return '/' + (d ? d + '/' : '') + (this.id ? this.id + '/' : '');
   }
 
-  // 没有这种语言的页面：繁体中文先退到简体中文，其余退到英文
+  // 没有这种语言的页面：繁体中文先退到简体中文，其余退到英文（单语种页退到它自身仅有的语言）
   url(lang) {
     if (this.langs.includes(lang)) return this.path(lang);
-    return this.path(lang === 'zh-TW' && this.langs.includes('zh') ? 'zh' : 'en');
+    return this.path(
+      lang === 'zh-TW' && this.langs.includes('zh')
+        ? 'zh'
+        : this.langs.includes('en')
+          ? 'en'
+          : this.langs[0],
+    );
   }
 }
 
@@ -174,6 +181,9 @@ export function renderPage(page, lang) {
 
   let inline = `window.__lang = ${JSON.stringify(lang)};`;
   if (page.kind !== 'home' && /\bdata-(lead|partner)-form\b/.test(page.main)) inline += ` window.NB_LEADS_ENDPOINT = ${inlineJson(LEADS_ENDPOINT)};`;
+  if (page.kind !== 'home' && (/\bdata-(lead|partner)-form\b/.test(page.main) || /\bdata-wechat-qr\b/.test(page.main) || /\bmailto:(?:hello|partner)@nocobase\.com\b/i.test(page.main))) {
+    inline += ` window.NB_ATTRIBUTION_ENDPOINT = ${inlineJson(ATTRIBUTION_ENDPOINT)};`;
+  }
   if (page.kind !== 'home' && /\bdata-(public|lead|partner)-form\b/.test(page.main) && lang !== 'zh' && lang !== 'en') {
     // 表单脚本（public-form.js、lead-form.js、partner-forms.js）在浏览器里要用的译文（提示语、下拉和多选的选项）
     const keys = [...new Set([...i18n.formKeys('site'), ...(page.group ? i18n.formKeys(page.group) : [])])].sort();
@@ -183,6 +193,7 @@ export function renderPage(page, lang) {
   const { header, footer } = navSpec(m.page);
   localizeAll(header, lang);
   localizeAll(footer, lang);
+  footer.social = socialLinks(lang);
   const href = makeHref(resolve, lang);
   mapHrefs(header, href);
   mapHrefs(footer, href);
@@ -203,7 +214,7 @@ export function renderPage(page, lang) {
     band: /class="(?:[^"]*\s)?band(?:\s[^"]*)?"/.test(page.main),
     mainId: page.kind === 'home' ? 'top' : undefined,
     style: page.style,
-    main: fillShots(renderDrawn(finish(main), lang), lang),
+    main: fillViews(fillShots(renderDrawn(finish(main), lang), lang), lang),
     after: deferInlineScripts(finish(page.after)),
     header, footer, qsModal,
     stars: headerStars(),

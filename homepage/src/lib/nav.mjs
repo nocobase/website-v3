@@ -1,6 +1,7 @@
 // 官网的顶部导航和页脚：内容（中英双语的 T(中文, 英文)）和 Header.astro、Footer.astro 的参数。首页和所有子页面共用，只有这一份。
 // 其他语言的译文在 content/i18n/site.<语言>.yaml（键是这里的英文原文，pnpm i18n:extract 从这里抽取）。
-// 站内链接写成 core.html 这样的源文件名，生成页面时换成各语言的地址。
+// 站内链接写成 studio.html 这样的源文件名，生成页面时换成各语言的地址。
+import { X_HANDLE } from '@nocobase/site-shared/config';
 import { headerStars } from './github-stats.mjs';
 import { hasChangelog } from './changelog.mjs';
 import { groups, topics } from './features.mjs';
@@ -15,6 +16,18 @@ const GITHUB = 'https://github.com/nocobase/nocobase';
 const FORUM = 'https://forum.nocobase.com/';
 const LOGO = 'https://static-docs.nocobase.com/logo-nocobase.png';
 
+// 页脚的社交媒体：所有语言都有海外平台，简体中文页面在前面另加国内平台（繁体中文不加）。公众号没有网页主页，用二维码。
+const SOCIAL_CN = [
+  { icon: 'wechat', name: '微信公众号', qr: { src: '/social/wechat-official-account.jpg', note: '微信扫码关注公众号' } },
+  { icon: 'xiaohongshu', name: '小红书', href: 'https://www.xiaohongshu.com/user/profile/58f5fa1f82ec39290ac5d78e' },
+];
+const SOCIAL_GLOBAL = [
+  { icon: 'x', name: 'X', href: `https://x.com/${X_HANDLE.slice(1)}` },
+  { icon: 'youtube', name: 'YouTube', href: 'https://www.youtube.com/@nocobase' },
+  { icon: 'linkedin', name: 'LinkedIn', href: 'https://www.linkedin.com/company/nocobase' },
+];
+export const socialLinks = lang => structuredClone(lang === 'zh' ? [...SOCIAL_CN, ...SOCIAL_GLOBAL] : SOCIAL_GLOBAL);
+
 // 访问统计：Google Analytics 4、Microsoft Clarity，编号和旧官网 nocode.nocobase.com 的相同，数据进同一个账号，报表里按「主机名」区分新旧官网。文档站在自己的配置里写自己的编号。
 export const ANALYTICS = { ga4: 'G-237XXSVYHE', clarity: 'y0qzc9z3xg' };
 
@@ -26,7 +39,7 @@ const APPS = [
   ['support', 'solution-support.html', 'headset', 'NocoSupport', T('客户支持工单，Agent 帮你分诊、调查和起草回复', 'Support desk with agents that triage, investigate, and draft replies')],
 ];
 
-// 站内链接 core.html#x 换成 lang 的地址；resolve(源文件名) 返回地址或 null。其他链接原样，简体中文、日文页面的文档站链接补 zh-CN/、ja-JP/（见 links.mjs 的 docLinksFor）。
+// 站内链接 studio.html#x 换成 lang 的地址；resolve(源文件名) 返回地址或 null。其他链接原样，简体中文、日文页面的文档站链接补 zh-CN/、ja-JP/（见 links.mjs 的 docLinksFor）。
 export function makeHref(resolve, lang) {
   return h => {
     const m = /^((?:features\/)?[a-z][a-z0-9-]*)\.html(#.*)?$/.exec(h);
@@ -36,7 +49,7 @@ export function makeHref(resolve, lang) {
 }
 
 /**
- * 导航和页脚的参数，文字还是中英双语的 HTML。active 是本页的 page（core、blog……，首页是 home）。
+ * 导航和页脚的参数，文字还是中英双语的 HTML。active 是本页的 page（studio、blog……，首页是 home）。
  * changelog：content/changelog/ 里有没有条目；有才把「更新日志」做成链接，没有时置灰（空的更新日志页不值得从导航点进去）。
  * 返回 { header, footer }，字符串字段里的 <t-zh>/<t-en> 由调用方一次处理完（见 site.mjs 的 localizeAll），href 是源文件名。
  */
@@ -106,7 +119,7 @@ export function navSpec(active, { stars = headerStars(), changelog = hasChangelo
         ...m.items.filter(it => it.href).map(mItem),
       ] }
       : { href: m.href, label: m.label, external: /^https?:/.test(m.href || ''), active: m.active }),
-    { href: 'index.html#start', label: T('开始使用', 'Get Started') },
+    { command: 'show-modal', commandfor: 'qsCoreModal', trackCta: 'get_started', qsTrigger: 'mobile_menu', label: T('开始使用', 'Get Started') },
     { href: GITHUB, label: 'GitHub', small: stars, external: true },
   ];
   const footer = {

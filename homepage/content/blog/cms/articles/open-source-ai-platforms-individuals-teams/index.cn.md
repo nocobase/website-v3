@@ -78,7 +78,7 @@ GitHub：[https://github.com/nocobase/nocobase](https://github.com/nocobase/noco
 
 ![image](https://static-docs.nocobase.com/image-oxqk94.png)
 
-为此，NocoBase 提供了两个核心部分。[NocoBase Core](https://www.nocobase.com/core/) 是开源应用底座，提供数据管理、角色权限、工作流、审批和部署等基础能力，让 Coding Agent 专注于具体业务功能的开发，而不必每次从零构建系统架构。[NocoBase Studio](https://www.nocobase.com/studio/) 则进一步解决人与 Agent 如何协同开发的问题。它可以协调多个 Agent 完成开发、测试和评审，并将检查、人工验收和发布审批纳入统一流程，避免未经确认的修改直接进入生产环境。
+为此，NocoBase 提供了两个核心部分。[NocoBase 3](https://www.nocobase.com/zh-CN/features/) 是开源应用底座，提供数据管理、角色权限、工作流、审批和部署等基础能力，让 Coding Agent 专注于具体业务功能的开发，而不必每次从零构建系统架构。[NocoBase Studio](https://www.nocobase.com/studio/) 则进一步解决人与 Agent 如何协同开发的问题。它可以协调多个 Agent 完成开发、测试和评审，并将检查、人工验收和发布审批纳入统一流程，避免未经确认的修改直接进入生产环境。
 
 ![image](https://static-docs.nocobase.com/image-mxxyt2.png)
 
@@ -373,7 +373,7 @@ Cherry Studio 是 Windows、macOS 和 Linux 上的桌面 AI 工作台。它的�
 - [8 Open-Source AI Agent Platforms for Internal Tools](/zh-CN/blog/8-open-source-ai-agent-platforms-for-internal-tools/)
 - [Top 5 Open Source AI Internal Tools on GitHub](/zh-CN/blog/top-5-open-source-ai-internal-tools-on-github/)
 - [Add AI to Existing Enterprise Systems with NocoBase](/zh-CN/blog/add-ai-to-existing-enterprise-systems-with-nocobase/)
-- [NocoBase Core：构建和运行业务系统的应用底座](/zh-CN/core/)
+- [NocoBase 3 特性：构建和运行业务系统的应用底座](/zh-CN/features/)
 - [NocoBase Studio：人与 Agent 一起开发、受控发布](/zh-CN/studio/)
 - [NocoBase Solutions：开源业务应用](/zh-CN/solutions/)
 - [版本与定价](/zh-CN/pricing/)

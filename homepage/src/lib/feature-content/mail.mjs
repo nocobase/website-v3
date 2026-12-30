@@ -58,7 +58,6 @@ export default {
   },
   related: ['notifications', 'agents', 'storage'],
   manual: [
-    ['foundation/mail/overview', '邮箱概览', 'Mailboxes overview'],
-    ['foundation/mail/team', '团队邮箱', 'Team mailboxes'],
+    ['foundation/mail', '邮箱', 'Mail'],
   ],
 };

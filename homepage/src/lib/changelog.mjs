@@ -1,10 +1,11 @@
 // 更新日志：content/changelog/ 里每个条目一组 Markdown 文件（<id>.md 英文，<id>.zh-CN.md、<id>.ja-JP.md 翻译，YAML front matter 加正文），生成分页的时间线 changelog、changelog/page/<n>，每页 PAGE_SIZE 条，每条直接显示完整的更新说明，没有单独的详情页。
 // 条目由 nocobase 仓库的发版流程自动提交（格式见 content/changelog/README.md）：
 // - NocoBase 发版条目（type: release，product 不写或写 nocobase）：<channel>-<version>.md，front matter 是标题、渠道（beta / stable）、日期、GitHub Release 地址，正文是这个版本在 CHANGELOG.md（翻译文件对应 CHANGELOG.zh-CN.md、CHANGELOG.ja-JP.md）里的那一节。
+// - 商业插件（Pro）发版条目（type: release，source: pro）：pro-<channel>-<version>.md，和同一批次的开源条目合成一张卡片，规则在 changelog-pro.mjs。只有 Pro 内容、也没有公开的 GitHub Release 时，标题不是链接，也不显示「在 GitHub 查看」。
 // - Studio 发版条目（type: release，product: studio）：studio-<version>.md，由 nocobase 仓库的 v3-studio-release.yml 提交。Studio 仓库是私有的，没有 url，卡片不显示「在 GitHub 查看」，正文里的相对链接不补全（显示成文字）。
 // - 公告条目（type: announcement）：大版本发布时手写的，只有标题和摘要（各语言文件各写各的），整张卡片链接到博客文章（href 写源文件名 blog/<slug>.html，或 https 地址）。
 // 两个产品的条目混在同一条时间线里。排序：date 倒序；同一天公告在前；再按 publishedAt 倒序；再按版本号的 <n> 倒序（只比 NocoBase 条目）；最后按 id。
-// 同一页里同一天的条目合成一组（.cl-day），日期只在组的左边显示一次（滚动时整组都吸顶），每张卡片仍然有自己的圆点和 id。
+// 同一页里同一天的条目合成一组（.cl-day），日期只在组的左边显示一次（滚动时整组都吸顶），每个条目仍然有自己的 id。
 // 正文里的 {{edition:professional}}、{{edition:enterprise}} 显示成版本标签（和文档站的 .edition-badge 一样），按页面语言显示文字。
 // 页面有英文、简体中文和日文（ja-JP）；某种语言的更新说明缺了显示英文。其他语言在语言菜单里链接到英文版，繁体中文链接到简体中文版。
 // 每条有 id（英文文件名去掉 .md），卡片标题链接到第一页的 #<id>；条目翻到后面的页以后，第一页的脚本按 id 跳到它所在的页，已经发出去的链接不会失效。
@@ -14,6 +15,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { marked } from 'marked';
 import { parse } from 'yaml';
+import { BATCH, mergeProEntries } from './changelog-pro.mjs';
 import { escapeAttr, escapeText } from './html.mjs';
 import { CONTENT } from './paths.mjs';
 
@@ -97,7 +99,7 @@ export function readEntries(dir = changelogDir()) {
     if (!groups.has(id)) groups.set(id, {});
     groups.get(id)[lang] = { f, ...parseEntryFile(readFileSync(join(dir, f), 'utf8'), f) };
   }
-  return [...groups].map(([id, langs]) => {
+  return mergeProEntries([...groups].map(([id, langs]) => {
     const en = langs.en;
     if (!en) throw new Error(`更新日志条目 ${Object.values(langs)[0].f}：只有翻译，没有英文的 ${id}.md`);
     const bad = msg => new Error(`更新日志条目 ${en.f}：${msg}`);
@@ -109,6 +111,8 @@ export function readEntries(dir = changelogDir()) {
     if (e.type === 'release') {
       if (!['beta', 'stable'].includes(e.channel)) throw bad('channel 只能是 beta 或 stable');
       if (!e.title || !e.version) throw bad('发版条目要有 title 和 version');
+      if (e.source !== undefined && e.source !== 'pro') throw bad('source 只能是 pro（开源和 Studio 条目不写）');
+      if (e.source === 'pro' && (e.product !== 'nocobase' || !BATCH.test(e.version) || !BATCH.test(e.batch || ''))) throw bad('商业插件条目的 version 和 batch 要写成 YYYY-MM-DD.<n>，不写 product');
       if (!en.body) throw bad('发版条目的英文正文（更新说明）不能为空');
       e.notes = { en: en.body };
       for (const l of TRANSLATIONS) if (langs[l]?.body) e.notes[l] = langs[l].body;
@@ -118,7 +122,7 @@ export function readEntries(dir = changelogDir()) {
       for (const k of ['title', 'summary']) e[k] = Object.fromEntries([['en', en.data[k]], ...TRANSLATIONS.map(l => [l, langs[l]?.data[k]])].filter(([, v]) => v));
     } else throw bad('type 只能是 release 或 announcement');
     return e;
-  });
+  }));
 }
 
 // 同一天公告排在发版条目前面
@@ -164,6 +168,10 @@ const USER = String.raw`@[A-Za-z0-9-]+(?:\/[A-Za-z0-9-]+)?(?:\[bot\])?`;
 const AUTHOR = String.raw`(?:${USER}|\[${USER}\]\([^)\s]*\))`;
 const BY = new RegExp(String.raw`[ \t]+by[ \t]+${AUTHOR}(?:[ \t]*(?:,|and)[ \t]*${AUTHOR})*[ \t]*$`, 'gm');
 export const stripAuthors = md => md.replace(BY, '');
+// 也不显示 PR 链接：「 ([#123](https://github.com/<仓库>/pull/123))」去掉，同样是给旧数据兜底
+const PR = String.raw`\[#\d+\]\(https://github\.com/[\w.-]+/[\w.-]+/pull/\d+\)`;
+const PRS = new RegExp(String.raw`[ \t]*\(${PR}(?:,[ \t]*${PR})*\)`, 'g');
+export const stripPullRequests = md => md.replace(PRS, '');
 const safeUrl = (href, base) => {
   try {
     const u = new URL(href, base);
@@ -180,7 +188,7 @@ export function editionBadge(edition, lang = 'en') {
   return `<span class="edition-badge ${edition}" title="${escapeAttr(title[i])}" aria-label="${escapeAttr(title[i])}">${escapeText(badge[i])}</span>`;
 }
 export function renderNotes(md, tag = '', { lang = 'en', product = 'nocobase' } = {}) {
-  const base = product === 'studio' ? undefined : `${GITHUB}/blob/${tag || 'main'}/`;
+  const base = product === 'nocobase' ? `${GITHUB}/blob/${tag || 'main'}/` : undefined;
   const r = new marked.Renderer();
   r.text = t => t.replace(EDITION_MARK, (_, ed) => editionBadge(ed, lang));
   r.html = html => escapeText(html);
@@ -194,7 +202,7 @@ export function renderNotes(md, tag = '', { lang = 'en', product = 'nocobase' } 
     const u = safeUrl(href, base);
     return u && u.startsWith('https:') ? `<img src="${escapeAttr(u)}" alt="${escapeAttr(text || '')}" loading="lazy">` : escapeText(text || '');
   };
-  return marked.parse(stripAuthors(md), { renderer: r, gfm: true, headerIds: false, mangle: false }).trim();
+  return marked.parse(stripPullRequests(stripAuthors(md)), { renderer: r, gfm: true, headerIds: false, mangle: false }).trim();
 }
 
 // ======================= 页面 =======================
@@ -205,10 +213,14 @@ function releaseCard(e, lang) {
   const key = NOTE_KEY[lang];
   const own = typeof e.notes[key] === 'string' && e.notes[key].trim();
   const md = own ? e.notes[key] : e.notes.en;
-  const notes = renderNotes(md, e.tag, { lang, product: e.product });
+  const proOnly = e.source === 'pro';
+  const notes = renderNotes(md, e.tag, { lang, product: proOnly ? 'pro' : e.product });
+  const title = escapeText(e.title);
+  // 只有 Pro 内容、没有公开的 GitHub Release：标题是纯文字
+  const heading = proOnly && !e.url ? title : `<a href="${pageSrc(1)}#${e.id}" title="${escapeAttr(ui('permalink', lang))}">${title}</a>`;
   return `<article class="cl-item" id="${e.id}">
   <div class="cl-card">
-    <header class="cl-hd"><h2><a href="${pageSrc(1)}#${e.id}" title="${escapeAttr(ui('permalink', lang))}">${escapeText(e.title)}</a></h2><span class="pill ${e.channel === 'stable' ? 'pass' : 'beta'}">${ui(e.channel, lang)}</span></header>
+    <header class="cl-hd"><h2>${heading}</h2><span class="pill ${e.channel === 'stable' ? 'pass' : 'beta'}">${ui(e.channel, lang)}</span></header>
     <div class="cl-notes prose"${own ? '' : ' lang="en"'}>${notes}</div>
     ${e.url ? `<p class="cl-gh"><a href="${escapeAttr(safeUrl(e.url) || GITHUB + '/releases')}" target="_blank" rel="noopener"><i data-lucide="github"></i>${ui('github', lang)}<i data-lucide="arrow-up-right"></i></a></p>` : ''}
   </div>
@@ -249,76 +261,66 @@ function pager(cur, total, lang) {
 }
 
 const STYLE = `<style>
-.cl-v2 { margin-top: 14px; font-size: 15px; color: var(--muted); }
+.cl-v2 { margin-top: 10px; font-size: 14px; color: var(--muted); }
 .cl-v2 a { display: inline-flex; align-items: center; gap: 4px; color: var(--brand); }
 .cl-v2 svg.lucide { width: 14px; height: 14px; }
 .cl-empty { padding: 48px 0; color: var(--muted); font-size: 16px; }
-/* 时间线：一天一组，左边日期（整组吸顶），中间竖线，右边这一天的卡片，每张卡片一个圆点 */
-.cl-tl { position: relative; display: grid; gap: 28px; }
-.cl-tl::before { content: ""; position: absolute; top: 8px; bottom: 8px; left: 180px; width: 2px; background: var(--rule); }
-.cl-day { display: grid; grid-template-columns: 156px minmax(0, 1fr); gap: 48px; }
-.cl-items { display: grid; gap: 28px; min-width: 0; }
-.cl-item { position: relative; scroll-margin-top: 90px; }
-.cl-item::before { content: ""; position: absolute; left: -29px; top: 22px; width: 12px; height: 12px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 4px var(--paper); }
-.cl-date { position: sticky; top: 96px; align-self: start; z-index: 1; }
-.cl-date time { display: block; padding: 10px 14px; border: 1px solid var(--rule); border-radius: 10px; background: var(--card); font-size: 14.5px; font-weight: 500; color: var(--ink-2); text-align: center; white-space: nowrap; }
-.cl-card { display: block; min-width: 0; padding: 26px 30px 24px; border: 1px solid var(--rule); border-radius: 14px; background: var(--card); }
-.cl-item:target .cl-card { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-tint); }
+/* 一天一组，上面一条细线：左边日期（整组吸顶），右边这一天的条目 */
+.cl-tl { display: grid; gap: 56px; }
+.cl-day { display: grid; grid-template-columns: minmax(0, .2fr) minmax(0, .8fr); gap: 5%; padding-top: 28px; border-top: 1px solid var(--rule-2); }
+.cl-items { display: grid; gap: 48px; min-width: 0; }
+.cl-item { scroll-margin-top: 90px; }
+.cl-date { position: sticky; top: 96px; align-self: start; font-size: 14px; line-height: 1.9; color: var(--muted); }
+.cl-card { display: block; min-width: 0; }
 .cl-hd { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-.cl-hd h2 { font-size: 21px; line-height: 1.4; font-weight: 650; letter-spacing: -0.01em; }
+.cl-hd h2 { font-size: 19px; line-height: 1.4; font-weight: 500; letter-spacing: -0.01em; }
 .cl-hd h2 a { color: inherit; }
-.cl-hd h2 a:hover { color: var(--brand); }
+.cl-hd h2 a:hover, .cl-item:target .cl-hd h2 a { color: var(--brand); }
 .pill.beta { border-color: transparent; background: var(--orange-tint); color: var(--orange-ink); }
-.cl-card .prose { max-width: none; margin-top: 6px; font-size: 15.5px; line-height: 1.75; }
-.cl-card .prose h3 { margin-top: 1.3em; font-size: 16.5px; }
-.cl-card .prose h4 { margin-top: 1.1em; font-size: 15.5px; }
+.cl-card .prose { max-width: 820px; margin-top: 6px; font-size: 14.5px; line-height: 1.75; }
+.cl-card .prose h3 { margin-top: 1.4em; font-size: 16px; }
+.cl-card .prose h4 { margin-top: 1.1em; font-size: 14.5px; }
 .cl-card .prose > * + * { margin-top: 0.7em; }
 .cl-card .prose li + li { margin-top: 0.3em; }
 .cl-card .prose a { text-decoration: none; }
 .cl-card .prose a:hover { text-decoration: underline; }
-.cl-gh { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 14px; }
+.cl-gh { margin-top: 20px; font-size: 14px; }
 .cl-gh a { display: inline-flex; align-items: center; gap: 6px; color: var(--brand); }
 .cl-gh svg.lucide { width: 15px; height: 15px; }
 /* 版本标签：和文档站的 .edition-badge 一样 */
 .edition-badge { display: inline-flex; align-items: center; padding: 2px 8px; border: 0; border-radius: 6px; font-size: 12px; line-height: 1.5; font-weight: 500; white-space: nowrap; }
+/* 写在一条更新最前面的标签（Pro 条目） */
+.cl-notes li > .edition-badge:first-child { margin-right: 3px; }
 .edition-badge.professional { background: var(--brand-tint); color: var(--brand); }
 .edition-badge.enterprise { background: var(--agent-tint); color: var(--agent-ink); }
-/* 大版本公告：深色卡片，整张可点 */
-.cl-ann::before { width: 18px; height: 18px; left: -32px; top: 19px; background: var(--card); border: 5px solid var(--brand); box-sizing: border-box; }
-.cl-day-ann .cl-date time { border-color: transparent; background: var(--brand-tint); color: var(--brand); font-weight: 600; }
-.cl-ann .cl-card { padding: 30px 32px; border: 0; background: var(--deep); color: var(--on-deep); transition: background 0.15s; }
-.cl-ann .cl-card:hover { background: var(--deep-2); }
-.cl-kicker { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: var(--deep-accent); text-transform: uppercase; }
+/* 大版本公告：浅色卡片，整张可点 */
+.cl-ann .cl-card { padding: 26px 28px; border: 1px solid var(--rule); border-radius: 12px; background: var(--card); transition: border-color 0.15s; }
+.cl-ann .cl-card:hover { border-color: var(--rule-2); }
+.cl-kicker { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 550; color: var(--brand); }
 .cl-kicker svg.lucide { width: 15px; height: 15px; }
-.cl-ann h2 { margin-top: 10px; font-size: 28px; line-height: 1.3; font-weight: 650; letter-spacing: -0.015em; }
-.cl-ann p { margin-top: 10px; max-width: 760px; font-size: 16px; line-height: 1.75; color: var(--on-deep-2); }
-.cl-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; font-size: 15px; font-weight: 500; color: var(--on-deep); }
+.cl-ann h2 { margin-top: 8px; font-size: 22px; line-height: 1.4; font-weight: 500; letter-spacing: -0.012em; }
+.cl-ann p { margin-top: 8px; max-width: 760px; font-size: 14.5px; line-height: 1.75; color: var(--ink-2); }
+.cl-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 15px; font-weight: 500; color: var(--brand); }
 .cl-more svg.lucide { width: 16px; height: 16px; transition: transform 0.15s; }
 .cl-ann .cl-card:hover .cl-more svg.lucide { transform: translateX(3px); }
 /* 分页 */
-.cl-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; margin-top: 48px; font-size: 15px; }
+.cl-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; margin-top: 64px; font-size: 14px; }
 .cl-pager .nums { display: flex; gap: 4px; }
 .cl-pager .nums > * { display: inline-grid; place-items: center; min-width: 38px; height: 38px; padding: 0 6px; border-radius: 8px; color: var(--ink-2); }
 .cl-pager .nums a:hover { background: var(--paper-2); color: var(--ink); }
-.cl-pager .nums .on { background: var(--brand); color: var(--on-brand); font-weight: 600; }
+.cl-pager .nums .on { background: var(--brand-tint); color: var(--brand); font-weight: 500; }
 .cl-pager .nums .gap { min-width: 20px; color: var(--muted); }
 .cl-pager .step { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border: 1px solid var(--rule-2); border-radius: 8px; background: var(--card); color: var(--ink); }
 .cl-pager a.step:hover { border-color: var(--brand); color: var(--brand); }
 .cl-pager .step.off { color: var(--muted); border-color: var(--rule); background: none; }
 .cl-pager svg.lucide { width: 15px; height: 15px; }
 @media (max-width: 760px) {
-  .cl-tl::before { left: 5px; }
-  .cl-day { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-left: 28px; }
-  .cl-items { gap: 16px; }
-  .cl-item::before { left: -28px; top: 24px; }
-  .cl-ann::before { left: -31px; top: 21px; }
+  .cl-tl { gap: 40px; }
+  .cl-day { grid-template-columns: minmax(0, 1fr); gap: 12px; padding-top: 20px; }
   .cl-date { position: static; }
-  .cl-date time { display: inline-block; padding: 0; border: 0; background: none; text-align: left; }
-  .cl-day-ann .cl-date time { padding: 2px 10px; }
-  .cl-card { padding: 20px 18px; }
-  .cl-ann .cl-card { padding: 22px 20px; }
-  .cl-hd h2 { font-size: 18px; }
-  .cl-ann h2 { font-size: 23px; }
+  .cl-hd h2 { font-size: var(--nb-item-size); }
+  .cl-ann .cl-card { padding: 20px 18px; }
+  .cl-ann h2 { font-size: 19px; }
   .cl-pager .step { padding: 0 10px; }
 }
 </style>`;

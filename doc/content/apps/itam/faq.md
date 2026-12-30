@@ -13,15 +13,15 @@ Any model an administrator adds in **System settings › AI › Model services**
 
 ## What works without an AI model?
 
-Everything except the AI: the register, purchasing, repairs, audits, disposals, MDM sync and review, To-dos and reports. New-record dialogs open straight on the form, the AI entry points on pages do not appear, the ✨ button at the top right is shown as unavailable, and the background agents cannot make suggestions.
+Everything except the AI: the register, purchasing, repairs, audits, disposals, MDM sync and review, the Workbench and reports. New-record dialogs open straight on the form, the AI entry points on pages do not appear, the conversation button at the top right is shown as unavailable, and the background agents cannot make suggestions.
 
 ## Why didn't the approval assistant make a suggestion?
 
-First check in **Agent team › Agents** that the approval assistant and its **Sent for approval** trigger are switched on, and that a model is available. The suggestion is shown only to the approvers named in the request; nobody else can see it. An approver can always start it by hand with **Review** on the request's page. See [Approval assistant](approval-review.md).
+First check in **Agents** that the approval assistant and its **Sent for approval** trigger are switched on, and that a model is available. The suggestion is shown only to the approvers named in the request; nobody else can see it. An approver can always start it by hand with **Review** on the request's page. See [Approval assistant](approval-review.md).
 
 ## Why can't I see anything about MDM?
 
-The Management platform group on the device page, the sync status in the device list and the MDM review appear only after Intune or Jamf Pro is connected. Connect a platform in **System settings › Asset management settings › MDM**, or try the demo platforms in a system with [demo data](demo-data.md). See [Connect Intune and Jamf](device-sync.md).
+The Management platform group on the device page, the sync status in the device list and the MDM review appear only after Intune or Jamf Pro is connected. Connect a platform in **System settings › Business settings › MDM**, or try the demo platforms in a system with [demo data](demo-data.md). See [Connect Intune and Jamf](device-sync.md).
 
 ## Why can't an uploaded document be read?
 
@@ -37,7 +37,7 @@ Press ⌘K (Ctrl+K on Windows) to search devices, people, purchase orders and re
 
 ## In which language does the AI write?
 
-What the background work writes (diagnoses, AI organise, the approval assistant's suggestions and MDM difference follow-up) is in the **AI working language** set in **System settings › Asset management settings › General**. Asset Steward answers in the language you ask in.
+What the background work writes (diagnoses, AI organise, the approval assistant's suggestions and MDM difference follow-up) is in the **AI working language** set in **System settings › Business settings › General**. Asset Steward answers in the language you ask in.
 
 ## How do I make Simplified Chinese the default language?
 
@@ -67,7 +67,7 @@ Stop NocoITAM and delete the `storage/` folder, which holds the SQLite database 
 
 ## How do I teach the agents our rules?
 
-Write your standard equipment, budgets, replacement cycles and approval requirements in the [business guidance](agents.md#business-guidance); the AI's working methods are written in [skills](agents.md#models-skills-and-instructions). Change them with **Business guidance** on **Agent team › Agents** and in **System settings › AI › Skills** respectively; each agent's instructions can also be rewritten on its page.
+Write your standard equipment, budgets, replacement cycles and approval requirements in the [business guidance](agents.md#business-guidance); the AI's working methods are written in [skills](agents.md#models-skills-and-instructions). Change them under **Business guidance** and **Skills** in **System settings › AI** respectively; each agent's instructions can also be rewritten on its page.
 
 ## Can I change NocoITAM itself?
 

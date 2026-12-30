@@ -1,0 +1,698 @@
+{
+  "pages": [
+    {
+      "type": "group",
+      "title": "Mulai",
+      "pages": [
+        {
+          "type": "page",
+          "path": "crm/index"
+        },
+        {
+          "type": "page",
+          "path": "crm/get-started"
+        },
+        {
+          "type": "page",
+          "path": "crm/docker"
+        },
+        {
+          "type": "page",
+          "path": "crm/deploy-from-source"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Penjualan",
+      "pages": [
+        {
+          "type": "page",
+          "path": "crm/leads"
+        },
+        {
+          "type": "page",
+          "path": "crm/opportunities"
+        },
+        {
+          "type": "page",
+          "path": "crm/companies-and-contacts"
+        },
+        {
+          "type": "page",
+          "path": "crm/tasks"
+        },
+        {
+          "type": "page",
+          "path": "crm/approvals"
+        },
+        {
+          "type": "page",
+          "path": "crm/overview-and-reports"
+        },
+        {
+          "type": "page",
+          "path": "crm/inbox"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "AI dan agen",
+      "pages": [
+        {
+          "type": "page",
+          "path": "crm/agents"
+        },
+        {
+          "type": "page",
+          "path": "crm/assistant"
+        },
+        {
+          "type": "page",
+          "path": "crm/lead-follow-up"
+        },
+        {
+          "type": "page",
+          "path": "crm/opportunity-follow-up"
+        },
+        {
+          "type": "page",
+          "path": "crm/approval-review"
+        },
+        {
+          "type": "page",
+          "path": "crm/task-preparation"
+        },
+        {
+          "type": "page",
+          "path": "crm/company-signals"
+        },
+        {
+          "type": "page",
+          "path": "crm/form-capture"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Saluran",
+      "pages": [
+        {
+          "type": "page",
+          "path": "crm/mail"
+        },
+        {
+          "type": "page",
+          "path": "crm/whatsapp"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Administrasi",
+      "pages": [
+        {
+          "type": "page",
+          "path": "crm/roles-and-permissions"
+        },
+        {
+          "type": "page",
+          "path": "crm/settings"
+        },
+        {
+          "type": "page",
+          "path": "crm/custom-fields"
+        },
+        {
+          "type": "page",
+          "path": "crm/import-and-export"
+        },
+        {
+          "type": "page",
+          "path": "crm/demo-data"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Pengembangan",
+      "pages": [
+        {
+          "type": "page",
+          "path": "crm/development"
+        },
+        {
+          "type": "page",
+          "path": "crm/data-model"
+        },
+        {
+          "type": "page",
+          "path": "crm/customization"
+        },
+        {
+          "type": "page",
+          "path": "crm/upgrading"
+        }
+      ]
+    },
+    {
+      "type": "page",
+      "path": "crm/faq"
+    },
+    {
+      "type": "group",
+      "title": "Mulai",
+      "pages": [
+        {
+          "type": "page",
+          "path": "itam/index"
+        },
+        {
+          "type": "page",
+          "path": "itam/get-started"
+        },
+        {
+          "type": "page",
+          "path": "itam/docker"
+        },
+        {
+          "type": "page",
+          "path": "itam/deploy-from-source"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Manajemen aset",
+      "pages": [
+        {
+          "type": "page",
+          "path": "itam/devices"
+        },
+        {
+          "type": "page",
+          "path": "itam/stock"
+        },
+        {
+          "type": "page",
+          "path": "itam/entitlements"
+        },
+        {
+          "type": "page",
+          "path": "itam/purchases"
+        },
+        {
+          "type": "page",
+          "path": "itam/repairs"
+        },
+        {
+          "type": "page",
+          "path": "itam/audits"
+        },
+        {
+          "type": "page",
+          "path": "itam/disposals"
+        },
+        {
+          "type": "page",
+          "path": "itam/people"
+        },
+        {
+          "type": "page",
+          "path": "itam/workbench-and-reports"
+        },
+        {
+          "type": "page",
+          "path": "itam/inbox"
+        },
+        {
+          "type": "page",
+          "path": "itam/master-data"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "AI dan agen",
+      "pages": [
+        {
+          "type": "page",
+          "path": "itam/agents"
+        },
+        {
+          "type": "page",
+          "path": "itam/assistant"
+        },
+        {
+          "type": "page",
+          "path": "itam/approval-review"
+        },
+        {
+          "type": "page",
+          "path": "itam/mdm-follow-up"
+        },
+        {
+          "type": "page",
+          "path": "itam/onboarding-suggestions"
+        },
+        {
+          "type": "page",
+          "path": "itam/form-capture"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Sinkronisasi perangkat",
+      "pages": [
+        {
+          "type": "page",
+          "path": "itam/device-sync"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Administrasi",
+      "pages": [
+        {
+          "type": "page",
+          "path": "itam/roles-and-permissions"
+        },
+        {
+          "type": "page",
+          "path": "itam/settings"
+        },
+        {
+          "type": "page",
+          "path": "itam/import-and-export"
+        },
+        {
+          "type": "page",
+          "path": "itam/demo-data"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Pengembangan",
+      "pages": [
+        {
+          "type": "page",
+          "path": "itam/development"
+        },
+        {
+          "type": "page",
+          "path": "itam/data-model"
+        },
+        {
+          "type": "page",
+          "path": "itam/customization"
+        },
+        {
+          "type": "page",
+          "path": "itam/upgrading"
+        }
+      ]
+    },
+    {
+      "type": "page",
+      "path": "itam/faq"
+    },
+    {
+      "type": "group",
+      "title": "Mulai",
+      "pages": [
+        {
+          "type": "page",
+          "path": "support/index"
+        },
+        {
+          "type": "page",
+          "path": "support/get-started"
+        },
+        {
+          "type": "page",
+          "path": "support/docker"
+        },
+        {
+          "type": "page",
+          "path": "support/deploy-from-source"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Dukungan pelanggan",
+      "pages": [
+        {
+          "type": "page",
+          "path": "support/tickets"
+        },
+        {
+          "type": "page",
+          "path": "support/ticket-page"
+        },
+        {
+          "type": "page",
+          "path": "support/customers"
+        },
+        {
+          "type": "page",
+          "path": "support/services-and-sla"
+        },
+        {
+          "type": "page",
+          "path": "support/customer-portal"
+        },
+        {
+          "type": "page",
+          "path": "support/tasks-and-approvals"
+        },
+        {
+          "type": "page",
+          "path": "support/approvals"
+        },
+        {
+          "type": "page",
+          "path": "support/knowledge"
+        },
+        {
+          "type": "page",
+          "path": "support/knowledge-gaps"
+        },
+        {
+          "type": "page",
+          "path": "support/insights"
+        },
+        {
+          "type": "page",
+          "path": "support/inbox"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "AI dan agen",
+      "pages": [
+        {
+          "type": "page",
+          "path": "support/agents"
+        },
+        {
+          "type": "page",
+          "path": "support/triage-and-grouping"
+        },
+        {
+          "type": "page",
+          "path": "support/investigation"
+        },
+        {
+          "type": "page",
+          "path": "support/summary-and-drafts"
+        },
+        {
+          "type": "page",
+          "path": "support/auto-reply"
+        },
+        {
+          "type": "page",
+          "path": "support/ticket-assistant"
+        },
+        {
+          "type": "page",
+          "path": "support/translation"
+        },
+        {
+          "type": "page",
+          "path": "support/evaluations"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Saluran",
+      "pages": [
+        {
+          "type": "page",
+          "path": "support/channels"
+        },
+        {
+          "type": "page",
+          "path": "support/mail"
+        },
+        {
+          "type": "page",
+          "path": "support/web-form"
+        },
+        {
+          "type": "page",
+          "path": "support/chat-platforms"
+        },
+        {
+          "type": "page",
+          "path": "support/api"
+        },
+        {
+          "type": "page",
+          "path": "support/ticket-push"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Administrasi",
+      "pages": [
+        {
+          "type": "page",
+          "path": "support/roles-and-permissions"
+        },
+        {
+          "type": "page",
+          "path": "support/settings"
+        },
+        {
+          "type": "page",
+          "path": "support/ticket-rules"
+        },
+        {
+          "type": "page",
+          "path": "support/demo-data"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Pengembangan",
+      "pages": [
+        {
+          "type": "page",
+          "path": "support/development"
+        },
+        {
+          "type": "page",
+          "path": "support/data-model"
+        },
+        {
+          "type": "page",
+          "path": "support/customization"
+        },
+        {
+          "type": "page",
+          "path": "support/upgrading"
+        }
+      ]
+    },
+    {
+      "type": "page",
+      "path": "support/faq"
+    },
+    {
+      "type": "group",
+      "title": "Mulai",
+      "pages": [
+        {
+          "type": "page",
+          "path": "reach/index"
+        },
+        {
+          "type": "page",
+          "path": "reach/get-started"
+        },
+        {
+          "type": "page",
+          "path": "reach/docker"
+        },
+        {
+          "type": "page",
+          "path": "reach/deploy-from-source"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Pekerjaan pertumbuhan",
+      "pages": [
+        {
+          "type": "page",
+          "path": "reach/insights"
+        },
+        {
+          "type": "page",
+          "path": "reach/opportunities"
+        },
+        {
+          "type": "page",
+          "path": "reach/tasks"
+        },
+        {
+          "type": "page",
+          "path": "reach/execution-and-review"
+        },
+        {
+          "type": "page",
+          "path": "reach/articles"
+        },
+        {
+          "type": "page",
+          "path": "reach/results"
+        },
+        {
+          "type": "page",
+          "path": "reach/inbox"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Data dan riset",
+      "pages": [
+        {
+          "type": "page",
+          "path": "reach/traffic-and-events"
+        },
+        {
+          "type": "page",
+          "path": "reach/pages-and-audit"
+        },
+        {
+          "type": "page",
+          "path": "reach/search-performance"
+        },
+        {
+          "type": "page",
+          "path": "reach/keywords"
+        },
+        {
+          "type": "page",
+          "path": "reach/ai-search"
+        },
+        {
+          "type": "page",
+          "path": "reach/competitors-trends-backlinks"
+        },
+        {
+          "type": "page",
+          "path": "reach/github-and-downloads"
+        },
+        {
+          "type": "page",
+          "path": "reach/community"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "AI dan agen",
+      "pages": [
+        {
+          "type": "page",
+          "path": "reach/agents"
+        },
+        {
+          "type": "page",
+          "path": "reach/assistant"
+        },
+        {
+          "type": "page",
+          "path": "reach/daily-analysis"
+        },
+        {
+          "type": "page",
+          "path": "reach/playbooks"
+        },
+        {
+          "type": "page",
+          "path": "reach/skills"
+        },
+        {
+          "type": "page",
+          "path": "reach/project-knowledge"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Koneksi data",
+      "pages": [
+        {
+          "type": "page",
+          "path": "reach/connections"
+        },
+        {
+          "type": "page",
+          "path": "reach/google"
+        },
+        {
+          "type": "page",
+          "path": "reach/dataforseo"
+        },
+        {
+          "type": "page",
+          "path": "reach/other-sources"
+        },
+        {
+          "type": "page",
+          "path": "reach/publishing-targets"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Administrasi",
+      "pages": [
+        {
+          "type": "page",
+          "path": "reach/members-and-keys"
+        },
+        {
+          "type": "page",
+          "path": "reach/projects-network-schedules"
+        },
+        {
+          "type": "page",
+          "path": "reach/demo-data"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Pengembangan",
+      "pages": [
+        {
+          "type": "page",
+          "path": "reach/development"
+        },
+        {
+          "type": "page",
+          "path": "reach/upgrading"
+        }
+      ]
+    },
+    {
+      "type": "page",
+      "path": "reach/faq"
+    }
+  ]
+}

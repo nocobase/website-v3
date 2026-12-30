@@ -22,7 +22,7 @@ function site() {
   };
   for (const lang of config.languages) {
     const prefix = lang.dir ? `${lang.dir}/` : '';
-    for (const key of [...new Set([...config.sections.map(s => s.home), 'apps/crm/leads', 'apps/itam/index', 'apps/itam/devices', 'apps/support/index'])]) {
+    for (const key of [...new Set([...config.sections.map(s => s.home), 'apps/crm/leads', 'apps/itam/index', 'apps/itam/devices', 'apps/support/index', 'apps/reach/index'])]) {
       write(`${prefix}${key}.md`, `---\ntitle: "Fixture ${lang.code} ${key}"\n---\n`);
     }
     for (const section of config.sections) {
@@ -34,6 +34,7 @@ function site() {
               { type: 'page', path: 'crm/leads' },
               { type: 'group', title: 'ITAM', pages: [{ type: 'page', path: 'itam/index' }, { type: 'page', path: 'itam/devices' }] },
               { type: 'page', path: 'support/index' },
+              { type: 'page', path: 'reach/index' },
             ]
           : []),
       ] }));
@@ -53,15 +54,13 @@ test('the Apps tab is a dropdown of the apps, current within its section', () =>
   expect(crm).toMatchObject({ href: '/zh-CN/apps/crm/', active: true });
   expect(itam).toMatchObject({ href: '/zh-CN/apps/itam/', active: false });
   expect(support).toMatchObject({ href: '/zh-CN/apps/support/', active: false });
-  // Not available yet: no link, the language's label.
-  expect(reach.href).toBeUndefined();
-  expect(reach.soon).toBe('即将推出');
+  expect(reach).toMatchObject({ href: '/zh-CN/apps/reach/', active: false });
   // Phones list the same entries as a group, without the separator.
   expect(header.mobile.find(m => m.label === '应用').items.map(i => i.label)).toEqual(['NocoCRM', 'NocoITAM', 'NocoSupport', 'NocoReach']);
 
   // The tab opens the first app; elsewhere the tab and its entries are not current.
   expect(header.menu.find(m => m.label === '应用').href).toBe('/zh-CN/apps/crm/');
-  const other = headerProps(docs, { lang: 'en', sectionId: 'core', pageKey: 'core/index' });
+  const other = headerProps(docs, { lang: 'en', sectionId: 'develop', pageKey: 'develop/index' });
   const tab = other.menu.find(m => m.label === 'Apps');
   expect(tab.active).toBe(false);
   expect(tab.items.some(i => i.active)).toBe(false);
@@ -70,7 +69,7 @@ test('the Apps tab is a dropdown of the apps, current within its section', () =>
 test('a page below an app names the app in its crumb', () => {
   const docs = site();
   expect(menuEntryTitle(docs, { lang: 'zh-CN', sectionId: 'apps', pageKey: 'apps/crm/leads' })).toBe('NocoCRM');
-  expect(menuEntryTitle(docs, { lang: 'en', sectionId: 'core', pageKey: 'core/index' })).toBeUndefined();
+  expect(menuEntryTitle(docs, { lang: 'en', sectionId: 'develop', pageKey: 'develop/index' })).toBeUndefined();
 });
 
 test("an app's pages list only that app in the sidebar", () => {
@@ -82,5 +81,5 @@ test("an app's pages list only that app in the sidebar", () => {
   expect(keys(scopeTree(section.tree, dir))).toEqual(['apps/itam/index', 'apps/itam/devices']);
   expect(keys(scopeTree(section.tree, menuEntryDir(docs, { sectionId: 'apps', pageKey: 'apps/crm/leads' })))).not.toContain('apps/itam/devices');
   // Outside a dropdown entry the whole section is listed.
-  expect(menuEntryDir(docs, { sectionId: 'core', pageKey: 'core/index' })).toBeUndefined();
+  expect(menuEntryDir(docs, { sectionId: 'develop', pageKey: 'develop/index' })).toBeUndefined();
 });

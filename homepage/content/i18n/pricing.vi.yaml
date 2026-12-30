@@ -3,9 +3,9 @@ notes: |-
   术语：platform = nền tảng；foundation = nền móng（与 nền tảng 区分）；building blocks = khối chức năng；governance = quản trị；
   agent = agent；agent team = đội agent；coding agent = coding agent；business logic = logic nghiệp vụ；
   business systems = hệ thống nghiệp vụ；open source = mã nguồn mở；self-hosted = tự triển khai；at a glance = rõ ràng trong nháy mắt
-  页面用语：版本名 Community、Professional、Enterprise 不译；价格用美元（8.000 USD）；信创数据库只在中文版列出
+  页面用语：版本名 Community、Professional、Enterprise 不译；价格用美元（8.000 USD）
 title: Phiên bản và giá — NocoBase 3
-description: NocoBase và mọi ứng dụng Solution đều miễn phí và mã nguồn mở, còn Studio phiên bản Community miễn phí sử dụng (với hai quy trình tích hợp sẵn). Professional giá 8.000 USD trả một lần, bổ sung quản trị đội ngũ, quy trình tùy chỉnh cùng 1 năm nâng cấp và hỗ trợ kỹ thuật. Enterprise báo giá theo nhu cầu.
+description: NocoBase Community miễn phí, mã nguồn mở và sẵn sàng chạy production. Professional và Enterprise cung cấp giấy phép vĩnh viễn mua một lần khi bạn cần tính năng doanh nghiệp và hỗ trợ chính thức.
 strings:
   "001": Bắt đầu miễn phí. <span class="m">Mua một lần, dùng mãi mãi.</span>
   "002": Mã nguồn mở
@@ -47,6 +47,7 @@ strings:
   "040": Mật khẩu, tài khoản mạng xã hội, OIDC
   "041": Người dùng và tổ chức
   "042": Người dùng, phòng ban và cấp trên–cấp dưới
+  "043": Phân quyền
   "044": Phân quyền theo vai trò cho trang, thao tác và phạm vi dữ liệu, người và agent dùng chung quy tắc
   "045": Cơ sở dữ liệu
   "046": Nguồn dữ liệu bên ngoài
@@ -56,6 +57,7 @@ strings:
   "050": Quy trình và tác vụ định kỳ
   "051": Phê duyệt cơ bản
   "052": Một người duyệt, lưu lịch sử xử lý
+  "053": Thông báo
   "054": Trong ứng dụng, email, Feishu, DingTalk
   "056": Gửi và nhận email ngay trong bản ghi nghiệp vụ
   "057": Model
@@ -322,3 +324,156 @@ strings:
   "333": Tất cả ứng dụng nghiệp vụ mã nguồn mở (NocoCRM, NocoITAM, NocoReach, NocoSupport và hơn thế)
   "334": Hỗ trợ khách hàng
   "335": Quản lý dự án, Nhân sự và nhiều ứng dụng khác sắp ra mắt
+  "336": Với hầu hết đội ngũ, bản Community là đủ.
+  "337": Miễn phí cho production và dự án khách hàng. Chỉ cân nhắc Professional hoặc Enterprise khi có nhu cầu cấp doanh nghiệp.
+  "338": Cài bằng agent
+  "339": So sánh các phiên bản
+  "340": Một sản phẩm hoàn chỉnh, miễn phí sử dụng.
+  "341": Xác thực
+  "342": Cơ cấu tổ chức
+  "343": Phê duyệt
+  "344": Vòng đời bản ghi
+  "345": Email
+  "346": Cơ sở dữ liệu
+  "347": Lưu trữ tệp tin
+  "348": In theo mẫu
+  "349": Agent nghiệp vụ
+  "350": Kho tri thức
+  "351": Mã nguồn sẵn sàng cho agent
+  "352": Plugin &amp; Tách mã nguồn
+  "353": Tác vụ &amp; Truyền tin
+  "354": Triển khai &amp; Nâng cấp
+  "355": Tác vụ và đội agent
+  "356": Kiểm thử và đánh giá
+  "357": Nghiệm thu và phát hành
+  "358": Kỹ năng, tri thức và bộ nhớ dự án
+  "359": Khi có nhu cầu cấp doanh nghiệp
+  "360": "Dành cho đội ngũ liên tục bàn giao hệ thống chính thức. Bổ sung so với Community:"
+  "361": Trình thiết kế phê duyệt trực quan, ủy quyền và bàn giao
+  "362": Nhánh và quy trình con của vòng đời
+  "363": Cơ sở dữ liệu Dameng, KingbaseES và OceanBase
+  "364": Quy trình nhiều vai trò, phê duyệt triển khai và kiểm soát chi phí trong Studio
+  "365": Một lần triển khai và phản hồi đầu tiên trong 12 giờ
+  "366": Báo giá theo nhu cầu
+  "367": "Dành cho nhiều đội ngũ, hệ thống trọng yếu và bàn giao cho nhiều khách hàng. Bổ sung so với Professional:"
+  "368": Tuyến báo cáo và sơ đồ tổ chức
+  "369": Đa cổng, đa ứng dụng và đa khách thuê
+  "370": Nhật ký kiểm toán và tính sẵn sàng cao
+  "371": Kế hoạch chất lượng, hồi quy trước phát hành và phát hành liên môi trường trong Studio
+  "372": 3 ngày triển khai, đào tạo và hỗ trợ thực hiện, phản hồi đầu tiên trong 4 giờ
+  "373": Mua một lần, giấy phép vĩnh viễn, gồm 1 năm nâng cấp và hỗ trợ kỹ thuật.
+  "374": Danh tính &amp; Phân quyền
+  "375": SSO doanh nghiệp, đăng nhập mạng xã hội, LDAP, 2FA và khóa API
+  "376": Quyền theo trang, thao tác, dòng dữ liệu và trường
+  "377": Phòng ban, thành viên, kiêm nhiệm và chức danh
+  "378": Quản lý trực tiếp, sơ đồ tổ chức, nhập từ Excel và nhật ký thay đổi
+  "379": Nhật ký kiểm toán
+  "380": Tìm kiếm, so sánh trước và sau, xuất dữ liệu và thời hạn lưu giữ
+  "381": Quy trình &amp; Cộng tác
+  "382": Quy trình dạng mã nguồn, rẽ nhánh, tất cả hoặc một người duyệt, trả lại và trung tâm phê duyệt
+  "383": Phê duyệt Pro
+  "384": Trình thiết kế trực quan, biểu quyết, thêm người duyệt, chuyển tiếp, ủy quyền, dữ liệu ngoài và agent trực tuyến
+  "385": Trạng thái, chuyển tiếp, quá hạn và lịch sử
+  "386": Rẽ nhánh theo điều kiện với quy trình cha và quy trình con
+  "387": Trong ứng dụng, email, SMS, Feishu, DingTalk và Web Push
+  "388": Hộp thư cá nhân và nhóm, liên kết với bản ghi của bạn
+  "389": Dữ liệu &amp; Tệp tin
+  "390": PostgreSQL, MySQL, SQL Server, Oracle và SQLite
+  "391": Cơ sở dữ liệu khác
+  "392": Dameng, KingbaseES và OceanBase
+  "393": Lưu trữ cục bộ và đối tượng, xem trước và quyền theo bản ghi
+  "394": Mẫu Word, Excel và PowerPoint
+  "395": Mô hình đám mây và cục bộ, kế thừa quyền và con người xác nhận
+  "396": Phiên bản và duyệt sửa đổi, tìm kiếm toàn văn và ngữ nghĩa, trích dẫn nguồn
+  "397": Phát triển &amp; Mở rộng
+  "398": Một cấu trúc dự án, quy ước, kỹ năng và CLI
+  "399": Tách mã nguồn theo trang hoặc API
+  "400": Tác vụ định kỳ, hàng đợi bền vững và truyền tin giao dịch
+  "401": Đa ứng dụng &amp; Vận hành
+  "402": Cài đặt, nâng cấp và rollback chuẩn hóa
+  "403": Đa cổng &amp; Đa ứng dụng
+  "404": Không gian đa ứng dụng, SSO nền tảng và lưu trữ ứng dụng
+  "405": Đa khách thuê
+  "406": Ứng dụng và cơ sở dữ liệu riêng cho từng khách hàng
+  "407": Tính sẵn sàng cao
+  "408": Kiểm tra mức sẵn sàng, bộ điều hợp Redis và RabbitMQ
+  "409": Làm việc song song trên nhiều máy, mỗi tác vụ có nhánh và môi trường thử riêng
+  "410": Một quy trình gọn và một quy trình tiêu chuẩn
+  "411": Kiểm thử tự động và đánh giá chéo giữa các mô hình
+  "412": Báo cáo nghiệm thu, phát hành và rollback
+  "413": Duyệt phương án kỹ thuật, nghiệm thu nghiệp vụ và kỹ thuật riêng, quy trình tùy chỉnh
+  "414": Triển khai và rollback trên môi trường được bảo vệ cần phê duyệt
+  "415": Ngân sách theo dự án, thành viên hoặc agent
+  "416": SSO doanh nghiệp cho Studio
+  "417": SAML 2.0, LDAP, WeCom, Feishu và DingTalk
+  "418": Chức năng, phân quyền, hiệu năng, chất lượng mã và bảo mật
+  "419": Hồi quy tự động trước khi phát hành
+  "420": Kịch bản cốt lõi được kiểm thử tự động, lỗi được ghi nhận, sửa và kiểm tra lại
+  "421": Phát hành liên môi trường
+  "422": Đưa nguyên bản build đã kiểm chứng lên production, có khung giờ phát hành và giai đoạn đóng băng
+  "423": Mọi ứng dụng mã nguồn mở
+  "424": NocoCRM, NocoITAM, NocoSupport và NocoReach
+  "425": Hỏi &amp; đáp
+  "426": Được. Community miễn phí cho production và bàn giao thương mại.
+  "427": Sau này có thể chuyển từ Community sang bản thương mại không?
+  "428": Được. Ứng dụng hiện có được chuyển đổi trực tiếp, giữ nguyên mã nguồn và dữ liệu.
+  "429": Giấy phép không bao giờ hết hạn và mọi thứ vẫn hoạt động. Nếu muốn có phiên bản mới và hỗ trợ, bạn có thể mua riêng, không cần gia hạn hằng năm.
+  "430": Tôi có thể phát triển ứng dụng cho khách hàng bằng bản thương mại không?
+  "431": Được. Bạn có thể bán ứng dụng mình phát triển cho bao nhiêu khách hàng tùy ý mà không phải trả thêm phí cho NocoBase. Bản thân các phiên bản thương mại, gồm cả Studio thương mại, chỉ công ty được cấp phép mới được dùng và không được phân phối lại.
+  "432": Đăng nhập LDAP, cùng đăng nhập và thông báo qua Feishu, DingTalk, WeCom
+  "433": Đăng nhập một lần qua OIDC, đăng nhập mạng xã hội, 2FA, passkey và khóa API
+  "434": Đăng nhập LDAP
+  "435": LDAP và Active Directory, ánh xạ nhóm sang vai trò
+  "436": Feishu, DingTalk và WeCom
+  "437": Đăng nhập và thông báo dùng được ngay, cấu hình trên giao diện
+  "438": Trong ứng dụng, email, SMS, bot nhóm và Web Push
+  "439": Đăng nhập doanh nghiệp cho Studio
+  "440": LDAP, Feishu, DingTalk và WeCom
+  "441": Cộng đồng
+  "443": Đội ngũ NocoBase triển khai, đào tạo và hỗ trợ thực hiện
+  "444": 3 ngày
+  "445": LDAP / Active Directory, cùng tích hợp Feishu, DingTalk và WeCom
+  "446": Quy trình nhiều vai trò và phê duyệt triển khai trong Studio
+  "447": Đăng nhập bằng tài khoản thư mục công ty, ánh xạ nhóm sang vai trò
+  "448": Tích hợp Feishu, DingTalk và WeCom
+  "449": Ticket riêng
+  "450": Ticket riêng, chat và điện thoại
+  "451": Triển khai và đào tạo
+  "452": Do đội ngũ NocoBase hoặc đối tác thực hiện
+  "453": Miễn phí cho production. Bản thương mại mua một lần.
+  "454": Community bao gồm trọn bộ nền móng mã nguồn mở, toàn bộ ứng dụng mã nguồn mở và các tính năng cốt lõi của Studio — miễn phí cho hệ thống nội bộ lẫn bàn giao khách hàng. Chỉ nâng cấp khi bạn cần tích hợp doanh nghiệp, quản trị đội nhóm, tính sẵn sàng cao hoặc hỗ trợ chính thức.
+  "455": Đầy đủ và sẵn sàng cho production — đáp ứng tốt hầu hết hệ thống nghiệp vụ.
+  "456": Miễn phí trọn đời · Không giới hạn người dùng hay ứng dụng
+  "457": Bắt đầu miễn phí
+  "458": Bao gồm
+  "459": Xác thực và OIDC, phân quyền chi tiết, tổ chức, phê duyệt và vòng đời bản ghi
+  "460": Các cơ sở dữ liệu phổ biến, lưu trữ tệp, in theo mẫu, thông báo và email
+  "461": Agent nghiệp vụ, kho tri thức, mã nguồn sẵn sàng cho agent và Plugin &amp; Tách mã nguồn
+  "462": Toàn bộ ứng dụng mã nguồn mở (NocoCRM, NocoITAM, NocoSupport, NocoReach)
+  "463": "Studio cơ bản: chạy song song nhiều agent, quy trình dựng sẵn, kiểm thử tự động và rà soát chéo mô hình"
+  "464": Tài liệu đầy đủ và diễn đàn cộng đồng
+  "465": Dành cho đội ngũ cần phê duyệt trực quan, đăng nhập doanh nghiệp và hỗ trợ chính thức.
+  "466": Mua một lần, bản quyền vĩnh viễn · Kèm 1 năm nâng cấp và hỗ trợ
+  "467": Mọi tính năng của Community, cộng thêm
+  "468": "Phê duyệt Pro: trình thiết kế trực quan, biểu quyết, chuyển tiếp và ủy quyền"
+  "469": Rẽ nhánh theo điều kiện và quy trình con cha-con cho vòng đời bản ghi
+  "470": "Cơ sở dữ liệu khác: Dameng, KingbaseES và OceanBase"
+  "471": Quy trình nhiều vai trò, phê duyệt triển khai và đăng nhập doanh nghiệp trên Studio
+  "472": Một lần hỗ trợ triển khai và hỗ trợ qua ticket riêng (phản hồi đầu tiên trong 12 giờ)
+  "473": Dành cho nhiều đội cùng phối hợp, hệ thống trọng yếu và nền tảng đa khách hàng.
+  "474": Mọi tính năng của Professional, cộng thêm
+  "475": Cấp bậc báo cáo và sơ đồ tổ chức, hỗ trợ nhập Excel và nhật ký thay đổi
+  "476": Nhật ký kiểm toán so sánh trước-sau, xuất dữ liệu và cấu hình thời hạn lưu trữ
+  "477": Đa cổng, không gian làm việc đa ứng dụng và kiến trúc đa khách thuê (multi-tenant)
+  "478": Tính sẵn sàng cao theo cụm (kiểm tra sẵn sàng, Redis và RabbitMQ)
+  "479": Kế hoạch chất lượng, kiểm thử hồi quy tự động khi phát hành và phát hành liên môi trường trên Studio
+  "480": 3 ngày triển khai, đào tạo và đồng hành; hỗ trợ ưu tiên (phản hồi trong 4 giờ)
+  "481": Mọi phiên bản đều tự triển khai trên máy chủ của bạn, kể cả mạng nội bộ cô lập. Bản thương mại không tính phí theo người dùng hay số lượng ứng dụng, và bạn tự do chọn mô hình cũng như công cụ lập trình.
+  "482": Xem bảng so sánh đầy đủ
+  "483": Lưu giữ chuẩn đội ngũ, quy tắc nghiệp vụ và kinh nghiệm dự án
+  "484": Có. Bạn có thể dùng Community cho hệ thống nội bộ chạy production và bàn giao cho khách hàng mà không giới hạn người dùng hay ứng dụng, hoàn toàn miễn phí.
+  "485": Sau này tôi có thể nâng cấp từ Community lên bản thương mại không?
+  "486": Có. Dự án hiện có có thể nâng cấp trực tiếp lên Professional hoặc Enterprise ngay tại chỗ — toàn bộ mã nguồn và dữ liệu production đều được giữ nguyên.
+  "487": Bản thương mại có tính phí theo người dùng hay số ứng dụng không?
+  "488": Không. Không thu phí theo người dùng và không giới hạn số ứng dụng bạn xây dựng. Cả Professional và Enterprise đều là giấy phép vĩnh viễn mua một lần, không phí thường niên.
+  "489": Giấy phép có hiệu lực vĩnh viễn và hệ thống vẫn vận hành bình thường. Khi muốn tiếp tục nhận phiên bản mới và hỗ trợ, bạn có thể gia hạn riêng theo nhu cầu mà không bắt buộc gia hạn liên tục hằng năm.

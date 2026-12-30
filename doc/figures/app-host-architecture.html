@@ -1,0 +1,168 @@
+<svg class="app-host-arch" viewBox="0 0 1000 620" width="100%" role="img" aria-label="NocoBase 3 宿主解耦契约、四种托管形态与存储分层示意图：左上展示同一份 dist 编译产物经 AppInstance、AppScope 与窄路由前缀剥离解耦宿主；右上展示单进程、进程内 App Host、Docker 容器后端与企业版远程节点四种演进形态；下半区展示四类存储目录隔离。" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Hiragino Sans, Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif" style="display:block;max-width:1000px;margin:0 auto;letter-spacing:0">
+<defs>
+  <filter id="aha-shadow" x="-6%" y="-6%" width="112%" height="118%">
+    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".06"/>
+  </filter>
+  <marker id="aha-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M2 1.5L8 5L2 8.5" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<rect width="1000" height="620" rx="14" fill="#f8fafc"/>
+
+<!-- Title -->
+<text x="500" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">NocoBase 3 宿主解耦契约、四种托管形态与存储分层</text>
+<text x="500" y="60" text-anchor="middle" font-size="12.5" fill="#64748b">同一份 dist/ 编译产物经 AppInstance / AppScope 契约，无缝适配从独立单进程到跨节点集群</text>
+
+<!-- ========================================================= -->
+<!-- UPPER LEFT: Single dist/ Artifact + Decoupling Contract   -->
+<!-- ========================================================= -->
+<g filter="url(#aha-shadow)">
+  <rect x="28" y="80" width="320" height="286" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+</g>
+<text x="44" y="106" font-size="14.5" font-weight="700" fill="#1e3a8a">同一份编译产物 dist/</text>
+<rect x="234" y="92" width="98" height="19" rx="9.5" fill="#dbeafe"/>
+<text x="283" y="105" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1d4ed8">零改动多形态运行</text>
+<text x="44" y="125" font-size="10.5" fill="#2563eb">应用与端口监听、进程守护彻底解耦</text>
+
+<rect x="44" y="138" width="288" height="58" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="56" y="157" font-size="11.2" font-weight="700" fill="#1e3a8a">AppInstance（应用暴露）</text>
+<text x="56" y="173" font-size="10" fill="#1e40af">fetch / websocket / config</text>
+<text x="56" y="188" font-size="9.6" fill="#475569">由 embedded.js 接管 API、鉴权回调与 SPA HTML</text>
+
+<rect x="44" y="206" width="288" height="58" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+<text x="56" y="225" font-size="11.2" font-weight="700" fill="#065f46">AppScope（宿主注入）</text>
+<text x="56" y="241" font-size="10" fill="#047857">basePath / paths / env / signal / disposer</text>
+<text x="56" y="256" font-size="9.6" fill="#475569">嵌入模式不隐式读 .env，销毁时逆序释放资源</text>
+
+<rect x="44" y="274" width="288" height="58" rx="8" fill="#f5f3ff" stroke="#c4b5fd"/>
+<text x="56" y="293" font-size="11.2" font-weight="700" fill="#4c1d95">窄路由归属与前缀剥离</text>
+<text x="56" y="309" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.6" fill="#5b21b6">/&lt;app&gt;/assets/* → 静态资源（可选 CDN）</text>
+<text x="56" y="324" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.6" fill="#5b21b6">/&lt;app&gt;/* → 剥离前缀交 embedded.js</text>
+
+<text x="188" y="354" text-anchor="middle" font-size="10" font-weight="600" fill="#b91c1c">dist/client/index.html 绝不交静态服务器直接兜底</text>
+
+<!-- Arrow Left -> Right (gap 348..396 = 48px, center 372) -->
+<text x="372" y="211" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">适配宿主</text>
+<line x1="353" y1="223" x2="391" y2="223" stroke="#475569" stroke-width="1.6" marker-end="url(#aha-arrow)"/>
+
+<!-- ========================================================= -->
+<!-- UPPER RIGHT: 4 Stacked Hosting Modes (x=396..972, w=576)  -->
+<!-- ========================================================= -->
+
+<!-- Mode 1: Standalone -->
+<g filter="url(#aha-shadow)">
+  <rect x="396" y="80" width="576" height="64" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+</g>
+<text x="414" y="104" font-size="13" font-weight="700" fill="#0f172a">1. 独立单进程（server/standalone.ts）</text>
+<rect x="782" y="90" width="52" height="19" rx="9.5" fill="#f1f5f9"/>
+<text x="808" y="103" text-anchor="middle" font-size="9.8" font-weight="600" fill="#475569">社区版</text>
+<rect x="842" y="90" width="114" height="19" rx="9.5" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="899" y="103" text-anchor="middle" font-size="9.8" font-weight="600" fill="#334155">独立进程 / 横向扩容</text>
+<text x="414" y="128" font-size="10.6" fill="#475569">自建 AppScope 并绑定 HTTP/WS 端口与 OS 信号；适合单应用裸进程、Docker 或 K8s 多副本部署</text>
+
+<!-- Mode 2: In-process App Host -->
+<g filter="url(#aha-shadow)">
+  <rect x="396" y="154" width="576" height="64" rx="11" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
+</g>
+<text x="414" y="178" font-size="13" font-weight="700" fill="#1e3a8a">2. 进程内多应用 Host（@nocobase/app-host）</text>
+<rect x="782" y="164" width="52" height="19" rx="9.5" fill="#dbeafe"/>
+<text x="808" y="177" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1d4ed8">社区版</text>
+<rect x="842" y="164" width="114" height="19" rx="9.5" fill="#ffffff" stroke="#93c5fd"/>
+<text x="899" y="177" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e40af">协作式隔离 / 高密度</text>
+<text x="414" y="202" font-size="10.6" fill="#1e40af">单进程按需托管多应用（Standalone 扫描或 Managed 受控 IPC）；内置冷启、休眠、内存准入与轮换</text>
+
+<!-- Mode 3: Docker Activation Backend -->
+<g filter="url(#aha-shadow)">
+  <rect x="396" y="228" width="576" height="64" rx="11" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.3"/>
+</g>
+<text x="414" y="252" font-size="13" font-weight="700" fill="#065f46">3. Docker 容器后端（@nocobase/app-host-docker）</text>
+<rect x="782" y="238" width="52" height="19" rx="9.5" fill="#dcfce7"/>
+<text x="808" y="251" text-anchor="middle" font-size="9.8" font-weight="600" fill="#15803d">社区版</text>
+<rect x="842" y="238" width="114" height="19" rx="9.5" fill="#ffffff" stroke="#6ee7b7"/>
+<text x="899" y="251" text-anchor="middle" font-size="9.8" font-weight="600" fill="#047857">容器级强隔离</text>
+<text x="414" y="276" font-size="10.6" fill="#047857">独立进程隔离 Docker 凭据；拉取预构建镜像先启后切（start-first），Host 兼任反代与跨重启接管</text>
+
+<!-- Mode 4: Enterprise App Daemon -->
+<g filter="url(#aha-shadow)">
+  <rect x="396" y="302" width="576" height="64" rx="11" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.3"/>
+</g>
+<text x="414" y="326" font-size="13" font-weight="700" fill="#92400e">4. 远程节点守护进程（@nocobase/app-daemon）</text>
+<rect x="768" y="312" width="66" height="19" rx="9.5" fill="#fef3c7"/>
+<text x="801" y="325" text-anchor="middle" font-size="9.8" font-weight="600" fill="#b45309">企业版扩展</text>
+<rect x="842" y="312" width="114" height="19" rx="9.5" fill="#ffffff" stroke="#fcd34d"/>
+<text x="899" y="325" text-anchor="middle" font-size="9.8" font-weight="600" fill="#92400e">跨主机多节点编排</text>
+<text x="414" y="350" font-size="10.6" fill="#92400e">接管远程服务器受控 Host，经 HTTPS/WSS 与 Main 控制面协同；独占卷锁防脑裂，断连不中断业务</text>
+
+<!-- Divider -->
+<line x1="28" y1="384" x2="972" y2="384" stroke="#e2e8f0" stroke-width="1"/>
+
+<!-- ========================================================= -->
+<!-- LOWER SECTION: Four Storage Layers (4 cards x 227px)      -->
+<!-- ========================================================= -->
+<text x="28" y="408" font-size="13.5" font-weight="700" fill="#1e293b">App Host 四类存储目录分层（不可变代码、可变数据卷与控制面状态严格隔离）</text>
+
+<!-- Storage Card 1 -->
+<g filter="url(#aha-shadow)">
+  <rect x="28" y="422" width="227" height="130" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+</g>
+<text x="42" y="446" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#0f172a">apps/artifacts/</text>
+<rect x="180" y="432" width="62" height="18" rx="9" fill="#f1f5f9"/>
+<text x="211" y="444.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#475569">不可变归档</text>
+
+<circle cx="46" cy="472" r="2.4" fill="#64748b"/>
+<text x="55" y="476" font-size="10.2" fill="#334155">保存 .tar.gz 归档（本地 FS / S3）</text>
+<circle cx="46" cy="496" r="2.4" fill="#64748b"/>
+<text x="55" y="500" font-size="10.2" fill="#334155">解压前校验，拒软链与 .. 穿越</text>
+<circle cx="46" cy="520" r="2.4" fill="#64748b"/>
+<text x="55" y="524" font-size="10.2" fill="#334155">串行 Worker 执行，超时自动重试</text>
+
+<!-- Storage Card 2 -->
+<g filter="url(#aha-shadow)">
+  <rect x="267" y="422" width="227" height="130" rx="11" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
+</g>
+<text x="281" y="446" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#1e3a8a">apps/revisions/</text>
+<rect x="419" y="432" width="62" height="18" rx="9" fill="#dbeafe"/>
+<text x="450" y="444.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1d4ed8">内容寻址</text>
+
+<circle cx="285" cy="472" r="2.4" fill="#2563eb"/>
+<text x="294" y="476" font-size="10.2" fill="#334155">&lt;appId&gt;/&lt;sha256&gt;/ 不可变代码</text>
+<circle cx="285" cy="496" r="2.4" fill="#2563eb"/>
+<text x="294" y="500" font-size="10.2" fill="#334155">原子指针 .active-revision 切换</text>
+<circle cx="285" cy="520" r="2.4" fill="#2563eb"/>
+<text x="294" y="524" font-size="10.2" fill="#334155">保留最近 3 版，支持秒级回滚</text>
+
+<!-- Storage Card 3 -->
+<g filter="url(#aha-shadow)">
+  <rect x="506" y="422" width="227" height="130" rx="11" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.3"/>
+</g>
+<text x="520" y="446" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#065f46">apps/volumes/</text>
+<rect x="658" y="432" width="62" height="18" rx="9" fill="#dcfce7"/>
+<text x="689" y="444.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#15803d">持久数据</text>
+
+<circle cx="524" cy="472" r="2.4" fill="#10b981"/>
+<text x="533" y="476" font-size="10.2" fill="#334155">按 &lt;appId&gt;/ 隔离配置、卷与日志</text>
+<circle cx="524" cy="496" r="2.4" fill="#10b981"/>
+<text x="533" y="500" font-size="10.2" fill="#334155">backups/ 位于 storage/ 之外</text>
+<circle cx="524" cy="520" r="2.4" fill="#10b981"/>
+<text x="533" y="524" font-size="10.2" fill="#334155">避免备份套娃，休眠时完整保留</text>
+
+<!-- Storage Card 4 -->
+<g filter="url(#aha-shadow)">
+  <rect x="745" y="422" width="227" height="130" rx="11" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.3"/>
+</g>
+<text x="759" y="446" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#4c1d95">control/</text>
+<rect x="897" y="432" width="62" height="18" rx="9" fill="#ede9fe"/>
+<text x="928" y="444.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#6d28d9">控制面状态</text>
+
+<circle cx="763" cy="472" r="2.4" fill="#7c3aed"/>
+<text x="772" y="476" font-size="10.2" fill="#334155">持久化 HostScope 幂等操作日志</text>
+<circle cx="763" cy="496" r="2.4" fill="#7c3aed"/>
+<text x="772" y="500" font-size="10.2" fill="#334155">保存容量策略与跨重启恢复状态</text>
+<circle cx="763" cy="520" r="2.4" fill="#7c3aed"/>
+<text x="772" y="524" font-size="10.2" fill="#334155">Managed 失联绝不退回本地扫描</text>
+
+<!-- Bottom Guard Banner -->
+<rect x="28" y="566" width="944" height="38" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="500" y="589.5" text-anchor="middle" font-size="11.6" font-weight="600" fill="#92400e">隔离边界：进程内多应用属协作式隔离（共享进程与模块缓存）；运行不可信应用或需要强隔离时应切换至 Docker 容器后端</text>
+</svg>

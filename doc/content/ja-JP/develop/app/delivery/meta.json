@@ -1,0 +1,17 @@
+{
+  "title": "検証と配信",
+  "pages": [
+    {
+      "type": "page",
+      "path": "../testing"
+    },
+    {
+      "type": "page",
+      "path": "../build"
+    },
+    {
+      "type": "page",
+      "path": "../deployment"
+    }
+  ]
+}

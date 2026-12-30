@@ -1,47 +1,45 @@
 ---
-title: Configure repository checks
-description: Choose where PR check results come from, set branch rules, and verify results on a task.
+title: Checks
+metaDescription: Choose PR check sources for each repository, configure branch automation rules, and report external CI results and build logs to Studio.
 ---
+
+Before code is merged, Studio brings automated check results and build logs from the linked pull request directly onto the task page so the owner can review everything in one place. Each repository's check source is configured independently from its [PR Previews](pr-previews.md) build method, letting you combine Studio with whatever CI infrastructure your team already runs.
 
 ## Choose a check source
 
-Open **Project settings › Code repositories**. On the repository card, edit **Checks**, choose a source, and save.
+Open **Settings › Code repositories** in your project, click **Edit** on the **Checks** row of the target repository, choose a check source, and save:
 
-| Check source | When to use it | How Studio gets results |
+| Check source | Best for | How results reach Studio |
 | --- | --- | --- |
-| Agent self-check (default) | The development Agent runs the project checks | The Agent runs the project scripts and reports results with `nb-studio check report` |
-| Code-host CI | The repository already runs checks in GitHub Actions, GitLab CI, or another supported host | Studio reads the checks on the linked PR or MR |
-| External CI | A separate pipeline such as Jenkins runs the checks | The pipeline sends results and log links to Studio |
+| Agent self-check (default) | New repositories or projects without dedicated CI yet | The Execution Agent runs project check scripts and reports results via `nb-studio check report` |
+| Code-host CI | Repositories that already run GitHub Actions, GitLab CI, or another supported host pipeline | Studio reads check statuses directly from the linked PR or MR |
+| External CI | Checks running in a separate CI system such as Jenkins | The pipeline reports statuses and build log URLs to Studio as it runs |
 
-![Select GitHub Actions as the repository check source](https://static-docs.nocobase.com/studio-guide-en-checks-20261127-a6340eebb255.webp)
+![Select GitHub Actions as the check source on a repository](https://static-docs.nocobase.com/studio-guide-en-checks-20261127-a6340eebb255.webp)
 
-## Connect external CI
+## Branch automation rules
 
-Select **External CI** under the repository’s **Checks**. This example uses a Jenkins pipeline that already builds pull requests. Choose **Jenkins** to copy the setup prompt for a local Coding Agent, or expand the manual setup.
+Under **Branch rules** on the same repository card, control how Studio reacts automatically to check results and merge conflicts:
 
-1. Generate a repository CI key in the panel. In Jenkins, add a **Secret text** credential available to the pipeline with the ID `nb-studio-api-key`. The key is shown once and expires after 90 days by default.
-2. Add the generated `ci/nb-studio-check.sh` to the repository. Copy the generated `Jenkinsfile`, or add its environment variables and check stages to your existing pipeline. Set `NB_STUDIO_URL` to a Studio address the runner can reach. The pipeline reads `NB_STUDIO_API_KEY` from the Jenkins credential.
-3. Set each stage to run your project’s check command. Give each check you want to see in Studio its own name. For example, run a check named `test` with:
+- Whether failing required checks automatically wake the Lead Agent to arrange a fix.
+- Whether passing all checks automatically advances the task to the next step.
+- Whether merge conflicts on a PR automatically trigger conflict resolution.
+- Which checks are marked as **Advisory**—advisory check failures do not block normal merging in Studio, whereas any check not listed as advisory is treated as required.
+
+Your code host's native branch protection rules always remain in effect. If you turn off automatic wake-up, comment on the task whenever you want to prompt the Lead Agent to continue.
+
+## Report results from external CI
+
+After selecting **External CI** under **Checks**, you can copy the setup prompt in the panel for a local coding agent to update the repository automatically, or expand the manual setup steps. Using Jenkins as an example:
+
+1. Generate a repository CI key in the panel (shown only once, valid for 90 days by default). In Jenkins, create a **Secret text** credential available to the pipeline with the ID `nb-studio-api-key`.
+2. Commit the generated `ci/nb-studio-check.sh` script to the repository and integrate the generated `Jenkinsfile` environment variables and check stages into your existing pipeline: point `NB_STUDIO_URL` at a Studio URL reachable from the CI runner, and load `NB_STUDIO_API_KEY` from the Jenkins credential you created. If the CLI is missing on the runner, the script automatically downloads and installs a matching version of `nb-studio` from `NB_STUDIO_URL`.
+3. Update each stage with your project's actual test command, giving each check you want displayed separately in Studio its own name. For example, to report a check named `test`:
 
 ```bash
 sh ci/nb-studio-check.sh test pnpm test
 ```
 
-The script reports `pending`, runs the command, then reports success or failure from its exit code and links to the Jenkins build log. Commit the changes and run the PR pipeline. In the task’s **Code & previews** tab, look for `test` on the current commit.
+The script reports `pending` before running the command, then reports success or failure based on the exit code along with a link to the Jenkins build log. Commit your changes, run the PR pipeline, and open the task's **Code & previews** tab to verify that `test` appears on the latest commit (**Not reported yet** indicates that the configured source has not pushed a result yet).
 
-For an existing pipeline in another CI system, choose **Other CI**, configure the Studio URL and repository key, and wrap the existing checks with the same reporting script. Set `BUILD_URL` to the job log URL so readers can open it from Studio. If the CLI cannot identify the repository or commit, pass `--repository` and `--sha` explicitly to the script’s `nb-studio check report` calls.
-
-## Configure branch rules
-
-Under **Project settings › Code repositories › Branch rules**, configure:
-
-- Whether failed required checks wake the Lead Agent.
-- Whether passing checks trigger the next step.
-- Whether PR conflicts trigger repair work.
-- Which checks are advisory and do not block normal merging in Studio.
-
-Checks not listed as advisory are required. The code host's branch protection still applies. When automatic wake-up is disabled, comment on the task to ask the Lead Agent to continue.
-
-## Verify checks on a task
-
-Open the task linked to the PR and select **Code & previews** to see the status and logs for each check. **Not reported yet** means the selected source has not sent a result. See [PR checks and code review](../project/checks-and-review.md) for handling failures.
+For other standalone CI systems, switch the panel to **Other CI**, keep the same reporting script, and pass the job log URL via `BUILD_URL`. If the CLI cannot auto-detect the repository or commit in your CI environment, pass `--repository` and `--sha` explicitly to `nb-studio check report` inside the script.

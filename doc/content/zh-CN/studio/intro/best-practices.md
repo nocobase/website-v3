@@ -52,7 +52,7 @@ metaDescription: 明确「我的会话」与「我的任务」的分工，按方
 
 ## 简化的三步开发流程
 
-不再需要繁琐的阶段审批与手工流转，现在的日常开发直接简化为三个清晰步骤（详见 [PR 预览](../release/previews.md) 与 [任务验收](../use/accept.md)）：
+不再需要繁琐的阶段审批与手工流转，现在的日常开发直接简化为三个清晰步骤（详见 [PR 预览](../configure/pr-previews.md) 与 [验收与合并](../use/accept.md)）：
 
 <div class="sbp-steps">
   <div class="sbp-step">

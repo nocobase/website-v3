@@ -56,7 +56,7 @@ pnpm build --target linux-x64 --node-version 24 --tar
 
 Open the app's **Deployments** page, choose **Upload a release**, and select `storage/exports/dist.tar.gz`.
 
-![Selecting the application archive in Studio.](/assets/core/tutorials/deployment/studio-upload.png)
+![Selecting the application archive in Studio.](https://static-docs.nocobase.com/v3/core/tutorials/deployment/studio-upload.png)
 
 Supply a real corresponding source commit if available; otherwise leave the optional commit field blank. Upload creates a release with its version, artifact type, checksum and size. It does not start a deployment.
 
@@ -87,7 +87,7 @@ Use the Secret field or supported `--from-env` option for passwords, not ordinar
 
 Choose the release's deployment action and wait for the deployment record to succeed. Inspect runtime status and logs. A protected environment may require approval; a submitted request is not a successful deployment.
 
-![Studio release and successful deployment history.](/assets/core/tutorials/deployment/studio-release.png)
+![Studio release and successful deployment history.](https://static-docs.nocobase.com/v3/core/tutorials/deployment/studio-release.png)
 
 For an unprotected environment, an existing release can also be deployed through the CLI:
 

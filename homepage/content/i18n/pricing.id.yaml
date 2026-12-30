@@ -3,9 +3,9 @@ notes: |-
   术语：foundation = fondasi；building blocks = komponen dasar；governance = tata kelola；agent team = tim agen；
   coding agent = agen coding；business logic = logika bisnis；business systems = sistem bisnis；vibe coding = vibe coding；
   self-hosted = self-hosted；at a glance = terlihat sekilas
-  页面用语：版本名 Community、Professional、Enterprise 不译；价格用美元（US$8.000）；信创数据库只在中文版列出
+  页面用语：版本名 Community、Professional、Enterprise 不译；价格用美元（US$8.000）
 title: Edisi dan harga — NocoBase 3
-description: NocoBase dan semua aplikasi Solution gratis dan open source, sedangkan Studio Edisi Community gratis digunakan (dengan dua alur kerja bawaan). Professional seharga US$8.000 sekali bayar dengan tata kelola tim, alur kerja kustom, serta 1 tahun upgrade dan dukungan. Enterprise disesuaikan dengan kebutuhan Anda.
+description: NocoBase Community gratis, open source, dan siap dipakai di produksi. Professional dan Enterprise menawarkan lisensi permanen sekali bayar saat Anda membutuhkan fitur enterprise dan dukungan resmi.
 strings:
   "001": Mulai gratis. <span class="m">Beli sekali, pakai selamanya.</span>
   "002": Open source
@@ -47,6 +47,7 @@ strings:
   "040": Kata sandi, akun sosial, OIDC
   "041": Pengguna dan organisasi
   "042": Pengguna, departemen, dan atasan langsung
+  "043": Izin akses
   "044": Akses berbasis peran ke halaman, aksi, dan data, dengan aturan yang sama untuk manusia dan agen
   "045": Database
   "046": Sumber data eksternal
@@ -56,6 +57,7 @@ strings:
   "050": Alur kerja dan tugas terjadwal
   "051": Persetujuan dasar
   "052": Satu penyetuju, dengan riwayat
+  "053": Notifikasi
   "054": Dalam aplikasi, email, Feishu, DingTalk
   "056": Kirim dan terima email dari catatan
   "057": Model
@@ -322,3 +324,156 @@ strings:
   "333": Semua aplikasi bisnis open source (NocoCRM, NocoITAM, NocoReach, NocoSupport, dan lainnya)
   "334": Dukungan pelanggan
   "335": Proyek, SDM, dan lainnya segera hadir
+  "336": Bagi sebagian besar tim, Community sudah cukup.
+  "337": Gratis untuk produksi dan proyek klien. Pertimbangkan Professional atau Enterprise saat muncul kebutuhan tingkat perusahaan.
+  "338": Instal dengan agen
+  "339": Bandingkan edisi
+  "340": Produk lengkap, gratis digunakan.
+  "341": Autentikasi
+  "342": Organisasi
+  "343": Persetujuan
+  "344": Siklus hidup rekaman
+  "345": Email
+  "346": Database
+  "347": Penyimpanan file
+  "348": Pencetakan templat
+  "349": Agen bisnis
+  "350": Basis pengetahuan
+  "351": Basis kode siap agen
+  "352": Plugin &amp; Ambil Alih
+  "353": Tugas &amp; Pesan
+  "354": Deployment &amp; Upgrade
+  "355": Tugas dan tim agen
+  "356": Pengujian dan tinjauan
+  "357": Penerimaan dan rilis
+  "358": Skill, pengetahuan, dan memori proyek
+  "359": Saat muncul kebutuhan tingkat perusahaan
+  "360": "Untuk tim yang terus merilis sistem produksi. Tambahan dari Community:"
+  "361": Desainer persetujuan visual, delegasi, dan serah terima
+  "362": Cabang dan sub-proses siklus hidup
+  "363": Database Dameng, KingbaseES, dan OceanBase
+  "364": Alur multi-peran, persetujuan deployment, dan kontrol biaya di Studio
+  "365": Satu layanan deployment dan respons pertama dalam 12 jam
+  "366": Penawaran khusus
+  "367": "Untuk banyak tim, sistem kritis, dan pengiriman ke banyak klien. Tambahan dari Professional:"
+  "368": Jalur pelaporan dan bagan organisasi
+  "369": Multi-portal, multi-aplikasi, dan multi-tenant
+  "370": Log audit dan ketersediaan tinggi
+  "371": Rencana mutu, regresi rilis, dan rilis lintas lingkungan di Studio
+  "372": 3 hari deployment, pelatihan, dan implementasi, serta respons pertama dalam 4 jam
+  "373": Sekali bayar dengan lisensi permanen, termasuk 1 tahun upgrade dan dukungan.
+  "374": Identitas &amp; Akses
+  "375": SSO perusahaan, login sosial, LDAP, 2FA, dan kunci API
+  "376": Izin halaman, tindakan, baris, dan kolom
+  "377": Departemen, anggota, jabatan rangkap, dan jabatan
+  "378": Atasan langsung, bagan organisasi, impor Excel, dan log perubahan
+  "379": Log audit
+  "380": Pencarian, perbandingan sebelum dan sesudah, ekspor, dan masa simpan
+  "381": Alur Kerja &amp; Kolaborasi
+  "382": Alur sebagai kode, percabangan, persetujuan semua atau salah satu, pengembalian, dan pusat persetujuan
+  "383": Persetujuan Pro
+  "384": Desainer visual, pemungutan suara, tambahan penyetuju, pengalihan, delegasi, data eksternal, dan agen online
+  "385": Status, transisi, batas waktu, dan riwayat
+  "386": Rute bersyarat dengan proses induk dan sub-proses
+  "387": Dalam aplikasi, email, SMS, Feishu, DingTalk, dan Web Push
+  "388": Kotak surat pribadi dan tim, terhubung ke rekaman Anda
+  "389": Data &amp; File
+  "390": PostgreSQL, MySQL, SQL Server, Oracle, dan SQLite
+  "391": Database lainnya
+  "392": Dameng, KingbaseES, dan OceanBase
+  "393": Penyimpanan lokal dan objek, pratinjau, dan akses per rekaman
+  "394": Templat Word, Excel, dan PowerPoint
+  "395": Model cloud dan lokal, izin turunan, dan konfirmasi manusia
+  "396": Versi dan tinjauan, pencarian teks penuh dan semantik, serta kutipan
+  "397": Pengembangan &amp; Ekstensi
+  "398": Satu struktur proyek, konvensi, skill, dan CLI
+  "399": Ambil alih kode sumber per halaman atau API
+  "400": Tugas terjadwal, antrean persisten, dan pesan transaksional
+  "401": Multi-Aplikasi &amp; Operasional
+  "402": Instalasi, upgrade, dan rollback terstandar
+  "403": Multi-Portal &amp; Multi-Aplikasi
+  "404": Ruang kerja multi-aplikasi, SSO platform, dan hosting aplikasi
+  "405": Multi-tenant
+  "406": Aplikasi dan database khusus untuk setiap klien
+  "407": Ketersediaan tinggi
+  "408": Pemeriksaan kesiapan serta adaptor Redis dan RabbitMQ
+  "409": Kerja paralel di banyak mesin, dengan branch dan lingkungan uji per tugas
+  "410": Alur ringan dan alur standar
+  "411": Pengujian otomatis dan tinjauan lintas model
+  "412": Laporan penerimaan, rilis, dan rollback
+  "413": Tinjauan rencana teknis, penerimaan bisnis dan teknis terpisah, serta alur kustom
+  "414": Deployment dan rollback ke lingkungan terlindungi memerlukan persetujuan
+  "415": Anggaran per proyek, anggota, atau agen
+  "416": SSO perusahaan untuk Studio
+  "417": SAML 2.0, LDAP, WeCom, Feishu, dan DingTalk
+  "418": Fungsi, izin, performa, kualitas kode, dan keamanan
+  "419": Regresi otomatis sebelum rilis
+  "420": Skenario inti diuji otomatis, masalah dicatat, diperbaiki, dan diuji ulang
+  "421": Rilis lintas lingkungan
+  "422": Promosikan build terverifikasi tanpa perubahan, dengan jendela rilis dan masa pembekuan
+  "423": Semua aplikasi open source
+  "424": NocoCRM, NocoITAM, NocoSupport, dan NocoReach
+  "425": Tanya &amp; jawab
+  "426": Ya. Community gratis untuk produksi dan pengerjaan proyek klien.
+  "427": Bisakah saya beralih dari Community ke edisi komersial nanti?
+  "428": Ya. Aplikasi Anda dikonversi langsung, kode dan datanya tetap utuh.
+  "429": Lisensi Anda tidak pernah kedaluwarsa dan semuanya tetap berjalan. Untuk rilis baru dan dukungan, Anda dapat membelinya secara terpisah tanpa harus memperpanjang setiap tahun.
+  "430": Bolehkah saya membuat aplikasi untuk klien dengan edisi komersial?
+  "431": Ya. Anda dapat menjual aplikasi yang Anda buat ke berapa pun klien tanpa biaya tambahan kepada NocoBase. Edisi komersial itu sendiri, termasuk Studio komersial, hanya boleh digunakan oleh perusahaan pemegang lisensi dan tidak boleh didistribusikan ulang.
+  "432": Login LDAP, serta login dan notifikasi Feishu, DingTalk, dan WeCom
+  "433": Single sign-on OIDC, login sosial, 2FA, passkey, dan kunci API
+  "434": Login LDAP
+  "435": LDAP dan Active Directory, grup dipetakan ke peran
+  "436": Feishu, DingTalk, dan WeCom
+  "437": Login dan notifikasi siap pakai, diatur di antarmuka
+  "438": Dalam aplikasi, email, SMS, bot grup, dan Web Push
+  "439": Login perusahaan untuk Studio
+  "440": LDAP, Feishu, DingTalk, dan WeCom
+  "441": Komunitas
+  "443": Deployment, pelatihan, dan implementasi oleh tim NocoBase
+  "444": 3 hari
+  "445": LDAP / Active Directory, serta integrasi Feishu, DingTalk, dan WeCom
+  "446": Alur multi-peran dan persetujuan deployment di Studio
+  "447": Login dengan akun direktori perusahaan, grup dipetakan ke peran
+  "448": Integrasi Feishu, DingTalk, dan WeCom
+  "449": Tiket privat
+  "450": Tiket privat, chat, dan telepon
+  "451": Implementasi dan pelatihan
+  "452": Oleh tim NocoBase atau mitra
+  "453": Gratis untuk produksi. Lisensi komersial sekali bayar.
+  "454": Community mencakup fondasi open source lengkap, semua aplikasi open source, dan fitur inti Studio — gratis untuk sistem internal maupun proyek klien. Upgrade hanya saat Anda membutuhkan integrasi enterprise, tata kelola tim, ketersediaan tinggi, atau dukungan resmi.
+  "455": Lengkap dan siap produksi — cukup untuk sebagian besar sistem bisnis.
+  "456": Gratis selamanya · Tanpa batas pengguna atau aplikasi
+  "457": Mulai gratis
+  "458": Sudah termasuk
+  "459": Autentikasi &amp; OIDC, hak akses, struktur organisasi, persetujuan, dan siklus hidup rekaman
+  "460": Database utama, penyimpanan file, cetak template, notifikasi, dan email
+  "461": Agen bisnis, basis pengetahuan, basis kode siap agen, serta Plugin &amp; Ambil Alih
+  "462": Semua aplikasi open source (NocoCRM, NocoITAM, NocoSupport, NocoReach)
+  "463": "Studio inti: agen paralel, alur bawaan, pengujian otomatis, dan tinjauan lintas model"
+  "464": Dokumentasi lengkap dan forum komunitas
+  "465": Untuk tim yang membutuhkan persetujuan visual, login perusahaan, dan dukungan resmi.
+  "466": Lisensi permanen sekali bayar · Termasuk 1 tahun upgrade &amp; dukungan
+  "467": Semua di Community, ditambah
+  "468": "Persetujuan Pro: desainer visual, pemungutan suara, pengalihan, dan delegasi"
+  "469": Percabangan bersyarat dan sub-alur induk-anak pada siklus hidup
+  "470": "Database lainnya: Dameng, KingbaseES, dan OceanBase"
+  "471": Alur multi-peran, persetujuan deployment, dan login perusahaan di Studio
+  "472": Satu layanan deployment dan dukungan tiket privat (respons pertama maksimal 12 jam)
+  "473": Untuk kolaborasi lintas tim, sistem bisnis kritikal, dan platform banyak pelanggan.
+  "474": Semua di Professional, ditambah
+  "475": Garis pelaporan dan bagan organisasi, dengan impor Excel dan log perubahan
+  "476": Log audit dengan perbandingan sebelum-sesudah, ekspor, dan masa simpan
+  "477": Multi-Portal, ruang kerja Multi-Aplikasi, dan multi-tenancy
+  "478": Ketersediaan tinggi klaster (pemeriksaan kesiapan, Redis, dan RabbitMQ)
+  "479": Rencana kualitas, regresi rilis otomatis, dan rilis lintas lingkungan di Studio
+  "480": 3 hari deployment, pelatihan, dan implementasi; dukungan prioritas (respons maksimal 4 jam)
+  "481": Semua edisi berjalan di server Anda sendiri, termasuk jaringan tertutup. Lisensi komersial tidak mengenakan biaya per pengguna atau per aplikasi, dan Anda bebas memilih model serta alat coding sendiri.
+  "482": Lihat perbandingan edisi lengkap
+  "483": Menyimpan standar tim, aturan bisnis, dan pembelajaran proyek
+  "484": Ya. Anda dapat menggunakan Community untuk sistem produksi internal maupun pengiriman proyek klien tanpa batas pengguna atau aplikasi, sepenuhnya gratis.
+  "485": Bisakah saya upgrade dari Community ke edisi komersial nanti?
+  "486": Bisa. Proyek yang sudah berjalan dapat langsung ditingkatkan ke Professional atau Enterprise di tempat — seluruh kode dan data produksi tetap utuh.
+  "487": Apakah edisi komersial dihitung per pengguna atau per aplikasi?
+  "488": Tidak. Tidak ada biaya per kursi maupun batasan jumlah aplikasi yang dibuat. Baik Professional maupun Enterprise adalah lisensi permanen sekali bayar tanpa langganan tahunan.
+  "489": Lisensi Anda tidak pernah kedaluwarsa dan sistem tetap berjalan normal. Jika nanti ingin pembaruan versi dan dukungan lagi, Anda bisa memperpanjangnya terpisah tanpa harus memperpanjang setiap tahun.

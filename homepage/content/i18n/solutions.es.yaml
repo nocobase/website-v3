@@ -3,8 +3,8 @@ notes: |-
   术语：foundation = base；building blocks = componentes base；governance = gobernanza；agent team = equipo de agentes；
   coding agent = agente de programación；business logic = lógica de negocio；business systems = sistemas empresariales；
   vibe coding = vibe coding；self-hosted = autoalojado；make the call = decidir；at a glance = de un vistazo
-title: NocoBase Solution — Apps empresariales de código abierto, impulsadas por IA y listas para usar
-description: NocoBase Solution es una línea de apps empresariales impulsadas por agentes y construidas sobre NocoBase.
+title: NocoBase Apps — Apps empresariales de código abierto, impulsadas por IA y listas para usar
+description: NocoBase Apps son aplicaciones empresariales de código abierto construidas sobre NocoBase. Los agentes de negocio se encargan del trabajo rutinario y las personas toman las decisiones clave; listas para usar y personalizables en cualquier momento con agentes de programación.
 strings:
   "000": Apps empresariales de código abierto. <span class="m">Impulsadas por IA, listas para usar.</span>
   "003": Se ejecuta en tus propios servidores
@@ -89,3 +89,31 @@ strings:
   "110": Crea tu propio sistema sobre NocoBase
   "111": Los agentes usan los componentes base ya listos de NocoBase y solo desarrollan lo específico de tu negocio.
   "112": Descubre NocoBase
+  "113": Aplicaciones empresariales de código abierto con IA, listas para usar.
+  "114": Aplicaciones empresariales de código abierto construidas sobre NocoBase. Los agentes de negocio se ocupan de las tareas diarias mientras las personas toman las decisiones clave; listas para desplegar y personalizables en cualquier momento con agentes de programación.
+  "115": CRM de ventas
+  "116": CRM de ventas de código abierto con siete agentes integrados que hacen seguimiento de leads y oportunidades, unifican correo y WhatsApp y preparan reuniones; tú decides los precios y condiciones.
+  "117": Probar en línea
+  "118": Docs
+  "119": Gestión de activos de TI
+  "120": Gestión de activos de TI de código abierto para equipos, accesorios y licencias. Los agentes revisan compras, concilian MDM cada noche y preparan kits de incorporación mientras TI decide.
+  "121": Soporte al cliente
+  "122": Mesa de soporte B2B de código abierto para correo, chat y portal. Los agentes clasifican, investigan, agrupan incidencias duplicadas y redactan respuestas; tu equipo atiende escalaciones y excepciones.
+  "123": Contenido y crecimiento
+  "124": Operaciones de crecimiento con IA y código abierto desde más de 20 fuentes de datos. Detecta oportunidades diarias con evidencias, delega la ejecución a agentes tras tu aprobación y mide el impacto.
+  "125": Los agentes hacen el trabajo pesado. Las personas deciden lo clave.
+  "126": El software tradicional espera a que las personas registren, deriven y persigan cada paso. NocoBase Apps incluye agentes de negocio especializados que se activan ante eventos, adjuntan evidencias a cada sugerencia, respetan los permisos del usuario y dejan las decisiones clave en manos humanas.
+  "127": Agentes
+  "128": Guía
+  "129": Aprobación
+  "130": Sobre la base de NocoBase. Listas para usar, fáciles de personalizar.
+  "131": Cada app comparte las más de 30 capacidades empresariales y convenciones de código de NocoBase. Despliégala tal cual o pide a Claude Code, Codex o Cursor que adapten campos, flujos y páginas directamente en el código fuente, tomando el control solo de lo que cambia mientras el resto sigue actualizándose.
+  "132": Capacidades
+  "133": Modelos
+  "134": Permisos
+  "135": Ver todas las funciones
+  "136": Gratis, código abierto y autoalojado — o crea tu propia app sobre NocoBase
+  "137": Todas las NocoBase Apps son gratuitas y de código abierto en la edición Community, autoalojadas en tus propios servidores o redes internas, sin atarte a modelos, bases de datos ni herramientas de programación. ¿Necesitas otra cosa? Crea tu propia app empresarial directamente sobre NocoBase.
+  "138": Crear tu app con un agente
+  "139": Todas las funciones
+  "140": Ediciones y precios

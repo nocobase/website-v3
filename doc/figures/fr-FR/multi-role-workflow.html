@@ -1,0 +1,19 @@
+<ol class="role-workflow">
+  <li class="workflow-stage">
+    <div class="workflow-node"><span class="who requester">Demandeur</span><strong>Confirmer le besoin et les critères d'acceptation</strong></div>
+  </li>
+  <li class="workflow-stage">
+    <div class="workflow-node"><span class="who owner">Responsable</span><strong>Lancer le développement</strong></div>
+  </li>
+  <li class="workflow-stage work">
+    <div class="workflow-node"><span class="who agent">Équipe d'agents</span><strong>Implémenter, vérifier et soumettre le rapport de livraison</strong></div>
+    <div class="workflow-branch"><b>En cas de question</b> Le demandeur répond. Le responsable peut aussi répondre à sa place.</div>
+  </li>
+  <li class="workflow-stage review">
+    <div class="workflow-node"><span class="who requester">Demandeur</span><strong>Examiner la livraison</strong></div>
+    <div class="workflow-branch"><b>En cas de retour</b> L'agent corrige le travail et le soumet de nouveau pour acceptation.</div>
+  </li>
+  <li class="workflow-stage">
+    <div class="workflow-node"><span class="who owner">Responsable</span><strong>Après acceptation, fusionner la PR ou clôturer la tâche</strong></div>
+  </li>
+</ol>

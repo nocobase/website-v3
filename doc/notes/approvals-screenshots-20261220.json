@@ -1,0 +1,509 @@
+[
+  {
+    "file": "/assets/manual/foundation/approvals/center-pending.png",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "caption": {
+      "en": "The approval center's Waiting for me list, with expense claims waiting for the current handler",
+      "zh-CN": "审批中心的“待我处理”列表，显示等待当前处理人审批的费用报销单",
+      "ja-JP": "承認センターの「Waiting for me」リスト。処理者の対応を待つ経費精算が表示されている"
+    },
+    "source": "nocobase c84ea534e with docs-examples-v3 3123e46"
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/start-form.png",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "caption": {
+      "en": "The expense claim start form, with the steps for the current amount on the right",
+      "zh-CN": "费用报销的发起表单，右侧显示按当前金额将经过的审批步骤",
+      "ja-JP": "経費精算の申請フォーム。右側に現在の金額で通る承認ステップが表示されている"
+    },
+    "source": "nocobase c84ea534e with docs-examples-v3 3123e46"
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/document-handler.png",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "caption": {
+      "en": "A request opened by the manager, with a comment box and the Approve, Reject and Return buttons on the task card",
+      "zh-CN": "经理打开待处理的审批单，任务卡片里有意见输入框和同意、拒绝、退回按钮",
+      "ja-JP": "マネージャーが開いた承認申請。タスクカードに意見欄と Approve、Reject、Return のボタンがある"
+    },
+    "source": "nocobase c84ea534e with docs-examples-v3 3123e46"
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/return-dialog.png",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "caption": {
+      "en": "The return dialog, where you can return to the applicant or the manager review step and enter a comment",
+      "zh-CN": "退回弹窗，可以选择退回给申请人或经理审批步骤，并填写退回意见",
+      "ja-JP": "差し戻しダイアログ。申請者またはマネージャー承認のステップを選び、意見を入力できる"
+    },
+    "source": "nocobase c84ea534e with docs-examples-v3 3123e46"
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/document-withdrawn.png",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "caption": {
+      "en": "A request the applicant withdrew: it is waiting to be revised, and can be changed and resubmitted, or canceled",
+      "zh-CN": "申请人撤回后的审批单，状态是“已撤回”，可以修改后重新提交，也可以撤销申请",
+      "ja-JP": "申請者が取り下げた承認申請。ステータスは「Withdrawn」で、修正して再申請することも、申請を取り消すこともできる"
+    },
+    "source": "nocobase c84ea534e with docs-examples-v3 3123e46"
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/document-returned.png",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "caption": {
+      "en": "A returned request, with who returned it and their comment at the top",
+      "zh-CN": "被退回的审批单，页面上方显示退回人和退回意见",
+      "ja-JP": "差し戻された承認申請。ページ上部に差し戻した人と意見が表示されている"
+    },
+    "source": "nocobase c84ea534e with docs-examples-v3 3123e46"
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/center-cc.png",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "caption": {
+      "en": "The Copied to me list, with requests under the Unread and Read tabs",
+      "zh-CN": "“抄送我的”列表，按未读和已读分页签显示抄送给你的审批单",
+      "ja-JP": "「Copied to me」リスト。CC された承認申請が未読と既読のタブに分かれている"
+    },
+    "source": "nocobase c84ea534e with docs-examples-v3 3123e46"
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/center-mine.png",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "caption": {
+      "en": "The Started by me list, showing the applicant's requests and their status",
+      "zh-CN": "“我发起的”列表，显示申请人提交的审批单及其状态",
+      "ja-JP": "「Started by me」リスト。申請者が送信した承認申請とそのステータスが表示されている"
+    },
+    "source": "nocobase c84ea534e with docs-examples-v3 3123e46"
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/admin-flows.png",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "caption": {
+      "en": "The Flows tab of approval management, listing each approval's category, current version and status",
+      "zh-CN": "审批管理的“流程”页签，列出各审批的分类、当前版本和启用状态",
+      "ja-JP": "承認管理の「Flows」タブ。各承認のカテゴリー、現在のバージョン、有効状態が一覧表示されている"
+    },
+    "source": "nocobase c84ea534e with docs-examples-v3 3123e46"
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/admin-items.png",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "caption": {
+      "en": "The Items tab of approval management, listing all requests by status with their current step",
+      "zh-CN": "审批管理的“单据”页签，按状态列出全部审批单及其当前步骤",
+      "ja-JP": "承認管理の「Items」タブ。すべての承認申請と現在のステップがステータス別に表示されている"
+    },
+    "source": "nocobase c84ea534e with docs-examples-v3 3123e46"
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/designer-flow.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "source": "nocobase3-pro 37f40d602 with docs-examples-v3 3123e46",
+    "caption": {
+      "en": "The diagram on the Flow design tab: a manager review and a finance review by amount, with the start node's settings on the right",
+      "zh-CN": "“流程设计”页签的流程图：经理审批和按金额分支的财务审批，右侧是发起节点的设置",
+      "ja-JP": "「Flow design」タブのフロー図。マネージャーの承認と金額による分岐の財務の承認。右側は申請ノードの設定"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/designer-assignee.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "source": "nocobase3-pro 37f40d602 with docs-examples-v3 3123e46",
+    "caption": {
+      "en": "Settings of the manager review node: the open Add people menu with its three groups of options, next to Preview users",
+      "zh-CN": "经理审批节点的设置：展开的“添加人员”菜单把选项分成三组，旁边是“预览用户”",
+      "ja-JP": "マネージャー承認ノードの設定。開いた「Add people」メニューに選択肢が 3 つのグループで並び、隣に「Preview users」がある"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/designer-permissions.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "source": "nocobase3-pro f147d886e with docs-examples-v3 5d8a124",
+    "caption": {
+      "en": "The Fields tab of the finance review node, where each field can be hidden, read-only, editable or required",
+      "zh-CN": "财务审批节点的“字段”页签，每个字段可选隐藏、只读、可编辑或必填",
+      "ja-JP": "財務承認ノードの「Fields」タブ。各フィールドで非表示、読み取り専用、編集可能、必須を選べる"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/designer-form-fields.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "source": "nocobase3-pro f147d886e with docs-examples-v3 5d8a124",
+    "caption": {
+      "en": "The field list on the Form fields tab, with a Start form view beside it for previewing and trying the form",
+      "zh-CN": "“表单字段”页签的字段列表，旁边的“发起表单”可以预览和试填",
+      "ja-JP": "「Form fields」タブのフィールド一覧。隣の「Start form」でプレビューと試し入力ができる"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/designer-notifications.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "source": "nocobase3-pro f147d886e with docs-examples-v3 5d8a124",
+    "caption": {
+      "en": "The Notifications tab, listing recipients, channels and text source by event",
+      "zh-CN": "“通知”页签，按事件列出接收人、发送渠道和文案来源",
+      "ja-JP": "「Notifications」タブ。イベントごとに受信者、送信チャネル、文面の出所が一覧表示されている"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/version-history.png",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "caption": {
+      "en": "Version history: V2 is a draft waiting to be used, with actions to use or delete it, and V1 is the current version",
+      "zh-CN": "版本历史：V2 是待使用的草稿，行菜单里有使用版本和删除版本两项，V1 是当前版本",
+      "ja-JP": "バージョン履歴。V2 は使用待ちの下書きで、行メニューに使用と削除がある。V1 が現在のバージョン"
+    },
+    "source": "nocobase c84ea534e with docs-examples-v3 3123e46"
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/designer-actions.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "source": "nocobase3-pro 37f40d602 with docs-examples-v3 3123e46",
+    "caption": {
+      "en": "Allowed actions on the finance review node, with the custom action Request info and adding signers turned on",
+      "zh-CN": "财务审批节点的“允许的操作”：打开了自定义操作 Request info（请求补充说明）和加签",
+      "ja-JP": "財務承認ノードの「Allowed actions」。カスタム操作 Request info と追加署名をオンにした状態"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/enable-version.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "source": "nocobase3-pro 37f40d602 with docs-examples-v3 3123e46",
+    "caption": {
+      "en": "The Pro confirmation dialog when V1 is used for the first time, with Also enable this approval flow checked",
+      "zh-CN": "专业版第一次使用 V1 的确认弹窗，勾选了“同时启用此审批流程”",
+      "ja-JP": "プロフェッショナル版で初めて V1 を使用するときの確認ダイアログ。「Also enable this approval flow」がオンになっている"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/use-version.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "source": "nocobase3-pro 37f40d602 with docs-examples-v3 3123e46",
+    "caption": {
+      "en": "The Pro confirmation dialog after clicking Use this version, with the test result and a summary of changes from the current version",
+      "zh-CN": "专业版点“使用此版本”后的确认弹窗：测试结果和与当前版本相比的变更摘要",
+      "ja-JP": "プロフェッショナル版で「Use this version」をクリックした後の確認ダイアログ。テスト結果と、現在のバージョンからの変更の概要が表示されている"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/git-deliveries.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "source": "nocobase3-pro 37f40d602 with docs-examples-v3 3123e46",
+    "caption": {
+      "en": "Version history with Git deliveries expanded: the imports of V1 and V2 at startup, V2 not used yet, and the current V1 below",
+      "zh-CN": "版本历史：展开的 Git 交付记录列出启动时导入的 V1 和 V2；V2 尚未使用，下方是当前的 V1",
+      "ja-JP": "バージョン履歴。展開した Git deliveries に起動時の V1 と V2 のインポートがあり、V2 は未使用、下が現在の V1"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/compare-versions.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "source": "nocobase3-pro 37f40d602 with docs-examples-v3 3123e46",
+    "caption": {
+      "en": "Comparing V2 with V1: changes listed by nodes, settings, texts and files",
+      "zh-CN": "V2 与 V1 的比较：按节点、设置、文案和文件列出变化",
+      "ja-JP": "V2 と V1 の比較。ノード、設定、文面、ファイルごとに変化が並んでいる"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/task-more-menu.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "source": "nocobase3-pro 9d622ec5f with docs-examples-v3 3123e46",
+    "caption": {
+      "en": "The Pro task card: the More menu holds Transfer, Add signer and the example's custom action Request info",
+      "zh-CN": "专业版的任务卡片：更多菜单里有转交、加签，以及示例应用添加的自定义操作 Request info（请求补充说明）",
+      "ja-JP": "プロフェッショナル版のタスクカード。More メニューに Transfer、Add signer と、サンプルアプリが追加したカスタム操作 Request info がある"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/transfer-dialog.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "source": "nocobase3-pro f147d886e with docs-examples-v3 5d8a124",
+    "caption": {
+      "en": "The Transfer dialog: choose who takes over and add a note",
+      "zh-CN": "转交弹窗：选择接手的人并填写说明",
+      "ja-JP": "Transfer ダイアログ。引き継ぐ人を選び、メモを入力する"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/add-signer-dialog.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "source": "nocobase3-pro f147d886e with docs-examples-v3 5d8a124",
+    "caption": {
+      "en": "The Add signer dialog: choose the signer and enter a comment",
+      "zh-CN": "加签弹窗：选择加签人并填写意见",
+      "ja-JP": "Add signer ダイアログ。追加する人を選び、意見を入力する"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/delegation-new.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "source": "nocobase3-pro f147d886e with docs-examples-v3 5d8a124",
+    "caption": {
+      "en": "New delegation: choose the delegate, dates and time zone, with a preview of the period below",
+      "zh-CN": "新建委托：选择代理人、起止日期和时区，下方预览生效时段",
+      "ja-JP": "New delegation。代理人、期間、タイムゾーンを選び、下に有効期間のプレビューが表示される"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/delegations.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "source": "nocobase3-pro f147d886e with docs-examples-v3 5d8a124",
+    "caption": {
+      "en": "My delegations on the Approval delegation page: one upcoming delegation that can be edited or canceled",
+      "zh-CN": "“审批委托”页的“我的委托”：一条即将开始的委托，可以编辑或取消",
+      "ja-JP": "Approval delegation ページの My delegations。開始前の代理が 1 件あり、編集や取り消しができる"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/custom-action-dialog.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "caption": {
+      "en": "Finance chooses the manager and writes a question in the Request info dialog",
+      "zh-CN": "财务在“请求补充说明”弹窗里选择经理并填写问题",
+      "ja-JP": "財務担当が Request info ダイアログでマネージャーを選び、質問を入力する"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/custom-action-activity.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "caption": {
+      "en": "After the manager answers, the exchange appears in the activity of the finance step",
+      "zh-CN": "经理回复后，问答显示在财务这一步的动态里",
+      "ja-JP": "マネージャーが回答すると、質問と回答が財務のステップのアクティビティに表示される"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/agent-create-request.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "source": "preview commit f147d88",
+    "caption": {
+      "en": "Asking the online Agent in approval management to create an equipment purchase approval; the panel lists what it can and cannot do",
+      "zh-CN": "在审批管理里向在线 Agent 提出新建设备采购审批的需求，面板上列出它能做和不能做的事",
+      "ja-JP": "承認管理でオンラインエージェントに設備購買の承認の新規作成を依頼した画面。パネルにはできることとできないことが表示されている"
+    },
+    "recapture": "needs an environment with a model service; shows \"Enable a version to accept submissions\" where the application now shows \"Enable the approval to accept submissions\""
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/agent-designer-request.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "source": "preview commit f147d88",
+    "caption": {
+      "en": "Asking for a general manager approval in the designer; the Agent's reply lists the changes",
+      "zh-CN": "在设计器里要求增加总经理审批，Agent 回复中列出改动",
+      "ja-JP": "デザイナーで社長の承認の追加を依頼した画面。エージェントの返信に変更内容が並んでいる"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/agent-reply.webp",
+    "width": 2880,
+    "height": 1195,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "source": "preview commit f147d88",
+    "caption": {
+      "en": "The Agent's reply with the check result, trial results for two amounts and things you may want to adjust",
+      "zh-CN": "Agent 回复中的检查结论、两种金额的试算结果，以及可以继续调整的内容",
+      "ja-JP": "エージェントの返信。チェックの結果、2 つの金額での試算結果、調整できる内容が表示されている"
+    },
+    "checked": "texts unchanged by nocobase#12457 (38723593c1b) and nocobase3-pro#542 (3339900b7)"
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/agent-review-changes.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "source": "nocobase3-pro 37f40d602 with docs-examples-v3 3123e46",
+    "caption": {
+      "en": "The confirmation dialog before using V2, with the test conclusion, change summary and data access marked",
+      "zh-CN": "使用 V2 前的确认弹窗，标出了测试结论、变更摘要和数据访问三处",
+      "ja-JP": "V2 を使用する前の確認ダイアログ。テスト結果、変更の概要、データアクセスの 3 か所に印がある"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/agent-review-tests.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "source": "nocobase3-pro 37f40d602 with docs-examples-v3 3123e46",
+    "caption": {
+      "en": "The test results dialog, with the number passed and the list of cases marked",
+      "zh-CN": "测试结果弹窗，标出了通过数量和用例列表两处",
+      "ja-JP": "テスト結果のダイアログ。成功数とケースの一覧の 2 か所に印がある"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/agent-review-version.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "source": "nocobase3-pro 37f40d602 with docs-examples-v3 3123e46",
+    "caption": {
+      "en": "A V2 draft in the designer, with the version number, amount condition and finance review marked",
+      "zh-CN": "设计器里的 V2 草稿，标出了版本号、金额条件和财务审批三处",
+      "ja-JP": "デザイナーの V2 の下書き。バージョン番号、金額の条件、財務の承認の 3 か所に印がある"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/designer-basic.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "source": "nocobase3-pro 37f40d602 with docs-examples-v3 3123e46",
+    "caption": {
+      "en": "The Basic information tab, with the start entry and request display",
+      "zh-CN": "“基本信息”页签：发起入口和审批单展示",
+      "ja-JP": "「Basic information」タブ。申請の入口と承認申請の表示の設定がある"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/designer-print-template.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "source": "nocobase3-pro 37f40d602 with docs-examples-v3 3123e46",
+    "caption": {
+      "en": "Adding a Word template: recognized variables, available request statuses and who can print",
+      "zh-CN": "添加 Word 模板：已识别的变量、可用的单据状态和可以打印的人",
+      "ja-JP": "Word テンプレートの追加。認識された変数、使えるステータス、印刷できる人が表示されている"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/print-dialog.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "source": "nocobase3-pro 9d622ec5f with docs-examples-v3 3123e46",
+    "caption": {
+      "en": "Print preview of the Standard document, with templates and contents on the left and the preview on the right",
+      "zh-CN": "标准单据的打印预览：左侧选择模板和打印内容，右侧是预览",
+      "ja-JP": "Standard document の印刷プレビュー。左側でテンプレートと印刷する内容を選び、右側にプレビューが表示される"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/print-word.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "source": "nocobase3-pro 9d622ec5f with docs-examples-v3 3123e46",
+    "caption": {
+      "en": "Preview of a Word template; the filled-in Word file can be downloaded",
+      "zh-CN": "Word 模板的预览，可以下载填好内容的 Word 文件",
+      "ja-JP": "Word テンプレートのプレビュー。内容が入った Word ファイルをダウンロードできる"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/designer-print.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "source": "nocobase3-pro 37f40d602 with docs-examples-v3 3123e46",
+    "caption": {
+      "en": "The Print settings, with the Standard document and a Word template available only after approval",
+      "zh-CN": "“打印”设置：标准单据和一份只在通过后可用的 Word 模板",
+      "ja-JP": "「Print」の設定。Standard document と、承認後だけ使える Word テンプレートが並んでいる"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/external-sync-failed.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "source": "nocobase3-pro 37f40d602 with docs-examples-v3 3123e46 plus the finance service example from hooks.md",
+    "caption": {
+      "en": "Activity of a request: finance.recordClaim failed three times and offers Retry external sync; chat.announce, which may be lost, only leaves a failure record",
+      "zh-CN": "审批单的动态：finance.recordClaim 三次失败后可以点 Retry external sync（重试外部同步）；允许丢失的 chat.announce 只留下失败记录",
+      "ja-JP": "承認申請のアクティビティ。3 回失敗した finance.recordClaim には「Retry external sync」があり、失われてもよい chat.announce には失敗の記録だけが残っている"
+    }
+  }
+]

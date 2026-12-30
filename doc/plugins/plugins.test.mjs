@@ -125,6 +125,21 @@ describe('code blocks, tables, images', () => {
   });
   test('tables scroll in a wrapper and a lone image becomes a figure', async () => {
     expect(await render('| a | b |\n| - | - |\n| 1 | 2 |')).toMatch(/<div class="table-wrap">\s*<table>/);
+    const wide = await render([
+      '| 警告码 | 对应能力 | 默认回退 | 实际行为 |',
+      '| --- | --- | --- | --- |',
+      '| `UNSUPPORTED_COMMENT` | `comments` | `skip` | 省略物理表和列注释继续执行，不阻断迁移流程 |',
+      '| `UNSUPPORTED_PARTIAL_INDEX` | `partialIndexes` | `downgrade` | 去掉 `predicate` 降级为全表普通索引继续执行 |',
+    ].join('\n'));
+    expect(wide).toMatch(/<div class="table-frame"><div class="table-wrap">\s*<table>/);
+    expect(wide).toContain('<code class="code-nowrap">comments</code>');
+    expect(wide).toContain('<code class="code-nowrap">partialIndexes</code>');
+    expect(wide).toContain('<code class="code-nowrap">predicate</code>');
+    expect(wide).toContain('class="col-prose"');
+    expect(wide).toContain('class="col-short"');
+    const matrix = await render('| 能力 | SQLite | PostgreSQL |\n| --- | --- | --- |\n| `views` | 是 | 是 |\n| `schemas` | 否 | 是 |');
+    expect(matrix).toContain('class="col-bool" data-bool="yes"');
+    expect(matrix).toContain('class="col-bool" data-bool="no"');
     const html = await render('![A caption](/assets/x.png)');
     expect(html).toContain('<figure class="fig"><img src="/assets/x.png" alt="A caption" loading="lazy"><figcaption>A caption</figcaption></figure>');
     expect(html).not.toContain('<p><figure');

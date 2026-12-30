@@ -5,10 +5,10 @@ description: NocoSupport は NocoBase 3 で開発されたオープンソース�
 
 <figure class="crm-banner support-banner">
 <div class="cb-text">
-<img src="/assets/apps/support/nocosupport-logo.svg" alt="NocoSupport" width="167" height="22">
+<img src="https://static-docs.nocobase.com/v3/apps/support/nocosupport-logo.svg" alt="NocoSupport" width="167" height="22">
 <p><span><b>人とエージェント</b>が協働する</span><span>サポートチケットシステム</span></p>
 </div>
-<img class="cb-art" src="/assets/apps/support/nocosupport-banner.svg" alt="" width="640" height="340">
+<img class="cb-art" src="https://static-docs.nocobase.com/v3/apps/support/nocosupport-banner.svg" alt="" width="640" height="340">
 </figure>
 
 NocoSupport は NocoBase 3 で開発された**オープンソースの顧客サポートのチケットシステム**で、顧客が企業である会社向けです。チケットはメール、顧客ポータル、Web フォーム、顧客自身のシステム、そして顧客がもともと使っているチャットツールから届きます。チケットごとに、顧客が購入したサービスに基づいて目標時間を計算し、返信は届いたチャネルにそのまま返します。
@@ -31,11 +31,11 @@ Agent は、あなたが許可した資料だけを読みます。顧客に向�
 
 - **チケット**：[チケット一覧とステータス](tickets.md)、[チケットの対応](ticket-page.md)、サービスごとに計算する [SLA](services-and-sla.md)、自動割り当て。
 - **顧客**：[会社と連絡先](customers.md)、顧客が購入したサービス、顧客がチケットを送信してフォローするための [顧客ポータル](customer-portal.md)。
-- **コラボレーション**：[タスクと承認](tasks-and-approvals.md)、[GitHub、Linear、Jira、NocoBase Studio の項目のフォロー](tasks-and-approvals.md#外部の項目をフォローする)、[受信トレイ](inbox.md)。
+- **コラボレーション**：[タスク](tasks-and-approvals.md)、[承認](approvals.md)、[GitHub、Linear、Jira、NocoBase Studio の項目のフォロー](tasks-and-approvals.md#外部の項目をフォローする)、[受信箱](inbox.md)。
 - **ナレッジ**：[ナレッジベース](knowledge.md)、[ナレッジギャップ](knowledge-gaps.md)、[インサイト](insights.md)。
 - **AI と Agent**：[Agent ページ](agents.md)、[トリアージと類似チケット](triage-and-grouping.md)、[チケットの調査](investigation.md)、[要約と返信の下書き](summary-and-drafts.md)、[自動返信](auto-reply.md)、[チケットアシスタント](ticket-assistant.md)、[多言語翻訳](translation.md)、[評価](evaluations.md)。
 - **コミュニケーションチャネル**：[メール](mail.md)、[Web フォーム](web-form.md)、[Slack、Discord、Teams、Feishu、WhatsApp、WeChat カスタマーサービス](chat-platforms.md)、[API アクセス](api.md)、そして新しいチケットと期限切れのチケットをチームのグループにプッシュする [チケットのプッシュ](ticket-push.md)。概要は [チャネルとグループの紐付け](channels.md) を参照してください。
-- **管理**：[ロールと権限](roles-and-permissions.md)、[業務設定](settings.md)、[ワークフロー](workflows.md)、[デモデータ](demo-data.md)。
+- **管理**：[ロールと権限](roles-and-permissions.md)、[業務設定](settings.md)、[チケットルール](ticket-rules.md)、[デモデータ](demo-data.md)。
 
 どのページでも ⌘K（Windows では Ctrl+K）を押すと、番号、タイトル、名前でチケット、タスク、承認、会社、連絡先を検索できます。
 

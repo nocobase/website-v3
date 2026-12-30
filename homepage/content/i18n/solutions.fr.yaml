@@ -4,8 +4,8 @@ notes: |-
   coding agent = agent de code；business logic = logique métier；business systems = systèmes métier；vibe coding = vibe coding；
   self-hosted = auto-hébergé；make the call = trancher；at a glance = en un coup d’œil；people = les humains
   正文用语：business guidance（泛指）= consignes métier；skills = skills；business agents = agents métier
-title: NocoBase Solution — Des applications métier open source, pilotées par l’IA et prêtes à l’emploi
-description: NocoBase Solution est une gamme d’applications métier pilotées par des agents et construites sur NocoBase.
+title: NocoBase Apps — Des applications métier open source, pilotées par l’IA et prêtes à l’emploi
+description: NocoBase Apps rassemble des applications métier open source construites sur NocoBase. Les agents métier prennent en charge l’exécution courante et les humains tranchent les décisions clés — prêtes à l’emploi et personnalisables à tout moment avec un agent de code.
 strings:
   "000": Des applications métier open source. <span class="m">Pilotées par l’IA, prêtes à l’emploi.</span>
   "003": Sur vos propres serveurs
@@ -90,3 +90,31 @@ strings:
   "110": Créez votre propre système sur NocoBase
   "111": Les agents utilisent les briques prêtes à l’emploi de NocoBase et ne développent que ce qui est propre à votre activité.
   "112": Découvrir NocoBase
+  "113": Des applications métier open source avec IA, prêtes à l’emploi.
+  "114": Des applications métier open source construites sur le socle NocoBase. Les agents métier assurent le travail quotidien tandis que les humains prennent les décisions clés — prêtes à déployer et personnalisables à tout moment avec un agent de code.
+  "115": CRM commercial
+  "116": CRM commercial open source doté de sept agents intégrés pour suivre prospects et opportunités, réunir e-mails et WhatsApp et préparer vos réunions — vous gardez la main sur les devis et conditions.
+  "117": Essayer en ligne
+  "118": Docs
+  "119": Gestion du parc informatique
+  "120": Gestion de parc IT open source couvrant équipements, accessoires et licences. Les agents pré-examinent les achats, rapprochent le MDM chaque nuit et préparent les arrivées — l’équipe IT décide.
+  "121": Support client
+  "122": Support B2B open source centralisant e-mail, messageries et portail. Les agents trient, enquêtent, regroupent les tickets similaires et rédigent les réponses ; votre équipe traite les escalades et exceptions.
+  "123": Contenu et croissance
+  "124": Plateforme open source d’opérations de croissance par IA reliée à plus de 20 sources de données. Elle repère chaque jour les actions à fort impact avec preuves, confie l’exécution aux agents après votre validation et suit les résultats.
+  "125": Les agents préparent le terrain. Les humains tranchent.
+  "126": Les logiciels traditionnels attendent que les équipes saisissent, orientent et relancent chaque étape. Les NocoBase Apps embarquent des agents métier spécialisés qui s’activent sur événement, joignent leurs sources à chaque proposition, respectent vos droits d’accès et laissent les décisions clés aux humains.
+  "127": Agents
+  "128": Consignes
+  "129": Validation
+  "130": Construites sur NocoBase. Prêtes à l’emploi, simples à personnaliser.
+  "131": Chaque application partage les 30+ briques d’entreprise et les conventions de code de NocoBase. Déployez-la telle quelle ou confiez à Claude Code, Codex ou Cursor l’adaptation des champs, workflows et pages directement dans le code source — en ne prenant la main que sur ce qui change, sans bloquer les mises à jour.
+  "132": Capacités
+  "133": Modèles
+  "134": Permissions
+  "135": Voir toutes les fonctionnalités
+  "136": Gratuit, open source, auto-hébergé — ou créez votre propre app sur NocoBase
+  "137": Toutes les NocoBase Apps sont gratuites et open source dans l’édition Community, auto-hébergées sur vos serveurs ou en réseau isolé, sans verrouillage sur les modèles, bases de données ou outils de code. Besoin d’autre chose ? Créez votre propre application métier directement sur NocoBase.
+  "138": Créer votre app avec un agent
+  "139": Toutes les fonctionnalités
+  "140": Éditions et tarifs

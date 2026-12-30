@@ -1,329 +1,207 @@
 ---
 title: Themes and styles
-metaDescription: Style NocoBase 3 interfaces with semantic theme tokens, customize compact and default presets, register custom presets in client/theme/theme-presets.ts, and configure brand and appearance settings.
+metaDescription: "Master NocoBase 3 frontend theming and Tailwind CSS v4 styling: theme presets and runtime CSS variables, semantic colors and surface layers, customizing brand primary colors and adding custom presets, reading and syncing appearance with useAppTheme, and running theme contract tests."
 ---
 
-Build business interfaces with the application's existing shadcn components and semantic theme tokens. Change colors, spacing, fonts, and radii in the theme files so lists, forms, and dialogs adapt together. NocoBase UI Library components and business blocks follow the same component conventions.
+NocoBase 3 frontend styling is built on Tailwind CSS v4 and runtime semantic CSS variables. Colors, spacing, typography, line heights, border radii, and shadows are defined in theme stylesheets, so business pages, shadcn primitives, and NocoBase UI Library blocks switch smoothly across color modes and presets without rebuilding.
 
-The product catalog example uses default template `1.0.0-beta.85`. It includes a product list, an edit dialog, and three presets. Product edits stay in memory and reset on reload; appearance preferences use the template's browser storage mechanism. You can [run the example](#example-source-and-setup) before trying each feature.
+> [!TIP]
+> If you only need to change the application title, logo, favicon, watermark, default appearance, or sidebar style, no code changes are required: administrators can configure them live in the UI (see [User manual › Appearance](../../../manual/foundation/appearance.md)) or set `client.*` in `config.yml` (see [Configuration reference](../../reference/configuration.md)). This page focuses on writing styled components, customizing theme code, and using the runtime appearance API.
 
-## Color modes and theme presets
+## Theme architecture and how it works
 
-Appearance has two independent settings:
+`client/styles.css` wires theme preset variables into Tailwind CSS v4:
 
-- **Color mode**: `light`, `dark`, or `system`, selecting the light or dark rules. `system` follows the operating system.
-- **Theme preset**: the palette, fonts, density, radii, and shadows. Each preset supports both light and dark modes. Selecting a preset does not change the color mode.
+- **Runtime switching**: `AppThemeProvider` writes the active preset to `data-theme="<id>"` on `<html>`, while `next-themes` sets the `.light` / `.dark` class and `color-scheme`. `@theme inline` maps semantic utility classes directly to runtime CSS variables (for example `bg-card` compiles to `var(--card)` and `p-4` to `calc(var(--spacing) * 4)`).
+- **Runtime shadow adapters**: Tailwind compiles named shadows into static values by default. `client/styles.css` resets `--shadow-2xs` through `--shadow-2xl` to `initial` inside `@theme` and redefines them with `@utility shadow-*` (`@apply shadow-(--shadow-*)`) so shadows remain runtime variables while preserving composition with `ring-*`.
+- **Preset import order**: `client/styles.css` must import `@import './theme/themes/default.css'` before every other preset. Only `default.css` carries the bare `:root` and `:root.dark` fallback rules; all other presets follow it.
 
-The Default template ships two presets that share the same colors (32 core tokens plus 4 status tokens), fonts, shadows, and `--app-content-max-width` (`1440px`), differing only in density:
+The default template ships two presets that share every color, font, and shadow and differ only in density and line height:
 
-| Preset ID | Label | Role | `--spacing` | `--radius` | Line heights |
-| --- | --- | --- | --- | --- | --- |
-| `compact` | Compact | First in `themePresets`: default and fallback | `0.225rem` | `0.5rem` | Tighter than Tailwind defaults |
-| `default` | Spacious | Roomier alternative; also defines bare `:root` and `:root.dark` fallbacks in `default.css` | `0.25rem` | `0.5rem` | Tailwind defaults |
+| Preset ID | UI label | Role | `--spacing` | Line height |
+| --- | --- | --- | --- | --- |
+| `compact` | Compact | First entry in `themePresets`; default and built-in fallback | `0.225rem` | Tighter than Tailwind defaults |
+| `default` | Spacious | Roomier alternative preset | `0.25rem` | Tailwind default line heights |
 
-`default` is a historical preset ID, not an instruction to select a default automatically, which is why it is labeled **Spacious**. The example below also registers a custom `brand` preset.
+`default` keeps its historical ID for compatibility with saved browser preferences and `config.yml`, while its UI label is **Spacious** rather than "Default"—do not relabel it back to "Default". Beyond adjusting `--spacing` and `--text-*--line-height`, `compact.css` applies density compensation to two fixed-pixel controls: `[data-slot='switch']` recalculates track `width` and `height` with `calc(var(--spacing) * ...)` for `default` and `sm` sizes, and `[data-slot='chart']:has(.recharts-pie)` restores `--spacing: 0.25rem` locally so fixed-radius pie rings do not become overly thin.
 
-These files belong to the application template and are maintained inside your application:
+## Styling components with semantic tokens
 
-| File | Purpose |
-| --- | --- |
-| `client/theme/themes/*.css` | Preset CSS variables for light, dark, and `.theme-preview` rules |
-| `client/styles.css` | Preset imports (`default.css` first) and Tailwind token mappings |
-| `client/theme/theme-presets.ts` | Preset registry (`id` and `labelKey`), read by both the client UI and `server/config/client.ts` |
-| `client/theme/theme-provider.tsx`, `theme-context.ts`, `theme-account.tsx` | `AppThemeProvider`, `useAppTheme()`, and `ThemeAccountSync` for account-synced preferences and cross-tab sync |
-| `client/theme/theme-settings.tsx`, `client/pages/me/appearance.tsx` | Account menu **Theme** submenu and **Personal settings › Preferences** preview cards |
-| `client/theme/theme-preferences.ts` | Storage keys, configured defaults, and `initializeTheme()` called at startup |
+### Semantic colors and surface layers
 
-`AppThemeProvider` is already registered at the application root. Business components consume its state; they need neither another provider nor another run of `shadcn init` or `shadcn apply`.
+Always use semantic classes in business pages and components instead of hardcoded Tailwind palettes (such as `bg-blue-600` or `text-gray-500`) or hex values:
 
-## Build components with theme tokens
+| Purpose | Recommended semantic class or variable | Avoid |
+| --- | --- | --- |
+| Page canvas | `bg-background` | `bg-white`, `bg-gray-50` |
+| Cards and panels | `bg-card text-card-foreground` | `bg-white` |
+| Overlays (dialogs, drawers, menus) | `bg-popover text-popover-foreground` | Hardcoded background colors |
+| Muted surfaces and secondary text | `bg-muted`, `text-muted-foreground` | `bg-gray-100`, `text-gray-500` |
+| Body text and primary actions | `text-foreground`, `bg-primary text-primary-foreground`, `text-primary` | `text-black`, `bg-blue-600` |
+| Hover and highlighted items | `hover:bg-hover`, `bg-accent text-accent-foreground` | `hover:bg-gray-100` |
+| Destructive actions and errors | `text-destructive`, `bg-destructive/10` (`/20` in dark) | `bg-red-500` |
+| Borders, inputs, and focus rings | `border` (`border-border`), `border-input`, `ring-ring` | `border-gray-200` |
+| Chart series | `fill-chart-1` to `fill-chart-5`, `var(--chart-1)` to `var(--chart-5)` | Hardcoded hex colors |
+| Sidebar | `bg-sidebar`, `text-sidebar-foreground`, `border-sidebar-border` | Overriding `--card` inside the sidebar |
 
-### Colors and interaction states
+Follow four key color conventions:
 
-Choose classes by purpose rather than a fixed color. The catalog panel uses `bg-card text-card-foreground`, with `text-muted-foreground` for supporting text:
+- **Pick surfaces by elevation layer**: `bg-background` (page) -> `bg-card` (panels and cards) -> `bg-popover` (dialogs and dropdowns). Under the `inset` sidebar variant, the layout automatically remaps `--background` to `var(--card)` inside the content card, so semantic classes adapt across light mode, dark mode, and layout variants without manual `dark:` overrides.
+- **No `--destructive-foreground` token**: destructive buttons and alerts use `text-destructive` over a translucent `bg-destructive/10` tint (`/20` in dark mode), so `--destructive` itself must maintain clear contrast on page, card, and popover surfaces.
+- **Separate general borders from input borders**: `--border` is intentionally fainter than `--input` for cards, tables, and dividers; keep `border-input` on form controls so input boundaries stay legible.
+- **Status badges and charts**: represent enumerated statuses with `<StatusBadge>` from `#components/status-badge` (`tone` of `'neutral'`, `'info'`, `'warning'`, or `'success'`, backed by `--status-success*` and `--status-warning*`) rather than a solid primary `<Badge>`. In Recharts `ChartConfig`, assign `'var(--chart-1)'` through `'var(--chart-5)'` (`--chart-1` tracks `var(--primary)` automatically).
 
-```tsx
-// client/pages/products/index.tsx: panel markup inside the component
-<section className='overflow-hidden rounded-lg border border-border bg-card text-card-foreground shadow-sm'>
-  <div className='flex flex-col gap-2 border-b border-border p-6'>
-    <h2 className='font-heading text-lg font-semibold'>{t('products.inventory')}</h2>
-    <p className='text-sm text-muted-foreground'>{t('products.editHint')}</p>
-  </div>
-  <DataTable columns={columns} data={products} pagination={false} getRowId={(product) => product.id} />
-</section>
-```
+### Spacing, typography, radius, shadows, and global styles
 
-`DataTable` is the application's existing table component; `columns` and `products` are defined in this page. See the [product page source](https://github.com/nocobase/docs-examples-v3/blob/d2a4fc7ef80558996299c2475abeefe049aa6874/apps/themes-and-styles/client/pages/products/index.tsx) for imports, column definitions, and data.
+- **Stay on the theme scales**: use standard Tailwind utility scales (`p-4`, `gap-3`, `h-8`, `text-sm`, `rounded-md`, `shadow-sm`) so dimensions respond automatically to `--spacing`, `--text-*`, `--radius` (`rounded-sm` through `rounded-4xl` derive from `0.6x` to `2.6x` of `--radius`), and `--shadow-*`. The UI lint check built into `pnpm lint` flags hardcoded colors and arbitrary pixel values (such as `text-[13px]` or `p-[7px]`) in business pages; when a fixed measurement is genuinely required, add `// ui-component-exception: <reason>` on the preceding line.
+- **Typography and content width**: `body`, `h1`–`h6`, and `code`/`pre` are already bound to `--font-sans`, `--font-heading`, and `--font-mono`. Maximum page content width is governed by `--app-content-max-width` (`1440px` by default, independent of `--spacing`); pages that need the full column declare `layout: 'fullWidth'` on their route (see [Pages and menus](pages-and-menus.md)).
+- **Rely on global defaults in `client/styles.css`**: the stylesheet already standardizes pointer cursors on clickable controls (except disabled states), a unified 2px subtle focus ring (avoid overriding single controls with `focus-visible:ring-*`), table header and row hover surfaces (`--hover`), compact badge sizing, and scrollbars that reveal only while scrolling (`[data-scrolling]`). Add `.scroll-shown` to wide tables or boards that should always display a horizontal scrollbar.
 
-Select surface and foreground classes together:
+## Customizing brand colors and adding presets
 
-| Purpose | Classes |
-| --- | --- |
-| Page | `bg-background text-foreground` |
-| Cards and panels | `bg-card text-card-foreground` |
-| Floating surfaces | `bg-popover text-popover-foreground` |
-| Primary actions | `bg-primary text-primary-foreground` |
-| Supporting text | `text-muted-foreground` |
-| Dividers and error text | `border-border`, `text-destructive` |
+### Changing the brand primary color or built-in presets
 
-Reuse existing buttons, inputs, and dialogs, which already handle hover, focus, and disabled states. For enumerated statuses, use `StatusBadge` (`#components/status-badge`), which reads `--status-success`, `--status-success-background`, `--status-warning`, and `--status-warning-background` alongside `--primary` and `--muted`. When validation fails, set `aria-invalid` and show an error message rather than relying on color alone. See the [edit form source](https://github.com/nocobase/docs-examples-v3/blob/d2a4fc7ef80558996299c2475abeefe049aa6874/apps/themes-and-styles/client/pages/products/edit.tsx).
+If you only want to replace the default blue primary color with your own brand color, you do not need to create a new preset:
 
-Select **Light → Compact** to inspect panels, the table, and status badges. Then select **Dark**: the same components use the dark tokens.
+1. **Update both built-in preset files together**: change `--primary` and `--primary-foreground` (plus `--accent` / `--accent-foreground` if desired) in both the light and dark rules of `client/theme/themes/compact.css` and `client/theme/themes/default.css`. `--ring`, `--chart-1`, `--sidebar-primary`, and `--sidebar-primary-foreground` reference `var(--primary)` and follow automatically.
+2. **Preserve the two-preset parity contract**: `tests/client/theme-tokens.test.ts` requires `compact.css` and `default.css` to remain identical in both light and dark rules except for dimension tokens (`--spacing`, `--radius`, and `--text-*`). Always apply color, font, shadow, or `--app-content-max-width` updates to both files; when changing font stacks, keep `--font-heading` declared in every preset rule and include fallback fonts for the locales you support.
+3. **Sync mobile browser chrome and bootstrap loader colors**: after changing the light or dark primary color, update `THEME_COLORS` in `client/theme/theme-preferences.ts`, `<meta name="theme-color">` in `index.html`, and the initial colors on `.app-bootstrap-loading` so the browser toolbar and first-paint spinner match your brand.
 
-![Product list and semantic colors in the Compact preset](/assets/core/themes-and-styles/compact-light.png)
+### Adding a custom theme preset
 
-### Spacing, radii, and fonts
+To add an extra selectable preset (for example `brand`), follow five steps. Note that `package.json#imports` defines **no `#theme/*` alias**, so import modules under `client/theme/` with relative paths.
 
-Dimensions also use theme utilities. Above, `p-6` reads `--spacing`, `rounded-lg` reads `--radius`, and `shadow-sm` reads `--shadow-sm`. Use `font-heading` for headings, `font-sans` for body text, and `font-mono` for code or SKUs.
-
-```tsx
-// client/pages/products/index.tsx: contents of the SKU column
-<code className='text-sm text-muted-foreground'>{row.original.sku}</code>
-```
-
-`text-sm` uses both a font-size token and a line-height token. Changing font sizes while retaining an unsuitable fixed height can clip input or button text, so check these controls when adjusting density.
-
-Select **Spacious** to increase table and panel spacing while keeping the same colors. **Brand** also demonstrates serif headings and larger corners; see [Register a custom preset](#register-a-custom-preset).
-
-![Product list in the Spacious preset](/assets/core/themes-and-styles/default-light.png)
-
-## Customize theme presets
-
-### Change an existing preset
-
-Edit its CSS file directly. The example changes `--spacing` in `compact.css` from the template's `0.225rem` to `0.21rem`:
+1. **Create the stylesheet with all four exact selectors**: copy `compact.css` or `default.css` (matching your target density) to `client/theme/themes/brand.css` (the filename must match the preset ID using lowercase letters, digits, and hyphens). If you copied `default.css`, **remove its bare `:root` and `:root.dark` selectors**. Define all 32 core colors, 4 status colors, and all typography, spacing, radius, shadow, and content-width tokens in the light rule, and all 32 core colors plus 4 status colors in the dark rule. Keep the four selectors exact (including single quotes, which `theme-tokens.test.ts` checks literally):
 
 ```css
-/* client/theme/themes/compact.css: a token in the existing rule */
-:root[data-theme='compact'],
-.theme-preview[data-theme='compact'] {
-  /* Retain the other tokens. */
-  --spacing: 0.21rem;
-}
-```
-
-Selecting **Compact** tightens the product panels, buttons, and table, as shown in the [Compact screenshot](#colors-and-interaction-states). `.theme-preview` applies the same tokens to the appearance selector's thumbnails.
-
-The template's Compact and Spacious presets share colors, fonts, and shadows; they differ in density, and `tests/client/theme-tokens.test.ts` enforces that colors, fonts, and shadows stay aligned between `compact.css` and `default.css`. Change both files when updating their shared palette or fonts. Add a separate preset when you want to retain a different appearance alongside them. Keep existing IDs: browser preferences, account preferences, and configuration refer to them.
-
-[View the Compact preset source](https://github.com/nocobase/docs-examples-v3/blob/d2a4fc7ef80558996299c2475abeefe049aa6874/apps/themes-and-styles/client/theme/themes/compact.css)
-
-### Register a custom preset
-
-Copy a complete preset (`compact.css` or `default.css`) to `client/theme/themes/brand.css` and change the IDs in its selectors to `brand`. Retain all 32 color tokens, status tokens, and non-color tokens, then adjust the values you need. The excerpt below shows selected changes; the [complete Brand preset](https://github.com/nocobase/docs-examples-v3/blob/d2a4fc7ef80558996299c2475abeefe049aa6874/apps/themes-and-styles/client/theme/themes/brand.css) includes the remaining tokens.
-
-```css
-/* client/theme/themes/brand.css: excerpt */
+/* client/theme/themes/brand.css */
 :root[data-theme='brand'],
 .theme-preview[data-theme='brand'] {
-  /* Retain the remaining tokens from the complete preset. */
-  --font-heading: var(--font-serif);
-  --spacing: 0.25rem;
-  --radius: 0.75rem;
-  --primary: #0f766e;
-  --primary-foreground: rgb(255 255 255);
-  --accent: #f0fdfa;
-  --accent-foreground: #115e59;
-  --ring: var(--primary);
+  /* Copy all tokens from compact.css or default.css, then customize colors and radius */
+  --primary: oklch(0.45 0.12 150);
+  --primary-foreground: oklch(0.985 0.005 150);
+  /* ... remaining core colors, status colors, fonts, text sizes, spacing, shadows, and --app-content-max-width */
 }
 
 :root.dark[data-theme='brand'],
 :root.dark .theme-preview[data-theme='brand'] {
-  /* Retain the full set of dark color tokens. */
-  --primary: #5eead4;
-  --primary-foreground: #042f2e;
-  --accent: #134e4a;
-  --accent-foreground: #99f6e4;
-  --ring: var(--primary);
+  --primary: oklch(0.72 0.13 150);
+  --primary-foreground: oklch(0.18 0.02 150);
+  /* ... all 32 dark core colors and 4 dark status colors */
 }
 ```
 
-Values are complete CSS colors: HEX, RGB, or OKLCH, without an additional `hsl()` wrapper. Adjust backgrounds and foregrounds together, covering light, dark, and `.theme-preview` selectors (including alias declarations such as `--font-heading: var(--font-sans)` and `--sidebar: var(--card)`). Do not include bare `:root` or `:root.dark` rules in the new preset: only `default.css` carries them.
+2. **Import it in `client/styles.css`**: append the import after `default.css` and `compact.css`:
 
-Then connect the preset in three places:
+```css
+@import './theme/themes/default.css';
+@import './theme/themes/compact.css';
+@import './theme/themes/brand.css';
+```
 
-1. Import it after the existing presets in `client/styles.css`, keeping `default.css` first:
+3. **Register it in `client/theme/theme-presets.ts`**: append the entry while keeping `compact` first (the first entry is the built-in fallback expected by template tests). Both the UI switchers and `server/config/client.ts` read this array, so `ThemePresetId` and `client.app.defaultTheme` validation update automatically:
 
-   ```css
-   @import './theme/themes/default.css';
-   @import './theme/themes/compact.css';
-   @import './theme/themes/brand.css';
-   ```
+```ts
+// client/theme/theme-presets.ts
+export const themePresets = [
+  { id: 'compact', labelKey: 'appearance.themes.compact' },
+  { id: 'default', labelKey: 'appearance.themes.default' },
+  { id: 'brand', labelKey: 'appearance.themes.brand' },
+] as const;
 
-2. Register it in `client/theme/theme-presets.ts`, keeping `compact` first (the first entry is the built-in fallback):
+export type ThemePresetId = (typeof themePresets)[number]['id'];
+```
 
-   ```ts
-   // client/theme/theme-presets.ts
-   export const themePresets = [
-     { id: 'compact', labelKey: 'appearance.themes.compact' },
-     { id: 'default', labelKey: 'appearance.themes.default' },
-     { id: 'brand', labelKey: 'appearance.themes.brand' },
-   ] as const;
+4. **Add translated labels in `client/locales/*.ts`**: extend `appearance.themes` in `en-US.ts`, `zh-CN.ts`, and any other locale files. **Always spread the system group first** so you do not wipe out the rest of the built-in appearance copy (see [Internationalization](i18n.md)):
 
-   export type ThemePresetId = (typeof themePresets)[number]['id'];
-   ```
+```ts
+// client/locales/en-US.ts
+const enUS = {
+  ...systemEnUS,
+  ...fileUi,
+  appearance: {
+    ...systemEnUS.appearance,
+    themes: {
+      ...systemEnUS.appearance.themes,
+      brand: 'Brand Green',
+    },
+  },
+};
+```
 
-3. Extend the application locale files while preserving existing translations (never edit `client/locales/system/`). The English entry is below; extend `systemZhCN.appearance` in `zh-CN.ts` the same way. See [Client localization](localization.md):
+5. **Reuse built-in switchers and sync browser chrome if needed**: once registered, the account menu's Theme submenu and the thumbnail preview cards under **Personal settings › Preferences** (powered by `.theme-preview[data-theme='brand']`) automatically list the new preset without custom UI. If the new preset becomes your default with a different primary color, update `THEME_COLORS` and `index.html` as described above.
 
-   ```ts
-   // client/locales/en-US.ts: a field in the enUS object
-   appearance: {
-     ...systemEnUS.appearance,
-     themes: { ...systemEnUS.appearance.themes, brand: 'Brand' },
-   },
-   ```
+### Removing a custom preset
 
-Once registered in `client/theme/theme-presets.ts`, the new preset automatically surfaces in all built-in appearance controls without modifying shell or settings components:
+To remove a custom preset cleanly, delete four places together: its entry in `client/theme/theme-presets.ts`, its `@import` in `client/styles.css`, the `client/theme/themes/<id>.css` file, and its `appearance.themes.<id>` locale keys. Update `client.app.defaultTheme` in `config.yml` or Appearance settings if it still references the removed ID; stale IDs cached in browsers are ignored automatically on startup and fall back to the default preset without migration. Avoid removing or reordering the built-in `compact` and `default` presets.
 
-- **System settings › Appearance** (`/settings/appearance`): `server/config/client.ts` imports `themePresets` directly to build the allowed `client.app.defaultTheme` enum, so administrators can pick the new preset as the application default with a live thumbnail preview.
-- **Personal settings › Preferences** (`/me/preferences`): renders every entry of `themePresets` as an isolated `.theme-preview` card.
-- **Account menu › Theme**: lists every registered preset in registry order.
+## Reading and switching appearance at runtime
 
-The [stylesheet entry](https://github.com/nocobase/docs-examples-v3/blob/d2a4fc7ef80558996299c2475abeefe049aa6874/apps/themes-and-styles/client/styles.css), [preset registry](https://github.com/nocobase/docs-examples-v3/blob/d2a4fc7ef80558996299c2475abeefe049aa6874/apps/themes-and-styles/client/theme/theme-presets.ts), and [locale sources](https://github.com/nocobase/docs-examples-v3/tree/d2a4fc7ef80558996299c2475abeefe049aa6874/apps/themes-and-styles/client/locales) contain the complete implementation.
+### Using useAppTheme and resolution precedence
 
-Select **Brand**, then **Light** and **Dark**, to see the primary color, heading font, and radii change together.
-
-![Brand preset in light mode](/assets/core/themes-and-styles/brand-light.png)
-
-![Brand preset in dark mode](/assets/core/themes-and-styles/brand-dark.png)
-
-## Read and change appearance at runtime
-
-### Use useAppTheme for account-synced mode and preset switching
-
-In current templates, import `useAppTheme()` from `client/theme/index.ts`. It returns `mode` (`'light' | 'dark' | 'system'`), `resolvedMode` (`'light' | 'dark'`), `preset`, `setMode()`, and `setPreset()`. Choices made through `useAppTheme()` apply immediately, update the browser's first-paint cache, and persist to the signed-in user's account preferences (`theme.mode` and `theme.preset` via `/api/users/me/preferences` managed by `ThemeAccountSync`):
+`AppThemeProvider` is mounted in the `'root'` layer (`name: 'theme'`) by `client/react-providers.ts`. Components read and change appearance through `useAppTheme()`:
 
 ```tsx
-import { useAppTheme } from '../../theme/index.js';
-import { themePresets } from '../../theme/theme-presets.js';
 import { Button } from '#components/ui/button';
+import { useAppTheme } from '../theme/index.js';
 
-// Inside a component rendered under AppThemeProvider
-const { mode, resolvedMode, preset, setMode, setPreset } = useAppTheme();
+export function ThemeQuickSwitch() {
+  const { mode, resolvedMode, setMode, preset, setPreset } = useAppTheme();
 
-{(['light', 'dark', 'system'] as const).map((nextMode) => (
-  <Button
-    key={nextMode}
-    variant={mode === nextMode ? 'default' : 'outline'}
-    aria-pressed={mode === nextMode}
-    onClick={() => setMode(nextMode)}
-  >
-    {t(`appearance.${nextMode}`)}
-  </Button>
-))}
-
-{themePresets.map(({ id, labelKey }) => (
-  <Button
-    key={id}
-    variant={preset === id ? 'default' : 'outline'}
-    aria-pressed={preset === id}
-    onClick={() => setPreset(id)}
-  >
-    {t(labelKey)}
-  </Button>
-))}
+  return (
+    <Button
+      variant="outline"
+      onClick={() => setMode(resolvedMode === 'dark' ? 'light' : 'dark')}
+    >
+      {preset} ({mode})
+    </Button>
+  );
+}
 ```
 
-Use `resolvedMode` (or `resolvedTheme` from `next-themes`'s `useTheme()` when only reading the active browser mode) to detect whether light or dark colors are actually rendered in `system` mode; never check `mode === 'dark'` alone. Calling `useTheme().setTheme()` from `next-themes` updates only the current browser without saving to the signed-in account, so prefer `useAppTheme()` for user-facing controls.
+- **Use `useAppTheme()`, not `useTheme()`**: `client/theme/index.ts` also re-exports `useTheme()` from `next-themes`, but `useTheme().setTheme()` updates only the current browser locally and does not save to the signed-in account. Always call `useAppTheme()` to change appearance, and never manipulate storage keys or `<html>` attributes directly.
+- **Do not pass `defaultTheme` directly to `AppThemeProvider`**: `initializeTheme()` runs before React mounts and cannot see React props, causing a visible flash on mount. Configure defaults via `client.app.defaultColorScheme` and `client.app.defaultTheme` in `config.yml` or **System settings › Appearance**.
 
-Business components should never manipulate storage keys (`nocobase:<scope>:theme:color-scheme`, `nocobase:<scope>:theme:preset`) or `<html>` attributes directly, or keep a second copy of the appearance choice in local state.
+Color mode and preset each resolve independently in this priority order:
 
-![System mode with the applied light appearance](/assets/core/themes-and-styles/system-light.png)
+| Priority | Color mode (`mode`) | Theme preset (`preset`) |
+| --- | --- | --- |
+| 1. Signed-in account preference | User preference `theme.mode` | User preference `theme.preset` |
+| 2. Browser cache (signed out or first paint) | Valid mode in `localStorage` | Registered preset ID in `localStorage` |
+| 3. Application defaults | `client.app.defaultColorScheme` | `client.app.defaultTheme` |
+| 4. Built-in fallback | `system` | First entry in `themePresets` (`compact`) |
 
-![Appearance panel showing Brand and its dark thumbnail](/assets/core/themes-and-styles/appearance-preview.png)
+### First-paint initialization, account sync, and tab isolation
 
-[View the appearance controls source in the example app](https://github.com/nocobase/docs-examples-v3/blob/d2a4fc7ef80558996299c2475abeefe049aa6874/apps/themes-and-styles/client/pages/products/appearance-controls.tsx)
+- **Flash-free startup**: `client/index.tsx` calls `initializeTheme(resolveAppBase(), presetIds)` synchronously before React mounts, reading base-path-scoped keys (`nocobase:<scope>:theme:color-scheme` and `nocobase:<scope>:theme:preset`, isolating multiple apps on the same origin) to set `<html>` attributes and `<meta name="theme-color">` immediately while clearing invalid cached values.
+- **Bidirectional account sync**: `ThemeAccountSync` mounted by `AppLayout` syncs `theme.mode` and `theme.preset` with `@nocobase/app-plugin-users/client/preferences` (`useUserPreferenceStore`). A user with no saved preference falls back to the application defaults rather than inheriting whatever a previous user chose in the same browser.
+- **Signed-in cross-tab isolation and rollback on failure**: while a user is signed in, `AppThemeProvider` suppresses cross-tab `StorageEvent` listeners so another tab signed into a different account cannot hijack the active page's appearance through shared `localStorage` (guest sessions still sync across tabs). If saving account preferences fails, `ThemeAccountSync` reports an error through `useToaster()` and rolls back to the previously saved mode and preset.
 
-## Configure brand and appearance defaults
+## Verification and troubleshooting
 
-### Set default appearance and brand assets
+After modifying theme tokens, presets, or styling rules, run three checks:
 
-Configure application defaults and branding in **System settings › Appearance**, through the CLI, or in `config.yml` under `client.app` and `client.layout` instead of editing `app-brand.tsx`, `sidebar-footer.tsx`, or `index.html`:
+1. **Run the theme and locale contract tests**:
 
 ```bash
-pnpm nocobase config set client.app.defaultColorScheme=dark client.app.defaultTheme=brand --json
+pnpm exec vitest run \
+  tests/client/theme-tokens.test.ts \
+  tests/client/theme-preferences.test.ts \
+  tests/client/client-theme.test.tsx \
+  tests/client/app-locale-coverage.test.ts
+pnpm lint
+pnpm typecheck
 ```
 
-```yaml
-client:
-  app:
-    title: Acme Workspace
-    defaultColorScheme: dark # light | dark | system
-    defaultTheme: brand      # registered ID in client/theme/theme-presets.ts
-    logo:
-      light: /logo-light.svg
-      dark: /logo-dark.svg
-      mark: /mark.svg
-      markDark: /mark-dark.svg
-    favicon: /favicon.svg
-    watermark: ''            # image path/URL, or '' for none; omit for default NocoBase geometry
-  layout:
-    sidebarVariant: sidebar  # sidebar | floating | inset
-    sidebarFooter: default   # default | compact | false | { title, subtitle?, href? } (Pro and Enterprise)
-```
+`theme-tokens.test.ts` verifies that every registered preset defines all 32 core colors and non-color tokens, matches all four selectors identically, keeps `compact` and `default` identical outside dimension tokens, and compiles `client/styles.css` with Tailwind to confirm colors, fonts, sizes, spacing, radii, and shadows all resolve to runtime `var(--...)` variables. `pnpm lint` catches hardcoded colors and arbitrary pixel sizes in business pages.
 
-`client.app.logo` accepts either a single path/URL or the `{ light, dark, mark, markDark }` object (`light`/`dark` for the expanded sidebar, `mark`/`markDark` for the collapsed icon sidebar and sign-in pages, with automatic fallback toward `light`). The server writes `title`, `favicon`, and the mark URL (`og:image`, `twitter:image`) into the initial HTML response so browser tabs and shared link previews display your brand before client JavaScript runs.
+2. **Inspect the built-in interactive fixture**: with `pnpm dev` running, open `<app-base-url>/tests/fixtures/theme-tokens.html` (for example `http://127.0.0.1:13000/main/tests/fixtures/theme-tokens.html`). It renders the sidebar, theme submenu, buttons, inputs, overlays, cards, chart palette, and all radii and shadows on one page while sharing storage keys with the running app.
+3. **Spot-check contrast and density**: switch across light and dark modes and between `compact`, `default`, and any custom presets in the running app, checking text and `--primary-foreground` readability, at least `3:1` contrast for chart series against `--card`, plus switches, dialogs, status badges, and mobile layouts.
 
-Do not replace `client.app.defaultColorScheme` or `client.app.defaultTheme` with a hard-coded `defaultTheme` prop on `AppThemeProvider`: startup (`initializeTheme()`) and React mounting could otherwise apply different defaults.
+## Related docs
 
-Open the product page in a fresh private window. **Dark** and **Brand** should be selected without saving an explicit user preference.
-
-![A fresh browser using the configured dark Brand defaults](/assets/core/themes-and-styles/configured-defaults.png)
-
-Restore the example's initial configuration:
-
-```bash
-pnpm nocobase config set client.app.defaultColorScheme=system client.app.defaultTheme=compact --json
-```
-
-[View the example configuration](https://github.com/nocobase/docs-examples-v3/blob/d2a4fc7ef80558996299c2475abeefe049aa6874/apps/themes-and-styles/config.example.yml)
-
-### Precedence of account preferences, browser cache, and defaults
-
-Each setting (color mode and preset) resolves independently:
-
-- For a signed-in user, `ThemeAccountSync` resolves their account's saved preference (`theme.mode`, `theme.preset`), falling back to `config.yml` defaults (`client.app.defaultColorScheme`, `client.app.defaultTheme`), then the built-in fallback (`system` and the first entry of `themePresets`, `compact`). Browser `localStorage` keys are scoped to the application mount path (`resolveAppBase()`) and paint the first frame before session preferences load.
-- For a signed-out visitor or standalone example without account sync, resolution checks browser storage, then `config.yml`, then the built-in fallback.
-- Invalid modes and unregistered preset IDs are ignored rather than throwing. Defaults are never written to storage as explicit user choices, so updating `config.yml` or **System settings › Appearance** immediately affects users who have not made a personal choice.
-
-[View the preference resolution source](https://github.com/nocobase/docs-examples-v3/blob/d2a4fc7ef80558996299c2475abeefe049aa6874/apps/themes-and-styles/client/theme/theme-preferences.ts)
-
-## Check the theme in use
-
-After editing a preset, inspect actual pages in light mode, dark mode, and narrow layouts. Pay particular attention to body text, supporting text, primary buttons, keyboard focus, and dialogs. Check foreground/background contrast together; a successful CSS build cannot establish readability.
-
-Select **Arc desk lamp**, clear the product name, enter `-1` as the price, and select **Save**. The dialog should retain the inputs, show both errors, and focus the name field. Correcting and saving updates the list; reloading restores the demonstration data. Escape cancels and returns focus to the product link that opened the dialog.
-
-![Validation errors and focus in the light Brand preset](/assets/core/themes-and-styles/brand-error-light.png)
-
-![Validation errors and focus in the dark Brand preset](/assets/core/themes-and-styles/brand-error-dark.png)
-
-On narrow screens, the appearance controls stack vertically. The wide table scrolls within its own region rather than widening the whole page.
-
-Run the theme and page tests and the type check from the example App's root:
-
-```bash
-pnpm exec vitest run tests/client/theme-tokens.test.ts tests/client/theme-preferences.test.ts tests/client/client-theme.test.tsx tests/client/app-locale-coverage.test.ts tests/client/products.test.tsx
-pnpm exec tsc -p tsconfig.json --noEmit
-```
-
-These tests cover token completeness, preference fallbacks, switching, and form interactions. The example README provides the browser test command. Screenshots and automated assertions still need to be considered alongside a visual readability check.
-
-## Example source and setup
-
-The [complete example and README](https://github.com/nocobase/docs-examples-v3/tree/d2a4fc7ef80558996299c2475abeefe049aa6874/apps/themes-and-styles) require Node.js 24 or later and pnpm 11. Dependencies are locked in the committed `pnpm-lock.yaml`. Get the source in a separate directory:
-
-```bash
-git clone https://github.com/nocobase/docs-examples-v3.git
-cd docs-examples-v3
-git checkout d2a4fc7ef80558996299c2475abeefe049aa6874
-cd apps/themes-and-styles
-pnpm install --frozen-lockfile
-pnpm nocobase config init --dialect sqlite --json
-pnpm nocobase config check --json
-pnpm dev
-```
-
-Append `products` to the application URL printed at startup: an application mounted at `/main/` serves the demo at `/main/products`. The demonstration page needs no sign-in. SQLite is used to run this standalone example; themes do not depend on a particular database or external service. Keep an existing application's configuration rather than initializing it again.
-
-The README maps each usage to source files, supplies browser checks, and records verification scope. The catalog uses fixed English demonstration data and does not call a product API.
+- shadcn Base UI conventions, global React Providers, and UI Library integration: [Frontend components](components.md)
+- Dual-channel client configuration and `server/config/client.ts` overrides: [Configuration](configuration.md)
+- Maintaining `client/locales/` and extending system copy groups: [Internationalization](i18n.md)
+- Full `client.app.*` and `client.layout.*` configuration dictionary: [Configuration reference](../../reference/configuration.md)
+- Live admin configuration for branding, logos, watermarks, default appearance, and sidebar style: [User manual › Appearance](../../../manual/foundation/appearance.md)

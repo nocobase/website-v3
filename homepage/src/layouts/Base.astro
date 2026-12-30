@@ -8,9 +8,14 @@ import '@nocobase/site-shared/fonts/inter.css';
 import '@nocobase/site-shared/styles/shell.css';
 import '../styles/site.css';
 import '../styles/product-detail.css';
+import '../styles/pages.css';
+import '../styles/partner.css';
 import '../styles/shots.css';
+import '../styles/app-views.css';
 import '../styles/card-views.css';
 import featureDemo from '../scripts/feature-views.js?raw';
+import solutionCss from '../styles/solution.css?raw';
+import solutionJs from '../scripts/solution.js?raw';
 import featureViews from '../styles/feature-views.css?url';
 import Analytics from '@nocobase/site-shared/Analytics.astro';
 import Footer from '@nocobase/site-shared/Footer.astro';
@@ -21,6 +26,7 @@ import { ANALYTICS } from '../lib/nav.mjs';
 const { page } = Astro.props;
 const { qsModal } = page;
 const hasFeatureViews = page.pageId.startsWith('features/');
+const isSolution = page.main.includes('sol-page');
 ---
 <!doctype html>
 <html lang={page.htmlLang}>
@@ -34,18 +40,22 @@ const hasFeatureViews = page.pageId.startsWith('features/');
 {page.alternates.map(([h, u]) => <link rel="alternate" hreflang={h} href={u}>)}
 <SocialMeta title={page.title} description={page.description} url={page.canonical} image={page.share.image} type={page.share.type} siteName="NocoBase" locale={page.htmlLang} />
 <script is:inline set:html={page.inline}></script>
-<Analytics {...ANALYTICS} />
+<Analytics {...ANALYTICS} siteApp="homepage" />
 <link rel="icon" type="image/png" sizes="32x32" href="https://static-docs.nocobase.com/nocobase-favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="https://static-docs.nocobase.com/nocobase-favicon-16x16.png">
-<link rel="icon" type="image/svg+xml" href="/favicon/nocobase-favicon.svg">
+{/* Two files, not one with a media query inside: Chrome caches the drawn icon by address, so one file kept its dark version in light mode. */}
+<link rel="icon" type="image/svg+xml" href="/favicon/nocobase-favicon-light.svg" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/svg+xml" href="/favicon/nocobase-favicon-dark.svg" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" sizes="180x180" href="https://static-docs.nocobase.com/nocobase-apple-touch-icon.png">
 </head>
 <body data-page={page.pageId || undefined} class={page.band ? 'has-band' : undefined}>
+{isSolution && <style is:inline set:html={solutionCss}></style>}
 <Fragment set:html={page.style} />
-<Header {...page.header}>{page.mainId === 'top' ? <button type="button" slot="action" class="nav-cta" command="show-modal" commandfor="qsCoreModal" set:html={page.header.cta.label} /> : page.header.cta && <a slot="action" class="nav-cta" href={page.header.cta.href} set:html={page.header.cta.label} />}</Header>
+<Header {...page.header}>{page.header.cta && <button type="button" slot="action" class="nav-cta" command="show-modal" commandfor="qsCoreModal" data-track-cta="get_started" data-qs-trigger="header" set:html={page.header.cta.label} />}</Header>
 <main id={page.mainId}><Fragment set:html={page.main} /></main>
 <Footer {...page.footer} />
 {hasFeatureViews && <script is:inline set:html={featureDemo}></script>}
+{isSolution && <script is:inline set:html={solutionJs}></script>}
 <Fragment set:html={page.after} />
 <slot />
 <dialog id="qsCoreModal" class="qs-modal" closedby="any" aria-labelledby="qsCoreTitle">

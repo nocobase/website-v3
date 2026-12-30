@@ -3,9 +3,9 @@ notes: |-
   术语：foundation = base；building blocks = componentes básicos；governance = governança；agent team = equipe de agentes；
   coding agent = agente de código；business logic = lógica de negócio；business systems = sistemas de negócio；
   vibe coding = vibe coding；self-hosted = auto-hospedado；make the call = dar a palavra final / decidir；at a glance = à vista
-  页面用语：版本名 Community、Professional、Enterprise 不译；价格用美元（US$ 8.000）；信创数据库只在中文版列出
+  页面用语：版本名 Community、Professional、Enterprise 不译；价格用美元（US$ 8.000）
 title: Edições e preços — NocoBase 3
-description: O NocoBase e todos os apps do Solution são gratuitos e open source, e o Studio Community Edition é gratuito para uso (com dois fluxos integrados). O Professional custa US$ 8.000 em pagamento único, com governança para equipes, fluxos personalizados e 1 ano de atualizações e suporte. O Enterprise tem orçamento sob medida.
+description: O NocoBase Community é gratuito, open source e pronto para produção. Professional e Enterprise oferecem licenças perpétuas de pagamento único quando você precisa de recursos corporativos e suporte oficial.
 strings:
   "001": Comece grátis. <span class="m">Compre uma vez, use para sempre.</span>
   "002": Open source
@@ -47,6 +47,7 @@ strings:
   "040": Senha, contas sociais, OIDC
   "041": Usuários e organização
   "042": Usuários, departamentos e hierarquia
+  "043": Permissões
   "044": Acesso por papel a páginas, ações e dados, com as mesmas regras para pessoas e agentes
   "045": Bancos de dados
   "046": Fontes de dados externas
@@ -56,6 +57,7 @@ strings:
   "050": Workflows e tarefas agendadas
   "051": Aprovações básicas
   "052": Um único aprovador, com histórico
+  "053": Notificações
   "054": No app, e-mail, Feishu, DingTalk
   "056": Envie e receba e-mails a partir dos registros
   "057": Modelos
@@ -322,3 +324,156 @@ strings:
   "333": Todos os apps de negócio open source (NocoCRM, NocoITAM, NocoReach, NocoSupport e mais)
   "334": Suporte ao cliente
   "335": Projetos, RH e mais em breve
+  "336": Para a maioria das equipes, o Community é suficiente.
+  "337": Gratuito para produção e projetos de clientes. Considere o Professional ou o Enterprise só quando surgirem necessidades corporativas.
+  "338": Instalar com agente
+  "339": Comparar edições
+  "340": Um produto completo, gratuito.
+  "341": Autenticação
+  "342": Organização
+  "343": Aprovações
+  "344": Ciclos de vida de registros
+  "345": E-mail
+  "346": Banco de dados
+  "347": Armazenamento de arquivos
+  "348": Impressão por modelo
+  "349": Agentes de negócio
+  "350": Base de conhecimento
+  "351": Código pronto para agentes
+  "352": Plugins e eject
+  "353": Tarefas e mensageria
+  "354": Implantação e atualizações
+  "355": Tarefas e equipes de agentes
+  "356": Testes e revisões
+  "357": Aceite e publicação
+  "358": Skills, conhecimento e memória do projeto
+  "359": Quando surgirem necessidades corporativas
+  "360": "Para equipes que entregam sistemas em produção continuamente. Além do Community:"
+  "361": Designer visual de aprovações, delegação e transferência
+  "362": Ramificações e subprocessos do ciclo de vida
+  "363": Bancos de dados Dameng, KingbaseES e OceanBase
+  "364": Fluxos com vários papéis, aprovação de implantações e controle de custos no Studio
+  "365": Um serviço de implantação e primeira resposta em até 12 horas
+  "366": Sob consulta
+  "367": "Para várias equipes, sistemas críticos e entregas a muitos clientes. Além do Professional:"
+  "368": Linhas de reporte e organogramas
+  "369": Multi-portal, multi-app e multi-tenant
+  "370": Logs de auditoria e alta disponibilidade
+  "371": Planos de qualidade, regressão antes da versão e publicação entre ambientes no Studio
+  "372": 3 dias de implantação, treinamento e implementação, com primeira resposta em até 4 horas
+  "373": Pagamento único com licença perpétua, incluindo 1 ano de atualizações e suporte.
+  "374": Identidade e acesso
+  "375": SSO corporativo, login social, LDAP, 2FA e chaves de API
+  "376": Permissões por página, ação, linha e campo
+  "377": Departamentos, membros, funções simultâneas e cargos
+  "378": Gestores diretos, organogramas, importação via Excel e histórico de alterações
+  "379": Logs de auditoria
+  "380": Busca, comparação antes e depois, exportação e retenção
+  "381": Workflow e colaboração
+  "382": Fluxos como código, ramificações, aprovação de todos ou de um, devolução e central de aprovações
+  "383": Aprovações Pro
+  "384": Designer visual, votação, aprovadores adicionais, transferência, delegação, dados externos e agentes online
+  "385": Estados, transições, prazos e histórico
+  "386": Rotas condicionais com processos principais e subprocessos
+  "387": No app, e-mail, SMS, Feishu, DingTalk e Web Push
+  "388": Caixas pessoais e de equipe, vinculadas aos seus registros
+  "389": Dados e arquivos
+  "390": PostgreSQL, MySQL, SQL Server, Oracle e SQLite
+  "391": Mais bancos de dados
+  "392": Dameng, KingbaseES e OceanBase
+  "393": Armazenamento local e de objetos, pré-visualização e acesso por registro
+  "394": Modelos Word, Excel e PowerPoint
+  "395": Modelos na nuvem e locais, permissões herdadas e confirmação humana
+  "396": Versões e revisões, busca textual e semântica, e citações
+  "397": Desenvolvimento e extensões
+  "398": Uma só estrutura de projeto, convenções, skills e CLI
+  "399": Assuma o código-fonte por página ou API
+  "400": Tarefas agendadas, filas persistentes e mensageria transacional
+  "401": Multi-app e operações
+  "402": Instalação, atualização e rollback padronizados
+  "403": Multi-portal e multi-app
+  "404": Espaço multi-app, SSO de plataforma e hospedagem de apps
+  "405": Multi-tenant
+  "406": Um app e um banco de dados dedicados a cada cliente
+  "407": Alta disponibilidade
+  "408": Verificações de prontidão e adaptadores para Redis e RabbitMQ
+  "409": Trabalho em paralelo em várias máquinas, com branch e ambiente de teste por tarefa
+  "410": Um fluxo leve e um padrão
+  "411": Testes automatizados e revisão cruzada entre modelos
+  "412": Relatórios de aceite, publicação e rollback
+  "413": Revisão técnica do plano, aceites de negócio e técnico separados, e fluxos personalizados
+  "414": Implantações e rollbacks em ambientes protegidos exigem aprovação
+  "415": Orçamentos por projeto, membro ou agente
+  "416": SSO corporativo para o Studio
+  "417": SAML 2.0, LDAP, WeCom, Feishu e DingTalk
+  "418": Funcionalidade, permissões, desempenho, qualidade do código e segurança
+  "419": Regressão automática antes da versão
+  "420": Cenários principais testados automaticamente, com problemas registrados, corrigidos e retestados
+  "421": Publicação entre ambientes
+  "422": Promova builds verificados sem alterações, com janelas de publicação e congelamento
+  "423": Todos os apps open source
+  "424": NocoCRM, NocoITAM, NocoSupport e NocoReach
+  "425": Perguntas e respostas
+  "426": Sim. O Community é gratuito para produção e entregas a clientes.
+  "427": Posso migrar do Community para uma edição comercial depois?
+  "428": Sim. Seu app é convertido diretamente e mantém o código e os dados.
+  "429": Sua licença não expira e tudo continua funcionando. Para novas versões e suporte, você pode comprá-los separadamente, sem precisar renovar todo ano.
+  "430": Posso criar apps para clientes com uma edição comercial?
+  "431": Sim. Você pode vender os apps que criar para quantos clientes quiser, sem taxas extras para a NocoBase. As edições comerciais em si, incluindo o Studio comercial, só podem ser usadas pela empresa licenciada e não podem ser redistribuídas.
+  "432": Login com LDAP, além de login e notificações com Feishu, DingTalk e WeCom
+  "433": Login único com OIDC, login social, 2FA, passkeys e chaves de API
+  "434": Login com LDAP
+  "435": LDAP e Active Directory, com grupos associados a papéis
+  "436": Feishu, DingTalk e WeCom
+  "437": Login e notificações prontos para usar, configurados na interface
+  "438": No app, e-mail, SMS, bots de grupo e Web Push
+  "439": Login corporativo para o Studio
+  "440": LDAP, Feishu, DingTalk e WeCom
+  "441": Comunidade
+  "443": Implantação, treinamento e implementação pela equipe da NocoBase
+  "444": 3 dias
+  "445": LDAP / Active Directory, além de integração com Feishu, DingTalk e WeCom
+  "446": Fluxos com vários papéis e aprovação de implantações no Studio
+  "447": Login com contas do diretório da empresa, com grupos associados a papéis
+  "448": Integração com Feishu, DingTalk e WeCom
+  "449": Tickets privados
+  "450": Tickets privados, chat e telefone
+  "451": Implementação e treinamento
+  "452": Pela equipe da NocoBase ou parceiros
+  "453": Grátis para produção. Licenças comerciais de pagamento único.
+  "454": O Community inclui a base open source completa, todos os apps open source e os recursos essenciais do Studio — grátis para sistemas internos e entregas a clientes. Faça upgrade só quando precisar de integrações corporativas, governança de equipe, alta disponibilidade ou suporte oficial.
+  "455": Completo e pronto para produção — suficiente para a maioria dos sistemas de negócio.
+  "456": Grátis para sempre · Sem limite de usuários ou apps
+  "457": Começar grátis
+  "458": Inclui
+  "459": Autenticação e OIDC, permissões, estrutura organizacional, aprovações e ciclos de vida
+  "460": Principais bancos de dados, armazenamento de arquivos, impressão por modelos, notificações e e-mail
+  "461": Agentes de negócio, base de conhecimento, código pronto para agentes e plugins com eject
+  "462": Todos os apps open source (NocoCRM, NocoITAM, NocoSupport, NocoReach)
+  "463": "Studio essencial: agentes em paralelo, fluxos integrados, testes e revisões entre modelos"
+  "464": Documentação e fórum da comunidade
+  "465": Para equipes que precisam de aprovações visuais, login corporativo e suporte oficial.
+  "466": Licença perpétua de pagamento único · 1 ano de atualizações e suporte
+  "467": Tudo do Community, mais
+  "468": "Aprovações Pro: editor visual, votação, transferência e delegação"
+  "469": Ramificações condicionais e subprocessos pai-filho nos ciclos de vida
+  "470": "Mais bancos de dados: Dameng, KingbaseES e OceanBase"
+  "471": Fluxos com vários papéis, aprovação de implantações e login corporativo no Studio
+  "472": Um serviço de implantação e suporte por tickets privados (primeira resposta em até 12 h)
+  "473": Para múltiplas equipes, sistemas críticos e entregas para vários clientes.
+  "474": Tudo do Professional, mais
+  "475": Linhas de reporte e organogramas, com importação de Excel e histórico de alterações
+  "476": Logs de auditoria com comparativo antes/depois, exportação e retenção
+  "477": Multi-portal, espaço multi-app e multilocação (multi-tenant)
+  "478": Alta disponibilidade em cluster (verificações de prontidão, Redis e RabbitMQ)
+  "479": Planos de qualidade, regressão automática de releases e publicação entre ambientes no Studio
+  "480": 3 dias de implantação, treinamento e implementação; suporte prioritário (resposta em até 4 h)
+  "481": Todas as edições rodam nos seus próprios servidores, inclusive em redes isoladas. Licenças comerciais não cobram por usuário nem por app, e você escolhe seus próprios modelos e ferramentas de código.
+  "482": Comparação completa das edições
+  "483": Preserve padrões da equipe, regras de negócio e aprendizados do projeto
+  "484": Sim. Você pode usar o Community em sistemas internos de produção e projetos para clientes sem limite de usuários ou apps, gratuitamente.
+  "485": Posso migrar do Community para uma edição comercial depois?
+  "486": Sim. Seu projeto existente pode ser atualizado para Professional ou Enterprise no mesmo ambiente — todo o código e os dados de produção permanecem intactos.
+  "487": As edições comerciais cobram por usuário ou por app?
+  "488": Não. Não há cobrança por assento nem limite de apps desenvolvidos. Tanto o Professional quanto o Enterprise são licenças perpétuas de pagamento único, sem assinatura anual.
+  "489": Sua licença nunca expira e tudo continua funcionando normalmente. Quando quiser novas versões e suporte novamente, basta renovar à parte — sem obrigação de renovar todo ano.

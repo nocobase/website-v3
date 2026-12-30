@@ -1,11 +1,453 @@
 ---
-// 访问统计：Google Analytics 4、Microsoft Clarity。每个站点传自己的编号（官网和文档站各有一份配置），缺哪个就不加载哪个。
-// 两段都是异步加载外部脚本，不阻塞渲染。
-export interface Props { ga4?: string; clarity?: string }
-const { ga4, clarity } = Astro.props as Props;
-const gtag = ga4 && `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${ga4}');`;
-const cl = clarity && `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,'clarity','script','${clarity}');`;
+// 访问统计：Google Analytics 4、Microsoft Clarity、跨子域第一方归因 Cookie（nb_attr）。
+// 仅在正式生产域名上启用，避免 localhost / 内网 IP / 预览环境污染生产数据；
+// 统一跨子域 Cookie（.nocobase.com），兼容 Astro ClientRouter 软跳转，并暴露 window.nbTrack / window.nbAttr / window.nbConsultCode。
+export interface Props {
+  ga4?: string;
+  clarity?: string;
+  siteApp?: 'homepage' | 'docs';
+  siteVersion?: string;
+  allowedHosts?: string[];
+}
+const DEFAULT_HOSTS = [
+  'www.nocobase.com',
+  'nocobase.com',
+  'docs.nocobase.com',
+  'nocode.nocobase.com',
+  'nocobase.ru',
+];
+const {
+  ga4,
+  clarity,
+  siteApp,
+  siteVersion = 'v3',
+  allowedHosts = DEFAULT_HOSTS,
+} = Astro.props as Props;
+
+const boot = (ga4 || clarity) && String.raw`(() => {
+  var HOSTS = ${JSON.stringify(allowedHosts)};
+  var host = (location.hostname || '').toLowerCase();
+  var enabled = HOSTS.indexOf(host) !== -1;
+  var siteApp = ${JSON.stringify(siteApp || '')} || (host.indexOf('docs.') === 0 ? 'docs' : 'homepage');
+  var siteVersion = ${JSON.stringify(siteVersion)};
+  var cookieDomain = (host === 'nocobase.com' || host.slice(-13) === '.nocobase.com') ? 'nocobase.com' : '';
+
+  var readCookie = function (name) {
+    try {
+      var list = String(document.cookie || '').split(';');
+      var prefix = name + '=';
+      for (var i = 0; i < list.length; i++) {
+        var part = list[i].trim();
+        if (part.indexOf(prefix) === 0) return decodeURIComponent(part.slice(prefix.length));
+      }
+    } catch (_) {}
+    return '';
+  };
+
+  var writeCookie = function (name, value, maxAgeSec) {
+    try {
+      var str = name + '=' + encodeURIComponent(value) + '; path=/; max-age=' + maxAgeSec + '; SameSite=Lax';
+      if (cookieDomain) str += '; domain=.' + cookieDomain;
+      if (location.protocol === 'https:') str += '; Secure';
+      document.cookie = str;
+    } catch (_) {}
+  };
+
+  var gaClientId = function () {
+    var raw = readCookie('_ga');
+    if (!raw) return '';
+    var parts = raw.split('.');
+    return parts.length >= 4 ? parts.slice(-2).join('.') : '';
+  };
+
+  var parseTrafficTouch = function () {
+    var src = '', med = '', cmp = '';
+    try {
+      var q = new URLSearchParams(location.search || '');
+      src = (q.get('utm_source') || '').trim().toLowerCase().slice(0, 60);
+      med = (q.get('utm_medium') || '').trim().toLowerCase().slice(0, 40);
+      cmp = (q.get('utm_campaign') || '').trim().slice(0, 60);
+      if (!src && q.get('gclid')) { src = 'google'; med = 'cpc'; }
+      if (!src && q.get('fbclid')) { src = 'facebook'; med = 'cpc'; }
+    } catch (_) {}
+    if (!src && document.referrer) {
+      try {
+        var refHost = new URL(document.referrer).hostname.toLowerCase().replace(/^www\./, '');
+        var internal = refHost === 'nocobase.com' || refHost.slice(-13) === '.nocobase.com' || refHost === 'nocobase.ru';
+        if (refHost && !internal) {
+          src = refHost.slice(0, 60);
+          med = /(^|\.)(google|bing|baidu|duckduckgo|yandex|sogou|yahoo|ecosia|so\.com)\./i.test(refHost + '.') ? 'organic' : 'referral';
+        }
+      } catch (_) {}
+    }
+    return { src: src, med: med, cmp: cmp };
+  };
+
+  var MILESTONE_CODE = {
+    engaged_read: 'er',
+    video_play: 'vp',
+    video_milestone: 'vm',
+    video_complete: 'vc',
+    solution_video_play: 'sp',
+    solution_video_milestone: 'sm',
+    solution_video_complete: 'sc',
+    cta_click: 'ct',
+    demo_launch: 'dm',
+    solution_demo_try: 'st',
+    solution_demo_open: 'so',
+    quickstart_open: 'qs',
+    install_cmd_copy: 'ic',
+    doc_code_copy: 'dc',
+    doc_ask_submit: 'da',
+    wechat_qr_open: 'wo',
+    wechat_qr_scan: 'ws',
+    email_contact_click: 'ec',
+    lead_submit_success: 'ld',
+    partner_apply_success: 'pa',
+  };
+
+  var TRAIL_EVENTS = {
+    video_complete: 'vc',
+    solution_video_complete: 'sc',
+    demo_launch: 'dm',
+    solution_demo_try: 'st',
+    solution_demo_open: 'so',
+    quickstart_open: 'qs',
+    install_cmd_copy: 'ic',
+    doc_code_copy: 'dc',
+    doc_ask_submit: 'da',
+    wechat_qr_open: 'wo',
+    wechat_qr_scan: 'ws',
+    email_contact_click: 'ec',
+    lead_submit_success: 'ld',
+    partner_apply_success: 'pa',
+  };
+
+  var TRAIL_CODE_TO_EVENT = {
+    vc: 'video_complete',
+    sc: 'solution_video_complete',
+    dm: 'demo_launch',
+    st: 'solution_demo_try',
+    so: 'solution_demo_open',
+    qs: 'quickstart_open',
+    ic: 'install_cmd_copy',
+    dc: 'doc_code_copy',
+    da: 'doc_ask_submit',
+    wo: 'wechat_qr_open',
+    ws: 'wechat_qr_scan',
+    ec: 'email_contact_click',
+    ld: 'lead_submit_success',
+    pa: 'partner_apply_success',
+  };
+
+  var trailPath = function () {
+    var p = String(location.pathname || '/');
+    if (p.length > 1 && p.charAt(p.length - 1) === '/') p = p.slice(0, -1);
+    var prefix = siteApp === 'docs' ? 'docs:' : (siteVersion === 'v2' ? 'v2:' : '');
+    return (prefix + p).slice(0, 64);
+  };
+
+  var serializeAttr = function (a) {
+    var json = JSON.stringify(a);
+    while (Array.isArray(a.tr) && a.tr.length > 1 && encodeURIComponent(json).length > 2800) {
+      a.tr.shift();
+      json = JSON.stringify(a);
+    }
+    return json;
+  };
+
+  var loadAttr = function () {
+    var a = null;
+    try {
+      var raw = readCookie('nb_attr');
+      if (raw) a = JSON.parse(raw);
+    } catch (_) {}
+    if (!a || typeof a !== 'object') a = {};
+    var touch = parseTrafficTouch();
+    if (!a.fs) {
+      a.fs = touch.src || '(direct)';
+      a.fm = touch.med || (touch.src ? 'referral' : '(none)');
+      a.fc = touch.cmp || '';
+      a.fl = String(location.pathname || '/').slice(0, 80);
+      a.fv = siteVersion;
+      a.ft = new Date().toISOString().slice(0, 10);
+    }
+    if (touch.src) {
+      a.ls = touch.src;
+      a.lm = touch.med || 'referral';
+    }
+    if (!Array.isArray(a.vs)) a.vs = [];
+    if (a.vs.indexOf(siteVersion) === -1) a.vs.push(siteVersion);
+    if (!Array.isArray(a.ms)) a.ms = [];
+    if (!Array.isArray(a.tr)) a.tr = [];
+    writeCookie('nb_attr', serializeAttr(a), 7776000);
+    return a;
+  };
+
+  var attr = loadAttr();
+  var saveAttr = function () {
+    writeCookie('nb_attr', serializeAttr(attr), 7776000);
+  };
+
+  var recordMilestone = function (eventName) {
+    var code = MILESTONE_CODE[eventName];
+    if (!code) return;
+    if (attr.ms.indexOf(code) === -1) {
+      attr.ms.push(code);
+      if (attr.ms.length > 16) attr.ms = attr.ms.slice(-16);
+      saveAttr();
+    }
+  };
+
+  var recordTrail = function (eventName) {
+    var code = eventName === 'page_view' ? '' : (TRAIL_EVENTS[eventName] || '');
+    if (eventName !== 'page_view' && !code) return;
+    var p = trailPath();
+    var last = attr.tr.length ? attr.tr[attr.tr.length - 1] : null;
+    if (last && last[1] === p && (last[2] || '') === code) return;
+    var ts = Math.floor(Date.now() / 1000);
+    attr.tr.push(code ? [ts, p, code] : [ts, p]);
+    if (attr.tr.length > 20) attr.tr = attr.tr.slice(-20);
+    saveAttr();
+  };
+
+  window.nbConsultCode = function () {
+    if (!attr.cc || !/^\d{6}$/.test(String(attr.cc))) {
+      var num = 100000 + Math.floor(Math.random() * 900000);
+      attr.cc = String(num);
+      saveAttr();
+    }
+    return attr.cc;
+  };
+
+  window.nbJourney = function () {
+    var journey = [];
+    for (var i = 0; i < attr.tr.length; i++) {
+      var item = attr.tr[i];
+      if (!Array.isArray(item) || item.length < 2) continue;
+      journey.push({
+        ts: item[0],
+        path: item[1],
+        event: item[2] ? (TRAIL_CODE_TO_EVENT[item[2]] || item[2]) : 'page_view',
+      });
+    }
+    return journey;
+  };
+
+  window.nbAttr = function () {
+    return {
+      first_source: attr.fs || '(direct)',
+      first_medium: attr.fm || '(none)',
+      first_campaign: attr.fc || '',
+      first_landing: attr.fl || '/',
+      first_version: attr.fv || siteVersion,
+      first_seen: attr.ft || '',
+      last_source: attr.ls || attr.fs || '(direct)',
+      last_medium: attr.lm || attr.fm || '(none)',
+      visited_versions: attr.vs.slice(),
+      milestones: attr.ms.slice(),
+      consult_code: attr.cc && /^\d{6}$/.test(String(attr.cc)) ? String(attr.cc) : '',
+      ga_client_id: gaClientId(),
+    };
+  };
+
+  var detectClientEnv = function () {
+    try {
+      var ua = navigator.userAgent || '';
+      var w = screen && screen.width || 0;
+      var h = screen && screen.height || 0;
+      var badRes = (w === 1280 && h === 1200) || (w === 800 && h === 600) ||
+        (w === 1366 && h === 1366) || (w === 1280 && h === 1280) ||
+        (w === 1600 && h === 1600) || (w === 1280 && h === 1600);
+      var noLang = !navigator.languages || navigator.languages.length === 0;
+      if (navigator.webdriver || /HeadlessChrome|PhantomJS|Playwright|Puppeteer/i.test(ua) || badRes || noLang) {
+        return 'automated';
+      }
+    } catch (_) {}
+    return 'standard';
+  };
+
+  var sectionOf = function (pathname) {
+    var segs = String(pathname || '/').split('/').filter(Boolean);
+    if (segs.length && /^(en|cn|zh|zh-cn|zh-tw|ja|ja-jp|de-de|fr-fr|id-id|vi-vn|ru|es|pt|ko)$/i.test(segs[0])) {
+      segs.shift();
+    }
+    return segs[0] || 'home';
+  };
+
+  var clientEnv = detectClientEnv();
+  var baseParams = function () {
+    return {
+      site_app: siteApp,
+      site_version: siteVersion,
+      first_version: attr.fv || siteVersion,
+      first_source: attr.fs || '(direct)',
+      first_medium: attr.fm || '(none)',
+      page_lang: (document.documentElement.lang || 'en').trim(),
+      site_section: sectionOf(location.pathname),
+      client_env: clientEnv,
+    };
+  };
+
+  window.nbTrack = function (eventName, params) {
+    if (!eventName) return;
+    recordMilestone(eventName);
+    recordTrail(eventName);
+    if (!enabled || typeof window.gtag !== 'function') return;
+    try {
+      window.gtag('event', eventName, Object.assign(baseParams(), params || {}));
+    } catch (_) {}
+  };
+
+  if (!enabled) return;
+
+  var ga4Id = ${JSON.stringify(ga4 || '')};
+  var clarityId = ${JSON.stringify(clarity || '')};
+
+  if (ga4Id) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', ga4Id, {
+      cookie_domain: cookieDomain || 'auto',
+      send_page_view: false,
+    });
+    window.gtag('set', 'user_properties', {
+      client_env: clientEnv,
+      site_version: siteVersion,
+      first_version: attr.fv || siteVersion,
+    });
+
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga4Id);
+    document.head.appendChild(s);
+
+    var lastPath = null;
+    var readState = { path: '', sec: 0, maxScroll: 0, sent: false };
+    var minReadSec = siteApp === 'docs' ? 45 : 30;
+    var measureScroll = function () {
+      try {
+        var docEl = document.documentElement;
+        var body = document.body;
+        var h = Math.max(docEl ? docEl.scrollHeight : 0, body ? body.scrollHeight : 0);
+        var vh = (typeof window.innerHeight === 'number' && window.innerHeight) || (docEl && docEl.clientHeight) || 0;
+        if (!h || !vh) return;
+        if (h <= vh * 1.15) {
+          readState.maxScroll = 100;
+          return;
+        }
+        var sy = (typeof window.scrollY === 'number' ? window.scrollY : (docEl && docEl.scrollTop) || 0);
+        var pct = Math.min(100, Math.round(((sy + vh) / h) * 100));
+        if (pct > readState.maxScroll) readState.maxScroll = pct;
+      } catch (_) {}
+    };
+    var checkEngagedRead = function () {
+      if (readState.sent || !readState.path) return;
+      measureScroll();
+      if (readState.sec >= minReadSec && readState.maxScroll >= 50) {
+        readState.sent = true;
+        window.nbTrack('engaged_read', {
+          read_sec: readState.sec,
+          max_scroll: readState.maxScroll,
+        });
+      }
+    };
+    var resetRead = function (path) {
+      readState = { path: path, sec: 0, maxScroll: 0, sent: false };
+      measureScroll();
+    };
+    var sendPageView = function () {
+      var cur = location.pathname + location.search;
+      if (cur === lastPath) return;
+      lastPath = cur;
+      resetRead(cur);
+      window.nbTrack('page_view', {
+        page_location: location.href,
+        page_path: location.pathname,
+        page_title: document.title,
+      });
+    };
+    sendPageView();
+    document.addEventListener('astro:page-load', sendPageView);
+    if (!window.__nbReadBound && typeof window.addEventListener === 'function') {
+      window.__nbReadBound = true;
+      window.addEventListener('scroll', measureScroll, { passive: true });
+      if (typeof setInterval === 'function') {
+        setInterval(function () {
+          if (readState.sent || (document.visibilityState && document.visibilityState === 'hidden')) return;
+          readState.sec += 5;
+          checkEngagedRead();
+        }, 5000);
+      }
+    }
+
+    if (!window.__nbCtaBound) {
+      window.__nbCtaBound = true;
+      var trackedFooterQr = false;
+      var onFooterQr = function (e) {
+        if (trackedFooterQr) return;
+        var qr = e.target && e.target.closest ? e.target.closest('.social-qr') : null;
+        if (!qr) return;
+        trackedFooterQr = true;
+        window.nbTrack('wechat_official_open', { placement: 'footer' });
+      };
+      document.addEventListener('pointerenter', onFooterQr, true);
+      document.addEventListener('click', function (e) {
+        onFooterQr(e);
+        var el = e.target && e.target.closest ? e.target.closest('a[href], button[data-track-cta]') : null;
+        if (!el) return;
+        var explicit = el.getAttribute('data-track-cta');
+        var href = el.getAttribute('href') || '';
+        var isV2Demo = /demo[a-z0-9-]*\.nocobase\.com/i.test(href);
+        var isSolutionDemo = /solutions(?:-cn)?\.nocobase\.com/i.test(href);
+        var ctaId = explicit || '';
+        if (!ctaId && href) {
+          if (/github\.com\/nocobase/i.test(href)) ctaId = 'github';
+          else if (isSolutionDemo) ctaId = 'solution_demo';
+          else if (isV2Demo) ctaId = 'demo';
+          else if (/\/(pricing|commercial)\b/i.test(href)) ctaId = 'pricing';
+          else if (/\/contact\b/i.test(href)) ctaId = 'contact';
+          else if (/\/partner\b|\/find-partner\b/i.test(href)) ctaId = 'partner';
+          else if (/customer\.nocobase\.com/i.test(href)) ctaId = 'customer_portal';
+          else if (/(?:^https?:\/\/)docs\.nocobase\.com/i.test(href)) ctaId = 'docs';
+          else if (/forum\.nocobase\.com/i.test(href)) ctaId = 'forum';
+          else if (/nocode\.nocobase\.com/i.test(href)) ctaId = 'nocode_v2';
+        }
+        var label = (el.textContent || '').trim().slice(0, 60);
+        if (isSolutionDemo || ctaId === 'solution_demo') {
+          var solApp = '';
+          try {
+            solApp = (new URL(href, location.href).pathname.split('/').filter(Boolean)[0] || '').toLowerCase();
+          } catch (_) {}
+          window.nbTrack('solution_demo_open', {
+            solution_app: solApp,
+            demo_url: href.slice(0, 200),
+            demo_label: label,
+          });
+        } else if (isV2Demo || ctaId === 'demo') {
+          window.nbTrack('demo_launch', {
+            demo_url: href.slice(0, 200),
+            demo_label: label,
+          });
+        }
+        if (!ctaId) return;
+        window.nbTrack('cta_click', {
+          cta_id: ctaId,
+          cta_href: href.slice(0, 200),
+          cta_text: label,
+        });
+      });
+    }
+  }
+
+  if (clarityId && !window.clarity) {
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', clarityId);
+  }
+})();`;
 ---
-{ga4 && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga4}`}></script>}
-{gtag && <script is:inline set:html={gtag}></script>}
-{cl && <script is:inline set:html={cl}></script>}
+{boot && <script is:inline set:html={boot}></script>}

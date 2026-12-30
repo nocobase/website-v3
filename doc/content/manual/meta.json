@@ -3,7 +3,7 @@
     {
       "type": "page",
       "path": "index",
-      "title": "What is NocoBase 3"
+      "title": "What is NocoBase"
     },
     {
       "type": "group",
@@ -11,41 +11,37 @@
       "pages": [
         {
           "type": "page",
-          "path": "start/prepare-environment"
-        },
-        {
-          "type": "page",
           "path": "start/create-and-start"
         },
         {
           "type": "page",
           "path": "start/app-interface"
+        },
+        {
+          "type": "page",
+          "path": "start/first-feature"
+        },
+        {
+          "type": "page",
+          "path": "agent/ask-coding-agent"
         }
       ]
     },
     {
       "type": "group",
-      "title": "Using Agents",
+      "title": "Build with AI",
       "pages": [
         {
           "type": "page",
-          "path": "agent/overview"
-        },
-        {
-          "type": "page",
-          "path": "agent/local-agent"
-        },
-        {
-          "type": "page",
-          "path": "agent/online-agent"
-        },
-        {
-          "type": "page",
-          "path": "agent/app-cli"
+          "path": "agent/workflow"
         },
         {
           "type": "page",
           "path": "agent/built-in-capabilities"
+        },
+        {
+          "type": "page",
+          "path": "foundation/plugins"
         },
         {
           "type": "page",
@@ -55,23 +51,15 @@
     },
     {
       "type": "group",
-      "title": "Application foundation",
+      "title": "Identity & access",
       "pages": [
-        {
-          "type": "page",
-          "path": "foundation/pages-and-menus"
-        },
-        {
-          "type": "page",
-          "path": "foundation/appearance"
-        },
         {
           "type": "page",
           "path": "foundation/users"
         },
         {
-          "type": "folder",
-          "path": "foundation/departments"
+          "type": "page",
+          "path": "foundation/organization"
         },
         {
           "type": "page",
@@ -87,23 +75,43 @@
         },
         {
           "type": "page",
-          "path": "foundation/schedules"
+          "path": "foundation/audit-logs"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Workflow & collaboration",
+      "pages": [
+        {
+          "type": "folder",
+          "path": "foundation/approvals"
+        },
+        {
+          "type": "page",
+          "path": "foundation/lifecycles"
         },
         {
           "type": "page",
           "path": "foundation/notifications"
         },
         {
-          "type": "folder",
+          "type": "page",
           "path": "foundation/mail"
         },
         {
-          "type": "folder",
-          "path": "foundation/agents"
-        },
+          "type": "page",
+          "path": "foundation/schedules"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Data & files",
+      "pages": [
         {
           "type": "page",
-          "path": "foundation/knowledge"
+          "path": "foundation/database"
         },
         {
           "type": "page",
@@ -111,15 +119,59 @@
         },
         {
           "type": "page",
-          "path": "foundation/database"
+          "path": "foundation/template-print"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "AI",
+      "pages": [
+        {
+          "type": "page",
+          "path": "foundation/business-agents"
         },
         {
           "type": "page",
-          "path": "foundation/audit-logs"
+          "path": "foundation/models"
         },
         {
           "type": "page",
-          "path": "foundation/plugins"
+          "path": "foundation/runtimes"
+        },
+        {
+          "type": "page",
+          "path": "foundation/skills"
+        },
+        {
+          "type": "page",
+          "path": "foundation/knowledge"
+        },
+        {
+          "type": "page",
+          "path": "foundation/usage"
+        },
+        {
+          "type": "page",
+          "path": "foundation/cli-and-mcp"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Interface",
+      "pages": [
+        {
+          "type": "page",
+          "path": "foundation/pages-and-menus"
+        },
+        {
+          "type": "page",
+          "path": "foundation/ui-components"
+        },
+        {
+          "type": "page",
+          "path": "foundation/appearance"
         }
       ]
     },
@@ -162,7 +214,7 @@
           "path": "platform/multi-app"
         },
         {
-          "type": "page",
+          "type": "folder",
           "path": "platform/multi-tenant"
         }
       ]

@@ -1,6 +1,6 @@
 ---
 title: "Customization"
-description: "What you can adjust in NocoSupport without changing code: services, tags, assignment rules, workflow parameters, acknowledgements, the Agent's background and skills, and roles; and where to start when you need to change code."
+description: "What you can adjust in NocoSupport without changing code: services, tags, assignment rules, ticket rules, acknowledgements, the Agent's background and skills, and roles; and where to start when you need to change code."
 ---
 
 Many adjustments need no code: you make them in the interface, they are saved in the database, and they are kept as they are when you upgrade. First see whether the following meets your needs.
@@ -9,17 +9,18 @@ Many adjustments need no code: you make them in the interface, they are saved in
 
 | To adjust | Where |
 | --- | --- |
-| The services you sell, working hours, and targets for each priority | **System settings › Business configuration › Service catalog**; see [Services and SLA](services-and-sla.md) |
+| The services you sell, working hours, and targets for each priority | **System settings › Service catalog**; see [Services and SLA](services-and-sla.md) |
 | Ticket categories | **Tags**; see [Business configuration](settings.md#tags) |
 | Who new tickets go to | **Assignment rules**; see [Business configuration](settings.md#assignment-rules) |
-| The reopening period, the reminder and automatic closing for tickets waiting on the customer, and approvers | **System settings › Workflows & automation › Workflow management**; see [Workflows](workflows.md) |
+| The reopening period, the reminder and automatic closing for tickets waiting on the customer | **System settings › Ticket rules**; see [Ticket rules](ticket-rules.md) |
+| The name, logo, default language and theme | **System settings › Appearance** |
 | Which priority each customer impact maps to | **Manage** on the customer portal card on the Connections page; see [Priority](tickets.md#priority) |
 | The text of acknowledgements | Each channel's settings; see [Acknowledgements](settings.md#acknowledgements) |
 | What the Agent knows about your company, products and policies | **Background** on the Agent page; see [The Agent page](agents.md#basics) |
 | How the Agent works and the tone of its replies | **System settings › AI › Skills**; see [Skills](agents.md#skills) |
 | Which capabilities are on, and the level of auto-reply | The capabilities on the Agent page; see [Auto-reply](auto-reply.md) |
 | Who can do what | **System settings › Roles & permissions**; see [Roles and permissions](roles-and-permissions.md) |
-| Which tickets are pushed to your team's groups | **System settings › Business configuration › Ticket push**; see [Ticket push](ticket-push.md) |
+| Which tickets are pushed to your team's groups | **System settings › Ticket push**; see [Ticket push](ticket-push.md) |
 | The help center's content | **Knowledge** in the sidebar; see [Knowledge base](knowledge.md) |
 
 After changing a skill, check the effect with [evaluations](evaluations.md).

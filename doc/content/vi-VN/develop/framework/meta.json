@@ -1,0 +1,25 @@
+{
+  "title": "Cơ chế nội bộ của Framework",
+  "pages": [
+    {
+      "type": "page",
+      "path": "startup-lifecycle"
+    },
+    {
+      "type": "page",
+      "path": "dependency-injection"
+    },
+    {
+      "type": "page",
+      "path": "plugin-assembly"
+    },
+    {
+      "type": "page",
+      "path": "configuration-loading"
+    },
+    {
+      "type": "page",
+      "path": "app-host"
+    }
+  ]
+}

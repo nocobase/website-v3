@@ -1,0 +1,169 @@
+<svg class="app-host-arch" viewBox="0 0 1000 620" width="100%" role="img" aria-label="Contrat de découplage d'hôte, quatre modes d'hébergement et organisation du stockage dans NocoBase 3 : en haut à gauche, un unique artefact dist/ découplé via AppInstance, AppScope et retrait de préfixe de route ; en haut à droite, processus autonome, App Host in-process, backend Docker et démon de nœud distant Enterprise ; en bas, quatre répertoires de stockage isolés." xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" style="display:block;max-width:1000px;margin:0 auto;letter-spacing:0">
+<defs>
+  <filter id="aha-shadow-fr" x="-6%" y="-6%" width="112%" height="118%">
+    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".06"/>
+  </filter>
+  <marker id="aha-arrow-fr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M2 1.5L8 5L2 8.5" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<rect width="1000" height="620" rx="14" fill="#f8fafc"/>
+
+<!-- Title -->
+<text x="500" y="38" text-anchor="middle" font-size="18.2" font-weight="700" fill="#0f172a">Contrat de découplage d'hôte, modes d'hébergement et stockage dans NocoBase 3</text>
+<text x="500" y="60" text-anchor="middle" font-size="11.5" fill="#64748b">Un seul artefact dist/ s'adapte du processus autonome aux clusters multi-nœuds via AppInstance et AppScope</text>
+
+<!-- ========================================================= -->
+<!-- UPPER LEFT: Single dist/ Artifact + Decoupling Contract   -->
+<!-- ========================================================= -->
+<g filter="url(#aha-shadow-fr)">
+  <rect x="28" y="80" width="320" height="286" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+</g>
+<text x="44" y="106" font-size="13.5" font-weight="700" fill="#1e3a8a">Artefact dist/ unique</text>
+<rect x="210" y="92" width="124" height="19" rx="9.5" fill="#dbeafe"/>
+<text x="272" y="105" text-anchor="middle" font-size="9.2" font-weight="600" fill="#1d4ed8">Multi-hôte sans modif.</text>
+<text x="44" y="125" font-size="9.8" fill="#2563eb">App découplée des ports et de la supervision</text>
+
+<rect x="44" y="138" width="288" height="58" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="56" y="157" font-size="11" font-weight="700" fill="#1e3a8a">AppInstance (exposé par l'app)</text>
+<text x="56" y="173" font-size="9.8" fill="#1e40af">fetch / websocket / config</text>
+<text x="56" y="188" font-size="9.1" fill="#475569">embedded.js gère API, callbacks auth et HTML SPA</text>
+
+<rect x="44" y="206" width="288" height="58" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+<text x="56" y="225" font-size="11" font-weight="700" fill="#065f46">AppScope (injecté par l'hôte)</text>
+<text x="56" y="241" font-size="9.8" fill="#047857">basePath / paths / env / signal / disposer</text>
+<text x="56" y="256" font-size="9.1" fill="#475569">Mode embarqué ignore .env ; arrêt inverse à la fin</text>
+
+<rect x="44" y="274" width="288" height="58" rx="8" fill="#f5f3ff" stroke="#c4b5fd"/>
+<text x="56" y="293" font-size="11" font-weight="700" fill="#4c1d95">Routage étroit et retrait de préfixe</text>
+<text x="56" y="309" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="#5b21b6">/&lt;app&gt;/assets/* → actifs statiques (CDN ok)</text>
+<text x="56" y="324" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="#5b21b6">/&lt;app&gt;/* → retire préfixe vers embedded.js</text>
+
+<text x="188" y="354" text-anchor="middle" font-size="9.4" font-weight="600" fill="#b91c1c">Ne jamais servir dist/client/index.html en statique</text>
+
+<!-- Arrow Left -> Right (gap 348..396 = 48px, center 372) -->
+<text x="372" y="203" text-anchor="middle" font-size="9.2" font-weight="600" fill="#475569">Adapter</text>
+<text x="372" y="214" text-anchor="middle" font-size="9.2" font-weight="600" fill="#475569">l'hôte</text>
+<line x1="353" y1="223" x2="391" y2="223" stroke="#475569" stroke-width="1.6" marker-end="url(#aha-arrow-fr)"/>
+
+<!-- ========================================================= -->
+<!-- UPPER RIGHT: 4 Stacked Hosting Modes (x=396..972, w=576)  -->
+<!-- ========================================================= -->
+
+<!-- Mode 1: Standalone -->
+<g filter="url(#aha-shadow-fr)">
+  <rect x="396" y="80" width="576" height="64" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+</g>
+<text x="414" y="104" font-size="11.8" font-weight="700" fill="#0f172a">1. Processus autonome (server/standalone.ts)</text>
+<rect x="742" y="90" width="72" height="19" rx="9.5" fill="#f1f5f9"/>
+<text x="778" y="103" text-anchor="middle" font-size="9.4" font-weight="600" fill="#475569">Community</text>
+<rect x="820" y="90" width="138" height="19" rx="9.5" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="889" y="103" text-anchor="middle" font-size="9.2" font-weight="600" fill="#334155">Processus dédié / scale</text>
+<text x="414" y="128" font-size="9.8" fill="#475569">Crée AppScope, ouvre les ports HTTP/WS et gère les signaux OS ; idéal en processus, Docker ou K8s</text>
+
+<!-- Mode 2: In-process App Host -->
+<g filter="url(#aha-shadow-fr)">
+  <rect x="396" y="154" width="576" height="64" rx="11" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
+</g>
+<text x="414" y="178" font-size="11.8" font-weight="700" fill="#1e3a8a">2. App Host in-process (@nocobase/app-host)</text>
+<rect x="742" y="164" width="72" height="19" rx="9.5" fill="#dbeafe"/>
+<text x="778" y="177" text-anchor="middle" font-size="9.4" font-weight="600" fill="#1d4ed8">Community</text>
+<rect x="820" y="164" width="138" height="19" rx="9.5" fill="#ffffff" stroke="#93c5fd"/>
+<text x="889" y="177" text-anchor="middle" font-size="9.1" font-weight="600" fill="#1e40af">Coopératif / haute densité</text>
+<text x="414" y="202" font-size="9.7" fill="#1e40af">Hôte multi-app à la demande (scan autonome ou IPC managé) ; démarrage à froid, dormance, budget, rotation</text>
+
+<!-- Mode 3: Docker Activation Backend -->
+<g filter="url(#aha-shadow-fr)">
+  <rect x="396" y="228" width="576" height="64" rx="11" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.3"/>
+</g>
+<text x="414" y="252" font-size="11.8" font-weight="700" fill="#065f46">3. Backend Docker (@nocobase/app-host-docker)</text>
+<rect x="742" y="238" width="72" height="19" rx="9.5" fill="#dcfce7"/>
+<text x="778" y="251" text-anchor="middle" font-size="9.4" font-weight="600" fill="#15803d">Community</text>
+<rect x="820" y="238" width="138" height="19" rx="9.5" fill="#ffffff" stroke="#6ee7b7"/>
+<text x="889" y="251" text-anchor="middle" font-size="9.1" font-weight="600" fill="#047857">Isolation conteneur forte</text>
+<text x="414" y="276" font-size="9.8" fill="#047857">Isole les clés Docker ; images précompilées start-first ; reverse proxy hôte et reprise au redémarrage</text>
+
+<!-- Mode 4: Enterprise App Daemon -->
+<g filter="url(#aha-shadow-fr)">
+  <rect x="396" y="302" width="576" height="64" rx="11" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.3"/>
+</g>
+<text x="414" y="326" font-size="11.8" font-weight="700" fill="#92400e">4. Démon distant (@nocobase/app-daemon)</text>
+<rect x="742" y="312" width="72" height="19" rx="9.5" fill="#fef3c7"/>
+<text x="778" y="325" text-anchor="middle" font-size="9.4" font-weight="600" fill="#b45309">Enterprise</text>
+<rect x="820" y="312" width="138" height="19" rx="9.5" fill="#ffffff" stroke="#fcd34d"/>
+<text x="889" y="325" text-anchor="middle" font-size="9.1" font-weight="600" fill="#92400e">Orchestration multi-hôte</text>
+<text x="414" y="350" font-size="9.7" fill="#92400e">Pilote un hôte distant via HTTPS/WSS vers Main ; verrou de volume anti split-brain ; résilient aux coupures</text>
+
+<!-- Divider -->
+<line x1="28" y1="384" x2="972" y2="384" stroke="#e2e8f0" stroke-width="1"/>
+
+<!-- ========================================================= -->
+<!-- LOWER SECTION: Four Storage Layers (4 cards x 227px)      -->
+<!-- ========================================================= -->
+<text x="28" y="408" font-size="12.5" font-weight="700" fill="#1e293b">Quatre couches de stockage App Host (séparation stricte du code immuable, des volumes mutables et de l'état de contrôle)</text>
+
+<!-- Storage Card 1 -->
+<g filter="url(#aha-shadow-fr)">
+  <rect x="28" y="422" width="227" height="130" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+</g>
+<text x="42" y="446" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700" fill="#0f172a">apps/artifacts/</text>
+<rect x="176" y="432" width="70" height="18" rx="9" fill="#f1f5f9"/>
+<text x="211" y="444.5" text-anchor="middle" font-size="9.2" font-weight="600" fill="#475569">Immuable</text>
+
+<circle cx="46" cy="472" r="2.4" fill="#64748b"/>
+<text x="55" y="476" font-size="9.5" fill="#334155">Archives .tar.gz (FS / S3)</text>
+<circle cx="46" cy="496" r="2.4" fill="#64748b"/>
+<text x="55" y="500" font-size="9.5" fill="#334155">Vérifie ; bloque symlinks et ..</text>
+<circle cx="46" cy="520" r="2.4" fill="#64748b"/>
+<text x="55" y="524" font-size="9.5" fill="#334155">Worker série avec timeout/retry</text>
+
+<!-- Storage Card 2 -->
+<g filter="url(#aha-shadow-fr)">
+  <rect x="267" y="422" width="227" height="130" rx="11" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
+</g>
+<text x="281" y="446" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700" fill="#1e3a8a">apps/revisions/</text>
+<rect x="415" y="432" width="70" height="18" rx="9" fill="#dbeafe"/>
+<text x="450" y="444.5" text-anchor="middle" font-size="9" font-weight="600" fill="#1d4ed8">Par SHA-256</text>
+
+<circle cx="285" cy="472" r="2.4" fill="#2563eb"/>
+<text x="294" y="476" font-size="9.4" fill="#334155">Code immuable &lt;appId&gt;/&lt;sha256&gt;/</text>
+<circle cx="285" cy="496" r="2.4" fill="#2563eb"/>
+<text x="294" y="500" font-size="9.4" fill="#334155">Pointeur atomique .active-revision</text>
+<circle cx="285" cy="520" r="2.4" fill="#2563eb"/>
+<text x="294" y="524" font-size="9.5" fill="#334155">Garde les 3 dernières (rollback)</text>
+
+<!-- Storage Card 3 -->
+<g filter="url(#aha-shadow-fr)">
+  <rect x="506" y="422" width="227" height="130" rx="11" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.3"/>
+</g>
+<text x="520" y="446" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700" fill="#065f46">apps/volumes/</text>
+<rect x="654" y="432" width="70" height="18" rx="9" fill="#dcfce7"/>
+<text x="689" y="444.5" text-anchor="middle" font-size="9.2" font-weight="600" fill="#15803d">Persistant</text>
+
+<circle cx="524" cy="472" r="2.4" fill="#10b981"/>
+<text x="533" y="476" font-size="9.4" fill="#334155">Config, données et logs/&lt;appId&gt;/</text>
+<circle cx="524" cy="496" r="2.4" fill="#10b981"/>
+<text x="533" y="500" font-size="9.5" fill="#334155">backups/ hors de storage/</text>
+<circle cx="524" cy="520" r="2.4" fill="#10b981"/>
+<text x="533" y="524" font-size="9.4" fill="#334155">Sans imbrication ; gardé en veille</text>
+
+<!-- Storage Card 4 -->
+<g filter="url(#aha-shadow-fr)">
+  <rect x="745" y="422" width="227" height="130" rx="11" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.3"/>
+</g>
+<text x="759" y="446" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700" fill="#4c1d95">control/</text>
+<rect x="885" y="432" width="78" height="18" rx="9" fill="#ede9fe"/>
+<text x="924" y="444.5" text-anchor="middle" font-size="9" font-weight="600" fill="#6d28d9">État contrôle</text>
+
+<circle cx="763" cy="472" r="2.4" fill="#7c3aed"/>
+<text x="772" y="476" font-size="9.3" fill="#334155">Persiste ops idempotentes HostScope</text>
+<circle cx="763" cy="496" r="2.4" fill="#7c3aed"/>
+<text x="772" y="500" font-size="9.3" fill="#334155">Sauve politiques et état de reprise</text>
+<circle cx="763" cy="520" r="2.4" fill="#7c3aed"/>
+<text x="772" y="524" font-size="9.4" fill="#334155">Managé ne bascule jamais en scan</text>
+
+<!-- Bottom Guard Banner -->
+<rect x="28" y="566" width="944" height="38" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="500" y="589.5" text-anchor="middle" font-size="10.4" font-weight="600" fill="#92400e">Frontière d'isolation : l'in-process est coopératif (processus et cache partagés) ; utiliser Docker pour des apps non fiables</text>
+</svg>

@@ -62,7 +62,6 @@ export default {
   },
   related: ['permissions', 'approvals', 'authentication'],
   manual: [
-    ['foundation/departments/members', '部门与成员', 'Departments and members'],
-    ['foundation/departments/org-chart-and-reporting', '组织架构与汇报关系', 'Org chart and reporting'],
+    ['foundation/organization', '组织架构', 'Organization'],
   ],
 };

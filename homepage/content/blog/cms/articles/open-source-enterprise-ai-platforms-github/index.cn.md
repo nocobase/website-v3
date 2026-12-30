@@ -52,7 +52,7 @@ GitHub 上有不少企业 AI 相关项目。这次我们更关注那些专注于
 
 ### 简介
 
-NocoBase 是一个面向企业业务系统的开源开发平台，可以借助 AI 构建和持续改进 CRM、采购管理、工单和 IT 资产管理等应用。它以 [NocoBase Core](https://www.nocobase.com/core/) 为应用底座，提供企业开发所需的通用能力，让 Coding Agent 可以专注于具体业务功能的实现。
+NocoBase 是一个面向企业业务系统的开源开发平台，可以借助 AI 构建和持续改进 CRM、采购管理、工单和 IT 资产管理等应用。它以 [NocoBase 3 的内置能力](https://www.nocobase.com/zh-CN/features/) 为应用底座，提供企业开发所需的通用能力，让 Coding Agent 可以专注于具体业务功能的实现。
 
 此外，NocoBase 还提供用于多 Agent 协同开发的 [Studio](https://www.nocobase.com/studio/)，以及 [NocoCRM](https://www.nocobase.com/solution-crm/)、[NocoITAM](https://www.nocobase.com/solution-itam/) 等现成的 [Solutions](https://www.nocobase.com/solutions/)，支持企业从应用搭建到后续维护和持续迭代。
 
@@ -62,7 +62,7 @@ NocoBase 是一个面向企业业务系统的开源开发平台，可以借助 A
 
 **1. 让 AI 专注于业务功能开发**
 
-[NocoBase Core](https://www.nocobase.com/core/) 提供数据模型、角色权限、工作流、审批、文件管理等企业应用常用的基础能力，Coding Agent 可以直接在这些能力之上开发具体业务功能。业务代码与 Core 分开维护，既能减少重复开发，也方便后续增加功能、调整业务逻辑和升级底座；下图中的 NocoITAM 便是基于 NocoBase Core 搭建，底层基础能力直接使用 Core。
+[NocoBase 3](https://www.nocobase.com/zh-CN/features/) 提供数据模型、角色权限、工作流、审批、文件管理等企业应用常用的基础能力，Coding Agent 可以直接在这些能力之上开发具体业务功能。业务代码与 Core 分开维护，既能减少重复开发，也方便后续增加功能、调整业务逻辑和升级底座；下图中的 NocoITAM 便是基于 NocoBase Core 搭建，底层基础能力直接使用 Core。
 
 ![2-htv83c.png](https://static-docs.nocobase.com/2-htv83c.png)
 

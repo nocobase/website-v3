@@ -48,6 +48,127 @@ export function highlightTree(code) {
   return nodes;
 }
 
+const CJK_RE = /[\u2e80-\u9fff\uf900-\ufaff\ufe30-\ufe4f\uff00-\uffef]/;
+const CJK_GLOBAL_RE = /[\u2e80-\u9fff\uf900-\ufaff\ufe30-\ufe4f\uff00-\uffef]/g;
+const BOOL_YES = new Set(['是', 'yes', 'はい', '✓', '✔']);
+const BOOL_NO = new Set(['否', 'no', 'いいえ', '✗', '✕', '—', '–', '-']);
+const BOOL_STRONG = new Set(['是', '否', 'yes', 'no', 'はい', 'いいえ', '✓', '✔', '✗', '✕']);
+
+const addClass = (node, name) => {
+  const list = classes(node);
+  if (!list.includes(name)) node.properties = { ...node.properties, className: [...list, name] };
+};
+
+const visualWidth = str => {
+  const s = str.trim();
+  const cjk = (s.match(CJK_GLOBAL_RE) ?? []).length;
+  return s.length + cjk;
+};
+
+function maxLineWidth(node) {
+  const parts = [];
+  let cur = '';
+  const walk = n => {
+    if (n.type === 'text') cur += n.value;
+    else if (n.type === 'element' && n.tagName === 'br') { parts.push(cur); cur = ''; }
+    else if (n.children) for (const c of n.children) walk(c);
+  };
+  walk(node);
+  parts.push(cur);
+  return Math.max(0, ...parts.map(visualWidth));
+}
+
+function hasBr(node) {
+  if (node.type === 'element' && node.tagName === 'br') return true;
+  return (node.children ?? []).some(hasBr);
+}
+
+function isCodeOnlyCell(cell) {
+  let hasCode = false;
+  for (const child of cell.children ?? []) {
+    if (child.type === 'element' && child.tagName === 'code') { hasCode = true; continue; }
+    if (child.type === 'text' && /^[\s、,/|()（）+]*$/.test(child.value)) continue;
+    return false;
+  }
+  return hasCode;
+}
+
+function markShortCodeTokens(cell) {
+  visit(cell, 'element', child => {
+    if (child.tagName !== 'code') return;
+    const raw = textOf(child).trim();
+    if (raw.length > 0 && raw.length <= 28 && !/\s/.test(raw)) addClass(child, 'code-nowrap');
+  });
+}
+
+function annotateTable(table) {
+  const sections = (table.children ?? []).filter(c => c.type === 'element');
+  const rowsOf = parent => (parent?.children ?? []).filter(c => c.type === 'element' && c.tagName === 'tr');
+  const cellsOf = row => (row.children ?? []).filter(c => c.type === 'element' && (c.tagName === 'th' || c.tagName === 'td'));
+  const headRows = sections.filter(s => s.tagName === 'thead').flatMap(rowsOf);
+  const bodyRows = sections.some(s => s.tagName === 'tbody')
+    ? sections.filter(s => s.tagName === 'tbody').flatMap(rowsOf)
+    : sections.filter(s => s.tagName === 'tr');
+
+  const allRows = [...headRows, ...bodyRows];
+  let hasSpan = false;
+  for (const row of allRows) {
+    for (const cell of cellsOf(row)) {
+      markShortCodeTokens(cell);
+      if (Number(cell.properties?.colSpan ?? 1) > 1 || Number(cell.properties?.rowSpan ?? 1) > 1) hasSpan = true;
+    }
+  }
+  if (hasSpan || !bodyRows.length) return;
+
+  const headGrid = headRows.map(cellsOf);
+  const bodyGrid = bodyRows.map(cellsOf);
+  const colCount = Math.max(0, ...allRows.map(r => cellsOf(r).length));
+  if (colCount < 3) return;
+
+  for (let c = 0; c < colCount; c++) {
+    const bodyCells = bodyGrid.map(row => row[c]).filter(Boolean);
+    const headCells = headGrid.map(row => row[c]).filter(Boolean);
+    const texts = bodyCells.map(cell => textOf(cell).trim()).filter(Boolean);
+    if (!texts.length) continue;
+
+    if (c > 0 && texts.every(t => { const low = t.toLowerCase(); return BOOL_YES.has(low) || BOOL_NO.has(low); }) && texts.some(t => BOOL_STRONG.has(t.toLowerCase()))) {
+      for (const cell of headCells) addClass(cell, 'col-bool');
+      for (const cell of bodyCells) {
+        addClass(cell, 'col-bool');
+        const low = textOf(cell).trim().toLowerCase();
+        if (BOOL_YES.has(low)) cell.properties = { ...cell.properties, dataBool: 'yes' };
+        else if (BOOL_NO.has(low)) cell.properties = { ...cell.properties, dataBool: 'no' };
+      }
+      continue;
+    }
+
+    const widths = bodyCells.map(maxLineWidth);
+    const maxW = Math.max(0, ...widths);
+    const nonEmptyWidths = widths.filter(w => w > 0);
+    const avgW = nonEmptyWidths.length ? nonEmptyWidths.reduce((sum, w) => sum + w, 0) / nonEmptyWidths.length : 0;
+    const nonEmptyCells = bodyCells.filter(cell => textOf(cell).trim().length > 0);
+    const codeCells = nonEmptyCells.filter(isCodeOnlyCell).length;
+    const codeRatio = nonEmptyCells.length ? codeCells / nonEmptyCells.length : 0;
+    const hasWrappableText = texts.some(t => /\s/.test(t) || CJK_RE.test(t));
+
+    if (
+      codeRatio < 0.7 &&
+      hasWrappableText &&
+      ((c === colCount - 1 && maxW >= 30 && avgW >= 16) || (maxW >= 42 && avgW >= 24))
+    ) {
+      for (const cell of [...headCells, ...bodyCells]) addClass(cell, 'col-prose');
+      continue;
+    }
+    if (colCount >= 4 && maxW >= 22 && codeRatio >= 0.5 && texts.some(t => /\s/.test(t))) {
+      for (const cell of [...headCells, ...bodyCells]) addClass(cell, 'col-code');
+      continue;
+    }
+    if (colCount >= 4 && c > 0 && maxW <= 14 && bodyCells.every(cell => !hasBr(cell))) {
+      for (const cell of bodyCells) addClass(cell, 'col-short');
+    }
+  }
+}
+
 export default function rehypeDocs({ site, contentDir } = {}) {
   return (tree, file) => {
     const info = fileInfo(file.path, contentDir, site?.config.languages);
@@ -88,7 +209,10 @@ export default function rehypeDocs({ site, contentDir } = {}) {
       }
 
       if (node.tagName === 'table') {
-        parent.children[index] = el('div', { className: ['table-wrap'] }, [node]);
+        annotateTable(node);
+        parent.children[index] = el('div', { className: ['table-frame'] }, [
+          el('div', { className: ['table-wrap'] }, [node]),
+        ]);
         return 'skip';
       }
 

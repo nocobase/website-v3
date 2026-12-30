@@ -1,183 +1,193 @@
 ---
 title: Configuration reference
-description: Look up Studio config.yml fields, upload limits, and environment variables.
+metaDescription: Reference for Studio's config.yml schema and environment variable overrides covering app settings, databases, auth, mail, Web Push, storage, hosted previews, HTML sandboxing, and maintenance jobs.
 ---
 
-Keep Studio settings in the deployment directory’s `config.yml`, mounted at `/app/config.yml` in the container. See [Deploy Studio](../setup/install.md) to extract the template from the Studio image.
+Studio controls its public URL, database connection, encryption keys, notifications, file storage, sandboxed HTML attachment previews, and background maintenance policies through `config.yml` in the deployment directory and optional environment variables. Use this page as the authoritative reference for production deployment and troubleshooting.
 
-## Use config.yml
+## Configuration file and environment variables
 
-Merge settings into existing sections without duplicate keys. Put passwords and keys in their corresponding fields and restrict file access. Recreate the Studio container after changes:
+Docker deployments mount `config.yml` from your host deployment directory to `/app/config.yml` inside the container. See [Deploy Studio](../setup/install.md) to extract the latest configuration template from the Studio image.
+
+- **Merge into existing sections**: Add new keys under their matching top-level blocks rather than declaring duplicate keys in the same file.
+- **No variable interpolation**: Values inside `config.yml` are literal strings—`${NAME}` syntax is not expanded. Inject sensitive credentials through protected environment variables or restrict read permissions on `config.yml`.
+- **Applying changes**: Recreate the Studio container after modifying configuration (for example, with Docker Compose):
 
 ```bash
 docker compose up -d --force-recreate studio
 ```
 
-## Application address and interface
+### Environment variable overrides
 
-| Field | Meaning |
+Supported environment variables injected by your deployment platform override their matching fields in `config.yml`. Fields without an environment variable mapping remain configured in `config.yml`. Note that Docker Compose's `.env` file only interpolates values inside the Compose file itself—pass variables into the container explicitly via `services.studio.environment` or `env_file`.
+
+| Environment variable | Corresponding `config.yml` field or purpose |
 | --- | --- |
-| `app.publicOrigin` | Public scheme, host, and port without a path, such as `https://studio.example.com`; used for callbacks, email links, and push |
-| `app.sampleData` | Load sample data on first installation; use `false` for an empty deployment |
-| `client.app.title` | Application name shown in the UI; values under `client` are public, so never put credentials there |
-| `i18n.defaultLocale` | Default interface language; English when omitted |
+| `APP_CONFIG_FILE` | Path to the config file (image default: `/app/config.yml`) |
+| `APP_BASE_PATH` | Application mount path (image default: `/main`) |
+| `APP_SERVER_HOST` / `APP_SERVER_PORT` | Bind host and port (image default: `0.0.0.0` / `13000`) |
+| `APP_PUBLIC_ORIGIN` | `app.publicOrigin` |
+| `APP_SAMPLE_DATA` | `app.sampleData` |
+| `INITIAL_ADMIN_USERNAME` / `INITIAL_ADMIN_EMAIL` / `INITIAL_ADMIN_PASSWORD` | `users.initialAdmin.username` / `email` / `password` |
+| `SECRETS_KEYS` | `secrets.keys`, formatted as `2:<new-key>,1:<old-key>` |
+| `DB_DIALECT` / `DB_HOST` / `DB_PORT` / `DB_DATABASE` / `DB_USERNAME` / `DB_PASSWORD` / `DB_SSL` / `DB_FILENAME` | `database.connections.main.*` primary database settings |
+| `MAILERS_DEFAULT` | `mailers.default` |
+| `MAILERS_SYSTEM_PROVIDER` / `MAILERS_SYSTEM_HOST` / `MAILERS_SYSTEM_PORT` / `MAILERS_SYSTEM_SECURE` | `mailers.system.provider` / `host` / `port` / `secure` |
+| `MAILERS_SYSTEM_USER` / `MAILERS_SYSTEM_PASSWORD` / `MAILERS_SYSTEM_API_KEY` | `mailers.system.auth.user` / `auth.pass` / `apiKey` |
+| `MAILERS_SYSTEM_FROM` / `MAILERS_SYSTEM_REPLY_TO` / `MAILERS_SYSTEM_ENABLED` | `mailers.system.from` / `replyTo` / `enabled` |
+| `WEB_PUSH_PRIVATE_KEY` / `WEB_PUSH_CONTACT` / `WEB_PUSH_PROXY_URL` | `push.privateKey` / `push.contact` / `push.proxyUrl` |
+| `API_BODY_LIMIT` / `API_TIMEOUT` | `api.bodyLimit` / `api.timeout` |
+| `STUDIO_HTML_PREVIEW_ORIGIN` / `STUDIO_HTML_PREVIEW_ALLOW_EXTERNAL` | `studio.htmlPreview.origin` / `studio.htmlPreview.allowExternalResources` |
+| `STUDIO_MANAGER_IDLE_MINUTES` / `STUDIO_MANAGER_IDLE_SWEEP_MINUTES` | `studio.agents.managerIdleMinutes` / `managerIdleSweepMinutes` |
+| `RELEASES_HOST_ENABLED` / `RELEASES_HOST_ARTIFACT_EXTRACT_TIMEOUT_MS` | `releases.host.enabled` / `releases.host.artifactWorker.timeoutMs` |
+| `LOG_LEVEL` / `LOG_RETENTION_DAYS` / `LOG_MAX_TOTAL_MB` | `logging.level` / `logging.file.retentionDays` / `logging.file.maxTotalSizeMB` |
 
-Studio uses `/main` by default. Connect runtimes and the CLI with the full URL, such as `https://studio.example.com/main/`.
+## Application and database
 
-## Database
+### Application URL, UI, and request protection
 
-| Field | Meaning |
+| Field | Description |
 | --- | --- |
-| `database.default` | Default connection name, normally `main` |
-| `database.connections.main.dialect` | Database dialect; the template defaults to `sqlite`, while the deployment guide uses `postgres` |
-| `database.connections.main` | Connection fields include `host`, `port`, `database`, `username`, `password`, and `ssl` for TLS |
-| `database.connections.main.schemaManagement` | Use `managed` for the Studio database |
-| `database.connections.main.migrations.autoRun` | Set to `true` to run migrations on startup |
-| `database.connections.main.seeds.autoRun` | Set to `true` to run database seeds on startup |
+| `app.publicOrigin` | External browser origin without `/main` (such as `https://studio.example.com`); used for callbacks, email links, Web Push, and HTML preview framing policies |
+| `app.sampleData` | Seed sample data during initial setup; set to `false` for clean production deployments |
+| `client.app.title` | Application title shown in the UI; everything under `client` is sent to the browser, so never store secrets here |
+| `client.app.defaultColorScheme` / `defaultTheme` | Default color scheme (`light` / `dark` / `system`) and theme preset when no browser preference is saved |
+| `i18n.defaultLocale` | Default interface language (such as `zh-CN`); defaults to English when omitted |
+| `api.bodyLimit` | Global API request body limit (such as `60mb`); disabled by default, though individual routes may enforce lower limits |
+| `api.timeout` | API handler timeout (such as `30s`); disabled by default, and never interrupts an active streaming response |
+| `api.rateLimit` | Rate limiting (`max` and `window`, e.g., `600` requests per `1m`; `/api/healthz` is exempt). Counted per process and client IP—account for shared proxy IPs behind a reverse proxy |
+| `snowflake.workerId` | Unique integer worker ID per instance when running multiple Studio instances concurrently (defaults to `0`) |
 
-See [Deploy Studio](../setup/install.md) for a complete PostgreSQL example. For an existing database, use its host, port, and credentials.
+### Database connection
 
-We recommend disabling JIT on the PostgreSQL server. See [Start the services](../setup/install.md#start-the-services) for configuration steps.
+**PostgreSQL** is recommended for production (disabling server-side JIT is recommended; see [Deploy Studio](../setup/install.md)). Quick local trials can use the template's default **SQLite**. Studio also supports **KingbaseES** (must run in PostgreSQL compatibility mode `DB_MODE=pg`, not Oracle mode, with `dialect: kingbase`), **Oracle** (`dialect: oracle` with `serviceName`), and **SQL Server** (`dialect: mssql`).
 
-For KingbaseES, use PostgreSQL compatibility mode (`DB_MODE=pg`). Set `dialect` to `kingbase` and enter the port, database name, and schema for your instance.
-
-## Administrator and sign-in
-
-| Field | Meaning |
+| Field | Description |
 | --- | --- |
-| `users.initialAdmin` | Initial administrator `username`, `email`, and `password`; created only when the user table is empty. Later changes do not reset existing accounts |
-| `auth.emailAndPassword.enabled` | Enable password sign-in |
-| `auth.emailAndPassword.disableSignUp` | Set to `true` to disable self-registration for a team deployment |
-| `auth.emailAndPassword.autoSignIn` | Sign in automatically after registration; `false` in the deployment example |
-| `auth.passwordReset.enabled` | Enable password recovery; requires a mailer and the correct `app.publicOrigin` |
-| `auth.session.storeSessionInDatabase` | The template uses `true` to store sign-in sessions in the database |
+| `database.default` | Default connection name, typically `main` |
+| `database.connections.main.dialect` | Database dialect: `postgres`, `sqlite`, `kingbase`, `oracle`, or `mssql` |
+| `database.connections.main` | Connection parameters per dialect: `host`, `port`, `database`, `schema`, `username`, `password`, and `ssl` |
+| `database.connections.main.schemaManagement` | Must remain `managed` for Studio's primary database |
+| `database.connections.main.migrations.autoRun` | Set to `true` to run database migrations automatically on startup |
+| `database.connections.main.seeds.autoRun` | Set to `true` to run initial database seeds automatically on startup |
 
-## Encryption keys
+### Master encryption keys and rotation
 
-| Field | Meaning |
+| Field | Description |
 | --- | --- |
-| `secrets.keys` | Ordered list of `version` and `key` entries; the first encrypts new data, and the others decrypt existing data |
+| `secrets.keys` | List of `{ version, key }` entries ordered by version descending; the first entry is the active primary key used for new encryption and session derivation, while older entries decrypt existing records |
 
-Generate a key with `openssl rand -hex 32`. Back up the entire `secrets.keys` list; losing keys prevents decryption of stored credentials. Changing the current key invalidates sign-in sessions. Keep old keys until their data has been re-encrypted.
+Generate a 64-character hex key with `openssl rand -hex 32`. Always back up the full `secrets.keys` list—losing keys makes encrypted Git credentials, runtime variables, and push subscriptions unrecoverable.
 
-## File storage and upload limits
+**To rotate keys**: prepend a new key with a higher version number to `secrets.keys` while keeping older keys below it, run `pnpm nocobase secrets rotate` to re-encrypt historical ciphertext, and remove old keys only after rotation completes. Note that changing the active primary key invalidates all active sign-in sessions, requiring members to sign in again.
 
-| Field | Meaning |
+## Authentication, email, and push
+
+| Field | Description |
 | --- | --- |
-| `drive.default` | Default file disk, `local` by default |
-| `drive.disks.<name>` | Disk driver, location, and credentials; supports `fs` and `s3` |
-| `drive.disks.<name>.maxFileSizeMb` | Single-file upload limit for the disk, in MiB; defaults to `20` and must be a positive integer |
+| `users.initialAdmin` | Initial administrator `username`, `email`, and `password`; applied only when the users table is empty—later edits do not reset existing accounts |
+| `users.invitations.mailer` | Mailer name for invitation emails; falls back to `mailers.default` when omitted |
+| `auth.emailAndPassword` | Set `enabled: true` for email/password sign-in; for team deployments, set `disableSignUp: true` and `autoSignIn: false` |
+| `auth.passwordReset` | Set `enabled: true` for password recovery, with optional `mailer`; requires `app.publicOrigin` and a working `mailers` entry |
+| `auth.session.storeSessionInDatabase` | Set to `true` to persist sign-in sessions in the database |
+| `mailers.default` / `mailers.<name>` | Configure SMTP (`provider: smtp`, `host`, `port`, `secure`, `auth.user`, `auth.pass`, `from`) or Resend (`provider: resend`, `apiKey`, `from`) |
+| `notification.channels` | Declare notification channels: built-in `type: in-app`, plus optional `type: email`, `feishu-webhook`, and `dingtalk-webhook`. Configuring `mailers` alone does not create an email notification channel |
+| `push.privateKey` / `push.contact` / `push.proxyUrl` | 32-byte P-256 VAPID private key, operations contact (`mailto:` or `https://`), and optional HTTP/HTTPS/SOCKS5 proxy for Web Push |
 
-`maxFileSizeMb` applies to task, comment, and Agent conversation attachments on their destination disk. Restart Studio and reload the page after changes. Increase the reverse proxy limit with room for the multipart form; a configured `api.bodyLimit` must also accommodate the request. See [File and artifact storage](storage.md) for driver examples.
+For complete runnable SMTP, Resend, and Web Push examples and verification steps, see [Notifications](../admin/notifications.md).
 
-## HTML file previews
+<span id="previews-and-release-artifacts"></span>
 
-By default, Studio shows a static page and its source. To run scripts in a preview, use a dedicated hostname different from Studio’s. Proxy all paths on that host to the same Studio service and preserve the original `Host` header.
+## File storage and hosted environments
+
+### File and artifact storage
+
+| Field | Description |
+| --- | --- |
+| `drive.default` / `drive.disks.<name>` | Default upload disk (defaults to `local`) and disk drivers (`fs`, `s3`, `oss`) |
+| `drive.disks.<name>.maxFileSizeMb` | Per-disk single-file upload limit in MiB (positive integer; defaults to `20`), applied to task, comment, and conversation attachments |
+| `agents.skills.disk` | Disk storing skill files (defaults to `drive.default`); copy `skills/blobs/` manually before switching disks |
+| `releases.artifact` | Storage for release build artifacts (defaults to `/app/storage/releases/artifacts`, independent of `drive.default`); supports referencing private `fs` or `s3` disks |
+| `releases.maxArtifactSizeMB` | Maximum size of a single release build artifact in MiB (defaults to `256`) |
+
+See [Storage configuration](storage.md) for driver examples and object storage migration steps.
+
+### Previews and hosted environments
+
+| Field | Description |
+| --- | --- |
+| `releases.host.enabled` | Enable the local hosted preview service |
+| `releases.host.memoryBudget` | Admission and cold-start memory budget: `targetRatio` (default `0.85`), `appMemoryMb` (default `320`), `reserveMb` (default `0`); `restartHeapRatio` controls proactive recycling (default `0.7`) |
+| `releases.host.artifactRead` | Artifact download timeouts: `idleTimeoutMs` (default `60000` ms) and `timeoutMs` (default `600000` ms) |
+| `releases.host.artifactWorker.timeoutMs` | Timeout for archive verification and extraction workers (default `120000` ms) |
+| `releases.host.maxActiveApps` | Optional cap on concurrently running apps (still bounded by memory budget) |
+| `releases.host.launchPrefix` | Command prefix for preview processes, e.g., switching to an isolated OS user that cannot read Studio's config files |
+| `releases.docker` | Set `enabled: true` for Docker-hosted environments when you need fixed ingress ports and container isolation |
+| `studio.releases.previewPublicUrl` | Dedicated domain template for preview apps, such as `https://studio-preview.example.com/{appId}/` |
+| `studio.releases.previewEnvironment` | Set to `false` to skip auto-creating the default preview environment on initialization |
+
+For operational practices covering hosted previews and Docker environments, see [Hosted environments](../admin/environments.md).
+
+<span id="html-file-previews"></span>
+
+## Sandboxed HTML attachment previews
+
+`.html` and `.htm` files uploaded to tasks, comments, conversations, or the knowledge base can be viewed online in both **Page** and **Source** views (files over 10 MB are download-only).
+
+- **Default static fallback**: When `studio.htmlPreview.origin` is unset, Studio renders HTML in **static mode**—all scripts are disabled, only inline styles and `data:`/`blob:` media are allowed, and link navigation is blocked.
+- **Dedicated sandbox origin for scripts**: To let interactive prototypes or HTML reports execute inline scripts safely while completely isolating Studio's sign-in cookies, local storage, and API access, assign a dedicated preview origin with a different hostname from `app.publicOrigin` (a separate root domain such as `https://preview.studio-usercontent.com` is recommended; a separate subdomain under the same root domain works only if no wildcard cookies are scoped to the parent domain):
 
 ```yaml
 studio:
   htmlPreview:
-    origin: https://preview.example.net
-    ticketTtlSeconds: 300
-    allowExternalResources: false
+    origin: https://preview.studio-usercontent.com   # Override via STUDIO_HTML_PREVIEW_ORIGIN
+    ticketTtlSeconds: 300                            # Preview ticket lifetime in seconds (default: 300)
+    allowExternalResources: false                    # Override via STUDIO_HTML_PREVIEW_ALLOW_EXTERNAL
 ```
 
-Set `origin` to the scheme, hostname, and optional port. Preview tickets last 300 seconds by default. External resources are blocked by default. Download HTML files over 10 MB to view them.
+| Field | Default | Description |
+| --- | --- | --- |
+| `studio.htmlPreview.origin` | Empty (static fallback) | Dedicated sandbox preview origin (scheme, hostname, optional port); hostname must differ from `app.publicOrigin` |
+| `studio.htmlPreview.ticketTtlSeconds` | `300` | Lifetime in seconds for single-use signed preview tickets. **Open in new tab** and **Copy link** share Studio's file URL, re-issuing a ticket based on the viewer's permissions each time it is opened |
+| `studio.htmlPreview.allowExternalResources` | `false` | When `true`, allows sandboxed pages to load external CDN scripts, stylesheets, images, fonts, and media over `https:`. Plain `http:` assets, network requests (`fetch`/XHR/WebSocket), and form submissions remain blocked |
 
-If the page uses a CDN, set `allowExternalResources` to `true` to load scripts, stylesheets, images, fonts, and media over HTTPS. API requests and form submissions remain blocked.
+### Reverse proxy requirements
 
-## API request limits
+Route the dedicated preview domain to the same Studio server process while following two rules:
 
-| Field | Meaning |
+1. **Preserve the original `Host` header** so Studio distinguishes preview requests from main-site traffic at the edge.
+2. **Proxy the root path and all subpaths**—preview URLs are always served at root `GET /preview/<ticket>` without the `/main` prefix. On the preview hostname, Studio responds **only to `GET /preview/<ticket>`**; all other paths and WebSocket upgrade requests return `404` and never set cookies.
+
+Nginx example (assuming Studio listens on `127.0.0.1:13000`):
+
+```nginx
+server {
+  listen 443 ssl;
+  server_name preview.studio-usercontent.com;
+  # ssl_certificate ...;
+  location / {
+    proxy_pass http://127.0.0.1:13000;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+}
+```
+
+## Scheduled maintenance and background services
+
+### Agent runs, dispatch, and Git overrides
+
+| Field | Description |
 | --- | --- |
-| `api.bodyLimit` | API request body limit, such as `60mb`; the global limit is off by default, but routes may impose their own limits |
-| `api.timeout` | Handler timeout, such as `30s`; off by default, and does not cut off a streaming response that has started |
-| `api.rateLimit` | Optional `max` and `window`, such as `600` requests per `1m`; counted per process and client connection address |
+| `studio.agents.queuedExpiryHours` | Expiration window for queued tasks (default `24` hours; `0` waits indefinitely) |
+| `studio.agents.managerIdleMinutes` | Idle recovery threshold for the Lead Agent (default `15` minutes; `0` disables auto-recovery) |
+| `studio.agents.managerIdleSweepMinutes` | Interval for checking idle Lead Agents (default `5` minutes; must be positive) |
+| `agents.runs.retentionDays` | Retention period for completed run events and prompt snapshots (default `14` days; `0` retains indefinitely) |
+| `agents.conversations.archivedRetentionDays` | Retention period for archived conversations (default `30` days; `0` retains indefinitely) |
+| `studio.git.apiBaseUrls` | Override REST API base URLs per hostname for self-hosted Git platforms; omit when default paths work |
 
-Behind a reverse proxy, requests may share the proxy’s address and rate-limit budget. Account for this when setting `api.rateLimit`.
+### Background jobs, realtime events, and logging
 
-## Email and notifications
-
-| Field | Meaning |
-| --- | --- |
-| `mailers.default` | Default mailer name, such as `system` |
-| `mailers.<name>` | SMTP: `provider: smtp`, `host`, `port`, `secure`, `auth.user`, `auth.pass`, and `from`. Resend: `provider: resend`, `apiKey`, and `from` |
-| `users.invitations.mailer` | Invitation mailer; falls back to `mailers.default` |
-| `auth.passwordReset.mailer` | Password reset mailer; falls back to `mailers.default` |
-| `notification.channels` | Use `type: in-app` for inbox channels and `type: email` for email channels, optionally selecting a `mailer`. Mailer configuration does not create notification channels |
-| `push.privateKey`, `push.contact` | Push private key and contact address; requires HTTPS |
-
-Invitations and password resets share the default mailer. Password recovery also needs `auth.passwordReset.enabled`. See [Notifications and push](../admin/notifications.md) for SMTP, Resend, and delivery checks.
-
-## Agents and run records
-
-| Field | Meaning |
-| --- | --- |
-| `studio.agents.queuedExpiryHours` | Queued work expiry, `24` hours by default; `0` waits indefinitely |
-| `studio.agents.managerIdleMinutes` | Lead Agent idle recovery threshold, `15` minutes by default; `0` disables recovery |
-| `studio.agents.managerIdleSweepMinutes` | Idle check interval, `5` minutes by default; must be positive |
-| `agents.runs.retentionDays` | Retention for completed run events and prompt snapshots, `14` days by default; `0` keeps them |
-| `agents.conversations.archivedRetentionDays` | Archived conversation retention, `30` days by default; `0` keeps them |
-| `agents.skills.disk` | Disk for skill contents; defaults to `drive.default` |
-
-## Git platforms
-
-| Field | Meaning |
-| --- | --- |
-| `studio.git.apiBaseUrls` | Override self-hosted code platform API URLs by hostname; omit when the default URL works |
-
-Configure Git connections and authorization in the UI. See [Code hosts](../configure/git.md).
-
-## Previews and release artifacts
-
-| Field | Meaning |
-| --- | --- |
-| `releases.artifact` | Artifact storage; defaults to `/app/storage/releases/artifacts`, independently of `drive.default` |
-| `releases.maxArtifactSizeMB` | Release artifact size limit, `256` MiB by default; separate from attachment `maxFileSizeMb` |
-| `releases.host.memoryBudget` | `targetRatio` defaults to `0.85`, `appMemoryMb` to `320`, and `reserveMb` to `0`; size for application peaks and server resources |
-| `releases.host.artifactRead.idleTimeoutMs`, `releases.host.artifactRead.timeoutMs` | Archive download limits in milliseconds. The idle limit defaults to 60 seconds and each read attempt to 10 minutes |
-| `releases.host.artifactWorker.timeoutMs` | Time limit for each archive checksum or extraction operation. Defaults to 120 seconds |
-| `releases.host.maxActiveApps` | Optional active application limit; memory checks still apply |
-| `releases.host.launchPrefix` | Command prefix for preview processes; can switch to a system user that cannot read Studio configuration |
-| `releases.docker` | Set `enabled: true` for Docker runtimes; configure a fixed ingress port and reverse proxy |
-| `studio.releases.previewPublicUrl` | Separate preview origin, such as `https://studio-preview.example.com/{appId}/` |
-| `studio.releases.previewEnvironment` | Set to `false` to skip automatic preview environment creation |
-
-Use a separate origin for previews and a system user that cannot read Studio configuration. See [Hosted environments](../admin/environments.md) for runtime options. Your team manages production deployments.
-
-## Logging
-
-| Field | Meaning |
-| --- | --- |
-| `logging.level` | Log level, `info` in the template |
-| `logging.file` | File logging `enabled` flag; template limits: `retentionDays: 7`, `maxFileSizeMB: 10`, `maxTotalSizeMB: 500` |
-| `logging.loggers.request.file.name` | Request log filename, `request` in the template |
-| `logging.console` | Console `enabled` and `pretty` options; the template disables pretty output |
-
-## Environment variables
-
-Deployment platforms can inject the environment variables explicitly supported by Studio. These override their corresponding `config.yml` fields. Keep fields without a mapping in the file.
-
-Compose uses `.env` for variable substitution in its own configuration; it does not automatically pass those values to Studio. Declare them in `services.studio.environment` or `env_file`. `${NAME}` is not expanded inside `config.yml`.
-
-| Environment variable | config.yml field or purpose |
-| --- | --- |
-| `APP_PUBLIC_ORIGIN` | `app.publicOrigin` |
-| `APP_SAMPLE_DATA` | `app.sampleData` |
-| `INITIAL_ADMIN_USERNAME` / `INITIAL_ADMIN_EMAIL` / `INITIAL_ADMIN_PASSWORD` | `users.initialAdmin.username` / `email` / `password` |
-| `SECRETS_KEYS` | `secrets.keys` — `2:<new-key>,1:<old-key>` |
-| `DB_DIALECT` / `DB_HOST` / `DB_PORT` / `DB_DATABASE` / `DB_USERNAME` / `DB_PASSWORD` / `DB_SSL` / `DB_FILENAME` | `database.connections.main.dialect` / `host` / `port` / `database` / `username` / `password` / `ssl` / `filename` |
-| `MAILERS_DEFAULT` | `mailers.default` |
-| `MAILERS_SYSTEM_PROVIDER` / `MAILERS_SYSTEM_HOST` / `MAILERS_SYSTEM_PORT` / `MAILERS_SYSTEM_SECURE` | `mailers.system.provider` / `host` / `port` / `secure` |
-| `MAILERS_SYSTEM_USER` / `MAILERS_SYSTEM_PASSWORD` | `mailers.system.auth.user` / `auth.pass` |
-| `MAILERS_SYSTEM_API_KEY` | `mailers.system.apiKey` |
-| `MAILERS_SYSTEM_FROM` / `MAILERS_SYSTEM_REPLY_TO` / `MAILERS_SYSTEM_ENABLED` | `mailers.system.from` / `replyTo` / `enabled` |
-| `WEB_PUSH_PRIVATE_KEY` | `push.privateKey` |
-| `API_BODY_LIMIT` / `API_TIMEOUT` | `api.bodyLimit` / `api.timeout` |
-| `STUDIO_HTML_PREVIEW_ORIGIN` | `studio.htmlPreview.origin` |
-| `STUDIO_HTML_PREVIEW_ALLOW_EXTERNAL` | `studio.htmlPreview.allowExternalResources` |
-| `STUDIO_MANAGER_IDLE_MINUTES` / `STUDIO_MANAGER_IDLE_SWEEP_MINUTES` | `studio.agents.managerIdleMinutes` / `managerIdleSweepMinutes` |
-| `RELEASES_HOST_ENABLED` | `releases.host.enabled` |
-| `APP_CONFIG_FILE` | Configuration path read at startup; `/app/config.yml` in the Studio image |
-| `APP_BASE_PATH` | Mount path set at startup; `/main` in the Studio image |
-| `APP_SERVER_HOST` / `APP_SERVER_PORT` | Listener address and port; `0.0.0.0` / `13000` in the Studio image |
+- **Internal background jobs (`jobs`)**: Defaults to a single-process in-memory backend (`memory`) synced with `storage/jobs` on startup and shutdown. Multi-instance deployments must switch to Redis (`jobs.default: redis`, configuring `adapter: redis`, connection details, and `namespace` under `jobs.backends.redis`, with Redis AOF/RDB persistence enabled and `maxmemory-policy` set to `noeviction`).
+- **Realtime event broadcast (`realtime`)**: Defaults to in-process broadcasting for single instances. Multi-instance deployments must configure `realtime.broker` (`adapter: redis`) sharing the same `namespace` across all instances.
+- **Server logging (`logging`)**: Controls log persistence and diagnostic export scope via `logging.level` (default `info`), `logging.file` (`enabled: true`, `retentionDays: 7`, `maxFileSizeMB: 10`, `maxTotalSizeMB: 500`), `logging.loggers.request.file.name` (default `request`), and `logging.console` (`enabled`, `pretty`). See [Diagnostic logs](../admin/logs.md) for log export and redaction details.

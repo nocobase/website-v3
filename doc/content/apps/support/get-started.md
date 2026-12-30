@@ -71,9 +71,9 @@ A system for real use runs on a server with a new database and no demo data. Wha
 
 ### Set up services and rules
 
-1. In **System settings › Business configuration › Service catalog**, set the working hours and the targets for each priority to match the services you sell, and choose a default service; see [Services and SLA](services-and-sla.md).
+1. In **System settings › Service catalog**, set the working hours and the targets for each priority to match the services you sell, and choose a default service; see [Services and SLA](services-and-sla.md).
 2. Create the tags you use often in **Tags**, and set who new tickets go to in **Assignment rules**; see [Business configuration](settings.md).
-3. In **System settings › Workflows & automation › Workflow management**, adjust the reopening period, the reminder and automatic closing for tickets waiting on the customer, and the approvers as needed; see [Workflows](workflows.md).
+3. In **System settings › Ticket rules**, adjust the reopening period and the reminder and automatic closing for tickets waiting on the customer; see [Ticket rules](ticket-rules.md).
 4. In **Agent** in the sidebar, write the **Background**: your company, products and editions, service policies and so on. The Agent refers to it when it works for your team; see [The Agent page](agents.md#basics).
 
 ### Add members
@@ -86,7 +86,7 @@ Create companies and contacts in **Customers** in the sidebar, and record the se
 
 ### Connect channels
 
-In **System settings › Business configuration › Connections**, connect your support mailbox, the web form, each chat platform and the API; see [Channels and group binding](channels.md). A group or chat on a chat platform must be bound to a company before its messages become that company's tickets.
+In **System settings › Connections**, connect your support mailbox, the web form, each chat platform and the API; see [Channels and group binding](channels.md). A group or chat on a chat platform must be bound to a company before its messages become that company's tickets.
 
 ### Prepare the knowledge base
 

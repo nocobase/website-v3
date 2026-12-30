@@ -1,8 +1,8 @@
 // 读取页面正文源文件 content/pages/<名称>.body.html：头部的元信息、正文开头的 <style>、正文，以及 <!-- AFTER-MAIN --> 之后页面自己的脚本。
-// 正文里的 {{SHOT:名称:形状}} 换成产品界面的截图（见 scripts/figs/shots.mjs），{{SNIP:名称:宽度}} 换成 content/pages/snips/ 里的界面示意（由 scripts/figs/ 的脚本生成），{{DOCS}} 换成文档站地址。
+// 正文里的 {{SHOT:名称:形状}} 换成产品界面的截图（见 scripts/figs/shots.mjs），{{VIEW:名称:形状}} 换成按展示尺寸手绘的应用界面（见 scripts/figs/apps/README.md），{{SNIP:名称:宽度}} 换成 content/pages/snips/ 里的界面示意（由 scripts/figs/ 的脚本生成），{{DOCS}} 换成文档站地址。
 //
 // 正文头部（--- 之前）每行「键: 值」：
-//   page        页面标识，导航里高亮当前页用（core、studio、crm……）
+//   page        页面标识，导航里高亮当前页用（studio、crm……）
 //   title_zh / title_en / desc_zh / desc_en   中英文的标题和描述；其他语言的写在 content/i18n/<组>.<语言>.yaml 的 title、description
 //   i18n        这页的译文组名。写了就生成 12 种语言，不写只生成英文和简体中文
 //   langs       只生成这些语言（空格分隔，如 404 页写 en）
@@ -14,6 +14,7 @@ import { unescape } from './html.mjs';
 import { poster, projectView, portalView, ejectView } from '../../scripts/figs/feature-ui.mjs';
 import { insertStats } from './github-stats.mjs';
 import { place } from '../../scripts/figs/shots.mjs';
+import { placeViews } from '../../scripts/figs/apps/index.mjs';
 import { highlights } from './feature-pages.mjs';
 import { CONTENT } from './paths.mjs';
 
@@ -25,7 +26,7 @@ const escText = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g
 
 export function expand(body) {
   body = body.replace(/\{\{SNIP:(\w+):(\d+)\}\}/g, (m, name, w) => `<div class="fit" data-w="${w}"><div class="fit-in">${read(join(PAGES, 'snips', `${name}.html`))}</div></div>`);
-  return body.replace(/\{\{SHOT:(\w+):(\w+)\}\}/g, (_, id, kind) => place(id, kind)).split('{{DOCS}}').join(DOCS);
+  return placeViews(body).replace(/\{\{SHOT:(\w+):(\w+)\}\}/g, (_, id, kind) => place(id, kind)).split('{{DOCS}}').join(DOCS);
 }
 
 export function parsePage(text) {

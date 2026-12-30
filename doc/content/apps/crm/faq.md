@@ -5,7 +5,7 @@ description: Answers to common questions about NocoCRM's AI, data and setup.
 
 ## Does the AI change my records on its own?
 
-No. The Agents only make suggestions; a person decides. Follow-up suggestions, Approval review's analyses and task preparations wait as cards until someone accepts them, and the [Sales Expert](assistant.md) makes a change only after you confirm its plan. Nothing is sent to a customer until a person sends it. See [Lead and opportunity follow-ups](agents.md#handle-suggestions).
+No. The Agents only make suggestions; a person decides. Follow-up suggestions, Approval review's analyses and task preparations wait as cards until someone accepts them, and the [Sales Expert](assistant.md) makes a change only after you confirm its plan. Nothing is sent to a customer until a person sends it. See [Handle suggestions](agents.md#handle-suggestions).
 
 ## Which AI models can I use?
 
@@ -17,15 +17,15 @@ Everything except the Agents: records, tasks, approvals, reports, mail and Whats
 
 ## Why didn't a follow-up start?
 
-Check in **AI › Agents** that the Agent and the trigger are switched on; the daily check is off by default. A record with a card already waiting is not followed up again, nor is a won or lost opportunity, and imported leads are not followed up when they are created. You can always select **Run Lead follow-up** or **Run Opportunity follow-up** on the record. See [Agents](agents.md#automatic-triggers).
+Check in **AI › Agents** that the Agent and the trigger are switched on; the daily check is off by default. A record with a card already waiting is not followed up again, nor is a won or lost opportunity or a lead in the [lead pool](leads.md#the-lead-pool), and imported leads are not followed up when they are created. You can always select **Run Lead follow-up** or **Run Opportunity follow-up** on the record. See [Agents](agents.md#automatic-triggers).
 
 ## Why can't I see a suggestion my colleague mentioned?
 
-Suggestions wait only for the record's owner. Approval review's analyses show only to the approver, and task preparations only to the task's owner and participants.
+Suggestions wait only for the record's owner. Approval review's analyses show only to the approvers the request went to, and task preparations only to the task's owner and participants.
 
 ## How do I find a record quickly?
 
-Press ⌘K (Ctrl+K on Windows) to search leads, opportunities, companies, contacts, tasks and approvals at once, by name, company, email, phone, website or LinkedIn. Opportunities and contacts can also be found by their company's name. The last line, **Ask AI**, hands the question to the [Sales Expert](assistant.md).
+Use the search button at the top left, or press ⌘K (Ctrl+K on Windows), to search leads, opportunities, companies, contacts, tasks and approvals at once, by name, company, email, phone, website or LinkedIn. Opportunities and contacts can also be found by their company's name. The last line, **Ask AI**, hands the question to the [Sales Expert](assistant.md).
 
 ## I @mentioned a colleague in a comment. Why weren't they notified?
 
@@ -33,7 +33,7 @@ Only people who can view the record receive mention notifications.
 
 ## In which language does the AI write?
 
-The Agents write in the **AI working language**, which can be any of the 12 languages the interface supports, set in [General](settings.md#defaults). AI organise fills in field values in the language of the text you paste. The Sales Expert answers in the language you ask in.
+The Agents write in the **AI working language**, which can be any of the 12 languages the interface supports, set in [Business settings](settings.md#defaults). AI organise fills in field values in the language of the text you paste. The Sales Expert answers in the language you ask in.
 
 ## How do I change the default language?
 
@@ -47,6 +47,10 @@ Each person can also switch their own interface language in the account menu.
 
 Write them in the [business guidance](agents.md#business-guidance). Approval standards are in the skills; see [Approval standards](approval-review.md#approval-standards).
 
+## Can I add fields?
+
+Yes. An administrator can add fields to companies and contacts in **System settings › Custom fields**; see [Custom fields](custom-fields.md). Adding fields to other records means changing the code; see [Data model](data-model.md#add-a-field).
+
 ## Can I change NocoCRM itself?
 
 Yes. NocoCRM is an open-source NocoBase application, so you can add fields, pages and rules in [Studio](../../studio/index.md) or with a coding agent. Business guidance and skills change the Agents' behaviour without any code.
@@ -57,7 +61,7 @@ Open the address on the line of `pnpm dev`'s output that starts with `Local:`, i
 
 ## Why is the assistant not available?
 
-"The assistant is not available" means no model service has been added yet. An administrator adds one in **System settings › AI › Model services**; see [Set up AI models](get-started.md#set-up-ai-models).
+"The assistant is not available" means there is no model it can use yet. An administrator adds a model service in **System settings › AI › Model services**, then chooses the **Available models** in the settings of the Sales Expert; see [Set up AI models](get-started.md#set-up-ai-models).
 
 ## What if I forget the administrator password?
 

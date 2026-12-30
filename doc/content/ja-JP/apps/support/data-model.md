@@ -35,7 +35,7 @@ NocoSupport のデータテーブルはすべてアプリのメインデータ�
 | `tasks`、`taskEntries` | タスクと、タスクのコメントとアクティビティ |
 | `ticketTaskLinks` | タスクとチケットの関連付け |
 | `issueLinks` | タスクがフォローする外部の項目と、最後に読み取った内容 |
-| `approvals`、`approvalItems`、`approvalComments`、`approvalActivities` | 承認、承認項目、コメント、アクティビティ |
+| `approvalFlowDocuments`、`approvalFlowTasks`、`approvalFlowEvents` | 承認、処理する人、処理の経過。承認プラグインのテーブルです |
 
 ## チャネル
 
@@ -45,7 +45,8 @@ NocoSupport のデータテーブルはすべてアプリのメインデータ�
 | `supportFormRequests` | Web フォームのリクエスト |
 | `supportApiClients`、`supportWebhookDeliveries` | API アクセスと Webhook の配信記録 |
 | `support<プラットフォーム>Connections` | 各プラットフォームの接続に対する NocoSupport 独自の設定。例：`supportGithubConnections` |
-| `supportIm*` | チャットプラットフォームのグループ、会話、メッセージ、送信待ちの返信 |
+| `messaging*` | チャットプラットフォームのグループ、会話、メッセージ、送信待ちの返信 |
+| `supportImPeople`、`supportImChatContacts` | チャットの参加者がどの連絡先か |
 | `channelNotificationRules` | チケットのプッシュのルール |
 
 ## Agent とナレッジ

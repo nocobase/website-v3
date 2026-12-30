@@ -204,6 +204,11 @@ function initDialog(root, dialog) {
     question = question.trim();
     open();
     if (!turn.body) {
+      globalThis.nbTrack?.('doc_ask_submit', {
+        is_followup: Boolean(turn.parentId),
+        has_quote: Boolean(quote),
+        question_len: question.length,
+      });
       welcome.hidden = true;
       turn.node = element('div', '', 'doc-chat-turn');
       messages.append(turn.node);
@@ -328,7 +333,9 @@ function initDialog(root, dialog) {
   // On narrow viewports where the dialog covers the full screen, clicking a cited link collapses the overlay so the navigated page is visible while keeping the conversation intact.
   dialog.addEventListener('click', event => {
     const link = event.target?.closest?.('a[href]');
-    if (!link || link.target === '_blank' || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+    if (!link) return;
+    globalThis.nbTrack?.('doc_ask_citation_click', { citation_href: (link.getAttribute('href') || '').slice(0, 200) });
+    if (link.target === '_blank' || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
     if (typeof matchMedia === 'function' && matchMedia('(max-width: 600px)').matches) dialog.close();
   }, { signal: dialogSignal });
   document.addEventListener('keydown', event => {

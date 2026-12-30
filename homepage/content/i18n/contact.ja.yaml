@@ -4,7 +4,7 @@ notes: |-
   coding agent = コーディングエージェント；business logic = 業務ロジック；business systems = 業務システム；
   vibe coding = バイブコーディング；self-hosted = セルフホスト；at a glance = ひと目でわかる；make the call = 判断する
 title: お問い合わせ — NocoBase
-description: 製品や商用サービスに関するご相談は、メールまたはフォームから NocoBase までお問い合わせください。
+description: 製品や商用サービスについては、フォームまたはメールで NocoBase へお問い合わせください。
 strings:
   "001": お問い合わせ。<span class="m">作りたいシステムについて話しましょう。</span>
   "002": 製品や商用サービスのご相談はこちらからお問い合わせください。技術的なご質問は<a href="https://forum.nocobase.com/" target="_blank" rel="noopener">コミュニティフォーラム</a>へどうぞ。
@@ -48,3 +48,7 @@ strings:
   "041": 国・地域を選択
   "042": 私たちは複数の国にまたがるリモートチームで、オフィスは次の場所にあります：
   "043": 東京都北区赤羽 1-55-8 501
+  "044": 作りたいシステムをお聞かせください。
+  "045": 製品や商用サービスについては、フォームまたはメールでお問い合わせください。技術的なご質問は<a href="https://forum.nocobase.com/" target="_blank" rel="noopener">コミュニティフォーラム</a>へどうぞ。
+  "046": シンガポール
+  "047": 日本

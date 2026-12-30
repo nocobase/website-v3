@@ -1,18 +1,18 @@
 ---
 title: Best practices guide
-metaDescription: Separate My sessions and My issues, follow the three-step design, execution, and acceptance flow, and prepare self-contained task briefs for NocoBase Studio.
+metaDescription: Separate My Sessions and My Tasks, follow the three-step design, execution, and acceptance flow, and prepare self-contained task briefs for NocoBase Studio.
 ---
 
-<p class="sbp-lead">Effective collaboration in Studio relies on a clear boundary: <strong>My sessions is for discussing requirements, finalizing plans, and assisting with acceptance; My issues is strictly for execution.</strong> Treat every task as an execution-only sub-agent, and daily development narrows into a fast three-step loop.</p>
+<p class="sbp-lead">Effective collaboration in Studio relies on a clear boundary: <strong>My Sessions is for discussing requirements, finalizing plans, and assisting with acceptance; My Tasks is strictly for execution.</strong> Treat every task as an execution-only sub-agent, and daily development narrows into a fast three-step loop.</p>
 
 ## Two core workspaces with clear boundaries
 
-Knowing when to talk in [My sessions](../join/runner-agent.md) and when to dispatch to [My issues](../use/my-tasks.md) is the foundation of using Studio well.
+Knowing when to talk in [My Sessions](../join/runner-agent.md) and when to dispatch to [My Tasks](../use/my-tasks.md) is the foundation of using Studio well.
 
 <div class="sbp-grid-2">
   <div class="sbp-card sbp-card-session">
     <div class="sbp-card-head">
-      <div class="sbp-card-title">My sessions</div>
+      <div class="sbp-card-title">My Sessions</div>
       <span class="sbp-badge sbp-badge-primary">Main chat · Think &amp; decide</span>
     </div>
     <p class="sbp-card-sub">For <strong>requirements, problem analysis, solution design, and assisted review</strong>.</p>
@@ -26,7 +26,7 @@ Knowing when to talk in [My sessions](../join/runner-agent.md) and when to dispa
   </div>
   <div class="sbp-card sbp-card-task">
     <div class="sbp-card-head">
-      <div class="sbp-card-title">My issues</div>
+      <div class="sbp-card-title">My Tasks</div>
       <span class="sbp-badge sbp-badge-info">Sub-agent · Pure execution</span>
     </div>
     <p class="sbp-card-sub">For <strong>receiving a clear plan and delivering end to end</strong>.</p>
@@ -34,7 +34,7 @@ Knowing when to talk in [My sessions](../join/runner-agent.md) and when to dispa
       <li>Lead Agent orchestrates steps and dispatches execution Agents</li>
       <li>Runs checks, builds, and deploys the PR preview environment</li>
       <li>Self-checks the result against the task's acceptance criteria first</li>
-      <li>Publishes the delivery report and preview link and moves to <strong>In review</strong></li>
+      <li>Publishes the delivery report and preview link and moves to <strong>In Review</strong></li>
     </ul>
     <div class="sbp-card-foot"><strong>Style:</strong> Give concrete, unambiguous directives—<strong>avoid open questions</strong>.</div>
   </div>
@@ -43,16 +43,16 @@ Knowing when to talk in [My sessions](../join/runner-agent.md) and when to dispa
 <div class="sbp-callout" role="note">
   <div class="sbp-callout-title">Core rule: treat each task as an execution-only sub-agent—never discuss requirements inside a task</div>
   <p>Tasks run asynchronously across orchestrated steps. Chatting about requirements, debating minor details, or asking open questions inside a task creates <strong>long turnaround times on every round-trip</strong> and often drives premature edits that <strong>miss the mark and cause rework</strong>.</p>
-  <p><strong>What to do instead:</strong> move all discussion, investigation, and tradeoffs back to <strong>My sessions</strong>; return to the task only with a concrete directive.</p>
+  <p><strong>What to do instead:</strong> move all discussion, investigation, and tradeoffs back to <strong>My Sessions</strong>; return to the task only with a concrete directive.</p>
 </div>
 
 ## Collaboration model: one main session dispatching multiple execution tasks
 
-::figure studio-best-practices-style+studio-sessions-and-tasks | My sessions converges requirements into finalized plans and dispatches them; Tasks 1, 2, and 3 execute independently.
+::figure studio-best-practices-style+studio-sessions-and-tasks | My Sessions converges requirements into finalized plans and dispatches them; Tasks 1, 2, and 3 execute independently.
 
 ## Simplified three-step development flow
 
-No bulky stage gates or manual handoffs—daily development simplifies to three clear steps (see [PR previews](../release/previews.md) and [Accept a task](../use/accept.md)):
+No bulky stage gates or manual handoffs—daily development simplifies to three clear steps (see [PR Previews](../configure/pr-previews.md) and [Accept and merge](../use/accept.md)):
 
 <div class="sbp-steps">
   <div class="sbp-step">
@@ -60,9 +60,9 @@ No bulky stage gates or manual handoffs—daily development simplifies to three 
     <div class="sbp-step-body">
       <div class="sbp-step-head">
         <div class="sbp-step-title">Agent solution design</div>
-        <span class="sbp-badge sbp-badge-primary">My sessions</span>
+        <span class="sbp-badge sbp-badge-primary">My Sessions</span>
       </div>
-      <p>Discuss requirements, boundaries, and the implementation plan with an Agent in <strong>My sessions</strong>, attaching a lightweight prototype following NocoBase frontend conventions when UI changes apply. <strong>Confirm the implementation plan is complete with zero open items</strong> before writing the self-contained brief, acceptance criteria, and starting tasks.</p>
+      <p>Discuss requirements, boundaries, and the implementation plan with an Agent in <strong>My Sessions</strong>, attaching a lightweight prototype following NocoBase frontend conventions when UI changes apply. <strong>Confirm the implementation plan is complete with zero open items</strong> before writing the self-contained brief, acceptance criteria, and starting tasks.</p>
     </div>
   </div>
   <div class="sbp-step">
@@ -70,9 +70,9 @@ No bulky stage gates or manual handoffs—daily development simplifies to three 
     <div class="sbp-step-body">
       <div class="sbp-step-head">
         <div class="sbp-step-title">Agent execution</div>
-        <span class="sbp-badge sbp-badge-info">My issues</span>
+        <span class="sbp-badge sbp-badge-info">My Tasks</span>
       </div>
-      <p>Start the task so the Lead Agent coordinates coding, checks, and preview builds autonomously. Avoid casual chatter during execution—if the task enters <strong>Blocked</strong> or needs a mid-run change, reply with a specific directive; settle complex questions in <strong>My sessions</strong> first.</p>
+      <p>Start the task so the Lead Agent coordinates coding, checks, and preview builds autonomously. Avoid casual chatter during execution—if the task enters <strong>Blocked</strong> or needs a mid-run change, reply with a specific directive; settle complex questions in <strong>My Sessions</strong> first.</p>
     </div>
   </div>
   <div class="sbp-step">
@@ -80,17 +80,17 @@ No bulky stage gates or manual handoffs—daily development simplifies to three 
     <div class="sbp-step-body">
       <div class="sbp-step-head">
         <div class="sbp-step-title">Agent acceptance</div>
-        <span class="sbp-badge sbp-badge-success">My issues &amp; My sessions</span>
+        <span class="sbp-badge sbp-badge-success">My Tasks &amp; My Sessions</span>
       </div>
       <p>Acceptance runs through two gates—Agent self-check inside the task first, human sign-off in preview second:</p>
       <div class="sbp-substeps">
         <div class="sbp-substep">
           <div class="sbp-substep-label">Gate 1 · Task self-check</div>
-          <p>Before moving to <strong>In review</strong>, Agents check every item in the task's <strong>acceptance criteria</strong>, pass checks, and attach the delivery report and preview link.</p>
+          <p>Before moving to <strong>In Review</strong>, Agents check every item in the task's <strong>acceptance criteria</strong>, pass checks, and attach the delivery report and preview link.</p>
         </div>
         <div class="sbp-substep">
           <div class="sbp-substep-label">Gate 2 · Human preview review (Agent-assisted)</div>
-          <p>Verify real pages and business flows in the <strong>preview environment</strong>; use <strong>My sessions</strong> with an Agent when diagnosing edge cases, then merge once confirmed.</p>
+          <p>Verify real pages and business flows in the <strong>preview environment</strong>; use <strong>My Sessions</strong> with an Agent when diagnosing edge cases, then merge once confirmed.</p>
         </div>
       </div>
     </div>
@@ -131,7 +131,7 @@ No bulky stage gates or manual handoffs—daily development simplifies to three 
     </div>
     <p>Isolated runtimes lack your personal login session to read restricted links, and external documents can drift over time.</p>
     <div class="sbp-dodont">
-      <div><span class="sbp-ok">Do</span>Digest external references in <strong>My sessions</strong> first and paste confirmed conclusions into the task body.</div>
+      <div><span class="sbp-ok">Do</span>Digest external references in <strong>My Sessions</strong> first and paste confirmed conclusions into the task body.</div>
       <div><span class="sbp-no">Avoid</span>Dropping wiki, doc, or Figma URLs as the task's only specification.</div>
     </div>
   </div>
@@ -157,7 +157,7 @@ No bulky stage gates or manual handoffs—daily development simplifies to three 
 
 ## Communicating inside tasks: directives vs. open questions
 
-<p class="sbp-desc">Before replying in a task, ask yourself: "Does this contain an open question or undecided choice?" If yes, take it to <strong>My sessions</strong> first.</p>
+<p class="sbp-desc">Before replying in a task, ask yourself: "Does this contain an open question or undecided choice?" If yes, take it to <strong>My Sessions</strong> first.</p>
 
 <div class="sbp-table-wrap">
   <table class="sbp-table">
@@ -177,12 +177,12 @@ No bulky stage gates or manual handoffs—daily development simplifies to three 
       <tr>
         <td>Preview bug</td>
         <td class="sbp-bad"><span class="sbp-mark-bad">✕</span>"Clicking Save does nothing in preview—is the API failing or is the frontend skipping it? Can you check?"</td>
-        <td class="sbp-good"><span class="sbp-mark-good">✓</span>Diagnose in <strong>My sessions</strong> first, then instruct: "Fix the Save button: show field validation errors when invalid, and submit the API request when valid."</td>
+        <td class="sbp-good"><span class="sbp-mark-good">✓</span>Diagnose in <strong>My Sessions</strong> first, then instruct: "Fix the Save button: show field validation errors when invalid, and submit the API request when valid."</td>
       </tr>
       <tr>
         <td>Mid-run scope change</td>
         <td class="sbp-bad"><span class="sbp-mark-bad">✕</span>"Could you also see if batch export can be added? Skip it if it is too much work."</td>
-        <td class="sbp-good"><span class="sbp-mark-good">✓</span>Decide in <strong>My sessions</strong> whether to include it or split a task; if included, state: "Add a CSV export button to the list toolbar exporting only filtered rows with list view permission."</td>
+        <td class="sbp-good"><span class="sbp-mark-good">✓</span>Decide in <strong>My Sessions</strong> whether to include it or split a task; if included, state: "Add a CSV export button to the list toolbar exporting only filtered rows with list view permission."</td>
       </tr>
     </tbody>
   </table>
@@ -190,7 +190,7 @@ No bulky stage gates or manual handoffs—daily development simplifies to three 
 
 ## Reusable task description template
 
-<p class="sbp-desc">After finalizing the design in <strong>My sessions</strong> with zero open items, use this template so context is complete and Gate 1 self-checks have clear criteria.</p>
+<p class="sbp-desc">After finalizing the design in <strong>My Sessions</strong> with zero open items, use this template so context is complete and Gate 1 self-checks have clear criteria.</p>
 
 ```markdown title="Task description template (Markdown)"
 ## Background and goal
@@ -218,11 +218,11 @@ No bulky stage gates or manual handoffs—daily development simplifies to three 
 
 <div class="sbp-summary" aria-label="Quick summary">
   <div class="sbp-summary-item">
-    <strong>My sessions = Think &amp; decide</strong>
+    <strong>My Sessions = Think &amp; decide</strong>
     <span>Discuss requirements, investigate issues, finalize plans, and assist acceptance here.</span>
   </div>
   <div class="sbp-summary-item">
-    <strong>My issues = Execution sub-agent</strong>
+    <strong>My Tasks = Execution sub-agent</strong>
     <span>Send finalized plans and concrete directives only—no chatter or open questions.</span>
   </div>
   <div class="sbp-summary-item">

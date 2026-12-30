@@ -19,7 +19,7 @@ Paste an email, a chat log or notes from a trade show or a call into **Text to o
 
 It makes one lead for each enquiry. Several people from the same company asking about the same need become one lead: the person leading it is the lead's contact, and the others, with what the text says about them, go into the lead's **Original message**. People from different companies, or unrelated needs from the same company, become separate leads. People from your own company never become leads.
 
-![Organise with AI turning trade show notes about two people into one lead, with the original text beside the form](/assets/apps/crm/lead-capture.png)
+![Organise with AI turning trade show notes about two people into one lead, with the original text beside the form](https://static-docs.nocobase.com/v3/apps/crm/lead-capture.png)
 
 When you check:
 

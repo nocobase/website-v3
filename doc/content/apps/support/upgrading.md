@@ -3,7 +3,7 @@ title: "Upgrading"
 description: "After customizing NocoSupport, how to merge in its new versions and upgrade the NocoBase platform, and which files and data to keep when you upgrade."
 ---
 
-Once you have customized NocoSupport, your code and the official NocoSupport repository (upstream below) move forward separately. This page explains how to merge in upstream's new versions while keeping your own changes. To deploy a new build only, see [Deployment](../../core/deployment/choose-a-deployment-method.md).
+Once you have customized NocoSupport, your code and the official NocoSupport repository (upstream below) move forward separately. This page explains how to merge in upstream's new versions while keeping your own changes. To deploy a new build only, see [Deployment](../../manual/operations/deployment/overview.md).
 
 **Upgrade a Docker installation**
 
@@ -17,7 +17,7 @@ Every NocoSupport version is tagged in the repository in the form `v1.0.0-beta.N
 
 Each NocoSupport version is based on a NocoBase application template version, recorded in `nocobase.defaultTemplateVersion` in `package.json`, which is separate from NocoSupport's own version number. When you merge a new upstream version, the platform is upgraded with it; this is the recommended way.
 
-If you urgently need a fix in a newer NocoBase version and upstream has not upgraded yet, you can upgrade first yourself; see [Upgrade NocoBase Core](../../core/developing-apps/upgrade-nocobase-core.md). When handing it to a coding agent, just say "upgrade NocoBase". When you later merge upstream:
+If you urgently need a fix in a newer NocoBase version and upstream has not upgraded yet, you can upgrade first yourself; see [Upgrading versions](../../manual/operations/upgrade.md). When handing it to a coding agent, just say "upgrade NocoBase". When you later merge upstream:
 
 - `package.json`, `pnpm-lock.yaml` and the framework code (`client/routing/`, `client/layouts/` and so on) may conflict. For dependency versions and `defaultTemplateVersion`, take the higher of the two sides, and regenerate the lock file with `pnpm install`.
 - After the upgrade, besides the usual checks, confirm that mail sending and receiving, chat channels, the Agent, SLA calculation and notifications work, and run `pnpm exec vitest run tests/server/authorization-assignment-safety.test.ts`.
@@ -63,12 +63,15 @@ To make future merges easier:
 - **Checksum warnings**: upstream occasionally revises a migration that was already released. If after an upgrade the start reports a checksum mismatch, run `pnpm nocobase db repair` in a terminal.
 - **Deleted or renamed fields**: when saved role grants refer to a field that no longer exists, the application cannot start, so changes like this must come with a migration that updates the grants.
 
+- **Approvals from v1.0.0-beta.96 or earlier**: approvals now run on the NocoBase approvals plugin. The upgrade deletes the old approval records and does not convert them, so back up the database and export any you need to keep first.
+
 **Customizations saved in the database**
 
 The following adjustments are saved in the database. They need no merging when you upgrade and are kept as they are:
 
 - The service catalog, tags, assignment rules and ticket push rules;
-- Workflow parameters, such as the reopening period and approvers;
+- Ticket rules, such as the reopening period;
+- The name, logo and other settings in Appearance;
 - Each channel's connection and settings, including acknowledgements you changed;
 - Roles and permissions, and users;
 - The settings on the Agent page: switches, model, working language, background and the level of each capability, plus model services;

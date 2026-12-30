@@ -1,10 +1,10 @@
-/* 官网子页面共用的交互：图纸缩放、Core 图的联动、竖排标签、联系和伙伴页的表单。首页有自己的脚本，不加载它。
+/* 官网子页面共用的交互：图纸缩放、竖排标签、联系和伙伴页的表单。首页有自己的脚本，不加载它。
    导航、页脚和语言菜单由 Astro 在构建时写进每个页面（手机菜单和语言下拉框的交互在 packages/shared/src/shell.js），每种语言是一个单独的页面，这里不再切换语言。 */
 import './lucide.js';
 
 // Every panel is readable without JavaScript. Once the switch is enabled only
 // the chosen one shows; the buttons sit above it, so the text never moves.
-for (const previews of document.querySelectorAll('.studio-story .ss-previews')) {
+for (const previews of document.querySelectorAll('.studio-story .ss-previews, .pt-picks')) {
   const choices = [...previews.querySelectorAll('button')].map(button => ({
     button, panel: document.getElementById(button.getAttribute('aria-controls'))
   }));
@@ -22,6 +22,8 @@ for (const previews of document.querySelectorAll('.studio-story .ss-previews')) 
 if (document.querySelector('form[data-public-form-zh][data-public-form-en]')) import('./public-form.js');
 if (document.querySelector('form[data-lead-form]')) import('./lead-form.js');
 if (document.querySelector('form[data-partner-form]')) import('./partner-forms.js');
+if (document.querySelector('[data-wechat-qr]')) import('./wechat-qr.js');
+if (document.querySelector('a[href^="mailto:"]')) import('./contact-email.js');
 
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -74,42 +76,6 @@ if (document.querySelector('form[data-partner-form]')) import('./partner-forms.j
       panHint(box, pan);
     });
   }
-  /* Core 图：悬停或聚焦业务模块时，点亮它用到的底座能力 */
-  function coreHot(mod) {
-    var fig = mod && mod.closest('.cx');
-    document.querySelectorAll('.cx').forEach(function (c) {
-      var keys = c === fig ? mod.dataset.caps.split(' ') : [];
-      c.classList.toggle('hot', c === fig);
-      c.querySelectorAll('.cx-mod').forEach(function (n) { n.classList.toggle('on', n === mod); });
-      c.querySelectorAll('.caps [data-cap]').forEach(function (n) { n.classList.toggle('on', keys.indexOf(n.dataset.cap) >= 0); });
-    });
-  }
-  document.addEventListener('mouseover', function (e) { var m = e.target.closest && e.target.closest('.cx-mod'); if (m) coreHot(m); else if (e.target.closest && !e.target.closest('.cx')) coreHot(null); });
-  document.addEventListener('focusin', function (e) { var m = e.target.closest && e.target.closest('.cx-mod'); coreHot(m || null); });
-  /* 竖排标签（Solution 页的应用列表）：左侧选一项，右侧换成它的图；各图叠在同一格里，切换时页面高度不变 */
-  document.querySelectorAll('.vtabs').forEach(function (box) {
-    var tabs = [].slice.call(box.querySelectorAll('.apptab'));
-    function show(i, focus) {
-      tabs.forEach(function (b, j) {
-        var on = j === i;
-        b.parentNode.classList.toggle('on', on);
-        b.setAttribute('aria-selected', String(on));
-        b.tabIndex = on ? 0 : -1;
-        if (on && focus) b.focus();
-        var pane = document.getElementById(b.getAttribute('aria-controls'));
-        pane.classList.toggle('on', on);
-        pane.setAttribute('aria-hidden', String(!on));
-      });
-    }
-    box.addEventListener('click', function (e) { var b = e.target.closest('.apptab'); if (b) show(tabs.indexOf(b)); });
-    box.addEventListener('keydown', function (e) {
-      var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-      var b = e.target.closest && e.target.closest('.apptab');
-      if (!d || !b) return;
-      e.preventDefault();
-      show((tabs.indexOf(b) + d + tabs.length) % tabs.length, true);
-    });
-  });
   /* 博客和客户案例正文里的图：点一下在全屏的 dialog 里放大看，点任意处或按 Esc 关闭；带链接的图照常跳转 */
   var zoom;
   document.addEventListener('click', function (e) {

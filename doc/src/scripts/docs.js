@@ -133,6 +133,7 @@ function initPage() {
           await copyText(await markdown);
         }
         flash(label, button.dataset.copied);
+        window.nbTrack?.('doc_ai_action', { action: 'copy_md', md_url: button.dataset.src || '' });
       } catch {
         flash(label, button.dataset.failed);
       }
@@ -148,11 +149,20 @@ function initPage() {
       if (e.key === 'Escape') { toggle(false); more.focus(); }
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); items[(items.indexOf(document.activeElement) + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length].focus(); }
     }, { signal });
-    for (const a of menu.querySelectorAll('a')) a.addEventListener('click', () => toggle(false), { signal });
+    for (const a of menu.querySelectorAll('a')) a.addEventListener('click', () => {
+      const href = a.getAttribute('href') || '';
+      const action = /chatgpt\.com/i.test(href) ? 'open_chatgpt' : /claude\.ai/i.test(href) ? 'open_claude' : 'open_ai';
+      window.nbTrack?.('doc_ai_action', { action });
+      toggle(false);
+    }, { signal });
     const link = menu.querySelector('.page-copy-link');
     link?.addEventListener('click', async () => {
       const label = link.querySelector('span');
-      try { await copyText(link.dataset.href); flash(label, link.dataset.copied); } catch { flash(label, link.dataset.failed); }
+      try {
+        await copyText(link.dataset.href);
+        flash(label, link.dataset.copied);
+        window.nbTrack?.('doc_ai_action', { action: 'copy_md_link', md_url: link.dataset.href || '' });
+      } catch { flash(label, link.dataset.failed); }
       setTimeout(() => toggle(false), 800);
     }, { signal });
   }
@@ -166,11 +176,45 @@ function initPage() {
       try {
         await copyText(code.textContent);
         button.textContent = button.dataset.copied;
+        const langMatch = (code.className || '').match(/language-([\w-]+)/);
+        window.nbTrack?.('doc_code_copy', { code_lang: langMatch ? langMatch[1] : 'text' });
       } catch {
         button.textContent = button.dataset.failed;
       }
       setTimeout(() => { button.textContent = label; }, 1600);
     }, { signal });
+  }
+
+  // Tables: show horizontal scroll edge hints and pin the first column on wide tables when it leaves enough room
+  const tableFrames = [...document.querySelectorAll('.table-frame')];
+  if (tableFrames.length) {
+    const syncTable = frame => {
+      const wrap = frame.querySelector('.table-wrap');
+      const table = wrap?.querySelector('table');
+      if (!wrap || !table) return;
+      const maxScroll = wrap.scrollWidth - wrap.clientWidth;
+      const scrollable = maxScroll > 2;
+      const cols = table.rows[0]?.cells.length ?? 0;
+      const firstWidth = table.rows[0]?.cells[0]?.getBoundingClientRect().width ?? 0;
+      const sticky = scrollable && cols >= 4 && firstWidth > 0 && firstWidth <= wrap.clientWidth * 0.4;
+      frame.dataset.stickyFirst = sticky ? '1' : '0';
+      frame.dataset.scrollLeft = scrollable && wrap.scrollLeft > 1 ? '1' : '0';
+      frame.dataset.scrollRight = scrollable && wrap.scrollLeft < maxScroll - 1 ? '1' : '0';
+    };
+    const ro = 'ResizeObserver' in window ? new ResizeObserver(entries => {
+      for (const entry of entries) {
+        const frame = entry.target.closest('.table-frame');
+        if (frame) syncTable(frame);
+      }
+    }) : null;
+    for (const frame of tableFrames) {
+      const wrap = frame.querySelector('.table-wrap');
+      if (!wrap) continue;
+      syncTable(frame);
+      wrap.addEventListener('scroll', () => syncTable(frame), { passive: true, signal });
+      ro?.observe(wrap);
+    }
+    if (ro) signal.addEventListener('abort', () => ro.disconnect(), { once: true });
   }
 
   // Images open full size: click or Enter on a figure's image; Esc, a click or the close button closes it

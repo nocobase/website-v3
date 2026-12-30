@@ -3,7 +3,7 @@ title: "Data model"
 description: "NocoSupport's main data tables: customers and services, tickets and timelines, tasks and approvals, channels, the Agent and knowledge, and how they relate."
 ---
 
-NocoSupport's data tables are all in the application's main database, created by the migrations in `database/main/migrations/`. The main tables are listed below by area. You can browse every field read-only in **System settings › Database Explorer**, or see the generated definitions in `database/main/collections/`.
+NocoSupport's data tables are all in the application's main database, created by the migrations in `database/main/migrations/`. The main tables are listed below by area. You can browse every field read-only in **System settings › Database**, or see the generated definitions in `database/main/collections/`.
 
 ## Customers and services
 
@@ -35,7 +35,7 @@ Tickets and timelines are always written through the application's services, and
 | `tasks`, `taskEntries` | Tasks, and their comments and activity |
 | `ticketTaskLinks` | Links between tasks and tickets |
 | `issueLinks` | The external issues tasks follow, and the content last read |
-| `approvals`, `approvalItems`, `approvalComments`, `approvalActivities` | Approvals, approval matters, comments and activity |
+| `approvalFlowDocuments`, `approvalFlowTasks`, `approvalFlowEvents` | Approvals, who has to decide them, and what happened to them. They belong to the approvals plugin |
 
 ## Channels
 
@@ -45,7 +45,8 @@ Tickets and timelines are always written through the application's services, and
 | `supportFormRequests` | Web form requests |
 | `supportApiClients`, `supportWebhookDeliveries` | API accesses and webhook delivery records |
 | `support<Platform>Connections` | NocoSupport's own settings on each platform connection, such as `supportGithubConnections` |
-| `supportIm*` | Chat platform groups, chats, messages and replies waiting to be sent |
+| `messaging*` | Chat platform groups, chats, messages and replies waiting to be sent |
+| `supportImPeople`, `supportImChatContacts` | Which contacts the people in chats are |
 | `channelNotificationRules` | Ticket push rules |
 
 ## The Agent and knowledge

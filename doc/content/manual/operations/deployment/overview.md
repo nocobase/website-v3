@@ -3,7 +3,7 @@ title: Production deployment overview
 metaDescription: "Deploy NocoBase 3 applications independently on your own servers: compare Docker and PM2 (app-installer), prepare production config and storage, understand first-time vs. release updates, and apply verification and rollback principles."
 ---
 
-Once your application is built and tested locally, you can deploy it independently onto your own servers. A built NocoBase 3 application is self-contained—it does not depend on your development machine or Studio, and serves all everyday traffic directly from your infrastructure.
+Once your application is built and tested locally, you can deploy it independently onto your own servers. A built NocoBase 3 application is self-contained—it does not depend on your development machine and serves all everyday traffic directly from your infrastructure.
 
 ## Choosing a deployment method
 

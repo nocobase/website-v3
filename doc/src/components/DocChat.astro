@@ -1,11 +1,12 @@
 ---
 import Icon from '@nocobase/site-shared/Icon.astro';
 import { askUi } from '../lib/ask-ui.mjs';
+import { isDeprecatedPage } from '../lib/seo.mjs';
 import { getSite } from '../lib/site.mjs';
 import '../styles/chat.css';
 const { lang, endpoint, siteId } = Astro.props;
 const ui = askUi[lang] || askUi.en;
-const articles = Object.fromEntries(getSite().pages.filter(p => !p.placeholder).map(p => [p.url, p.title]));
+const articles = Object.fromEntries(getSite().pages.filter(p => !p.placeholder && !isDeprecatedPage(p)).map(p => [p.url, p.title]));
 ---
 <button id="docSelectionAsk" class="doc-selection-ask" type="button" hidden aria-controls="docChat" aria-haspopup="dialog" data-pagefind-ignore><Icon name="sparkles" /><span>{ui.selectionAsk}</span></button>
 <dialog class="doc-chat" id="docChat" transition:persist={`doc-chat-${lang}`} aria-labelledby="chat-title" data-ask-root data-endpoint={endpoint} data-site-id={siteId} data-lang={lang} data-articles={JSON.stringify(articles)} data-pagefind-ignore>

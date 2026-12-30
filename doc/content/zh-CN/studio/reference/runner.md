@@ -1,78 +1,90 @@
 ---
-title: nocobase-runner 命令
-description: 注册和维护执行机，查看日志，管理工具、环境变量、更新和工作目录。
+title: nocobase-runner 命令参考
+metaDescription: 管理 nocobase-runner 执行机的安装与后台服务、工具检测与状态、环境变量与本机策略、日志与磁盘清理，以及升级与卸载。
 ---
 
-`nocobase-runner` 在运行环境中接收 Studio 的工作，调用编码工具执行。管理项目和任务使用 [nb-studio](cli.md)；维护执行机使用本页命令。
+`nocobase-runner` 是部署在运行环境机器上的执行机守护程序，负责接收 Studio 下发的任务与会话、调用本机编码工具执行并将状态和日志回传服务端。管理业务项目与任务使用 [nb-studio 命令参考](cli.md)，维护执行机本身使用本页命令。
 
-在执行机上，以运行服务的系统用户执行命令。使用 `nocobase-runner --help` 或命令后的 `--help` 查看当前版本的参数。除日志等持续输出的命令外，可以加 `--json` 获取结构化结果。
+在执行机上操作时，请始终使用**运行服务的同一系统用户**执行命令；除持续流式输出日志的命令外，均支持追加 `--json` 获取结构化结果，并可通过 `nocobase-runner <子命令> --help` 查看完整参数。
 
-## 安装与注册
+## 安装与服务管理
 
-首次安装从 Studio「Agent 管理 › 运行环境」生成安装命令，见[接入运行环境](../setup/shared-runtimes.md)。建议使用独立容器或虚拟机。执行机以当前系统用户的权限运行编码工具。
+### 注册与多 Studio 连接
 
-已有执行机需要连接另一个 Studio，或凭证吊销后重新接入时，使用新生成的一次性凭证：
+首次接入推荐从 Studio「Agent 管理 › 运行环境」点击「添加运行环境」生成安装命令，详见[运行环境](../configure/runtimes.md)。团队独立执行机建议至少满足 **16 核 CPU / 32 GB 内存 / 200 GB 磁盘**（本机试用可按并发 2 / 8 GB 内存起步，详见[硬件与容量规划](../setup/hardware.md)），并部署在独立虚拟机或隔离容器中，因为执行机会以当前系统用户的权限调用编码工具。
+
+当已有执行机需要接入新的 Studio 实例，或在凭证吊销后重新注册时，使用新生成的一次性注册凭证：
 
 ```bash
 nocobase-runner register --server https://studio.example.com/main --token '<registration-token>'
 ```
 
-| 参数 | 用途 |
+| 参数 | 说明 |
 | --- | --- |
-| `--server` | Studio 地址，包含应用路径，例如 `/main` |
-| `--token` | 从「添加运行环境」获取的一次性凭证 |
-| `--name` | 执行机名称，默认为主机名 |
-| `--force` | 替换同一 Studio 的有效注册；已吊销的注册无需此参数 |
+| `--server` | Studio 访问地址，包含应用路径（通常为 `/main`） |
+| `--token` | 从 Studio「添加运行环境」获取的一次性注册凭证 |
+| `--name` | 执行机显示名称，默认使用本机主机名 |
+| `--force` | 强制替换同一 Studio 的现有有效注册；已吊销的注册无需此参数 |
 
-注册后启动执行机。若执行机已在运行，需要停止后重新启动，才能加载新连接。同一执行机可以连接多个 Studio，各自的并发数和工具限制在对应 Studio 的运行环境页面配置。
+同一台执行机可以同时注册多个 Studio 实例，各自的并发数和工具白名单在对应 Studio 的运行环境页面独立配置。若执行机已在运行，新增注册后需停止再重启以加载新连接。
 
-## 启动、停止与状态
+### 前台/后台启停与系统服务
+
+手动启停与查看状态：
 
 ```bash
-nocobase-runner start
-nocobase-runner status
-nocobase-runner stop
+nocobase-runner start               # 后台启动（加 --foreground 可在前台终端运行）
+nocobase-runner status              # 查看进程状态、已连接 Studio、并发配置与运行记录
+nocobase-runner stop --timeout 60   # 优雅停止（默认等待 30 秒，并向 Studio 报告交回调度）
 ```
 
-`start` 默认在后台运行；`start --foreground` 在当前终端运行。`status` 显示已连接的 Studio、进程、运行记录和各连接的并发配置。回到 Studio 确认运行环境显示「在线」。
+生产环境推荐安装为系统用户服务（macOS 使用 `launchd`，Linux 使用 `systemd` 用户服务；Windows 需在 WSL Ubuntu 中执行 Linux 命令）：
 
-`stop` 会停止正在执行的工作，并向 Studio 报告，由 Studio 后续调度。默认等待 30 秒，可以用 `stop --timeout 60` 延长等待时间。
+```bash
+nocobase-runner service install --dry-run   # 预览服务安装内容
+nocobase-runner service install             # 安装并启动后台用户服务
+nocobase-runner service uninstall           # 停止并移除服务定义（保留程序与数据）
+```
 
-## 查看日志
+可用 `--label` 指定服务名称。后台服务会固化安装时终端的 `PATH`、代理设置、CA 证书及 `--pass-env` 传入的变量值；当终端 PATH 或代理发生变化，或出现「终端能找到工具但后台服务找不到」时，在配置正常的终端重新运行 `nocobase-runner service install` 即可刷新。
+
+## 工具检测与状态
+
+执行机本身不替代 Claude Code、Codex 等编码工具的安装与登录。排查工具不可用或模型缺失时，请以运行服务的系统用户依次检查：
+
+1. 在终端运行 `nocobase-runner status`，确认目标 Studio 连接显示在线，核对已识别的工具与并发配额。
+2. 确认编码工具及对应 Git 平台 CLI（`gh`、`glab`、`gt`、`gitee`）在当前用户 `PATH` 中可执行且已完成登录。
+3. 如修改了工具路径或代理，重新运行 `nocobase-runner service install` 并检查状态。
+
+### 切换内置与系统工具链
+
+执行机默认向 Agent 提供自带的 Node.js 与 pnpm。如需改为使用机器 `PATH` 中安装的系统版本：
+
+```bash
+nocobase-runner config set agent-tools system   # 使用本机 PATH 中的 Node.js / pnpm
+nocobase-runner config set agent-tools runner   # 恢复使用执行机自带版本
+```
+
+修改仅对之后启动的新任务生效。
+
+### 调整上报模型列表
+
+编码工具可用模型通常自动检测。如需手动增删上报给 Studio 的模型列表（以下以 `codex` 为例，按需替换为实际工具名）：
 
 | 命令 | 用途 |
 | --- | --- |
-| `nocobase-runner logs` | 最近 100 行执行机日志 |
-| `nocobase-runner logs --lines 200` | 指定行数 |
-| `nocobase-runner logs --follow` | 持续查看新日志 |
-| `nocobase-runner logs --run '<run-id>'` | 查看一次运行的日志，ID 可从 `status` 获取 |
+| `nocobase-runner config models codex show` | 查看当前手动调整与内置备用列表 |
+| `nocobase-runner config models codex add '<model-id>'` | 手动补充模型 ID |
+| `nocobase-runner config models codex remove '<model-id>'` | 从上报列表中移除指定模型 |
+| `nocobase-runner config models codex reset` | 清除该工具的所有手动调整 |
 
-默认执行机日志位于 `~/.nocobase-runner/logs/runner.log`。
+调整会在下一次心跳同步到 Studio。手动添加仅影响上报列表，实际调用仍要求对应编码工具账号具备该模型访问权限。
 
-## 配置工具与模型
+## 环境变量与策略
 
-执行机默认向 Agent 提供自带的 Node.js 和 pnpm。需要使用机器 PATH 中的版本时，运行：
+### 为任务配置本机变量
 
-```bash
-nocobase-runner config set agent-tools system
-```
-
-用 `config set agent-tools runner` 恢复默认。修改对之后启动的工作生效，不负责安装或登录 Claude Code、Codex 等编码工具。
-
-模型通常由编码工具自动检测。需要调整上报列表时，使用以下命令；将 `codex` 和模型 ID 替换为实际使用的工具与模型：
-
-| 命令 | 用途 |
-| --- | --- |
-| `nocobase-runner config models codex show` | 查看手动调整和内置备用列表 |
-| `nocobase-runner config models codex add '<model-id>'` | 补充模型 |
-| `nocobase-runner config models codex remove '<model-id>'` | 不再上报该模型 |
-| `nocobase-runner config models codex reset` | 清除该工具的手动调整 |
-
-调整会在下一次心跳上报。添加模型只改变上报列表，使用的账号仍需有该模型的访问权限。
-
-## 环境变量
-
-将变量保存在执行机上，供请求该变量的工作使用：
+将敏感或环境相关变量保存在执行机本地，供请求该变量的任务运行使用（变量值仅留在本机，Studio 服务端只接收变量名称，且 `env list` 不会打印明文）：
 
 ```bash
 nocobase-runner env set API_BASE_URL https://api.example.com --server https://studio.example.com/main
@@ -80,86 +92,93 @@ nocobase-runner env list --server https://studio.example.com/main
 nocobase-runner env unset API_BASE_URL --server https://studio.example.com/main
 ```
 
-省略 `--server` 时作用于所有已注册连接。变量值保存在本机，Studio 只接收名称；`env list` 也不显示值。新增和修改在下一次心跳及后续工作中生效。
-
-敏感值可从标准输入传入。假设 `SERVICE_API_KEY` 已由凭据管理工具注入当前终端：
+省略 `--server` 时作用于本机所有已注册的 Studio 连接。敏感值建议通过标准输入传入，避免留在命令历史中：
 
 ```bash
 printf '%s' "$SERVICE_API_KEY" | nocobase-runner env set SERVICE_API_KEY --server https://studio.example.com/main
 ```
 
-若使用当前终端已有的变量，可在 `start` 或 `service install` 时加 `--pass-env NAME`，重复该参数可传入多个变量。
+如需将当前终端已有的环境变量透传给服务，可在 `start` 或 `service install` 时重复使用 `--pass-env NAME`。
 
-| 执行机环境变量 | 用途 |
+### 执行机目录环境变量
+
+| 环境变量 | 说明 |
 | --- | --- |
-| `NOCOBASE_RUNNER_HOME` | 状态、注册、缓存和日志目录，默认 `~/.nocobase-runner` |
-| `NOCOBASE_RUNNER_WORK_ROOT` | Agent 工作目录，默认 `~/.nocobase-runner-work`；自定义 HOME 后默认使用该路径加 `-work` |
+| `NOCOBASE_RUNNER_HOME` | 状态、注册信息、缓存与日志目录，默认 `~/.nocobase-runner` |
+| `NOCOBASE_RUNNER_WORK_ROOT` | Agent 检出与工作目录根目录，默认 `~/.nocobase-runner-work`（自定义 HOME 时默认为 `<HOME>-work`） |
 
-状态目录与工作目录不能重叠。安装服务和后续维护命令应使用相同的目录设置。
+状态目录与工作目录不可重叠；安装后台服务和后续维护命令需保持一致的目录环境变量。
 
-## 后台服务
+### 磁盘阈值与依赖自动清理策略
 
-```bash
-nocobase-runner service install --dry-run
-nocobase-runner service install
-nocobase-runner service uninstall
-```
+执行机支持通过 `nocobase-runner config set <key> <value>` 配置本机磁盘保护与依赖产物清理策略（修改后立即生效，无需重启）：
 
-`service install` 安装并启动用户服务：macOS 使用 launchd，Linux 使用 systemd 用户服务。`--dry-run` 只预览操作；`--label` 可指定服务名称。Windows 在 WSL 中执行 Linux 命令。
-
-服务会记录安装时终端的 PATH、代理、CA 和 `--pass-env` 指定的变量值。终端能找到工具但后台服务找不到，或这些变量发生变化时，在正确的终端重新运行 `service install`。
-
-`service uninstall` 停止并移除服务定义，保留执行机程序和数据。
-
-## 更新与清理
-
-```bash
-nocobase-runner update --check
-nocobase-runner update
-```
-
-更新使用已连接 Studio 提供的版本，并重启执行机，可能中断当前工作。连接多个 Studio 时，用 `--server` 指定更新来源。通过安装脚本安装的执行机默认开启自动更新；`update --auto off` 关闭，`update --auto on` 开启，修改后重启生效。
-
-查看工作目录及待清理内容，再执行清理：
-
-```bash
-nocobase-runner gc
-nocobase-runner gc --ended --apply
-```
-
-`gc` 默认只预览。`--apply` 执行删除；`--ended` 筛选 Studio 判定已结束的工作；`--older-than 14d` 按闲置时间筛选；`--subject '<task-key>'` 按任务筛选。多个条件同时使用时，需要全部满足。
-
-> [!WARNING] 清理会删除工作目录
-> 已结束工作的目录即使有未提交文件或未推送提交，也会被删除。其他目录含有未推送改动时，需要 `--force` 才会删除。正在使用的目录不会被清理。执行前先检查预览，并将需要保留的改动推送到远程仓库。
-
-自动清理可通过 `nocobase-runner config set <key> <value>` 调整：
-
-| 配置项 | 默认值 | 用途 |
+| 配置项 | 默认值 | 说明 |
 | --- | --- | --- |
-| `min-free-disk` | `5G` | 保留的可用磁盘空间，支持 `20G`、`10%` 或 `off`。清理后仍不足时暂停接收新工作 |
-| `artifact-ttl` | `24h` | 工作目录闲置多久后清理可再生成的文件，支持 `30m`、`2d` 或 `off` |
-| `artifact-patterns` | `node_modules,.next,.turbo` | 要清理的目录名，逗号分隔；`default` 恢复默认 |
+| `min-free-disk` | `5G` | 保留的最小可用磁盘空间，支持 `20G`、`10%` 或 `off`；清理后仍不足时暂停接单 |
+| `artifact-ttl` | `24h` | 工作目录闲置超过该时长后清理可再生成的依赖与构建目录，支持 `30m`、`2d` 或 `off` |
+| `artifact-patterns` | `node_modules,.next,.turbo` | 定时清理匹配的目录名列表，逗号分隔；设为 `default` 恢复默认 |
 
-在 Studio 中为这台运行环境[设置磁盘阈值](../configure/runtimes.md#设置资源阈值)后，Studio 的设置优先于本机的 `min-free-disk`。点「恢复默认」后，重新使用本机设置。
+在 Studio 界面为运行环境调整系统资源阈值后（详见[运行环境调优](../configure/runtime-tuning.md)），Studio 的磁盘阈值设置优先于本机 `min-free-disk`；在界面点击「恢复默认」后重新生效本机配置。
 
-`artifact-ttl` 清理保留代码检出目录，只移除匹配的目录。这些磁盘与清理设置无需重启。
+## 日志与磁盘清理
 
-## 注销与卸载
+### 查看本机执行日志
 
-只断开一个 Studio：
+默认执行机主日志位于 `~/.nocobase-runner/logs/runner.log`，可通过以下命令实时排查：
+
+| 命令 | 用途 |
+| --- | --- |
+| `nocobase-runner logs` | 查看最近 100 行执行机日志 |
+| `nocobase-runner logs --lines 200` | 查看指定行数 |
+| `nocobase-runner logs --follow` | 持续跟踪最新日志输出 |
+| `nocobase-runner logs --run '<run-id>'` | 查看单次任务运行的完整日志（`run-id` 可从 `status` 获取） |
+
+需要同时结合 Studio 服务端日志进行跨端排错时，推荐直接在 Studio 界面导出自动脱敏后的诊断包，见[诊断日志](../admin/logs.md)。
+
+### 手动清理旧工作目录
+
+当执行机磁盘告警或需要主动回收历史工作目录时，先预览再执行清理：
+
+```bash
+nocobase-runner gc                    # 预览所有工作目录与待清理项
+nocobase-runner gc --ended --apply    # 删除 Studio 判定已结束的工作目录
+```
+
+常用筛选参数还包括 `--older-than 14d`（按闲置时长）与 `--subject '<task-key>'`（按任务编号），多条件同时传入时需全部满足。
+
+> [!WARNING] 手动清理会直接删除工作目录
+> 已结束工作的目录即使存在未提交文件或未推送提交也会被删除；其他目录包含未推送改动时需加 `--force` 才会删除。正在执行的目录不会被清理。执行 `--apply` 前请确认预览结果并推送需要保留的代码。
+
+## 升级与卸载
+
+### 升级执行机
+
+通过安装脚本部署的执行机默认开启自动更新，会在任务间隙自动升级到当前 Studio 服务端匹配的版本：
+
+```bash
+nocobase-runner update --check        # 检查 Studio 是否有新版本
+nocobase-runner update                # 立即更新并重启（多 Studio 连接时加 --server 指定来源）
+nocobase-runner update --auto off     # 关闭自动更新（--auto on 重新开启，重启后生效）
+```
+
+手动执行 `update` 会重启执行机进程，可能中断当前正在运行的任务，建议在空闲时段操作。
+
+### 注销连接与卸载程序
+
+仅断开某一个 Studio 实例：
 
 ```bash
 nocobase-runner stop
 nocobase-runner unregister --server https://studio.example.com/main
 ```
 
-`unregister` 删除本机的连接记录和凭证，不删除 Studio 中的运行环境。若还连接其他 Studio，完成后运行 `start` 恢复工作。不再使用的运行环境应在 Studio 中吊销凭证并删除。
+`unregister` 仅清除本机凭据，不会删除 Studio 界面中的运行环境记录；不再使用时请同步在 Studio 中吊销并移除该运行环境。如果本机仍连接了其他 Studio，注销完成后执行 `nocobase-runner start` 恢复服务。
 
-卸载整台执行机前，先查看将移除的内容：
+卸载整台执行机前建议先使用 `--dry-run` 预览清理范围：
 
 ```bash
 nocobase-runner uninstall --dry-run
-nocobase-runner uninstall
+nocobase-runner uninstall             # 停止服务并移除程序，保留注册、日志和工作目录
+nocobase-runner uninstall --purge     # 一并删除配置、缓存、日志与所有 Agent 工作目录
 ```
-
-`uninstall` 停止执行机，移除服务和安装脚本安装的程序，保留注册、缓存、日志和工作目录。加 `--purge` 会一并删除这些数据和 Agent 的工作目录，可先用 `uninstall --purge --dry-run` 查看范围。

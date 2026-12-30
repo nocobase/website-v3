@@ -11,7 +11,7 @@ NocoITAM gives accounts only to the IT team. Employees are people on the registe
 | **IT Asset Manager** | All the work on the register, including approving purchase orders and disposals and deleting records. |
 | **IT Support** | The same as IT Asset Manager, but cannot approve or delete. |
 
-IT Support and IT Asset Managers can open the same pages. Both can see costs and product keys, maintain reference data and people (including marking people as left), view reports, scheduled tasks and the asset management settings, and edit the business guidance and the agents' switches. The administrator account created at installation (`nocobase`) also holds the IT Asset Manager role, so that the first account of a new system can be chosen as an approver or owner.
+IT Support and IT Asset Managers can open the same pages. Both can see costs and product keys, maintain reference data and people (including marking people as left), view reports, scheduled tasks and the business settings, and edit the business guidance and the agents' switches. The administrator account created at installation (`nocobase`) also holds the IT Asset Manager role, so that the first account of a new system can be chosen as an approver or owner.
 
 A person with no role can sign in but sees no register data.
 
@@ -28,7 +28,7 @@ Whatever the role, these rules apply to everyone:
 2. Choose the person's roles in the form.
 3. If the person is also a person on the register, fill in **Linked user account** on their person record to pair the person with the account.
 
-People cannot sign up on their own.
+Self-registration is off by default.
 
 **Adjust a role's permissions**
 
@@ -36,7 +36,7 @@ Open **System settings › Roles & permissions** and edit a role. For each role 
 
 - The pages it can open, arranged by the menu structure.
 - The business operations it can perform, listed by object: for example assigning, returning, transferring, lending, reserving, correcting the status of and exporting devices; submitting, approving, ordering and receiving purchase orders; assigning seats and viewing keys of entitlements; and marking people as left.
-- The configuration items it can use, such as the asset management settings and scheduled tasks.
+- The configuration items it can use, such as the business settings and scheduled tasks.
 
 Which pages a role can open is set separately from what it can do with records. Hiding a page does not take away an operation permission: every API checks permissions on its own.
 

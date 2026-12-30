@@ -19,7 +19,8 @@ NocoSupport 是一个完整的 NocoBase 3 应用：它由 NocoBase 应用模板�
 | 知识库插件 | 帮助中心和内部两个空间、外部文档 |
 | 邮件插件 | 客服邮箱的收发 |
 | 通知插件 | 站内信和工单推送 |
-| 生命周期库 | 工单、任务和审批的状态与流转，以及工作流管理页上的流程图 |
+| 生命周期库 | 工单和任务的状态与流转 |
+| 审批插件 | 审批流程、审批记录和审批通知 |
 | 定时任务 | 邮件检查、SLA 提醒、等客户超时、外部文档同步、每周洞察 |
 | 文件和多语言插件 | 附件，以及 12 种界面语言 |
 | 演示模式插件 | 公开演示站的数据生成、重置和写保护 |
@@ -59,7 +60,8 @@ server/
   providers/support*.ts        服务和它们的生命周期，以及接入各插件的部分
   providers/support-agents/    Agent 的各项能力：分诊、找同类、调查、摘要、草稿、自动回复、翻译、洞察、工单助手
   routes/support/              /api 下的业务接口；integration.ts 是给客户系统的 API
-  lifecycles/                  工单、任务和审批的状态流转定义
+  lifecycles/                  工单和任务的状态流转定义
+approvals/support-request/     审批流程：字段、步骤、权限，以及审批有结果后做什么
 ai/skills/                     内置技能的 SKILL.md
 ai/evals/                      各项技能的评测集
 cli/commands/                  应用自带的命令：评测和演示回放
@@ -69,7 +71,7 @@ packages/                      本地插件
 tests/                         逻辑测试、组件测试和浏览器测试
 ```
 
-这些目录是 NocoBase 3 应用的通用结构，见[项目结构](../../core/developing-apps/project-structure.md)；页面、接口、权限和测试的通用写法，见[应用开发概览](../../core/developing-apps/overview.md)。
+这些目录是 NocoBase 3 应用的通用结构，见[项目结构](../../develop/app/start/project-structure.md)；页面、接口、权限和测试的通用写法，见[开发概览](../../develop/index.md)。
 
 **常用命令**
 

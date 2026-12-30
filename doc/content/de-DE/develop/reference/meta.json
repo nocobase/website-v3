@@ -1,0 +1,29 @@
+{
+  "title": "Referenz",
+  "pages": [
+    {
+      "type": "page",
+      "path": "packages-and-plugins"
+    },
+    {
+      "type": "page",
+      "path": "service-tokens"
+    },
+    {
+      "type": "page",
+      "path": "http-api"
+    },
+    {
+      "type": "page",
+      "path": "configuration"
+    },
+    {
+      "type": "page",
+      "path": "cli"
+    },
+    {
+      "type": "page",
+      "path": "project-conventions"
+    }
+  ]
+}

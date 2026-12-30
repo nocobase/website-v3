@@ -4,7 +4,7 @@ notes: |-
   coding agent = agent de code；business logic = logique métier；business systems = systèmes métier；vibe coding = vibe coding；
   self-hosted = auto-hébergé；make the call = trancher；at a glance = en un coup d’œil；people = les humains
 title: Nous contacter — NocoBase
-description: Contactez NocoBase par e-mail ou via le formulaire pour vos questions commerciales et nos services.
+description: Contactez NocoBase par le formulaire ou par e-mail pour toute question sur le produit ou les services commerciaux.
 strings:
   "001": Contactez-nous. <span class="m">Parlez-nous de ce que vous voulez construire.</span>
   "002": Pour les questions commerciales et nos services, écrivez-nous ici. Pour les questions techniques, le <a href="https://forum.nocobase.com/" target="_blank" rel="noopener">forum de la communauté</a> est le meilleur endroit.
@@ -48,3 +48,7 @@ strings:
   "041": Sélectionnez votre pays ou région
   "042": "Nous sommes une équipe à distance répartie dans plusieurs pays, avec des bureaux à :"
   "043": 501, 1-55-8 Akabane, Kita-ku, Tokyo, Japon
+  "044": Dites-nous ce que vous voulez construire.
+  "045": Pour toute question sur le produit ou les services commerciaux, remplissez le formulaire ou écrivez-nous. Pour les questions techniques, rendez-vous sur le <a href="https://forum.nocobase.com/" target="_blank" rel="noopener">forum de la communauté</a>.
+  "046": Singapour
+  "047": Japon

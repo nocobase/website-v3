@@ -3,7 +3,7 @@ import { stripFigures } from './figures.mjs';
 
 const commercialInfo = (page, editions) => (page?.minimumEdition === 'professional' || page?.minimumEdition === 'enterprise') && editions ? editions[page.minimumEdition] : null;
 
-/** A menu tree as llms.txt groups: top-level pages form untitled groups, groups and folders become titled ones. Planned entries and placeholder pages are left out. */
+/** A menu tree as llms.txt groups: top-level pages form untitled groups, groups and folders become titled ones. Planned entries, placeholders and deprecated pages are left out. */
 export function llmsGroups(tree, pageOf, editions) {
   const groups = [];
   const pagesOf = nodes => nodes.flatMap(node => {
@@ -12,7 +12,7 @@ export function llmsGroups(tree, pageOf, editions) {
     if (node.type === 'group') return pagesOf(node.children);
     return [];
   });
-  const toPages = keys => keys.map(pageOf).filter(p => p && !p.placeholder).map(p => {
+  const toPages = keys => keys.map(pageOf).filter(p => p && !p.placeholder && !p.deprecated).map(p => {
     const info = commercialInfo(p, editions);
     const description = info ? (p.metaDescription ? `[${info.badge}] ${p.metaDescription}` : `[${info.badge}]`) : p.metaDescription;
     return { title: p.title, description, path: p.mdUrl };

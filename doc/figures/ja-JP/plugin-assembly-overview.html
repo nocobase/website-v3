@@ -1,0 +1,159 @@
+<svg class="plugin-assembly" viewBox="0 0 1000 596" width="100%" role="img" aria-label="NocoBase 3 明示的な 3 ランタイム静的アセンブリと CLI ツールチェーン図：上段はプラグインパッケージの client、server、cli、skills 公開エクスポートがアプリの明示的な静的組み立て起点を通じて 3 つの分離ランタイムへ確定統合される流れを示し、下段は plugin register、plugin eject、skills sync の 3 つの CLI ソース編成ツールを示します。" xmlns="http://www.w3.org/2000/svg" font-family="Hiragino Sans, Noto Sans CJK JP, Yu Gothic, Meiryo, system-ui, sans-serif" style="display:block;max-width:1000px;margin:0 auto;letter-spacing:0">
+<defs>
+  <filter id="pao-shadow-ja" x="-6%" y="-6%" width="112%" height="118%">
+    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".06"/>
+  </filter>
+  <marker id="pao-arrow-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M2 1.5L8 5L2 8.5" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<rect width="1000" height="596" rx="14" fill="#f8fafc"/>
+
+<!-- Title -->
+<text x="500" y="38" text-anchor="middle" font-size="19.5" font-weight="700" fill="#0f172a">NocoBase 3 明示的な 3 ランタイム静的アセンブリと CLI ツールチェーン</text>
+<text x="500" y="60" text-anchor="middle" font-size="12" fill="#64748b">node_modules の暗黙スキャンは行わず、静的 ES インポートの明示的な組み立て起点から 3 ランタイムへ確定統合</text>
+
+<!-- Col 1: Plugin Package Exports (x=28..292, w=264) -->
+<g filter="url(#pao-shadow-ja)">
+  <rect x="28" y="80" width="264" height="264" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+</g>
+<circle cx="50" cy="106" r="10.5" fill="none" stroke="#334155" stroke-width="1.5"/>
+<text x="50" y="110.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">1</text>
+<text x="68" y="111" font-size="13.5" font-weight="700" fill="#0f172a">プラグイン公開エクスポート</text>
+<text x="42" y="131" font-size="10.2" fill="#64748b">@scope/app-plugin-* と app-portal-*</text>
+
+<rect x="42" y="142" width="236" height="38" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+<text x="52" y="159" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="700" fill="#065f46">./client</text>
+<text x="114" y="159" font-size="10.2" font-weight="600" fill="#047857">defineClientPlugin()</text>
+<text x="52" y="173.5" font-size="9" fill="#059669">設定、サービス、React Provider、ルート、上書き</text>
+
+<rect x="42" y="187" width="236" height="38" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="52" y="204" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="700" fill="#1e3a8a">./server</text>
+<text x="114" y="204" font-size="10.2" font-weight="600" fill="#1d4ed8">defineServerPlugin()</text>
+<text x="52" y="218.5" font-size="8.8" fill="#2563eb">設定、変種、サービス、API、マイグレーション</text>
+
+<rect x="42" y="232" width="236" height="38" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="52" y="249" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="700" fill="#1e293b">./cli</text>
+<text x="114" y="249" font-size="10.2" font-weight="600" fill="#334155">defineCliPlugin()</text>
+<text x="52" y="263.5" font-size="9" fill="#475569">実行 / 開発コマンド、テーマ拡張、ビルドフック</text>
+
+<rect x="42" y="277" width="236" height="38" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+<text x="52" y="294" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="700" fill="#92400e">skills/</text>
+<text x="114" y="294" font-size="10.2" font-weight="600" fill="#b45309">nocobase-* スキル</text>
+<text x="52" y="308.5" font-size="9.2" fill="#a16207">文書専用の補助スキル、実行時入口は不要</text>
+
+<text x="160" y="334" text-anchor="middle" font-size="9.2" fill="#64748b">必要入口のみ公開、非推奨は deprecatedEntries に明記</text>
+
+<!-- Arrow 1 -> 2 (gap 292..340 = 48px, center 316) -->
+<text x="316" y="199" text-anchor="middle" font-size="9.5" font-weight="600" fill="#475569">静的読込</text>
+<line x1="297" y1="210" x2="335" y2="210" stroke="#475569" stroke-width="1.6" marker-end="url(#pao-arrow-ja)"/>
+
+<!-- Col 2: Application Composition Roots (x=340..660, w=320) -->
+<g filter="url(#pao-shadow-ja)">
+  <rect x="340" y="80" width="320" height="264" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+</g>
+<circle cx="364" cy="106" r="10.5" fill="none" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="364" y="110.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d4ed8">2</text>
+<text x="382" y="111" font-size="14" font-weight="700" fill="#1e3a8a">アプリの明示組み立て起点</text>
+<text x="356" y="131" font-size="10" fill="#2563eb">配列に記載したプラグインのみ有効、配列順が適用順</text>
+
+<rect x="356" y="144" width="288" height="50" rx="8" fill="#ffffff" stroke="#6ee7b7"/>
+<text x="368" y="164" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700" fill="#065f46">client/plugins.ts</text>
+<rect x="570" y="151" width="64" height="18" rx="9" fill="#dcfce7"/>
+<text x="602" y="163.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#166534">呼出形式</text>
+<text x="368" y="183" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#047857">defineClientPlugins([ users(), ... ])</text>
+
+<rect x="356" y="203" width="288" height="50" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+<text x="368" y="223" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700" fill="#1e3a8a">server/plugins.ts</text>
+<rect x="570" y="210" width="64" height="18" rx="9" fill="#dbeafe"/>
+<text x="602" y="222.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1d4ed8">値形式</text>
+<text x="368" y="242" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#2563eb">defineServerPlugins([ users, ... ])</text>
+
+<rect x="356" y="262" width="288" height="50" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="368" y="282" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700" fill="#0f172a">cli/plugins.ts</text>
+<rect x="570" y="269" width="64" height="18" rx="9" fill="#f1f5f9"/>
+<text x="602" y="281.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">値形式</text>
+<text x="368" y="301" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#475569">defineCliPlugins([ agents, ... ])</text>
+
+<text x="500" y="334" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e40af">ビルド時解析可能、順序確定、インポート時副作用ゼロ</text>
+
+<!-- Arrow 2 -> 3 (gap 660..708 = 48px, center 684) -->
+<text x="684" y="199" text-anchor="middle" font-size="9.5" font-weight="600" fill="#475569">確定統合</text>
+<line x1="665" y1="210" x2="703" y2="210" stroke="#475569" stroke-width="1.6" marker-end="url(#pao-arrow-ja)"/>
+
+<!-- Col 3: Isolated Runtimes (x=708..972, w=264) -->
+<g filter="url(#pao-shadow-ja)">
+  <rect x="708" y="80" width="264" height="264" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.3"/>
+</g>
+<circle cx="730" cy="106" r="10.5" fill="none" stroke="#047857" stroke-width="1.5"/>
+<text x="730" y="110.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#047857">3</text>
+<text x="748" y="111" font-size="14" font-weight="700" fill="#065f46">3 つの分離ランタイム</text>
+<text x="722" y="131" font-size="10" fill="#059669">ホスト宣言と統合し読取専用コンテキストへ</text>
+
+<rect x="722" y="144" width="236" height="50" rx="8" fill="#ffffff" stroke="#6ee7b7"/>
+<text x="733" y="164" font-size="11" font-weight="700" fill="#065f46">ブラウザー ClientApplication</text>
+<text x="733" y="182" font-size="9.2" fill="#047857">3 層 React Provider、ルート木、画面上書き</text>
+
+<rect x="722" y="203" width="236" height="50" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+<text x="733" y="223" font-size="11" font-weight="700" fill="#1e3a8a">サーバー Application</text>
+<text x="733" y="241" font-size="9.2" fill="#2563eb">設定と変種、サービス、/api 重複排除、DB 処理</text>
+
+<rect x="722" y="262" width="236" height="50" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="733" y="282" font-size="11" font-weight="700" fill="#0f172a">CLI AppCommand</text>
+<text x="733" y="300" font-size="9.2" fill="#475569">テーマ派生、devCommands 剪定、ビルドフック</text>
+
+<text x="840" y="334" text-anchor="middle" font-size="9.5" font-weight="600" fill="#065f46">インポートと配列項目を削るだけで該当端から無効化</text>
+
+<!-- Divider -->
+<line x1="28" y1="362" x2="972" y2="362" stroke="#e2e8f0" stroke-width="1"/>
+
+<!-- Lower Section -->
+<text x="28" y="387" font-size="13" font-weight="700" fill="#1e293b">CLI ソース編成ツールチェーン（手書きコードを壊さず組み立て起点、ソース引き継ぎ、AI スキルを自動管理）</text>
+
+<g filter="url(#pao-shadow-ja)">
+  <rect x="28" y="400" width="304" height="130" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
+</g>
+<text x="44" y="425" font-size="12" font-weight="700" fill="#1e3a8a">plugin register / unregister</text>
+<rect x="248" y="410" width="68" height="20" rx="10" fill="#dbeafe"/>
+<text x="282" y="424" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1d4ed8">AST 編集</text>
+
+<circle cx="50" cy="451" r="2.6" fill="#2563eb"/>
+<text x="60" y="455" font-size="10" fill="#334155">plan/apply 2 段階：--dry-run と復元に対応</text>
+<circle cx="50" cy="476" r="2.6" fill="#2563eb"/>
+<text x="60" y="480" font-size="10" fill="#334155">最小 AST 差分でコメント、空行、順序を維持</text>
+<circle cx="50" cy="501" r="2.6" fill="#2563eb"/>
+<text x="60" y="505" font-size="10" fill="#334155">exports と非推奨を検査し旧設定の誤削除を防止</text>
+
+<g filter="url(#pao-shadow-ja)">
+  <rect x="348" y="400" width="304" height="130" rx="12" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.3"/>
+</g>
+<text x="364" y="425" font-size="13" font-weight="700" fill="#4c1d95">plugin eject</text>
+<rect x="554" y="410" width="84" height="20" rx="10" fill="#ede9fe"/>
+<text x="596" y="424" text-anchor="middle" font-size="9.8" font-weight="600" fill="#6d28d9">ソース引き継ぎ</text>
+
+<circle cx="370" cy="451" r="2.6" fill="#7c3aed"/>
+<text x="380" y="455" font-size="9.6" fill="#334155">引き継ぎ対象を client/ や server/overrides/ へ複製</text>
+<circle cx="370" cy="476" r="2.6" fill="#7c3aed"/>
+<text x="380" y="480" font-size="9.6" fill="#334155">先頭に版と SHA-256 を記録、--status で差分確認</text>
+<circle cx="370" cy="501" r="2.6" fill="#7c3aed"/>
+<text x="380" y="505" font-size="9.6" fill="#334155">overrides/index.ts をディスクから常に全体再生成</text>
+
+<g filter="url(#pao-shadow-ja)">
+  <rect x="668" y="400" width="304" height="130" rx="12" fill="#ffffff" stroke="#fcd34d" stroke-width="1.3"/>
+</g>
+<text x="684" y="425" font-size="13" font-weight="700" fill="#92400e">skills sync</text>
+<rect x="884" y="410" width="72" height="20" rx="10" fill="#fef3c7"/>
+<text x="920" y="424" text-anchor="middle" font-size="9.8" font-weight="600" fill="#b45309">スキル同期</text>
+
+<circle cx="690" cy="451" r="2.6" fill="#d97706"/>
+<text x="700" y="455" font-size="9.5" fill="#334155">直接依存と登録済みプラグインの skills/nocobase-* 収集</text>
+<circle cx="690" cy="476" r="2.6" fill="#d97706"/>
+<text x="700" y="480" font-size="9.6" fill="#334155">.agents/skills/ へ同期し所有マニフェストを記録</text>
+<circle cx="690" cy="501" r="2.6" fill="#d97706"/>
+<text x="700" y="505" font-size="9.6" fill="#334155">.claude/skills/ へ相対シンボリックリンクを作成</text>
+
+<!-- Bottom Guard Banner -->
+<rect x="28" y="544" width="944" height="36" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="500" y="566.5" text-anchor="middle" font-size="11" font-weight="600" fill="#92400e">推奨設定構成：defineServerPlugin({ config }) / defineClientPlugin({ config }) で簡潔に宣言し、他プラグイン置換は replaces を明記</text>
+</svg>

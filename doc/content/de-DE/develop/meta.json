@@ -1,0 +1,133 @@
+{
+  "pages": [
+    {
+      "type": "page",
+      "path": "index"
+    },
+    {
+      "type": "group",
+      "title": "Anwendungen entwickeln",
+      "pages": [
+        {
+          "type": "page",
+          "path": "app/start/project-structure"
+        },
+        {
+          "type": "page",
+          "path": "app/start/first-feature"
+        },
+        {
+          "type": "folder",
+          "path": "app/database"
+        },
+        {
+          "type": "folder",
+          "path": "app/server"
+        },
+        {
+          "type": "folder",
+          "path": "app/client"
+        },
+        {
+          "type": "folder",
+          "path": "app/cli"
+        },
+        {
+          "type": "folder",
+          "path": "app/delivery"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Plugins entwickeln",
+      "pages": [
+        {
+          "type": "page",
+          "path": "plugins/start/when-to-write"
+        },
+        {
+          "type": "page",
+          "path": "plugins/start/first-plugin"
+        },
+        {
+          "type": "page",
+          "path": "plugins/start/plugin-structure"
+        },
+        {
+          "type": "folder",
+          "path": "plugins/extensions"
+        },
+        {
+          "type": "page",
+          "path": "plugins/delivery/source-customization"
+        },
+        {
+          "type": "page",
+          "path": "plugins/delivery/plugin-skills"
+        },
+        {
+          "type": "page",
+          "path": "plugins/delivery/testing"
+        },
+        {
+          "type": "page",
+          "path": "plugins/delivery/build-and-publish"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Portale entwickeln",
+      "minimumEdition": "enterprise",
+      "pages": [
+        {
+          "type": "page",
+          "path": "portal/start/when-to-write"
+        },
+        {
+          "type": "page",
+          "path": "portal/start/first-portal"
+        },
+        {
+          "type": "page",
+          "path": "portal/start/portal-structure"
+        },
+        {
+          "type": "folder",
+          "path": "portal/extensions"
+        },
+        {
+          "type": "page",
+          "path": "portal/permissions-and-isolation"
+        },
+        {
+          "type": "page",
+          "path": "portal/lifecycle-and-host"
+        },
+        {
+          "type": "page",
+          "path": "portal/delivery/testing"
+        },
+        {
+          "type": "page",
+          "path": "portal/delivery/build-and-publish"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Framework & Referenz",
+      "pages": [
+        {
+          "type": "folder",
+          "path": "framework"
+        },
+        {
+          "type": "folder",
+          "path": "reference"
+        }
+      ]
+    }
+  ]
+}

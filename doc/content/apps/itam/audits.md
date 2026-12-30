@@ -7,7 +7,7 @@ An audit task checks whether the devices in the register match what is on site. 
 
 **Create an audit task.** In the **Audits** list, select **New audit task**, enter a name, the owner, the executors (at least one) and the planned date, then choose the **Scope**: filter by location, department, category or specific devices, with at least one condition. The dialog shows how many devices are in scope. The owner is responsible for the whole task, by default the person who created it; the executors are the people who actually do the count.
 
-**Start the audit.** When it starts, the system creates the audit items from the scope as it is at that moment, and the scope can no longer be changed. The executors are notified in the [Inbox](inbox.md), and the task appears in the **Auditing** column on their [To-dos](workbench-and-reports.md#to-dos) page and the owner's.
+**Start the audit.** When it starts, the system creates the audit items from the scope as it is at that moment, and the scope can no longer be changed. The executors are notified in the [Inbox](inbox.md#inbox), and the task appears in the **Auditing** column on their [Workbench](workbench-and-reports.md#workbench) and the owner's.
 
 **Count.** In **Audit items**, check the devices one by one, finding them by number, name or serial number, and choose a result for each:
 
@@ -29,4 +29,4 @@ When you find a device on site that is not in the register, record it with **Add
 
 You can also choose **Leave as is** for any of them. When there are many differences, select **Explain the differences**: Asset Steward groups them by their most likely cause (moved desk, wrong user recorded, in repair, not returned by a leaver, truly lost and so on) and suggests how to handle each. Once all are settled, the task is completed, and each device counted records the time of this audit.
 
-Devices not audited for a certain number of days appear in "Devices not audited for N days" in **Needs attention**; the number of days is set in the reminder thresholds in **System settings › Asset management settings › General**. Coverage and differences for each audit are in **Audit results** in [Reports](workbench-and-reports.md#reports).
+Devices not audited for a certain number of days appear in "Devices not audited for N days" in **Needs attention**; the number of days is set in the [reminder thresholds](settings.md#reminder-thresholds). Coverage and differences for each audit are in **Audit results** in [Reports](workbench-and-reports.md#reports).

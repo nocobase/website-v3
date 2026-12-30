@@ -1,72 +1,90 @@
 ---
-title: My issues
-description: Find tasks you own, execute, or follow, with decisions and acceptance requests first.
+title: My Tasks
+metaDescription: Triage tasks by who is waiting in My Tasks, switch across four views including the Agent queue, and stay on top of updates through the Inbox and Following.
 ---
 
-**My issues** brings together tasks you own, execute, or follow. Questions, deliveries, and execution problems that need your decision appear under **Waiting for you**.
+**My Tasks** gathers every task you own, execute, or follow into one place and groups them by who is currently holding the ball—helping you focus immediately on decisions, replies, and acceptances while keeping visibility into the Agent team's queue and active work.
 
-![Choose a task from the grouped list and handle it in the detail pane](https://static-docs.nocobase.com/studio-en-my-issues-20261111-normal-2x.webp)
+![Grouped task list on the left with inline handling in the detail pane on the right](https://static-docs.nocobase.com/studio-en-my-issues-20261111-normal-2x.webp)
 
-## Groups
+## Task groups
 
-| Group | Content |
+Tasks are automatically grouped by their current stage and who they are waiting on:
+
+| Group | What appears here |
 | --- | --- |
-| Following | Followed tasks and new activity from others |
-| Waiting for you | Decisions you need to make, with older requests first |
-| In progress | Work moving forward |
-| Waiting for others | Tasks awaiting another owner's answer or acceptance |
-| Backlog | Work that has not started |
-| Done | Tasks completed in the last seven days, collapsed by default |
+| Following | Tasks you follow, along with new activity from teammates |
+| Waiting for you | Items needing your decision, oldest first |
+| In progress | Tasks actively moving forward with Agents or team members |
+| Waiting for others | Tasks waiting for another owner to reply or accept |
+| Backlog | Tasks that have not started yet |
+| Done | Tasks completed in the last seven days (collapsed by default) |
 
-Each task appears once. Canceled tasks are hidden by default; use a status filter to find them. The sidebar badge counts tasks and task plans that need your attention. It is not a total of all your tasks.
+Each task appears in only one group. Canceled tasks are hidden by default and can be found with the status filter. The badge number in the sidebar counts tasks and task plans currently needing your attention—not your total task count.
 
-## Handle waiting work
+**Waiting for you** brings together everything blocked on you, with clear prompts for each action:
 
-Filter by your role to see tasks where you are the requester or the owner. Requesters can confirm requirements, answer questions, and accept delivery under **Waiting for you** or [Requester decisions in the inbox](inbox.md). The owner starts the task and merges the code after acceptance. See [Workflow](multi-role-workflow.md#requester).
-
-| Prompt | Action |
+| Prompt | Next step |
 | --- | --- |
-| Needs your acceptance | [Read the report and accept](accept.md) |
-| Needs your reply | [Answer the blocking question](answer.md#answer-a-blocking-question) |
-| Run failed | Inspect the cause and decide whether to retry |
-| Plan awaiting confirmation | Check the draft and confirm or revise it |
-| Ownership handoff | Accept or decline responsibility |
+| Needs your acceptance | [Review the delivery report and merge](accept.md) |
+| Needs your reply | [Answer the blocking question](follow-progress.md#answer-blocking-questions) |
+| Run failed | [Inspect the failure cause and decide whether to retry](follow-progress.md#run-failures) |
+| Plan awaiting confirmation | Check the draft plan and approve or request revisions |
+| Ownership handoff | Accept or decline the handoff |
 
-After an action, the task stays in place until you select another. Use the offered undo action or move to the next waiting item.
-
-## Views
-
-- **Split**: list and details side by side. Drag the divider to resize them.
-- **Table**: view subtasks as a task tree.
-- **Board**: group by status and drag cards to change status.
-- **Agent queue**: see running and waiting work by Agent.
-
-For example, a parent issue may still be in **Backlog** when a subtask starts. **Split** lists the subtask under **In progress** with a link to its parent. You can also find the subtask by filtering by development owner or requester. **Table** expands the issue tree to show the active subtask.
-
-Studio remembers your view.
+After you handle an item, it stays in place briefly so you can undo or move straight to the next item. In Professional and Enterprise editions with multi-role workflows, filter by **My role** to view tasks where you are the Requester or Development Owner. See [Multi-role workflow](multi-role-workflow.md#requester).
 
 <span id="agent-queue"></span>
+<span id="views"></span>
 
-## Check the Agent queue
+## Switch views
 
-Switch to **Agent queue** in **My issues** to see each Agent’s running, queued, waiting, and idle tasks. For work across the team, use the same view in **Issues**. You see only tasks you can access.
+Both **My Tasks** and **Development › Tasks** offer four views, and Studio remembers your last selection:
 
-![See running, queued, and waiting work by Agent](https://static-docs.nocobase.com/studio-en-agent-queue-20261111-normal-2x.webp)
+- **Split**: List and details side by side—ideal for working through your queue one item at a time. When a parent task is still in **Backlog** while a subtask has started, **Split** surfaces that active subtask directly under **In progress** with a link to its parent.
+- **Table**: Expands parent and child tasks as a tree alongside key properties—ideal for auditing structure and progress in bulk.
+- **Board**: Organizes cards by status column; drag cards to update status.
+- **Agent queue**: Groups running, queued, waiting-for-reply, and unstarted tasks by Execution Agent.
 
-Expand a queued task to see why it is waiting. If runs often wait for a free slot, ask an administrator to check [runtime capacity and concurrency](../configure/runtimes.md). If an Agent rarely receives work, check its [capabilities and available models](../configure/agents.md).
+![View running, queued, and waiting tasks organized by Agent](https://static-docs.nocobase.com/studio-en-agent-queue-20261111-normal-2x.webp)
 
-## Follow a task
+Expand any queued task in **Agent queue** to see why it is waiting. To see work across other team members, open **Development › Tasks** and switch to **Agent queue** (only tasks you have permission to access are shown). If tasks frequently wait for free slots, ask an administrator to check [Runtimes](../configure/runtimes.md) capacity and concurrency limits; if a specific Agent rarely gets picked, review its capability description and enabled state in [Agents](../configure/agents.md).
 
-Select the star in the task header to follow it, even if you are not its owner. You can follow up to 100 tasks.
+## Filter tasks
 
-## Keyboard shortcuts
+Narrow down tasks quickly using the search bar and filters for project, status, priority, label, and **My role**. Filtering by Requester or Development Owner also matches qualifying subtasks directly.
 
-Outside an input field:
+When your cursor is outside a text input, use keyboard shortcuts to move faster:
 
-| Key | Action |
+| Shortcut | Action |
 | --- | --- |
-| <kbd>J</kbd> / <kbd>K</kbd> or arrow keys | Next / previous task |
-| <kbd>S</kbd> | Follow / unfollow |
-| <kbd>Enter</kbd> | Open task details |
-| <kbd>/</kbd> | Search |
-| <kbd>Esc</kbd> | Return to the list |
+| <kbd>J</kbd> / <kbd>K</kbd> or arrow keys | Move to next / previous task |
+| <kbd>S</kbd> | Follow or unfollow the selected task |
+| <kbd>/</kbd> | Focus search |
+| <kbd>C</kbd> | Create a new task |
+
+## Inbox
+
+Click the inbox icon in the top-right corner to review teammate comments, mentions, assignments, and system notifications in one place. Each of the three main entry points has a distinct focus:
+
+| Entry point | What belongs here |
+| --- | --- |
+| My Tasks | Acceptances, blocking questions, run failures, and ownership handoffs |
+| My Sessions | Agent replies, session questions, and permission prompts |
+| Inbox | Teammate comments, mentions, assignments, system notifications, and decisions awaiting you |
+
+![Read notifications and open related tasks from the Inbox](https://static-docs.nocobase.com/studio-en-inbox-20261111-normal-2x.webp)
+
+The Inbox provides three views:
+
+- **All**: Every message alongside decisions awaiting you.
+- **Decisions**: Items waiting for your action. Requesters can switch **All types** to **Requester decisions** to [confirm requirements, answer questions, and accept deliveries](multi-role-workflow.md#requester) in one place.
+- **Notifications**: Informational updates and system messages.
+
+You can also navigate the Inbox with <kbd>J</kbd> / <kbd>K</kbd>. Marking a message read or deleting it only affects your own inbox—it does not complete the underlying task.
+
+## Follow tasks
+
+Click the star icon in the top-right corner of any task you can view (or press <kbd>S</kbd>) to add it to your **Following** group (up to 100 tasks). This lets you track progress at the top of **My Tasks** even when you are not the owner.
+
+To receive notifications on new comments or status changes, toggle notification subscriptions in the task's properties. Configure personal alert channels (sound, desktop notifications, and mobile push) under **Account settings › Notifications** (see [Members and roles](../admin/members-and-roles.md)); for server-side browser push setup and troubleshooting, see [Notifications](../admin/notifications.md).

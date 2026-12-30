@@ -59,5 +59,7 @@ export default {
     ],
   },
   related: ['approvals', 'jobs', 'notifications'],
-  manual: [],
+  manual: [
+    ['foundation/lifecycles', '业务流转', 'Record lifecycles'],
+  ],
 };

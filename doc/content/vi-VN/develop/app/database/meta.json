@@ -1,0 +1,44 @@
+{
+  "title": "Cơ sở dữ liệu",
+  "pages": [
+    {
+      "type": "page",
+      "path": "collections"
+    },
+    {
+      "type": "page",
+      "path": "migrations",
+      "title": "Migration"
+    },
+    {
+      "type": "page",
+      "path": "seeds"
+    },
+    {
+      "type": "page",
+      "path": "repositories",
+      "title": "Repository"
+    },
+    {
+      "type": "page",
+      "path": "query",
+      "title": "Query"
+    },
+    {
+      "type": "page",
+      "path": "transactions"
+    },
+    {
+      "type": "page",
+      "path": "events"
+    },
+    {
+      "type": "page",
+      "path": "connections-and-dialects"
+    },
+    {
+      "type": "page",
+      "path": "external-databases"
+    }
+  ]
+}

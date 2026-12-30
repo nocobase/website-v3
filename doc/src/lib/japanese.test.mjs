@@ -22,15 +22,15 @@ function fixture(name, omitJapanesePage = false) {
   };
   for (const lang of config.languages) {
     const prefix = lang.dir ? `${lang.dir}/` : '';
-    for (const key of [...config.sections.map(s => s.home), 'core/example']) {
-      if (omitJapanesePage && lang.code === 'ja-JP' && key === 'core/example') continue;
+    for (const key of [...config.sections.map(s => s.home), 'develop/example']) {
+      if (omitJapanesePage && lang.code === 'ja-JP' && key === 'develop/example') continue;
       write(`${prefix}${key}.md`, `---\ntitle: "Fixture ${lang.code} ${key}"\n---\n`);
     }
     for (const section of config.sections) {
       const path = section.home === 'index' ? '../index' : section.home.slice(section.dir.length + 1);
       write(`${prefix}${section.dir}/meta.json`, JSON.stringify({ pages: [
         { type: 'page', path },
-        ...(section.id === 'core' ? [{ type: 'page', path: 'example' }] : []),
+        ...(section.id === 'develop' ? [{ type: 'page', path: 'example' }] : []),
       ] }));
     }
   }
@@ -57,28 +57,36 @@ test('Japanese defines every interface string explicitly, including nested messa
 test('the language menu keeps the page across English, Chinese and Japanese', () => {
   const site = fixture('navigation')();
   for (const lang of config.languages) {
-    const header = headerProps(site, { lang: lang.code, sectionId: 'core', pageKey: 'core/example' });
-    expect(header.languages.map(l => l.url)).toEqual(['/core/example/', '/zh-CN/core/example/', '/ja-JP/core/example/']);
+    const header = headerProps(site, { lang: lang.code, sectionId: 'develop', pageKey: 'develop/example' });
+    expect(header.languages.map(l => l.url)).toEqual([
+      '/develop/example/',
+      '/zh-CN/develop/example/',
+      '/ja-JP/develop/example/',
+      '/de-DE/develop/example/',
+      '/fr-FR/develop/example/',
+      '/id-ID/develop/example/',
+      '/vi-VN/develop/example/',
+    ]);
     expect(header.languages.find(l => l.current)?.code).toBe(lang.code);
   }
-  const header = headerProps(site, { lang: 'ja-JP', sectionId: 'core', pageKey: 'core/example' });
+  const header = headerProps(site, { lang: 'ja-JP', sectionId: 'develop', pageKey: 'develop/example' });
   expect(header.logo.href).toBe('/ja-JP/');
-  expect(header.menu.map(m => m.href)).toEqual(['/ja-JP/manual/', '/ja-JP/core/', '/ja-JP/studio/', '/ja-JP/apps/crm/', '/ja-JP/guides/build-reliable-enterprise-apps/', '/ja-JP/faq/']);
+  expect(header.menu.map(m => m.href)).toEqual(['/ja-JP/manual/', '/ja-JP/develop/', '/ja-JP/studio/', '/ja-JP/apps/crm/']);
   expect(header.labels.language).toBe('言語');
   expect(header.search.label).toBe('ドキュメントを検索');
-  expect(footerProps(site, { lang: 'ja-JP' }).columns[0].links[0].href).toBe('https://www.nocobase.com/ja-JP/core/');
+  expect(footerProps(site, { lang: 'ja-JP' }).columns[0].links[0].href).toBe('https://www.nocobase.com/ja-JP/features/');
 });
 
 test('Japanese Markdown copies and llms.txt keep the locale prefix', () => {
   const site = fixture('exports')();
-  expect(site.page('ja-JP', 'core/example')).toMatchObject({ url: '/ja-JP/core/example/', mdUrl: '/ja-JP/core/example.md' });
+  expect(site.page('ja-JP', 'develop/example')).toMatchObject({ url: '/ja-JP/develop/example/', mdUrl: '/ja-JP/develop/example.md' });
   const files = docsFiles(site);
   expect(files.llms.find(f => f.path === 'ja-JP/llms.txt')).toMatchObject({ title: 'NocoBase 3 ドキュメント' });
-  expect(files.markdownCopies.some(f => f.path === 'ja-JP/core/example.md')).toBe(true);
+  expect(files.markdownCopies.some(f => f.path === 'ja-JP/develop/example.md')).toBe(true);
 });
 
 test('a missing Japanese article still fails content validation', () => {
-  expect(fixture('missing-page', true)).toThrow(/core\/example\.md has no counterpart in ja-JP/);
+  expect(fixture('missing-page', true)).toThrow(/develop\/example\.md has no counterpart in ja-JP/);
 });
 
 test('Japanese search queries and excerpts preserve kana and Latin product names', () => {

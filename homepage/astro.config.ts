@@ -4,6 +4,7 @@ import { LOCALE_CODES, DIRS } from '@nocobase/site-shared/languages';
 import siteFiles from '@nocobase/site-shared/integration';
 import { noindexFilter, xDefaultSerializer } from '@nocobase/site-shared/sitemap';
 import checks from './src/integrations/checks.mjs';
+import reload from './src/integrations/reload.mjs';
 import { ORIGIN } from './src/lib/config.mjs';
 import { DIST } from './src/lib/paths.mjs';
 import { getSite } from './src/lib/site.mjs';
@@ -26,5 +27,6 @@ export default defineConfig({
     }),
     siteFiles({ robots: { sitemap: 'sitemap-index.xml' } }),
     checks(),
+    reload(),
   ],
 });

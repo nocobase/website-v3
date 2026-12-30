@@ -67,7 +67,7 @@ export default {
   },
   related: ['plugins', 'jobs', 'agents'],
   manual: [
-    ['agent/local-agent', '使用本地 Agent', 'Local agents'],
-    ['agent/app-cli', '应用 CLI', 'Application CLI'],
+    ['start/first-feature', '开发第一个业务功能', 'Build your first business feature'],
+    ['foundation/cli-and-mcp', 'CLI 与 MCP', 'CLI and MCP'],
   ],
 };

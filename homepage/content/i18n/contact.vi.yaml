@@ -4,7 +4,7 @@ notes: |-
   agent = agent；agent team = đội agent；coding agent = coding agent；business logic = logic nghiệp vụ；
   business systems = hệ thống nghiệp vụ；open source = mã nguồn mở；self-hosted = tự triển khai；at a glance = rõ ràng trong nháy mắt
 title: Liên hệ — NocoBase
-description: Liên hệ NocoBase qua email hoặc biểu mẫu để được tư vấn sản phẩm và dịch vụ thương mại.
+description: Liên hệ NocoBase qua biểu mẫu hoặc email để được tư vấn về sản phẩm và dịch vụ thương mại.
 strings:
   "001": Liên hệ với chúng tôi, <span class="m">trao đổi về hệ thống bạn muốn xây.</span>
   "002": Cần tư vấn sản phẩm và dịch vụ thương mại, hãy liên hệ với chúng tôi. Câu hỏi kỹ thuật khi sử dụng, mời bạn trao đổi tại <a href="https://forum.nocobase.com/" target="_blank" rel="noopener">diễn đàn cộng đồng</a>.
@@ -48,3 +48,7 @@ strings:
   "041": Chọn quốc gia hoặc khu vực
   "042": "Chúng tôi là đội ngũ làm việc từ xa tại nhiều quốc gia, có văn phòng tại:"
   "043": 501, 1-55-8 Akabane, Kita-ku, Tokyo, Nhật Bản
+  "044": Hãy kể về hệ thống bạn muốn xây dựng.
+  "045": Để được tư vấn về sản phẩm và dịch vụ thương mại, hãy điền biểu mẫu hoặc gửi email. Câu hỏi kỹ thuật vui lòng đặt tại <a href="https://forum.nocobase.com/" target="_blank" rel="noopener">diễn đàn cộng đồng</a>.
+  "046": Singapore
+  "047": Nhật Bản

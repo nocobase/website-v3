@@ -7,7 +7,7 @@ NocoITAM can connect to device management platforms (MDM): Microsoft Intune and 
 
 ## Connect a platform
 
-Open **System settings › Asset management settings › MDM**, and under **MDM sync** click **Connect** next to the platform.
+Open **System settings › Business settings › MDM**, and under **MDM sync** click **Connect** next to the platform.
 
 | Platform | Prepare on the platform first | Fill in |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ Open **System settings › Asset management settings › MDM**, and under **MDM 
 - A connection can also be written under `deviceSync.intune` and `deviceSync.jamf` in `config.yml`, or provided with the environment variables `INTUNE_TENANT_ID`, `INTUNE_CLIENT_ID`, `INTUNE_CLIENT_SECRET`, `JAMF_URL`, `JAMF_CLIENT_ID` and `JAMF_CLIENT_SECRET`. The configuration file then decides, and the page is read-only.
 - **Disconnect** deletes the saved connection and secret. Device records already synced are kept, and the platform is no longer synced.
 
-Seeing the sync status and clicking **Sync now** need the asset management settings permission, which IT Asset Managers and IT Support both have by default.
+Seeing the sync status and clicking **Sync now** need the business settings permission, which IT Asset Managers and IT Support both have by default.
 
 > [!NOTE]
 > The Intune connection has been verified against a real tenant. The Jamf Pro connection is built on Jamf's published API and has not yet been verified in a real environment.
@@ -49,11 +49,11 @@ Once a platform is connected, MDM information shows in these places:
 
 - The **Management platform** group on the **device page**: the model, system, primary user, compliance, encryption and last sync time the platform reports, and a link that opens the device in the Intune or Jamf console. Differences are flagged here, with buttons to open the transfer, assign and other operations.
 - The **device list**: the **Last sync** column, the **Sync status** filter (On a platform, Unmanaged, Silent), and the **MDM review** button with a count at the top of the list.
-- **Leavers**: devices still online with a leaver as their primary user are listed at the top of their **In their name** tab, and flagged on the offboarding card on To-dos as well. See [People](people.md).
+- **Leavers**: devices still online with a leaver as their primary user are listed at the top of their **In their name** tab, and flagged on the leaver's card on the Workbench as well. See [People](people.md).
 
 ## MDM review
 
-The **MDM review** page lists where the register and MDM disagree. Open it from the **MDM review** button at the top of the device list, or from **See all** in the MDM review section of To-dos. Viewing it needs permission to view devices.
+The **MDM review** page lists where the register and MDM disagree. Open it from **Assets › Devices › MDM review** in the menu, or from **View details** on the MDM review column of the Workbench. Viewing it needs permission to view devices.
 
 | Tab | What it lists | How to handle it |
 | --- | --- | --- |

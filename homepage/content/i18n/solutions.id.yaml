@@ -4,8 +4,8 @@ notes: |-
   coding agent = agen coding；business logic = logika bisnis；business systems = sistem bisnis；vibe coding = vibe coding；
   self-hosted = self-hosted；at a glance = terlihat sekilas
   本页用语：business agents = agen bisnis；business guidance (concept) = panduan bisnis；skill = skill；owner = penanggung jawab；run = eksekusi
-title: NocoBase Solution — Aplikasi bisnis open source, digerakkan AI dan siap pakai
-description: NocoBase Solution adalah rangkaian aplikasi bisnis yang digerakkan agen dan dibangun di atas NocoBase.
+title: NocoBase Apps — Aplikasi bisnis open source, digerakkan AI dan siap pakai
+description: NocoBase Apps adalah aplikasi bisnis open source yang dibangun di atas fondasi NocoBase. Agen bisnis menangani pekerjaan rutin sementara manusia mengambil keputusan penting — siap pakai dan mudah disesuaikan kapan saja dengan agen coding.
 strings:
   "000": Aplikasi bisnis open source. <span class="m">Digerakkan AI, siap pakai.</span>
   "003": Berjalan di server Anda sendiri
@@ -90,3 +90,31 @@ strings:
   "110": Bangun sistem Anda sendiri di atas NocoBase
   "111": Agen memakai komponen dasar siap pakai dari NocoBase dan hanya membangun bagian yang khas untuk bisnis Anda.
   "112": Pelajari NocoBase
+  "113": Aplikasi bisnis sumber terbuka dengan AI, siap pakai.
+  "114": Aplikasi bisnis open source yang dibangun di atas fondasi NocoBase. Agen bisnis menangani pekerjaan rutin sementara manusia mengambil keputusan penting — siap diterapkan dan dapat disesuaikan kapan saja menggunakan agen coding.
+  "115": CRM penjualan
+  "116": CRM penjualan open source dengan tujuh agen bawaan yang menindaklanjuti prospek dan peluang, menyatukan email dan WhatsApp, serta menyiapkan rapat — Anda yang menentukan penawaran dan syarat.
+  "117": Coba online
+  "118": Docs
+  "119": Manajemen aset TI
+  "120": Manajemen aset TI open source untuk perangkat, aksesori, dan lisensi. Agen meninjau pembelian, mencocokkan MDM tiap malam, dan menyiapkan perlengkapan karyawan baru sementara tim TI memutuskan.
+  "121": Dukungan pelanggan
+  "122": Sistem tiket dukungan B2B open source lintas email, chat, dan portal. Agen memilah, menyelidiki, mengelompokkan masalah serupa, dan menyusun draf balasan sementara tim Anda menangani eskalasi dan pengecualian.
+  "123": Konten &amp; pertumbuhan
+  "124": Platform operasi pertumbuhan AI open source dari 20+ sumber data. Menemukan peluang bernilai tinggi tiap hari lengkap dengan bukti, menyerahkan eksekusi ke agen setelah Anda menyetujui, lalu memantau hasilnya.
+  "125": Agen mengerjakan rutinitas. Manusia mengambil keputusan penting.
+  "126": Perangkat lunak tradisional menunggu manusia mencatat, meneruskan, dan mengejar setiap langkah. NocoBase Apps hadir dengan agen bisnis khusus peran yang berjalan otomatis saat kejadian terjadi, menyertakan bukti pada tiap saran, mematuhi hak akses pengguna, dan menyerahkan keputusan penting kepada manusia.
+  "127": Agen
+  "128": Panduan
+  "129": Persetujuan
+  "130": Dibangun di atas NocoBase. Siap pakai, mudah disesuaikan.
+  "131": Setiap aplikasi berbagi 30+ kapabilitas enterprise dan konvensi kode yang konsisten dari NocoBase. Jalankan langsung, atau minta Claude Code, Codex, maupun Cursor mengubah kolom, alur kerja, dan halaman langsung di kode sumber — cukup ambil alih bagian yang berubah sementara sisanya tetap bisa diperbarui.
+  "132": Kapabilitas
+  "133": Model
+  "134": Izin
+  "135": Lihat semua fitur
+  "136": Gratis, open source, self-hosted — atau bangun aplikasi Anda sendiri di NocoBase
+  "137": Semua NocoBase Apps gratis dan open source di Community Edition, self-hosted di server Anda sendiri atau jaringan tertutup tanpa terikat model, database, maupun alat coding tertentu. Butuh hal lain? Bangun aplikasi bisnis Anda sendiri langsung di atas NocoBase.
+  "138": Bangun aplikasi dengan agen
+  "139": Semua fitur
+  "140": Edisi &amp; harga

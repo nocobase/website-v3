@@ -1,0 +1,162 @@
+<svg class="app-host-lifecycle" viewBox="0 0 1000 596" width="100%" role="img" aria-label="App Host 按需四态生命周期、冷启动防护与内存预算治理示意图：上半区展示 dormant、stopped、starting 与 running 四态流转及驱逐/唤醒路径；下半区并列展示冷启动防风暴、串行内存准入与空闲淘汰、以及针对 Node 模块缓存的宿主优雅轮换三道防线。" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Hiragino Sans, Noto Sans CJK SC, Microsoft YaHei, system-ui, sans-serif" style="display:block;max-width:1000px;margin:0 auto;letter-spacing:0">
+<defs>
+  <filter id="ahl-shadow" x="-6%" y="-6%" width="112%" height="118%">
+    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".06"/>
+  </filter>
+  <marker id="ahl-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M2 1.5L8 5L2 8.5" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="ahl-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M2 1.5L8 5L2 8.5" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="ahl-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M2 1.5L8 5L2 8.5" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="ahl-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M2 1.5L8 5L2 8.5" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<rect width="1000" height="596" rx="14" fill="#f8fafc"/>
+
+<!-- Title -->
+<text x="500" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">App Host 按需四态生命周期与内存预算治理</text>
+<text x="500" y="60" text-anchor="middle" font-size="12.5" fill="#64748b">以按需启停、冷启动分流、串行内存准入与宿主优雅轮换，在有限内存上稳定托管大量低频应用</text>
+
+<!-- ========================================================= -->
+<!-- UPPER SECTION: 4-State Lifecycle Machine                  -->
+<!-- ========================================================= -->
+<g filter="url(#ahl-shadow)">
+  <rect x="28" y="80" width="944" height="248" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+</g>
+<text x="46" y="105" font-size="13" font-weight="700" fill="#0f172a">应用托管四态流转</text>
+<text x="164" y="105" font-size="11" fill="#64748b">后台驱逐循环默认每 60 秒扫描推进空闲停止与休眠</text>
+
+<!-- Top Arch: dormant -> starting (x=142,y=152 -> y=126 -> x=618,y=126 -> y=148) -->
+<path d="M142 152 L142 126 L618 126 L618 148" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#ahl-arrow-blue)"/>
+<rect x="290" y="114" width="180" height="22" rx="11" fill="#eff6ff" stroke="#bfdbfe"/>
+<text x="380" y="128.5" text-anchor="middle" font-size="10.2" font-weight="600" fill="#1d4ed8">首次请求（重新展开归档并启动）</text>
+
+<!-- 4 State Nodes: w=168, gaps=70 => 58..226, 296..464, 534..702, 772..940 -->
+
+<!-- Node 1: dormant -->
+<rect x="58" y="152" width="168" height="86" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="5 3"/>
+<text x="72" y="175" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#334155">dormant</text>
+<rect x="148" y="161" width="66" height="18" rx="9" fill="#e2e8f0"/>
+<text x="181" y="173.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155">仅 Managed</text>
+<text x="72" y="196" font-size="10" fill="#475569">删展开代码，留配置与卷</text>
+<text x="72" y="212" font-size="9.8" fill="#64748b">静态资源按需展开不启进程</text>
+<text x="72" y="227" font-size="9.5" fill="#64748b">超 dormantAfterMs 进入</text>
+
+<!-- Arrow stopped -> dormant (leftward at y=195) -->
+<text x="261" y="185" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">休眠超时</text>
+<line x1="292" y1="195" x2="231" y2="195" stroke="#475569" stroke-width="1.6" marker-end="url(#ahl-arrow)"/>
+
+<!-- Node 2: stopped -->
+<rect x="296" y="152" width="168" height="86" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="310" y="175" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#1e293b">stopped</text>
+<rect x="394" y="161" width="58" height="18" rx="9" fill="#f1f5f9"/>
+<text x="423" y="173.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#475569">代码留盘</text>
+<text x="310" y="196" font-size="10" fill="#475569">无运行实例，保留修订代码</text>
+<text x="310" y="212" font-size="9.8" fill="#64748b">等待下次请求快速冷启动</text>
+<text x="310" y="227" font-size="9.5" fill="#64748b">启动失败回退并短路 10 秒</text>
+
+<!-- Arrow stopped -> starting (rightward at y=195) -->
+<text x="499" y="185" text-anchor="middle" font-size="10" font-weight="600" fill="#2563eb">首次请求</text>
+<line x1="468" y1="195" x2="529" y2="195" stroke="#2563eb" stroke-width="1.6" marker-end="url(#ahl-arrow-blue)"/>
+
+<!-- Node 3: starting -->
+<rect x="534" y="152" width="168" height="86" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+<text x="548" y="175" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#92400e">starting</text>
+<rect x="632" y="161" width="58" height="18" rx="9" fill="#fef3c7"/>
+<text x="661" y="173.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#b45309">串行准入</text>
+<text x="548" y="196" font-size="10" fill="#92400e">采样内存预算后串行加载</text>
+<text x="548" y="212" font-size="9.8" fill="#b45309">浏览器与 API 请求分流等待</text>
+<text x="548" y="227" font-size="9.5" fill="#b45309">受拒绝唤醒保护防空转</text>
+
+<!-- Arrow starting -> running (rightward at y=195) -->
+<text x="737" y="185" text-anchor="middle" font-size="10" font-weight="600" fill="#16a34a">启动就绪</text>
+<line x1="706" y1="195" x2="767" y2="195" stroke="#16a34a" stroke-width="1.6" marker-end="url(#ahl-arrow-green)"/>
+
+<!-- Node 4: running -->
+<rect x="772" y="152" width="168" height="86" rx="10" fill="#ecfdf5" stroke="#22c55e" stroke-width="1.4"/>
+<text x="786" y="175" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#166534">running</text>
+<rect x="870" y="161" width="58" height="18" rx="9" fill="#dcfce7"/>
+<text x="899" y="173.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#15803d">活跃服务</text>
+<text x="786" y="196" font-size="10" fill="#166534">正常分发 HTTP / WebSocket</text>
+<text x="786" y="212" font-size="9.8" fill="#15803d">有效访问持续刷新活跃时间</text>
+<text x="786" y="227" font-size="9.5" fill="#15803d">eager 或 idleTtlMs:0 豁免</text>
+
+<!-- Bottom Arch: running -> stopped (x=856,y=238 -> y=276 -> x=380,y=276 -> y=242) -->
+<path d="M856 238 L856 276 L380 276 L380 242" fill="none" stroke="#d97706" stroke-width="1.6" marker-end="url(#ahl-arrow-amber)"/>
+<rect x="478" y="264" width="280" height="22" rx="11" fill="#fffbeb" stroke="#fcd34d"/>
+<text x="618" y="278.5" text-anchor="middle" font-size="10.2" font-weight="600" fill="#92400e">超过 idleStopMs（默认 5 分钟）或触发容量安全淘汰</text>
+
+<text x="500" y="313" text-anchor="middle" font-size="10.2" fill="#64748b">活跃 HTTP 请求与未关闭的 WebSocket 会阻止空闲停止；返回 401 / 403 的请求绝不刷新活跃时间</text>
+
+<!-- Divider -->
+<line x1="28" y1="344" x2="972" y2="344" stroke="#e2e8f0" stroke-width="1"/>
+
+<!-- ========================================================= -->
+<!-- LOWER SECTION: Three Defense Cards (3 x 304px)            -->
+<!-- ========================================================= -->
+<text x="28" y="368" font-size="13.5" font-weight="700" fill="#1e293b">三道稳定性防线（冷启动防风暴、串行内存准入与淘汰、宿主优雅轮换）</text>
+
+<!-- Defense Card 1 -->
+<g filter="url(#ahl-shadow)">
+  <rect x="28" y="382" width="304" height="150" rx="12" fill="#ffffff" stroke="#fcd34d" stroke-width="1.3"/>
+</g>
+<text x="44" y="407" font-size="13" font-weight="700" fill="#92400e">1. 冷启动体验与防风暴</text>
+<rect x="248" y="392" width="68" height="20" rx="10" fill="#fef3c7"/>
+<text x="282" y="406" text-anchor="middle" font-size="10" font-weight="600" fill="#b45309">入口分流</text>
+
+<circle cx="50" cy="432" r="2.5" fill="#d97706"/>
+<text x="60" y="436" font-size="10.5" fill="#334155">浏览器导航等 1.5s 返 503 自动刷新等待页</text>
+<circle cx="50" cy="454" r="2.5" fill="#d97706"/>
+<text x="60" y="458" font-size="10.5" fill="#334155">API / WS 最长等 60s；失败 10s 内快速短路</text>
+<circle cx="50" cy="476" r="2.5" fill="#d97706"/>
+<text x="60" y="480" font-size="10.5" fill="#334155">拒绝唤醒保护：拦截历史 401/403 凭据轮询</text>
+
+<rect x="42" y="494" width="276" height="26" rx="6" fill="#fffbeb" stroke="#fde68a"/>
+<text x="180" y="511" text-anchor="middle" font-size="9.8" font-weight="600" fill="#92400e">仅在内存留存有限 SHA-256 指纹，不作认证缓存</text>
+
+<!-- Defense Card 2 -->
+<g filter="url(#ahl-shadow)">
+  <rect x="348" y="382" width="304" height="150" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
+</g>
+<text x="364" y="407" font-size="13" font-weight="700" fill="#1e3a8a">2. 串行内存准入与淘汰</text>
+<rect x="568" y="392" width="68" height="20" rx="10" fill="#dbeafe"/>
+<text x="602" y="406" text-anchor="middle" font-size="10" font-weight="600" fill="#1d4ed8">容量准入</text>
+
+<circle cx="370" cy="432" r="2.5" fill="#2563eb"/>
+<text x="380" y="436" font-size="10.5" fill="#334155">冷启动严格串行采样，准入绝不强制触发 GC</text>
+<circle cx="370" cy="454" r="2.5" fill="#2563eb"/>
+<text x="380" y="458" font-size="10.5" fill="#334155">独立核验 V8 堆 0.7、320 MiB 预留与可用内存</text>
+<circle cx="370" cy="476" r="2.5" fill="#2563eb"/>
+<text x="380" y="480" font-size="10.5" fill="#334155">不足时先安全淘汰 LRU 空闲应用（避在途连接）</text>
+
+<rect x="362" y="494" width="276" height="26" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+<text x="500" y="511" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1e40af">仍不足返 503 APP_CAPACITY_EXCEEDED + Retry-After</text>
+
+<!-- Defense Card 3 -->
+<g filter="url(#ahl-shadow)">
+  <rect x="668" y="382" width="304" height="150" rx="12" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.3"/>
+</g>
+<text x="684" y="407" font-size="13" font-weight="700" fill="#4c1d95">3. 宿主优雅轮换</text>
+<rect x="862" y="392" width="94" height="20" rx="10" fill="#ede9fe"/>
+<text x="909" y="406" text-anchor="middle" font-size="9.8" font-weight="600" fill="#6d28d9">prepareRotation</text>
+
+<circle cx="690" cy="432" r="2.5" fill="#7c3aed"/>
+<text x="700" y="436" font-size="10.5" fill="#334155">Node 无法卸载模块缓存，停实例难完全释内存</text>
+<circle cx="690" cy="454" r="2.5" fill="#7c3aed"/>
+<text x="700" y="458" font-size="10.5" fill="#334155">确认非活跃修订积压与内存拒绝后触发轮换</text>
+<circle cx="690" cy="476" r="2.5" fill="#7c3aed"/>
+<text x="700" y="480" font-size="10.5" fill="#334155">排空在途响应（新请求返 503），重启增量恢复</text>
+
+<rect x="682" y="494" width="276" height="26" rx="6" fill="#f5f3ff" stroke="#ddd6fe"/>
+<text x="820" y="511" text-anchor="middle" font-size="9.8" font-weight="600" fill="#5b21b6">排空前锁定入口租约，受频控保护避免抖动重启</text>
+
+<!-- Bottom Guard Banner -->
+<rect x="28" y="546" width="944" height="36" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="500" y="568.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#92400e">可托管应用前提：不将业务状态挂在模块顶层、不假设进程常驻、所有连接与定时器挂入 shutdown()，确保空闲停机与轮换零泄漏</text>
+</svg>

@@ -13,7 +13,7 @@ description: NocoSupport 的工单摘要用两句话说明客户要什么、在�
 
 摘要用 [Agent 工作语言](agents.md#基础)书写，可以译成你的语言。
 
-![时间线底部的工单摘要，写明客户要什么和下一步](/assets/apps/support/zh-CN/ticket-page.png)
+![时间线底部的工单摘要，写明客户要什么和下一步](https://static-docs.nocobase.com/v3/apps/support/zh-CN/ticket-page.webp)
 
 ## 起草回复
 
@@ -21,7 +21,7 @@ description: NocoSupport 的工单摘要用两句话说明客户要什么、在�
 
 1. 先从工单中提炼要搜索的内容，再以你的身份搜索知识库和外部文档。
 2. 结合找到的文章、工单上的内部备注、[调查](investigation.md)结论，以及同类工单中已解决的回复，写出草稿。
-3. 草稿用客户的语言书写，下方列出**参考：**用到的文章。
+3. 草稿用客户的语言书写，下方列出 **参考：** 用到的文章。
 
 草稿卡片上可以：
 

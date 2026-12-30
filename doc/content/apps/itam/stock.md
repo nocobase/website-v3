@@ -15,7 +15,7 @@ Anything whose serial number, warranty and user you need to track one by one sho
 
 ## Stock and locations
 
-A stock record is one model's items at one location, such as "Logitech MX Master 3S at the Shanghai office". The same model kept in two places makes two records. When you create one, choose the model, and the name, category and manufacturer come from it; then choose the location and owner, and enter the quantity and the **Minimum stock**. If you leave the minimum empty, the default stock minimum in **System settings › Asset management settings › General** applies.
+A stock record is one model's items at one location, such as "Logitech MX Master 3S at the Shanghai office". The same model kept in two places makes two records. When you create one, choose the model, and the name, category and manufacturer come from it; then choose the location and owner, and enter the quantity and the **Minimum stock**. If you leave the minimum empty, the **Default stock minimum** in the [reminder thresholds](settings.md#reminder-thresholds) applies.
 
 A record's page shows three quantities:
 
@@ -28,7 +28,7 @@ Quantities change only through operations, and every change is recorded in **Mov
 - **Stock in**: adds quantity by hand, such as stock you already had before your first count. Items bought through a purchase order are added to an existing record or a new one when the order is [received](purchases.md#receiving), and linked to the purchase order; the record's **Purchases** tab lists those purchase orders and their unit prices.
 - **Adjust quantity**: corrects the quantity when a count finds more, or items are found, lost, damaged or written off. Choose a reason; if the reason is Other, a note is required. A decrease cannot exceed the quantity in stock; take back what is out first.
 
-When the quantity in stock falls below the minimum, "Accessories below minimum", "Consumables below minimum" or "Components below minimum" appears in **Needs attention** on the [To-dos](workbench-and-reports.md#needs-attention) page. The top of the list also counts the records below minimum, the ones out of stock, and the quantity moved out this month.
+When the quantity in stock falls below the minimum, "Accessories below minimum", "Consumables below minimum" or "Components below minimum" appears in **Needs attention** on the [Workbench](workbench-and-reports.md#needs-attention) page. The top of the list also counts the records below minimum, the ones out of stock, and the quantity moved out this month.
 
 ## Issuing and taking back
 

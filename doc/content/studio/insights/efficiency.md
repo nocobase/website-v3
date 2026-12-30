@@ -1,36 +1,41 @@
 ---
 title: Delivery efficiency
-description: Compare throughput, cycle time, and Agent runs by project, runtime, or person.
+metaDescription: Track completed tasks, Agent runtime, human wait time, rework rate, and queue wait times by project, runtime, or person to pinpoint delivery bottlenecks.
 ---
 
-Open **Insights › Delivery efficiency** and select today or the last 7, 30, or 90 days. Filter by project, runtime, or person to compare results with the preceding period of the same length.
+The Delivery efficiency dashboard measures end-to-end delivery time from task start to acceptance and separates actual Agent execution time from human waiting time—making it easy to spot queue congestion, high rework rates, or review backlogs.
 
-![Daily completions alongside Agent time, time waiting for people, and total cycle time](https://static-docs.nocobase.com/studio-en-dashboard-20261220-f68d2cc9d2.webp)
+![Compare daily completed tasks alongside Agent runtime, human wait time, and total cycle time](https://static-docs.nocobase.com/studio-en-dashboard-20261220-f68d2cc9d2.webp)
 
-## Read the metrics
+## Filter the scope
 
-| Metric | Calculation |
+Open **Insights › Delivery efficiency** from the sidebar and combine time ranges with filters:
+
+- **Time range**: Choose **Today**, **Last 7 days**, **Last 30 days**, or **Last 90 days**. Top summary cards automatically compare against the preceding period of equal length.
+- **Dimensions**: Filter by **Project**, **Runtime**, or **Person** to zoom in on a single product area, execution machine, or team member.
+
+## Core efficiency metrics
+
+### Top overview cards
+
+| Metric | Definition and calculation |
 | --- | --- |
-| Issues completed | Issues completed in the period that are still done. Only the last completion counts. The Agent share is the percentage of these issues completed by Agents. |
-| Median agent time | The median time Agents spent running on each completed issue. Overlapping runs count once. Queue time and canceled runs are excluded. |
-| Median waiting for people | The median time each issue spent in **Blocked** and **In review** combined between start and completion. |
-| Median cycle time | The median time from first entering **In progress** to completion. Issues completed without starting are excluded. |
-| Worker runs per issue | Average number of execution Agent runs over the lifetime of each issue completed by Agents in the period. Canceled runs are excluded. Lead Agent runs appear separately. |
-| Run success rate | Successful runs divided by successful plus failed runs, among runs queued in the period. |
-| Rework rate | The share of issues completed by Agents in the period that ever went from **In review** back to **In progress** or reopened after completion. Moving from **In review** to **Blocked** does not count. |
+| Tasks completed (with Agent share) | Number of tasks completed during the period that remain **Done** (each task counts once on its most recent completion); Agent share is the percentage completed by Agents |
+| Median Agent time | Median active Agent execution time per completed task; queue wait and canceled runs are excluded, and overlapping parallel runs count once. The same card also displays **Median waiting for people** (cumulative time spent in **Blocked** and **In Review**) and **Median cycle time** (time from first entering **In Progress** to completion; tasks completed without starting are excluded) |
+| Avg. runs per task | Average lifetime execution count for tasks completed by Agents in the period (excluding canceled runs), with **Lead Agent runs** broken out separately |
+| Run success rate (with rework rate) | Among runs queued in the period, successful runs divided by successful plus failed runs. **Rework rate** is the share of Agent-completed tasks in the period that ever moved from **In Review** back to **In Progress** or reopened after completion (moving from **In Review** to **Blocked** does not count as rework) |
 
-## Read the trends
+### Trends and breakdown table
 
-- **Issues and time** plots daily completions as bars and median Agent time, waiting for people, and cycle time as lines.
-- **Runs per issue** plots daily median worker runs per issue alongside the number of issues completed by Agents. The card at the top shows the average.
-- **Queue wait** tracks the time from entering the queue to starting work. Half of the runs started within the P50 wait and 90% within the P90 wait.
+- **Tasks and time**: Bars show daily completed task counts; lines track median Agent time, human wait time, and total cycle time.
+- **Runs per task**: Bars show daily tasks completed by Agents; the line tracks daily median runs per task (whereas the top summary card shows the average).
+- **Queue wait**: Measures how long runs wait between entering the queue and starting execution. P50 means half of all runs start within that time; P90 means 90% start within that time.
+- **Breakdown table**: Switch between **By project**, **By runtime**, and **By period** below the charts. **Runs** in the breakdown counts every run queued in the period, including Lead Agent runs and runs on still-unfinished tasks.
 
-Group the breakdown by project, runtime, or period. **Runs queued** counts all runs queued during the period, including Lead Agent runs and runs on unfinished issues.
+## Diagnose delivery bottlenecks
 
-## Investigate a slowdown
+Use these patterns to pinpoint what is slowing delivery down:
 
-If cycle time increases while Agent time stays steady, check whether issues spent longer waiting for people. Open the activity on affected issues to find unanswered questions and pending reviews.
-
-If queue waits increase, compare runtimes in the breakdown and check the [Agent queue](../use/my-tasks.md#agent-queue). Look for runners with no free slots or [resource alerts](../configure/runtimes.md#set-resource-thresholds) that pause new work.
-
-If Agent time and rework both increase, compare review feedback with the [run history](../use/follow-progress.md) to find steps that needed several attempts.
+- **Cycle time rises while Agent time stays flat**: Check whether **Median waiting for people** climbed. If so, inspect task activity to find unanswered blocking questions or deliveries sitting in **In Review**.
+- **Queue wait times climb**: Switch the breakdown to **By runtime** to locate saturated machines, then inspect waiting reasons in the [Agent queue](../use/my-tasks.md#agent-queue). Check whether a runner is out of concurrency slots or has paused claiming new work due to [overload protection](../configure/runtimes.md).
+- **Agent time and rework rate rise together**: Compare send-back feedback against run transcripts in [Follow progress](../use/follow-progress.md) to identify recurring failure points, then tighten requirement acceptance criteria or capture team conventions in project [Skills](../project/skills.md).

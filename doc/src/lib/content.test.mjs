@@ -249,6 +249,22 @@ test('minimumEdition is validated, inherited from groups/folders, attached to me
   expect(problemsOf(() => load(groupMismatch))).toContain('group (enterprise) versus group');
 });
 
+test('deprecated is validated as boolean and kept identical across languages', () => {
+  const valid = both({ ...BASE, 'core/index.md': { title: 'Core', front: 'deprecated: true' } });
+  const en = load(valid).languages.get('en');
+  expect(en.pages.get('core/index').deprecated).toBe(true);
+  expect(en.pages.get('index').deprecated).toBe(false);
+
+  const invalid = both({ ...BASE, 'core/index.md': { title: 'Core', front: 'deprecated: "yes"' } });
+  expect(problemsOf(() => load(invalid))).toContain('core/index.md: deprecated must be true or false');
+
+  const mismatch = both(
+    { ...BASE, 'core/index.md': { title: 'Core', front: 'deprecated: true' } },
+    { zh: { 'core/index.md': { title: 'Core' } } },
+  );
+  expect(problemsOf(() => load(mismatch))).toContain('zh/core/index.md: deprecated (false) differs from core/index.md (true)');
+});
+
 test('diffSkeleton and listPageKeys', () => {
   expect(diffSkeleton([{ type: 'page', key: 'a' }], [{ type: 'page', key: 'a' }])).toBeNull();
   expect(diffSkeleton([{ type: 'page', key: 'a' }], [])).toContain('nothing');

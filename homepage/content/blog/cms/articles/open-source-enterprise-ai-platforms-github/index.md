@@ -52,7 +52,7 @@ There is no shortage of enterprise AI projects on GitHub. This time we focused o
 
 ### Overview
 
-NocoBase is an open-source development platform for enterprise business systems. With AI, you can build and keep improving applications such as CRM, procurement, ticketing and IT asset management. It uses [NocoBase Core](https://www.nocobase.com/core/) as the application foundation, which provides the common capabilities enterprise development needs, so coding agents can focus on implementing the actual business features.
+NocoBase is an open-source development platform for enterprise business systems. With AI, you can build and keep improving applications such as CRM, procurement, ticketing and IT asset management. It uses [the built-in capabilities of NocoBase 3](https://www.nocobase.com/features/) as the application foundation, which provides the common capabilities enterprise development needs, so coding agents can focus on implementing the actual business features.
 
 NocoBase also offers [Studio](https://www.nocobase.com/studio/) for development with multiple agents working together, and ready-made [Solutions](https://www.nocobase.com/solutions/) such as [NocoCRM](https://www.nocobase.com/solution-crm/) and [NocoITAM](https://www.nocobase.com/solution-itam/). Together they cover the whole journey from building an application to maintaining and iterating on it.
 
@@ -62,7 +62,7 @@ NocoBase also offers [Studio](https://www.nocobase.com/studio/) for development 
 
 **1. Lets AI concentrate on business features**
 
-[NocoBase Core](https://www.nocobase.com/core/) provides the foundations enterprise applications usually need: data models, roles and permissions, workflows, approvals and file management. Coding agents build specific business features directly on top of them. Business code is maintained separately from Core, which cuts down on repeated work and makes it easier to add features, adjust business logic and upgrade the foundation later. NocoITAM, shown below, is built on NocoBase Core and uses Core directly for its underlying capabilities.
+[NocoBase 3](https://www.nocobase.com/features/) provides the foundations enterprise applications usually need: data models, roles and permissions, workflows, approvals and file management. Coding agents build specific business features directly on top of them. Business code is maintained separately from Core, which cuts down on repeated work and makes it easier to add features, adjust business logic and upgrade the foundation later. NocoITAM, shown below, is built on NocoBase Core and uses Core directly for its underlying capabilities.
 
 ![image (1)-0gu7au.png](https://static-docs.nocobase.com/2-htv83c.png)
 

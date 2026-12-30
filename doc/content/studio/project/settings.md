@@ -1,72 +1,65 @@
 ---
 title: Manage projects
-description: Track project progress and manage members, repositories, and Agent variables.
+metaDescription: Track project delivery progress and manage members, code repositories, default commit attribution, Agent run variables, and project deletion or recovery.
 ---
+
+A project is the core unit in Studio for organizing code repositories, tasks, workflows, knowledge, and Agent runtime credentials. From a project's workspace, you can track task and release progress at a glance while maintaining separate member access, commit attribution, and environment variables per project.
 
 <span id="project-overview"></span>
 
-## Check project progress
+## Project overview
 
-Open a project's **Overview** to see task counts, status distribution, and release progress. Unfinished setup appears under the next steps, such as adding a repository or configuring checks and previews.
+The **Overview** tab summarizes task counts, status distribution, and release progress. Any unfinished setup steps—such as connecting a repository or configuring checks and previews—appear under **Next steps**.
 
-![Project overview with task and delivery progress](https://static-docs.nocobase.com/studio-en-project-overview-20261111-normal-2x.webp)
+![Project overview summarizing tasks and delivery progress](https://static-docs.nocobase.com/studio-en-project-overview-20261111-normal-2x.webp)
 
-Compare projects in [Delivery efficiency](../insights/efficiency.md). [Follow progress](../use/follow-progress.md) on individual issues or check pending changes in the [release overview](../release/overview.md).
+Project leads and administrators can open **Settings › General** to update the project name, description, and **Default commit attribution** (either attributing commits solely to the member or listing the Agent as a co-author; individual attribution preferences set in a member's profile take priority over the project default). You can also update the project's status, priority, and start and end dates in its properties.
 
-Testing and follow-up tasks use the same project task list. For test coverage and findings, open [Quality](../quality/overview.md).
+- Compare completed tasks and delivery cycle times across projects in [Delivery efficiency](../insights/efficiency.md).
+- Inspect run status and logs for an individual task in [Follow progress](../use/follow-progress.md).
+- Review merged changes and release status in [Releases](../release/overview.md).
+- In Enterprise Edition projects, quality testing tasks also appear in the **Tasks** list; view test coverage and findings on the project's **Quality** tab (see [Quality overview](../quality/overview.md)).
+- Configure the project's default development workflow, default owner, and resident skills on the **Workflows** tab (see [Workflows](workflows.md)).
 
-## Members and visibility
+## Project members
 
-Project leads and administrators can change project settings. Open **Members** to manage access and **Settings** to configure development work.
+Open the project's **Members** tab to search for and add existing workspace members. New users must join the workspace first (see [Members and roles](../admin/members-and-roles.md)), or you can assign them to a project directly when sending their invitation.
 
-Search for existing members and add them to the project. New members must [join Studio](../setup/invite.md); an invitation can also assign them to a project.
+![Project members and lead settings](https://static-docs.nocobase.com/studio-en-project-members-20261111-normal-2x.webp)
 
 - **Everyone**: all workspace members can view the project.
-- **Project members only**: access is limited to project members and administrators.
-- **Project lead**: choose a project member. Assign a new lead before removing the current one.
+- **Project members only**: access is restricted to project members and administrators.
+- **Project lead**: selected from current project members. Before removing the current project lead, assign another member to take over.
 
-Change status, priority, and dates in the project properties.
+<span id="connect-an-existing-repository"></span>
 
-![Project members and lead](https://static-docs.nocobase.com/studio-en-project-members-20261111-normal-2x.webp)
+## Repository settings
 
-## Configure the project
+Manage connected Git repositories under **Settings › Code repositories**. A project can link multiple repositories, with the first repository in the list serving as the primary repository. Unlinking a repository only disconnects it from the project and never deletes it on your Git platform. Each repository card independently configures check sources, branch rules, and preview builds—see [Checks](../configure/checks.md) and [PR Previews](../configure/pr-previews.md).
 
-| Section | Settings |
-| --- | --- |
-| General | Name, description, and default commit attribution |
-| Code repositories | Repositories, checks, branch rules, and previews |
-| Agent run variables | Environment variables and secrets for development tasks |
+![Configure checks, branch rules, and previews on a repository card](https://static-docs.nocobase.com/studio-guide-en-repository-20261127-ef8757adea8b.webp)
 
-![Configure checks, branch rules, and previews on each repository](https://static-docs.nocobase.com/studio-guide-en-repository-20261127-ef8757adea8b.webp)
+**Connect an existing repository**: In **New project**, select **Existing repository** and pick a target repository accessible through your workspace Git connection:
 
-The first repository is the primary repository. Removing a link does not delete the repository on the Git platform. See [Configure repository checks](../configure/checks.md), [Configure PR previews](../configure/pr-previews.md), and [Skills](skills.md) for their configuration.
+- For an established application, choose **Do not initialize**.
+- To add starter application scaffolding, choose **NocoBase application** or initialize from a prompt. The Agent preserves all existing files and opens a new branch and PR with the initialization changes for the owner to accept.
+- If you do not have a repository ready yet, select **Add later**. To start from a blank application, see [Create your first project](../setup/new-project.md).
 
-### Default owner
+<span id="agent-run-variables"></span>
 
-On the project’s **Workflow** tab, project managers can select **Change** at the owner’s start step. Choose the task creator, project lead, or a specific member, then select **Save**. Members can still assign a different owner when creating a task. See [Workflows](../use/multi-role-workflow.md#requester).
+## Agent run variables
 
-![Set the default owner for new tasks on the workflow canvas](https://static-docs.nocobase.com/studio-guide-en-owner-20261127-fc6c92c9ec8e.webp)
+Configure environment variables and secrets for development tasks under **Settings › Agent run variables**. Variables can be scoped to the entire project or to a single repository. When variables share the same name, more specific scopes override broader ones in the order **Project → Repository → Agent**:
 
-### Connect an existing repository
+- Values are hidden immediately after saving, and revealing a secret logs who viewed it and when.
+- When you choose **Read from runtime**, the value stays on the Runner host instead of Studio's database. Operations teams provide it directly on the Runner via `nocobase-runner env set NAME` (see [nocobase-runner CLI](../reference/runner.md#environment-variables)).
+- Enable **Shared runtimes only** to ensure work carrying sensitive variables is scheduled exclusively on shared Runtimes and never on personal Runtimes.
 
-In **New project**, choose **Existing repository** and select a repository available through the Git connection. For an existing application, usually choose no initialization.
+> [!NOTE] Agent run variables vs. hosted application variables
+> Database connections and third-party configuration required at runtime by preview or test applications belong in [Environments](../admin/environments.md) or the individual application's variables, not in Agent run variables.
 
-To add application scaffolding, choose **NocoBase application** or prompt-based initialization. The Agent preserves existing files and submits changes through a branch and PR for the owner to accept. You can also add a repository later. To start with an empty application, see [Create your first project](../setup/new-project.md).
+## Delete and recover a project
 
-### Commit attribution
+Administrators can delete projects that are no longer maintained from the project's overflow menu. Deleting a project only removes the project grouping—existing tasks remain intact outside the project, and repositories on the Git platform are untouched.
 
-Use the member's identity alone or include the Agent as a co-author. A member's personal preference takes priority over the project default.
-
-### Agent run variables
-
-Set variables for the whole project or a single repository. For the same name, repository values override project values; Agent values override both.
-
-- Values are hidden after saving. Revealing a secret records who viewed it and when.
-- For values supplied by a runtime, use `nocobase-runner env set NAME` on that runtime.
-- Restrict a variable to shared runtimes when work using it must not run on personal runtimes.
-
-Configure preview and test application variables in [Hosted environments](../admin/environments.md) or the application settings.
-
-## Delete a project
-
-Administrators can delete a project from its additional actions. Tasks remain but leave the project. Git repositories are unaffected.
+To restore the collaborative view of a removed project, create a new project, reconnect the original Git repository, and move the preserved tasks back into it. Project memory stored in `.nb-studio/memory/` inside the repository becomes available again automatically once reconnected.

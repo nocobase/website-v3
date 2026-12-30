@@ -28,7 +28,7 @@ curl -fsSL https://raw.githubusercontent.com/nocobase/NocoSupport/main/scripts/g
 
 ## 让其他电脑访问
 
-默认只有服务器自己能打开 NocoSupport。要让团队和客户访问，在端口前面放一个 Nginx 之类的反向代理，并在 `--origin` 中填写你的域名，见[配置反向代理](../../core/deployment/reverse-proxy.md)。不用代理时，加上 `--host 0.0.0.0 --origin http://<服务器地址>:<端口>`。
+默认只有服务器自己能打开 NocoSupport。要让团队和客户访问，在端口前面放一个 Nginx 之类的反向代理，并在 `--origin` 中填写你的域名，见[配置反向代理与 HTTPS](../../manual/operations/deployment/reverse-proxy.md)。不用代理时，加上 `--host 0.0.0.0 --origin http://<服务器地址>:<端口>`。
 
 ## 文件和数据
 

@@ -212,13 +212,32 @@ html:has(.doc-drawer[open]) { overflow: hidden; }
 .copy-button { padding: 2px 10px; border: 1px solid var(--rule); border-radius: 5px; background: #fff; font-size: 12px; color: var(--ink-2); cursor: pointer; }
 .copy-button:hover { background: var(--paper-2); }
 /* 表格 */
-.table-wrap { margin: 16px 0; overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; }
-.prose table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.7; }
-.prose th, .prose td { padding: 9px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
-.prose th { background: var(--paper); font-weight: 600; white-space: nowrap; }
-.prose tr:last-child td { border-bottom: 0; }
+.table-frame { position: relative; margin: 18px 0; border: 1px solid var(--rule); border-radius: 8px; background: var(--card); overflow: hidden; }
+.table-frame::before, .table-frame::after { content: ""; position: absolute; top: 0; bottom: 0; width: 24px; pointer-events: none; z-index: 4; opacity: 0; transition: opacity 0.15s ease; }
+.table-frame::before { left: 0; background: linear-gradient(to right, oklch(0.25 0.05 266 / 0.08), transparent); }
+.table-frame::after { right: 0; background: linear-gradient(to left, oklch(0.25 0.05 266 / 0.09), transparent); }
+.table-frame[data-scroll-left="1"]:not([data-sticky-first="1"])::before { opacity: 1; }
+.table-frame[data-scroll-right="1"]::after { opacity: 1; }
+.table-wrap { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--rule-2) transparent; }
+.prose table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13.5px; line-height: 1.65; background: var(--card); }
+.prose th, .prose td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); background: var(--card); }
+.prose th { background: var(--paper); border-bottom-color: var(--rule-2); font-size: 12.5px; line-height: 1.45; font-weight: 600; color: var(--ink-2); vertical-align: bottom; word-break: keep-all; overflow-wrap: break-word; text-wrap: balance; }
+.prose tbody tr:last-child td { border-bottom: 0; }
+.prose tbody tr:hover td { background: var(--paper); }
+.prose table code { font-size: 12.5px; line-height: 1.5; padding: 1px 5px; overflow-wrap: break-word; word-break: normal; }
+.prose table code.code-nowrap { white-space: nowrap; overflow-wrap: normal; }
 .prose td:first-child { min-width: 7em; }
-.prose td:first-child code { white-space: nowrap; overflow-wrap: normal; }
+.prose table .col-prose { min-width: min(15rem, 62vw); }
+.prose table .col-code { min-width: min(10.5rem, 48vw); }
+.prose table td.col-short { white-space: nowrap; }
+.prose table th.col-bool, .prose table td.col-bool { text-align: center; padding-inline: 10px; }
+.prose table td.col-bool { white-space: nowrap; }
+.prose table td[data-bool="yes"] { color: var(--pass-ink); font-weight: 500; }
+.prose table td[data-bool="no"] { color: var(--muted); opacity: 0.72; }
+.prose th .edition-badge { margin-top: 3px; font-size: 11px; padding: 1px 6px; }
+.table-frame[data-sticky-first="1"] th:first-child, .table-frame[data-sticky-first="1"] td:first-child { position: sticky; left: 0; z-index: 2; }
+.table-frame[data-sticky-first="1"] th:first-child { z-index: 3; }
+.table-frame[data-sticky-first="1"][data-scroll-left="1"] th:first-child, .table-frame[data-sticky-first="1"][data-scroll-left="1"] td:first-child { box-shadow: inset -1px 0 0 var(--rule), 6px 0 12px -8px oklch(0.25 0.05 266 / 0.22); }
 
 /* 提示块 */
 .note { margin: 18px 0; padding: 12px 16px; border-left: 3px solid var(--brand); border-radius: 0 6px 6px 0; background: var(--paper); }
@@ -390,17 +409,20 @@ figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
 .map .box.brand b { color: var(--brand); }
 .map .down { padding: 2px 0; text-align: center; font-size: 12px; color: var(--muted); }
 .map .down::before { content: "↓ "; }
-/* 核心概念：项目统领全图，任务、执行能力和共享知识分层呈现。 */
-.concept-map { background: #f7f9ff; border-color: #d5dff4; }
-.concept-map .box.brand { background: #4169e1; border-color: #4169e1; }
-.concept-map .box.human { background: #fff4df; border-color: #efd4a2; }
-.concept-map .box.agent { background: #eaf0ff; border-color: #c8d6ff; }
-.concept-map .box.knowledge { background: #eaf7f1; border-color: #bfdfd0; }
-.concept-map .box.human b { color: #8a5100; }
-.concept-map .box.agent b { color: #4169e1; }
-.concept-map .box.knowledge b { color: #21745b; }
+/* 核心概念：克制的中性灰白层级，仅用柔和冷灰蓝区分层次，避免高饱和刺眼色块。 */
+.concept-map { background: #f8f9fb; border-color: #e2e6ee; }
+.concept-map .box { background: #fff; border-color: #dfe4ec; }
+.concept-map .box b { color: var(--ink); }
+.concept-map .box.brand { background: #eef2f8; border-color: #cdd7e6; }
+.concept-map .box.brand b { color: #1e3a5f; }
+.concept-map .box.brand span { color: var(--ink-2); }
+.concept-map .box.human { background: #fff; border-color: #dfe4ec; }
+.concept-map .box.human b { color: var(--ink); }
+.concept-map .box.agent { background: #f5f7fb; border-color: #d8e0ec; }
+.concept-map .box.agent b { color: #2b4c7e; }
+.concept-map .box.knowledge { background: #f6f8f9; border-color: #dde3e9; }
+.concept-map .box.knowledge b { color: var(--ink); }
 .concept-map .box span { color: var(--ink-2); }
-.concept-map .box.brand b, .concept-map .box.brand span { color: #fff; }
 .concept-map .down { padding: 5px 0; }
 /* Solution and Studio feed into the business app; Core spans the foundation. */
 .layers { --ly-deep: oklch(0.25 0.06 266); margin: 28px 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1.15fr) 64px minmax(0, 1fr); gap: 0; align-items: stretch; }
@@ -501,6 +523,9 @@ figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
 /* NocoITAM's banner: the same drawing in its emerald (brand #047857), so the figure follows it */
 .crm-banner.itam-banner { --agent: #059669; }
 .crm-banner.support-banner { --agent: #002ad1; }
+.crm-banner.reach-banner { --agent: #7c6cff; }
+/* NocoReach's logo has a square mark, so it needs more height for its name to match the others */
+.crm-banner.reach-banner .cb-text img { height: 28px; }
 /* A narrow banner (the docs column beside both sidebars) keeps the Chinese slogan on two lines */
 @container (max-width: 640px) { .crm-banner .cb-text p { font-size: 22px; } }
 @media (max-width: 760px) {
@@ -548,29 +573,29 @@ figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
 .roles .role b { display: flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 600; }
 .roles .role span { color: var(--ink-2); }
 
-/* Studio 介绍：灰色表示人的职责，蓝色表示开发交付，青色表示应用底座。 */
-.studio-roles .col { border: 1px solid var(--rule); }
-.studio-roles .col.human { background: #f3f5f7; }
+/* Studio 介绍：统一克制的中性灰白与柔和蓝灰层次。 */
+.studio-roles .col { border: 1px solid #e2e6ee; }
+.studio-roles .col.human { background: #f6f7f9; }
 .studio-roles .col.human .col-h { color: #334155; }
-.studio-roles .col.agent { background: #eff5ff; border-color: #d6e3f5; }
-.studio-roles .col.agent .col-h { color: #245295; }
+.studio-roles .col.agent { background: #f3f6fb; border-color: #d8e1ef; }
+.studio-roles .col.agent .col-h { color: #2b4c7e; }
 .studio-roles .role { border: 1px solid #e4e9f0; }
-.studio-roles .handoff { padding: 10px 0; text-align: center; font-size: 12px; color: #496585; }
+.studio-roles .handoff { padding: 10px 0; text-align: center; font-size: 12px; color: #5b6d85; }
 .studio-architecture { padding: 20px; background: #fff; }
-.studio-architecture .box.team { background: #f3f5f7; text-align: center; }
+.studio-architecture .box.team { background: #f6f7f9; border-color: #e2e6ee; text-align: center; }
 .studio-architecture .box span { color: var(--ink-2); }
 .studio-architecture .down { padding: 12px 0; }
-.studio-architecture .delivery { padding: 16px; border: 1px solid #d6e3f5; border-radius: 10px; background: #eff5ff; }
-.studio-architecture .delivery-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 12px; color: #245295; }
+.studio-architecture .delivery { padding: 16px; border: 1px solid #d8e1ef; border-radius: 10px; background: #f4f7fc; }
+.studio-architecture .delivery-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 12px; color: #2b4c7e; }
 .studio-architecture .delivery-title b, .studio-architecture .app-title b { font-size: 16px; }
 .studio-architecture .delivery-title span, .studio-architecture .app-title span { font-size: 13px; }
-.studio-architecture .delivery-tools { margin-top: 12px; text-align: center; font-size: 12px; color: #496585; }
-.studio-architecture .application { overflow: hidden; border: 1px solid #bdded9; border-radius: 10px; text-align: center; }
+.studio-architecture .delivery-tools { margin-top: 12px; text-align: center; font-size: 12px; color: #5b6d85; }
+.studio-architecture .application { overflow: hidden; border: 1px solid #dce3ea; border-radius: 10px; text-align: center; }
 .studio-architecture .app-title { padding: 14px; }
 .studio-architecture .app-title span { display: block; margin-top: 3px; color: var(--ink-2); }
-.studio-architecture .core-base { padding: 12px; border-top: 1px solid #bdded9; background: #edf7f5; color: #21645b; }
+.studio-architecture .core-base { padding: 12px; border-top: 1px solid #dce3ea; background: #f4f6f9; color: #334155; }
 .studio-architecture .core-base b { display: block; font-size: 15px; }
-.studio-architecture .core-base span { font-size: 13px; }
+.studio-architecture .core-base span { font-size: 13px; color: var(--ink-2); }
 
 /* Studio 提供什么 */
 .pillars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }

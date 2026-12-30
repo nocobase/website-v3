@@ -3,7 +3,7 @@
     {
       "type": "page",
       "path": "index",
-      "title": "NocoBase 3 とは"
+      "title": "NocoBase とは"
     },
     {
       "type": "group",
@@ -11,41 +11,37 @@
       "pages": [
         {
           "type": "page",
-          "path": "start/prepare-environment"
-        },
-        {
-          "type": "page",
           "path": "start/create-and-start"
         },
         {
           "type": "page",
           "path": "start/app-interface"
+        },
+        {
+          "type": "page",
+          "path": "start/first-feature"
+        },
+        {
+          "type": "page",
+          "path": "agent/ask-coding-agent"
         }
       ]
     },
     {
       "type": "group",
-      "title": "エージェントを使う",
+      "title": "AI で開発",
       "pages": [
         {
           "type": "page",
-          "path": "agent/overview"
-        },
-        {
-          "type": "page",
-          "path": "agent/local-agent"
-        },
-        {
-          "type": "page",
-          "path": "agent/online-agent"
-        },
-        {
-          "type": "page",
-          "path": "agent/app-cli"
+          "path": "agent/workflow"
         },
         {
           "type": "page",
           "path": "agent/built-in-capabilities"
+        },
+        {
+          "type": "page",
+          "path": "foundation/plugins"
         },
         {
           "type": "page",
@@ -55,23 +51,15 @@
     },
     {
       "type": "group",
-      "title": "アプリ基盤",
+      "title": "ID と権限",
       "pages": [
-        {
-          "type": "page",
-          "path": "foundation/pages-and-menus"
-        },
-        {
-          "type": "page",
-          "path": "foundation/appearance"
-        },
         {
           "type": "page",
           "path": "foundation/users"
         },
         {
-          "type": "folder",
-          "path": "foundation/departments"
+          "type": "page",
+          "path": "foundation/organization"
         },
         {
           "type": "page",
@@ -87,23 +75,43 @@
         },
         {
           "type": "page",
-          "path": "foundation/schedules"
+          "path": "foundation/audit-logs"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "フローと協働",
+      "pages": [
+        {
+          "type": "folder",
+          "path": "foundation/approvals"
+        },
+        {
+          "type": "page",
+          "path": "foundation/lifecycles"
         },
         {
           "type": "page",
           "path": "foundation/notifications"
         },
         {
-          "type": "folder",
+          "type": "page",
           "path": "foundation/mail"
         },
         {
-          "type": "folder",
-          "path": "foundation/agents"
-        },
+          "type": "page",
+          "path": "foundation/schedules"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "データとファイル",
+      "pages": [
         {
           "type": "page",
-          "path": "foundation/knowledge"
+          "path": "foundation/database"
         },
         {
           "type": "page",
@@ -111,21 +119,65 @@
         },
         {
           "type": "page",
-          "path": "foundation/database"
-        },
-        {
-          "type": "page",
-          "path": "foundation/audit-logs"
-        },
-        {
-          "type": "page",
-          "path": "foundation/plugins"
+          "path": "foundation/template-print"
         }
       ]
     },
     {
       "type": "group",
-      "title": "デプロイと運用",
+      "title": "AI",
+      "pages": [
+        {
+          "type": "page",
+          "path": "foundation/business-agents"
+        },
+        {
+          "type": "page",
+          "path": "foundation/models"
+        },
+        {
+          "type": "page",
+          "path": "foundation/runtimes"
+        },
+        {
+          "type": "page",
+          "path": "foundation/skills"
+        },
+        {
+          "type": "page",
+          "path": "foundation/knowledge"
+        },
+        {
+          "type": "page",
+          "path": "foundation/usage"
+        },
+        {
+          "type": "page",
+          "path": "foundation/cli-and-mcp"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "インターフェース",
+      "pages": [
+        {
+          "type": "page",
+          "path": "foundation/pages-and-menus"
+        },
+        {
+          "type": "page",
+          "path": "foundation/ui-components"
+        },
+        {
+          "type": "page",
+          "path": "foundation/appearance"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "デプロイ・運用",
       "pages": [
         {
           "type": "page",
@@ -147,7 +199,7 @@
     },
     {
       "type": "group",
-      "title": "プラットフォーム機能",
+      "title": "プラットフォーム",
       "pages": [
         {
           "type": "page",
@@ -162,7 +214,7 @@
           "path": "platform/multi-app"
         },
         {
-          "type": "page",
+          "type": "folder",
           "path": "platform/multi-tenant"
         }
       ]

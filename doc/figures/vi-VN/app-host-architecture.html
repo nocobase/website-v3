@@ -1,0 +1,169 @@
+<svg class="app-host-arch" viewBox="0 0 1000 620" width="100%" role="img" aria-label="Hợp đồng tách rời host, bốn mô hình hosting và phân tầng lưu trữ của NocoBase 3: phần trên bên trái thể hiện một bản build dist tách rời qua AppInstance, AppScope và cắt tiền tố route hẹp; phần trên bên phải thể hiện tiến trình độc lập, App Host cùng tiến trình, backend Docker và daemon node từ xa Enterprise; phần dưới thể hiện bốn thư mục lưu trữ cô lập." xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" style="display:block;max-width:1000px;margin:0 auto;letter-spacing:0">
+<defs>
+  <filter id="aha-shadow-vi" x="-6%" y="-6%" width="112%" height="118%">
+    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".06"/>
+  </filter>
+  <marker id="aha-arrow-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M2 1.5L8 5L2 8.5" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<rect width="1000" height="620" rx="14" fill="#f8fafc"/>
+
+<!-- Title -->
+<text x="500" y="38" text-anchor="middle" font-size="18.5" font-weight="700" fill="#0f172a">Hợp đồng tách rời Host, bốn mô hình Hosting và phân tầng lưu trữ NocoBase 3</text>
+<text x="500" y="60" text-anchor="middle" font-size="11.8" fill="#64748b">Một bản build dist/ thích ứng từ tiến trình độc lập đến cụm đa node qua AppInstance và AppScope</text>
+
+<!-- ========================================================= -->
+<!-- UPPER LEFT: Single dist/ Artifact + Decoupling Contract   -->
+<!-- ========================================================= -->
+<g filter="url(#aha-shadow-vi)">
+  <rect x="28" y="80" width="320" height="286" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+</g>
+<text x="44" y="106" font-size="13.8" font-weight="700" fill="#1e3a8a">Một bản build dist/</text>
+<rect x="210" y="92" width="122" height="19" rx="9.5" fill="#dbeafe"/>
+<text x="271" y="105" text-anchor="middle" font-size="9.2" font-weight="600" fill="#1d4ed8">Đa host không sửa mã</text>
+<text x="44" y="125" font-size="9.8" fill="#2563eb">Ứng dụng tách khỏi cổng mạng &amp; giám sát tiến trình</text>
+
+<rect x="44" y="138" width="288" height="58" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="56" y="157" font-size="11" font-weight="700" fill="#1e3a8a">AppInstance (do ứng dụng cung cấp)</text>
+<text x="56" y="173" font-size="9.8" fill="#1e40af">fetch / websocket / config</text>
+<text x="56" y="188" font-size="9" fill="#475569">embedded.js xử lý API, callback xác thực &amp; SPA HTML</text>
+
+<rect x="44" y="206" width="288" height="58" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+<text x="56" y="225" font-size="11" font-weight="700" fill="#065f46">AppScope (do host tiêm vào)</text>
+<text x="56" y="241" font-size="9.8" fill="#047857">basePath / paths / env / signal / disposer</text>
+<text x="56" y="256" font-size="9.1" fill="#475569">Chế độ nhúng bỏ qua .env; dọn ngược khi đóng</text>
+
+<rect x="44" y="274" width="288" height="58" rx="8" fill="#f5f3ff" stroke="#c4b5fd"/>
+<text x="56" y="293" font-size="11" font-weight="700" fill="#4c1d95">Quyền sở hữu route hẹp &amp; cắt tiền tố</text>
+<text x="56" y="309" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.6" fill="#5b21b6">/&lt;app&gt;/assets/* → tài nguyên tĩnh (CDN ok)</text>
+<text x="56" y="324" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" fill="#5b21b6">/&lt;app&gt;/* → cắt tiền tố vào embedded.js</text>
+
+<text x="188" y="354" text-anchor="middle" font-size="9.3" font-weight="600" fill="#b91c1c">Không bao giờ phục vụ dist/client/index.html làm tệp tĩnh</text>
+
+<!-- Arrow Left -> Right (gap 348..396 = 48px, center 372) -->
+<text x="372" y="203" text-anchor="middle" font-size="9.4" font-weight="600" fill="#475569">Thích</text>
+<text x="372" y="214" text-anchor="middle" font-size="9.4" font-weight="600" fill="#475569">ứng</text>
+<line x1="353" y1="223" x2="391" y2="223" stroke="#475569" stroke-width="1.6" marker-end="url(#aha-arrow-vi)"/>
+
+<!-- ========================================================= -->
+<!-- UPPER RIGHT: 4 Stacked Hosting Modes (x=396..972, w=576)  -->
+<!-- ========================================================= -->
+
+<!-- Mode 1: Standalone -->
+<g filter="url(#aha-shadow-vi)">
+  <rect x="396" y="80" width="576" height="64" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+</g>
+<text x="414" y="104" font-size="11.6" font-weight="700" fill="#0f172a">1. Tiến trình đơn độc lập (server/standalone.ts)</text>
+<rect x="736" y="90" width="74" height="19" rx="9.5" fill="#f1f5f9"/>
+<text x="773" y="103" text-anchor="middle" font-size="9.2" font-weight="600" fill="#475569">Community</text>
+<rect x="816" y="90" width="144" height="19" rx="9.5" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="888" y="103" text-anchor="middle" font-size="9" font-weight="600" fill="#334155">Tiến trình riêng / mở ngang</text>
+<text x="414" y="128" font-size="9.8" fill="#475569">Tạo AppScope, mở cổng HTTP/WS &amp; bắt tín hiệu OS; phù hợp tiến trình trần, Docker hay bản sao K8s</text>
+
+<!-- Mode 2: In-process App Host -->
+<g filter="url(#aha-shadow-vi)">
+  <rect x="396" y="154" width="576" height="64" rx="11" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
+</g>
+<text x="414" y="178" font-size="11.6" font-weight="700" fill="#1e3a8a">2. App Host cùng tiến trình (@nocobase/app-host)</text>
+<rect x="736" y="164" width="74" height="19" rx="9.5" fill="#dbeafe"/>
+<text x="773" y="177" text-anchor="middle" font-size="9.2" font-weight="600" fill="#1d4ed8">Community</text>
+<rect x="816" y="164" width="144" height="19" rx="9.5" fill="#ffffff" stroke="#93c5fd"/>
+<text x="888" y="177" text-anchor="middle" font-size="9" font-weight="600" fill="#1e40af">Hợp tác / mật độ cao</text>
+<text x="414" y="202" font-size="9.7" fill="#1e40af">Host đa ứng dụng theo nhu cầu (quét Standalone hay Managed IPC); khởi động nguội, ngủ đông &amp; luân chuyển</text>
+
+<!-- Mode 3: Docker Activation Backend -->
+<g filter="url(#aha-shadow-vi)">
+  <rect x="396" y="228" width="576" height="64" rx="11" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.3"/>
+</g>
+<text x="414" y="252" font-size="11.6" font-weight="700" fill="#065f46">3. Backend Docker (@nocobase/app-host-docker)</text>
+<rect x="736" y="238" width="74" height="19" rx="9.5" fill="#dcfce7"/>
+<text x="773" y="251" text-anchor="middle" font-size="9.2" font-weight="600" fill="#15803d">Community</text>
+<rect x="816" y="238" width="144" height="19" rx="9.5" fill="#ffffff" stroke="#6ee7b7"/>
+<text x="888" y="251" text-anchor="middle" font-size="9" font-weight="600" fill="#047857">Cô lập container mạnh</text>
+<text x="414" y="276" font-size="9.6" fill="#047857">Cô lập thông tin Docker; kéo image sẵn theo start-first; Host làm reverse proxy &amp; tiếp quản khi khởi động lại</text>
+
+<!-- Mode 4: Enterprise App Daemon -->
+<g filter="url(#aha-shadow-vi)">
+  <rect x="396" y="302" width="576" height="64" rx="11" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.3"/>
+</g>
+<text x="414" y="326" font-size="11.6" font-weight="700" fill="#92400e">4. Daemon node từ xa (@nocobase/app-daemon)</text>
+<rect x="736" y="312" width="74" height="19" rx="9.5" fill="#fef3c7"/>
+<text x="773" y="325" text-anchor="middle" font-size="9.2" font-weight="600" fill="#b45309">Enterprise</text>
+<rect x="816" y="312" width="144" height="19" rx="9.5" fill="#ffffff" stroke="#fcd34d"/>
+<text x="888" y="325" text-anchor="middle" font-size="9" font-weight="600" fill="#92400e">Điều phối đa máy chủ</text>
+<text x="414" y="350" font-size="9.6" fill="#92400e">Điều khiển Host từ xa qua HTTPS/WSS tới Main; khóa ổ độc quyền chống split-brain; an toàn khi mất kết nối</text>
+
+<!-- Divider -->
+<line x1="28" y1="384" x2="972" y2="384" stroke="#e2e8f0" stroke-width="1"/>
+
+<!-- ========================================================= -->
+<!-- LOWER SECTION: Four Storage Layers (4 cards x 227px)      -->
+<!-- ========================================================= -->
+<text x="28" y="408" font-size="12.5" font-weight="700" fill="#1e293b">Bốn tầng lưu trữ của App Host (tách bạch mã nguồn bất biến, ổ dữ liệu khả biến và trạng thái điều khiển)</text>
+
+<!-- Storage Card 1 -->
+<g filter="url(#aha-shadow-vi)">
+  <rect x="28" y="422" width="227" height="130" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+</g>
+<text x="42" y="446" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700" fill="#0f172a">apps/artifacts/</text>
+<rect x="176" y="432" width="70" height="18" rx="9" fill="#f1f5f9"/>
+<text x="211" y="444.5" text-anchor="middle" font-size="9.2" font-weight="600" fill="#475569">Bất biến</text>
+
+<circle cx="46" cy="472" r="2.4" fill="#64748b"/>
+<text x="55" y="476" font-size="9.6" fill="#334155">Lưu tệp nén .tar.gz (FS / S3)</text>
+<circle cx="46" cy="496" r="2.4" fill="#64748b"/>
+<text x="55" y="500" font-size="9.6" fill="#334155">Quét giải nén; chặn symlink / ..</text>
+<circle cx="46" cy="520" r="2.4" fill="#64748b"/>
+<text x="55" y="524" font-size="9.6" fill="#334155">Worker tuần tự có timeout thử lại</text>
+
+<!-- Storage Card 2 -->
+<g filter="url(#aha-shadow-vi)">
+  <rect x="267" y="422" width="227" height="130" rx="11" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
+</g>
+<text x="281" y="446" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700" fill="#1e3a8a">apps/revisions/</text>
+<rect x="411" y="432" width="74" height="18" rx="9" fill="#dbeafe"/>
+<text x="448" y="444.5" text-anchor="middle" font-size="8.8" font-weight="600" fill="#1d4ed8">Theo SHA-256</text>
+
+<circle cx="285" cy="472" r="2.4" fill="#2563eb"/>
+<text x="294" y="476" font-size="9.6" fill="#334155">&lt;appId&gt;/&lt;sha256&gt;/ mã bất biến</text>
+<circle cx="285" cy="496" r="2.4" fill="#2563eb"/>
+<text x="294" y="500" font-size="9.5" fill="#334155">Con trỏ nguyên tử .active-revision</text>
+<circle cx="285" cy="520" r="2.4" fill="#2563eb"/>
+<text x="294" y="524" font-size="9.3" fill="#334155">Giữ 3 bản gần nhất để hoàn tác ngay</text>
+
+<!-- Storage Card 3 -->
+<g filter="url(#aha-shadow-vi)">
+  <rect x="506" y="422" width="227" height="130" rx="11" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.3"/>
+</g>
+<text x="520" y="446" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700" fill="#065f46">apps/volumes/</text>
+<rect x="654" y="432" width="70" height="18" rx="9" fill="#dcfce7"/>
+<text x="689" y="444.5" text-anchor="middle" font-size="9.2" font-weight="600" fill="#15803d">Bền vững</text>
+
+<circle cx="524" cy="472" r="2.4" fill="#10b981"/>
+<text x="533" y="476" font-size="9.4" fill="#334155">Cấu hình, dữ liệu &amp; log theo &lt;appId&gt;/</text>
+<circle cx="524" cy="496" r="2.4" fill="#10b981"/>
+<text x="533" y="500" font-size="9.6" fill="#334155">backups/ tách bên ngoài storage/</text>
+<circle cx="524" cy="520" r="2.4" fill="#10b981"/>
+<text x="533" y="524" font-size="9.4" fill="#334155">Không lồng sao lưu; giữ khi ngủ đông</text>
+
+<!-- Storage Card 4 -->
+<g filter="url(#aha-shadow-vi)">
+  <rect x="745" y="422" width="227" height="130" rx="11" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.3"/>
+</g>
+<text x="759" y="446" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700" fill="#4c1d95">control/</text>
+<rect x="879" y="432" width="84" height="18" rx="9" fill="#ede9fe"/>
+<text x="921" y="444.5" text-anchor="middle" font-size="9" font-weight="600" fill="#6d28d9">Trạng thái ĐK</text>
+
+<circle cx="763" cy="472" r="2.4" fill="#7c3aed"/>
+<text x="772" y="476" font-size="9.5" fill="#334155">Lưu thao tác lũy đẳng HostScope</text>
+<circle cx="763" cy="496" r="2.4" fill="#7c3aed"/>
+<text x="772" y="500" font-size="9.5" fill="#334155">Lưu chính sách năng lực &amp; phục hồi</text>
+<circle cx="763" cy="520" r="2.4" fill="#7c3aed"/>
+<text x="772" y="524" font-size="9.5" fill="#334155">Managed không hạ cấp về quét đĩa</text>
+
+<!-- Bottom Guard Banner -->
+<rect x="28" y="566" width="944" height="38" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="500" y="589.5" text-anchor="middle" font-size="10.4" font-weight="600" fill="#92400e">Ranh giới cô lập: hosting cùng tiến trình là cô lập hợp tác (dùng chung tiến trình &amp; cache module); dùng backend Docker cho ứng dụng không tin cậy</text>
+</svg>

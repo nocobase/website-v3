@@ -22,7 +22,7 @@ L'**authentification** vérifie l'identité des personnes qui accèdent à votre
 
 **System settings › Authentication** comporte deux onglets : **Authenticators** et **Sessions & security**. L'onglet **Authenticators** réunit toutes les méthodes de connexion, avec la liste à gauche et les réglages à droite. Les modifications et les interrupteurs prennent effet immédiatement, sans incidence sur les membres déjà connectés.
 
-![System settings › Authentication : 1 onglets des méthodes de connexion et des sessions, 2 liste des méthodes et bouton d'ajout, 3 réglages et interrupteur à effet immédiat, 4 onglets mot de passe, inscription et récupération](https://static-docs.nocobase.com/v3/manual/foundation/authentication-two-pane-20261229-en.webp)
+![System settings › Authentication : 1 onglets des méthodes de connexion et des sessions, 2 liste des méthodes et bouton d'ajout, 3 réglages et interrupteur à effet immédiat, 4 onglets mot de passe, inscription et récupération](https://static-docs.nocobase.com/authentication-two-pane-20261229-en.webp)
 
 1. **Onglets des méthodes et des sessions** : **Authenticators** gère toutes les méthodes de connexion ; **Sessions & security** règle la durée de connexion, le stockage des sessions et la limite de tentatives de connexion.
 2. **Liste des méthodes et bouton `+`** : le point à côté de chaque élément indique s'il est actif. Cliquez sur **`+`** au-dessus de la liste pour ajouter une connexion sociale, OIDC, les passkeys ou une plateforme de travail. Si un plugin préinstallé n'est pas encore activé, la page affiche une commande d'une ligne à copier. Les méthodes que vous avez ajoutées se suppriment depuis le menu à côté de chaque élément (si un canal de notification en utilise une, dissociez-la d'abord).
@@ -51,7 +51,7 @@ pnpm nocobase plugin register wecom     # WeCom
 2. Redémarrez l'application.
 3. Revenez dans **System settings › Authentication**, cliquez sur **`+`** et choisissez la plateforme. Saisissez les identifiants et déclarez l'URL de rappel comme indiqué sur la page. Une fois le test **Test connection** réussi, cliquez sur **Add and turn on** : l'effet est immédiat.
 
-![Configurer Feishu / Lark dans System settings › Authentication : 1 test de connexion et interrupteur, 2 URL de rappel, 3 plateforme et identifiants de l'application, 4 connexion automatique dans le client](https://static-docs.nocobase.com/v3/manual/foundation/authentication-im-platform-20261229-en.webp)
+![Configurer Feishu / Lark dans System settings › Authentication : 1 test de connexion et interrupteur, 2 URL de rappel, 3 plateforme et identifiants de l'application, 4 connexion automatique dans le client](https://static-docs.nocobase.com/authentication-im-platform-20261229-en.webp)
 
 ### Permissions à demander sur chaque plateforme
 
@@ -108,14 +108,14 @@ pnpm nocobase plugin register auth-passkey
 2. Redémarrez l'application.
 3. Dans **System settings › Authentication**, cliquez sur **`+`**, ajoutez **Passkey** et activez-la.
 
-![Configurer les passkeys dans System settings › Authentication : 1 méthode Passkey, 2 interrupteur, 3 nom affiché par le navigateur](https://static-docs.nocobase.com/v3/manual/foundation/authentication-passkey-20261229-en.webp)
+![Configurer les passkeys dans System settings › Authentication : 1 méthode Passkey, 2 interrupteur, 3 nom affiché par le navigateur](https://static-docs.nocobase.com/authentication-passkey-20261229-en.webp)
 
 - Les navigateurs ne prennent en charge les passkeys qu'en HTTPS ou sur `localhost` (pas avec une adresse IP). La connexion par passkey ne demande pas de code à deux facteurs.
 - Une fois l'option activée, chaque membre ajoute, renomme ou supprime ses propres passkeys dans **Personal settings › Account & security**. Au moins une autre méthode de connexion doit rester disponible : les passkeys ne peuvent pas être la seule.
 
 La page de connexion affiche automatiquement les méthodes activées (à partir de trois options tierces et passkey, seules leurs icônes apparaissent) :
 
-![Page de connexion : 1 formulaire compte et mot de passe, 2 boutons Feishu, DingTalk et WeCom, 3 connexion par passkey](https://static-docs.nocobase.com/v3/manual/foundation/authentication-login-20261229-en.webp)
+![Page de connexion : 1 formulaire compte et mot de passe, 2 boutons Feishu, DingTalk et WeCom, 3 connexion par passkey](https://static-docs.nocobase.com/authentication-login-20261229-en.webp)
 
 ## Règles de session et de sécurité
 
@@ -135,7 +135,7 @@ Chaque membre gère sa propre sécurité dans **Personal settings › Account & 
 - **Authentification à deux facteurs et passkeys** : visibles dès qu'un administrateur les active. Les membres scannent un code QR avec leur application d'authentification et enregistrent ou régénèrent leurs codes de secours, ou cliquent sur **Add passkey** et suivent l'invite pour l'empreinte, le visage, le verrouillage de l'écran ou la clé de sécurité.
 - **Appareils connectés** : voir toutes les sessions actives, dans le navigateur ou en ligne de commande, en fermer une seule ou utiliser **Sign out of all other devices** pour déconnecter tous les autres appareils.
 
-![Personal settings › Account & security : 1 association de comptes tiers, 2 authentification à deux facteurs, 3 gestion des passkeys, 4 appareils connectés](https://static-docs.nocobase.com/v3/manual/foundation/authentication-security-20261229-en.webp)
+![Personal settings › Account & security : 1 association de comptes tiers, 2 authentification à deux facteurs, 3 gestion des passkeys, 4 appareils connectés](https://static-docs.nocobase.com/authentication-security-20261229-en.webp)
 
 ## Permissions d'administration
 

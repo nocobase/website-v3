@@ -22,7 +22,7 @@ metaDescription: "Pelajari metode masuk yang didukung NocoBase (kata sandi, 2FA 
 
 **System settings › Authentication** memiliki dua tab: **Authenticators** dan **Sessions & security**. Tab **Authenticators** mengumpulkan semua metode masuk di satu tempat, dengan daftar di kiri dan pengaturan di kanan. Perubahan dan sakelar langsung berlaku tanpa memengaruhi anggota yang sedang masuk.
 
-![System settings › Authentication: 1 tab metode masuk dan sesi, 2 daftar metode dan tombol tambah, 3 pengaturan dengan sakelar yang langsung berlaku, 4 tab kata sandi, pendaftaran, dan pemulihan](https://static-docs.nocobase.com/v3/manual/foundation/authentication-two-pane-20261229-en.webp)
+![System settings › Authentication: 1 tab metode masuk dan sesi, 2 daftar metode dan tombol tambah, 3 pengaturan dengan sakelar yang langsung berlaku, 4 tab kata sandi, pendaftaran, dan pemulihan](https://static-docs.nocobase.com/authentication-two-pane-20261229-en.webp)
 
 1. **Tab metode masuk dan sesi**: **Authenticators** mengelola semua metode masuk; **Sessions & security** mengatur lama masuk, penyimpanan sesi, dan batas percobaan masuk.
 2. **Daftar metode dan tombol `+`**: Titik di samping setiap item menunjukkan apakah metode itu aktif. Klik **`+`** di atas daftar untuk menambahkan login sosial, OIDC, passkey, atau platform kerja. Jika plugin yang sudah terpasang belum diaktifkan, halaman menampilkan satu baris perintah yang bisa disalin. Metode yang Anda tambahkan sendiri dapat dihapus lewat menu di sampingnya (jika sedang dipakai kanal notifikasi, lepaskan dulu kaitannya).
@@ -51,7 +51,7 @@ pnpm nocobase plugin register wecom     # WeCom
 2. Mulai ulang aplikasi.
 3. Kembali ke **System settings › Authentication**, klik **`+`**, lalu pilih platformnya. Isi kredensial dan daftarkan URL callback sesuai petunjuk di halaman. Setelah **Test connection** berhasil, klik **Add and turn on**. Metode ini langsung berlaku.
 
-![Mengatur Feishu / Lark di System settings › Authentication: 1 uji koneksi dan sakelar, 2 URL callback, 3 platform dan kredensial aplikasi, 4 masuk otomatis di dalam klien](https://static-docs.nocobase.com/v3/manual/foundation/authentication-im-platform-20261229-en.webp)
+![Mengatur Feishu / Lark di System settings › Authentication: 1 uji koneksi dan sakelar, 2 URL callback, 3 platform dan kredensial aplikasi, 4 masuk otomatis di dalam klien](https://static-docs.nocobase.com/authentication-im-platform-20261229-en.webp)
 
 ### Izin yang perlu diminta di setiap platform
 
@@ -108,14 +108,14 @@ pnpm nocobase plugin register auth-passkey
 2. Mulai ulang aplikasi.
 3. Di **System settings › Authentication**, klik **`+`**, tambahkan **Passkey**, lalu aktifkan.
 
-![Mengatur passkey di System settings › Authentication: 1 metode Passkey, 2 sakelar, 3 nama yang ditampilkan browser](https://static-docs.nocobase.com/v3/manual/foundation/authentication-passkey-20261229-en.webp)
+![Mengatur passkey di System settings › Authentication: 1 metode Passkey, 2 sakelar, 3 nama yang ditampilkan browser](https://static-docs.nocobase.com/authentication-passkey-20261229-en.webp)
 
 - Browser hanya mendukung passkey melalui HTTPS atau di `localhost` (bukan alamat IP). Masuk dengan passkey tidak meminta kode dua faktor.
 - Setelah diaktifkan, anggota dapat menambah, mengganti nama, atau menghapus passkey miliknya di **Personal settings › Account & security**. Minimal satu metode masuk lain harus tetap tersedia; passkey tidak bisa menjadi satu-satunya.
 
 Halaman masuk otomatis menampilkan semua metode yang aktif (jika pilihan pihak ketiga dan passkey berjumlah tiga atau lebih, hanya ikonnya yang ditampilkan):
 
-![Halaman masuk: 1 formulir akun dan kata sandi, 2 tombol Feishu, DingTalk, dan WeCom, 3 masuk dengan passkey](https://static-docs.nocobase.com/v3/manual/foundation/authentication-login-20261229-en.webp)
+![Halaman masuk: 1 formulir akun dan kata sandi, 2 tombol Feishu, DingTalk, dan WeCom, 3 masuk dengan passkey](https://static-docs.nocobase.com/authentication-login-20261229-en.webp)
 
 ## Kebijakan sesi dan keamanan
 
@@ -135,7 +135,7 @@ Anggota mengelola keamanannya sendiri di **Personal settings › Account & secur
 - **Autentikasi dua faktor dan passkey**: Muncul setelah admin mengaktifkannya. Anggota memindai kode QR dengan aplikasi autentikator, lalu menyimpan atau membuat ulang kode cadangan. Atau klik **Add passkey** dan ikuti petunjuk untuk sidik jari, wajah, kunci layar, atau kunci keamanan.
 - **Perangkat yang sedang masuk**: Melihat semua sesi aktif di browser dan baris perintah, mengeluarkan salah satunya, atau memakai **Sign out of all other devices** untuk keluar dari semua perangkat lain.
 
-![Personal settings › Account & security: 1 penautan akun pihak ketiga, 2 autentikasi dua faktor, 3 pengelolaan passkey, 4 perangkat yang sedang masuk](https://static-docs.nocobase.com/v3/manual/foundation/authentication-security-20261229-en.webp)
+![Personal settings › Account & security: 1 penautan akun pihak ketiga, 2 autentikasi dua faktor, 3 pengelolaan passkey, 4 perangkat yang sedang masuk](https://static-docs.nocobase.com/authentication-security-20261229-en.webp)
 
 ## Izin admin
 

@@ -22,7 +22,7 @@ Die **Authentifizierung** prüft, wer auf Ihre Anwendung zugreift. Unterstützt 
 
 **System settings › Authentication** enthält zwei Tabs: **Authenticators** und **Sessions & security**. Im Tab **Authenticators** verwalten Sie alle Anmeldemethoden an einem Ort: links die Liste, rechts die Einstellungen. Änderungen und Schalter wirken sofort und betreffen bereits angemeldete Mitglieder nicht.
 
-![System settings › Authentication: 1 Tabs für Anmeldemethoden und Sitzungen, 2 Liste der Anmeldemethoden mit Schaltfläche zum Hinzufügen, 3 Einstellungen mit sofort wirksamem Schalter, 4 Tabs für Passwort, Registrierung und Wiederherstellung](https://static-docs.nocobase.com/v3/manual/foundation/authentication-two-pane-20261229-en.webp)
+![System settings › Authentication: 1 Tabs für Anmeldemethoden und Sitzungen, 2 Liste der Anmeldemethoden mit Schaltfläche zum Hinzufügen, 3 Einstellungen mit sofort wirksamem Schalter, 4 Tabs für Passwort, Registrierung und Wiederherstellung](https://static-docs.nocobase.com/authentication-two-pane-20261229-en.webp)
 
 1. **Tabs für Anmeldemethoden und Sitzungen**: **Authenticators** verwaltet alle Anmeldemethoden; unter **Sessions & security** legen Sie Anmeldedauer, Sitzungsspeicher und die Begrenzung der Anmeldeanfragen fest.
 2. **Liste und Schaltfläche `+`**: Der Punkt neben jedem Eintrag zeigt, ob die Methode aktiv ist. Über **`+`** oberhalb der Liste fügen Sie Social Login, OIDC, Passkeys oder eine Arbeitsplattform hinzu. Ist ein vorinstalliertes Plugin noch nicht aktiviert, zeigt die Seite einen einzeiligen Befehl zum Kopieren an. Selbst hinzugefügte Methoden löschen Sie über das Menü neben dem Eintrag (wird eine davon von einem Benachrichtigungskanal verwendet, lösen Sie zuerst die Verknüpfung).
@@ -51,7 +51,7 @@ pnpm nocobase plugin register wecom     # WeCom
 2. Starten Sie die Anwendung neu.
 3. Klicken Sie unter **System settings › Authentication** auf **`+`** und wählen Sie die Plattform. Tragen Sie die Zugangsdaten ein und hinterlegen Sie die Callback-URL wie auf der Seite beschrieben. Ist **Test connection** erfolgreich, klicken Sie auf **Add and turn on**. Die Anmeldung ist sofort verfügbar.
 
-![Feishu / Lark unter System settings › Authentication einrichten: 1 Verbindungstest und Ein-/Aus-Schalter, 2 Callback-URL, 3 Plattform und App-Zugangsdaten, 4 automatische Anmeldung im Client](https://static-docs.nocobase.com/v3/manual/foundation/authentication-im-platform-20261229-en.webp)
+![Feishu / Lark unter System settings › Authentication einrichten: 1 Verbindungstest und Ein-/Aus-Schalter, 2 Callback-URL, 3 Plattform und App-Zugangsdaten, 4 automatische Anmeldung im Client](https://static-docs.nocobase.com/authentication-im-platform-20261229-en.webp)
 
 ### Benötigte Berechtigungen je Plattform
 
@@ -108,14 +108,14 @@ pnpm nocobase plugin register auth-passkey
 2. Starten Sie die Anwendung neu.
 3. Klicken Sie unter **System settings › Authentication** auf **`+`**, fügen Sie **Passkey** hinzu und schalten Sie die Methode ein.
 
-![Passkeys unter System settings › Authentication einrichten: 1 Anmeldemethode Passkey, 2 Ein-/Aus-Schalter, 3 im Browser angezeigter Name](https://static-docs.nocobase.com/v3/manual/foundation/authentication-passkey-20261229-en.webp)
+![Passkeys unter System settings › Authentication einrichten: 1 Anmeldemethode Passkey, 2 Ein-/Aus-Schalter, 3 im Browser angezeigter Name](https://static-docs.nocobase.com/authentication-passkey-20261229-en.webp)
 
 - Browser unterstützen Passkeys nur über HTTPS oder auf `localhost` (nicht über IP-Adressen). Bei der Anmeldung mit einem Passkey wird kein 2FA-Code abgefragt.
 - Danach können Mitglieder ihre eigenen Passkeys unter **Personal settings › Account & security** hinzufügen, umbenennen oder löschen. Mindestens eine andere Anmeldemethode muss verfügbar bleiben; Passkeys allein reichen nicht aus.
 
 Die Anmeldeseite zeigt automatisch alle eingeschalteten Methoden an (ab drei Drittanbieter- und Passkey-Optionen nur noch deren Symbole):
 
-![Anmeldeseite: 1 Formular für Konto und Passwort, 2 Schaltflächen für Feishu, DingTalk und WeCom, 3 Anmeldung mit Passkey](https://static-docs.nocobase.com/v3/manual/foundation/authentication-login-20261229-en.webp)
+![Anmeldeseite: 1 Formular für Konto und Passwort, 2 Schaltflächen für Feishu, DingTalk und WeCom, 3 Anmeldung mit Passkey](https://static-docs.nocobase.com/authentication-login-20261229-en.webp)
 
 ## Sitzungs- und Sicherheitsrichtlinien
 
@@ -135,7 +135,7 @@ Mitglieder verwalten ihre Sicherheitseinstellungen selbst unter **Personal setti
 - **Zwei-Faktor-Authentifizierung und Passkeys**: Erscheinen, sobald ein Administrator sie einschaltet. Mitglieder scannen einen QR-Code mit ihrer Authenticator-App und speichern Backup-Codes oder erzeugen neue. Oder sie klicken auf **Add passkey** und folgen der Aufforderung für Fingerabdruck, Gesicht, Displaysperre oder Sicherheitsschlüssel.
 - **Angemeldete Geräte**: Alle aktiven Browser- und Befehlszeilensitzungen ansehen, einzelne beenden oder mit **Sign out of all other devices** alle anderen Geräte abmelden.
 
-![Personal settings › Account & security: 1 Verknüpfung von Drittanbieterkonten, 2 Zwei-Faktor-Authentifizierung, 3 Verwaltung der Passkeys, 4 angemeldete Geräte](https://static-docs.nocobase.com/v3/manual/foundation/authentication-security-20261229-en.webp)
+![Personal settings › Account & security: 1 Verknüpfung von Drittanbieterkonten, 2 Zwei-Faktor-Authentifizierung, 3 Verwaltung der Passkeys, 4 angemeldete Geräte](https://static-docs.nocobase.com/authentication-security-20261229-en.webp)
 
 ## Administratorberechtigungen
 

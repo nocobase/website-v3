@@ -22,7 +22,7 @@ metaDescription: "Tìm hiểu các phương thức đăng nhập NocoBase hỗ t
 
 **System settings › Authentication** có hai tab: **Authenticators** và **Sessions & security**. Tab **Authenticators** tập hợp mọi phương thức đăng nhập, với danh sách bên trái và phần cài đặt bên phải. Mọi thay đổi và thao tác bật/tắt đều có hiệu lực ngay, không ảnh hưởng đến thành viên đang đăng nhập.
 
-![System settings › Authentication: 1 tab phương thức đăng nhập và phiên, 2 danh sách phương thức và nút thêm, 3 phần cài đặt với công tắc có hiệu lực ngay, 4 tab mật khẩu, đăng ký và khôi phục](https://static-docs.nocobase.com/v3/manual/foundation/authentication-two-pane-20261229-en.webp)
+![System settings › Authentication: 1 tab phương thức đăng nhập và phiên, 2 danh sách phương thức và nút thêm, 3 phần cài đặt với công tắc có hiệu lực ngay, 4 tab mật khẩu, đăng ký và khôi phục](https://static-docs.nocobase.com/authentication-two-pane-20261229-en.webp)
 
 1. **Tab phương thức đăng nhập và phiên**: **Authenticators** quản lý mọi phương thức đăng nhập; **Sessions & security** điều chỉnh thời gian duy trì đăng nhập, nơi lưu phiên và giới hạn tần suất đăng nhập.
 2. **Danh sách phương thức và nút `+`**: Dấu chấm bên cạnh mỗi mục cho biết phương thức đó đang bật hay tắt. Nhấn **`+`** phía trên danh sách để thêm đăng nhập mạng xã hội, OIDC, passkey hoặc nền tảng làm việc. Nếu plugin cài sẵn chưa được kích hoạt, trang sẽ hiện một dòng lệnh để sao chép. Phương thức do bạn tự thêm có thể xóa từ menu bên cạnh (nếu đang được một kênh thông báo sử dụng, hãy gỡ liên kết ở đó trước).
@@ -51,7 +51,7 @@ pnpm nocobase plugin register wecom     # WeCom
 2. Khởi động lại ứng dụng.
 3. Quay lại **System settings › Authentication**, nhấn **`+`** và chọn nền tảng. Nhập thông tin xác thực và đăng ký URL callback theo hướng dẫn trên trang. Khi **Test connection** thành công, nhấn **Add and turn on**. Phương thức có hiệu lực ngay.
 
-![Cấu hình Feishu / Lark trong System settings › Authentication: 1 kiểm tra kết nối và công tắc bật/tắt, 2 URL callback, 3 nền tảng và thông tin xác thực ứng dụng, 4 tự động đăng nhập trong ứng dụng khách](https://static-docs.nocobase.com/v3/manual/foundation/authentication-im-platform-20261229-en.webp)
+![Cấu hình Feishu / Lark trong System settings › Authentication: 1 kiểm tra kết nối và công tắc bật/tắt, 2 URL callback, 3 nền tảng và thông tin xác thực ứng dụng, 4 tự động đăng nhập trong ứng dụng khách](https://static-docs.nocobase.com/authentication-im-platform-20261229-en.webp)
 
 ### Quyền cần xin trên từng nền tảng
 
@@ -108,14 +108,14 @@ pnpm nocobase plugin register auth-passkey
 2. Khởi động lại ứng dụng.
 3. Trong **System settings › Authentication**, nhấn **`+`**, thêm **Passkey** rồi bật lên.
 
-![Cấu hình passkey trong System settings › Authentication: 1 phương thức Passkey, 2 công tắc bật/tắt, 3 tên hiển thị trên trình duyệt](https://static-docs.nocobase.com/v3/manual/foundation/authentication-passkey-20261229-en.webp)
+![Cấu hình passkey trong System settings › Authentication: 1 phương thức Passkey, 2 công tắc bật/tắt, 3 tên hiển thị trên trình duyệt](https://static-docs.nocobase.com/authentication-passkey-20261229-en.webp)
 
 - Trình duyệt chỉ hỗ trợ passkey qua HTTPS hoặc trên `localhost` (không hỗ trợ địa chỉ IP). Đăng nhập bằng passkey không yêu cầu mã xác thực hai yếu tố.
 - Sau khi bật, thành viên có thể thêm, đổi tên hoặc xóa passkey của mình trong **Personal settings › Account & security**. Luôn phải giữ ít nhất một phương thức đăng nhập khác; passkey không thể là phương thức duy nhất.
 
 Trang đăng nhập tự động hiển thị các phương thức đang bật (khi có từ ba lựa chọn bên thứ ba và passkey trở lên, chỉ biểu tượng được hiển thị):
 
-![Trang đăng nhập: 1 biểu mẫu tài khoản và mật khẩu, 2 nút Feishu, DingTalk và WeCom, 3 đăng nhập bằng passkey](https://static-docs.nocobase.com/v3/manual/foundation/authentication-login-20261229-en.webp)
+![Trang đăng nhập: 1 biểu mẫu tài khoản và mật khẩu, 2 nút Feishu, DingTalk và WeCom, 3 đăng nhập bằng passkey](https://static-docs.nocobase.com/authentication-login-20261229-en.webp)
 
 ## Chính sách phiên và bảo mật
 
@@ -135,7 +135,7 @@ Thành viên tự quản lý bảo mật của mình tại **Personal settings �
 - **Xác thực hai yếu tố và passkey**: Xuất hiện sau khi quản trị viên bật. Thành viên quét mã QR bằng ứng dụng xác thực, lưu hoặc tạo lại mã dự phòng; hoặc nhấn **Add passkey** và làm theo hướng dẫn với vân tay, khuôn mặt, khóa màn hình hoặc khóa bảo mật.
 - **Thiết bị đang đăng nhập**: Xem mọi phiên đang hoạt động trên trình duyệt và dòng lệnh, đăng xuất từng thiết bị hoặc dùng **Sign out of all other devices** để đăng xuất khỏi tất cả thiết bị khác.
 
-![Personal settings › Account & security: 1 liên kết tài khoản bên thứ ba, 2 xác thực hai yếu tố, 3 quản lý passkey, 4 thiết bị đang đăng nhập](https://static-docs.nocobase.com/v3/manual/foundation/authentication-security-20261229-en.webp)
+![Personal settings › Account & security: 1 liên kết tài khoản bên thứ ba, 2 xác thực hai yếu tố, 3 quản lý passkey, 4 thiết bị đang đăng nhập](https://static-docs.nocobase.com/authentication-security-20261229-en.webp)
 
 ## Phân quyền quản trị
 

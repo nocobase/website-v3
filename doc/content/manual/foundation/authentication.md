@@ -22,7 +22,7 @@ metaDescription: Learn which sign-in methods NocoBase supports (password, built-
 
 **System settings › Authentication** has two tabs: **Authenticators** and **Sessions & security**. The **Authenticators** tab brings every sign-in method together, with the list on the left and settings on the right. Changes and switches take effect immediately and do not affect members who are already signed in.
 
-![System settings › Authentication: 1 Authenticators and Sessions & security tabs, 2 authenticator list and add button, 3 settings panel with a live on/off toggle, 4 password, registration, and recovery tabs](https://static-docs.nocobase.com/v3/manual/foundation/authentication-two-pane-20261229-en.webp)
+![System settings › Authentication: 1 Authenticators and Sessions & security tabs, 2 authenticator list and add button, 3 settings panel with a live on/off toggle, 4 password, registration, and recovery tabs](https://static-docs.nocobase.com/authentication-two-pane-20261229-en.webp)
 
 1. **Authenticators and Sessions & security tabs**: **Authenticators** manages every sign-in method; **Sessions & security** covers how long people stay signed in, where sessions are stored, and the sign-in rate limit.
 2. **Authenticator list and `+` button**: The dot beside each item shows whether it is on. Click **`+`** above the list to add social sign-in, OIDC, passkeys, or a workplace platform. For a preinstalled plugin that is not enabled yet, the page shows a one-line command to copy. Authenticators you added can be deleted from the menu beside them (if a notification channel uses one, unlink it there first).
@@ -51,7 +51,7 @@ pnpm nocobase plugin register wecom     # WeCom
 2. Restart the app.
 3. Go back to **System settings › Authentication**, click **`+`**, and choose the platform. Enter the credentials and register the callback URL as the page explains. Once **Test connection** passes, click **Add and turn on**. It takes effect immediately.
 
-![Setting up Feishu / Lark in System settings › Authentication: 1 connection test and on/off toggle, 2 callback URL, 3 platform and app credentials, 4 automatic sign-in inside the client](https://static-docs.nocobase.com/v3/manual/foundation/authentication-im-platform-20261229-en.webp)
+![Setting up Feishu / Lark in System settings › Authentication: 1 connection test and on/off toggle, 2 callback URL, 3 platform and app credentials, 4 automatic sign-in inside the client](https://static-docs.nocobase.com/authentication-im-platform-20261229-en.webp)
 
 ### Permissions to request on each platform
 
@@ -108,14 +108,14 @@ pnpm nocobase plugin register auth-passkey
 2. Restart the app.
 3. In **System settings › Authentication**, click **`+`**, add **Passkey**, and turn it on.
 
-![Setting up passkeys in System settings › Authentication: 1 passkey authenticator, 2 on/off toggle, 3 name shown by the browser](https://static-docs.nocobase.com/v3/manual/foundation/authentication-passkey-20261229-en.webp)
+![Setting up passkeys in System settings › Authentication: 1 passkey authenticator, 2 on/off toggle, 3 name shown by the browser](https://static-docs.nocobase.com/authentication-passkey-20261229-en.webp)
 
 - Browsers support passkeys only over HTTPS or on `localhost` (not on IP addresses). Signing in with a passkey does not ask for a two-factor code.
 - Once passkeys are on, members add, rename, or delete their own in **Personal settings › Account & security**. At least one other sign-in method must stay available; passkeys cannot be the only one.
 
 The sign-in page shows every method that is on (with three or more third-party and passkey options, only their icons are shown):
 
-![Sign-in page: 1 account and password form, 2 Feishu, DingTalk, and WeCom buttons, 3 passkey sign-in](https://static-docs.nocobase.com/v3/manual/foundation/authentication-login-20261229-en.webp)
+![Sign-in page: 1 account and password form, 2 Feishu, DingTalk, and WeCom buttons, 3 passkey sign-in](https://static-docs.nocobase.com/authentication-login-20261229-en.webp)
 
 ## Session and security policies
 
@@ -135,7 +135,7 @@ Members manage their own security in **Personal settings › Account & security*
 - **Two-factor authentication and passkeys**: Shown once an admin turns on the authenticator. Members scan a QR code to set up an authenticator app and save or regenerate backup codes, or click **Add passkey** and follow the prompt for a fingerprint, face, screen lock, or security key.
 - **Signed-in devices**: See every active browser and command line session, sign out of one, or use **Sign out of all other devices**.
 
-![Personal settings › Account & security: 1 third-party account linking, 2 two-factor authentication, 3 passkey management, 4 signed-in devices](https://static-docs.nocobase.com/v3/manual/foundation/authentication-security-20261229-en.webp)
+![Personal settings › Account & security: 1 third-party account linking, 2 two-factor authentication, 3 passkey management, 4 signed-in devices](https://static-docs.nocobase.com/authentication-security-20261229-en.webp)
 
 ## Admin permissions
 

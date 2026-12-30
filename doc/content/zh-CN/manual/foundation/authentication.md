@@ -22,7 +22,7 @@ metaDescription: 了解 NocoBase 支持的登录方式（账号密码、内置�
 
 **系统设置 › 身份认证**包含 **认证器** 与 **会话与安全** 两个页签。在 **认证器** 页签中，所有登录方式统一在左右双栏界面中在线管理，修改和开关都会立即生效，不影响已登录的成员。
 
-![系统设置 › 身份认证：1 认证器与会话安全页签、2 左侧认证器列表与添加入口、3 右侧配置面板与即时开关、4 密码与注册找回子页签](https://static-docs.nocobase.com/v3/manual/foundation/authentication-two-pane-20261229-zh.webp)
+![系统设置 › 身份认证：1 认证器与会话安全页签、2 左侧认证器列表与添加入口、3 右侧配置面板与即时开关、4 密码与注册找回子页签](https://static-docs.nocobase.com/authentication-two-pane-20261229-zh.webp)
 
 1. **认证器与会话安全页签**：**认证器** 管理全部登录方式；**会话与安全** 调整登录时长、会话存储与登录频率限制。
 2. **认证器列表与 `+` 添加入口**：每项左侧的状态点标示当前启停状态；点列表上方的 **`+`** 可添加社交登录、OIDC、通行密钥或企业办公平台。预装但尚未启用的插件会直接显示一行可复制的启用命令。自行添加的认证器可在条目右侧菜单删除（已被通知渠道引用时需先解除引用）。
@@ -51,7 +51,7 @@ pnpm nocobase plugin register wecom     # 企业微信
 2. 重启应用。
 3. 回到 **系统设置 › 身份认证** 点 **`+`** 选择对应平台，填入凭证并按页面提示填好回调地址，点击 **测试连接** 通过后点 **添加并启用**，立即生效。
 
-![系统设置 › 身份认证配置飞书 / Lark：1 测试连接与启停开关、2 回调地址、3 平台与应用凭证、4 客户端内自动登录](https://static-docs.nocobase.com/v3/manual/foundation/authentication-im-platform-20261229-zh.webp)
+![系统设置 › 身份认证配置飞书 / Lark：1 测试连接与启停开关、2 回调地址、3 平台与应用凭证、4 客户端内自动登录](https://static-docs.nocobase.com/authentication-im-platform-20261229-zh.webp)
 
 ### 各平台需申请的权限
 
@@ -108,14 +108,14 @@ pnpm nocobase plugin register auth-passkey
 2. 重启应用。
 3. 在 **系统设置 › 身份认证** 点 **`+`** 添加 **通行密钥（Passkey）** 并开启。
 
-![系统设置 › 身份认证配置通行密钥：1 通行密钥认证器、2 启停开关、3 浏览器显示的名称](https://static-docs.nocobase.com/v3/manual/foundation/authentication-passkey-20261229-zh.webp)
+![系统设置 › 身份认证配置通行密钥：1 通行密钥认证器、2 启停开关、3 浏览器显示的名称](https://static-docs.nocobase.com/authentication-passkey-20261229-zh.webp)
 
 - 浏览器仅在 HTTPS 或本地 `localhost` 下支持通行密钥（不支持 IP 地址）；使用通行密钥登录无需再输两步验证码。
 - 开启后，成员在 **个人设置 › 账号与安全** 中添加、重命名或删除自己的通行密钥；系统需至少保留一种其他登录方式，不能只留通行密钥。
 
 登录页会自动展示已启用的登录入口（第三方与通行密钥入口达到三个时只显示图标）：
 
-![应用登录页：1 账号密码表单、2 飞书、钉钉与企业微信登录按钮、3 通行密钥登录入口](https://static-docs.nocobase.com/v3/manual/foundation/authentication-login-20261229-zh.webp)
+![应用登录页：1 账号密码表单、2 飞书、钉钉与企业微信登录按钮、3 通行密钥登录入口](https://static-docs.nocobase.com/authentication-login-20261229-zh.webp)
 
 ## 会话与安全策略
 
@@ -135,7 +135,7 @@ pnpm nocobase plugin register auth-passkey
 - **两步验证与通行密钥**：管理员启用对应认证器后自动展示。成员可扫码绑定验证器 App、保存或重新生成备用码，或点击 **添加通行密钥** 按指纹、面容、锁屏密码或硬件密钥提示完成绑定。
 - **登录过的设备**：查看所有活跃浏览器与命令行会话，按设备单独退出或一键 **退出其他所有设备**。
 
-![个人设置 › 账号与安全：1 第三方账号绑定与解绑、2 两步验证设置、3 通行密钥管理、4 已登录设备与一键下线](https://static-docs.nocobase.com/v3/manual/foundation/authentication-security-20261229-zh.webp)
+![个人设置 › 账号与安全：1 第三方账号绑定与解绑、2 两步验证设置、3 通行密钥管理、4 已登录设备与一键下线](https://static-docs.nocobase.com/authentication-security-20261229-zh.webp)
 
 ## 后台权限
 

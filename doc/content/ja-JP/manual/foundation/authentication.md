@@ -22,7 +22,7 @@ metaDescription: NocoBase が対応するログイン方式（パスワード、
 
 **System settings › Authentication** には、**Authenticators** と **Sessions & security** の 2 つのタブがあります。**Authenticators** タブでは、左の一覧と右の設定画面で、すべてのログイン方式をまとめて管理できます。変更やオン・オフはすぐに反映され、ログイン中のメンバーには影響しません。
 
-![System settings › Authentication：1 ログイン方式とセッションのタブ、2 ログイン方式の一覧と追加ボタン、3 設定画面とすぐに反映されるスイッチ、4 パスワード・登録・再設定のタブ](https://static-docs.nocobase.com/v3/manual/foundation/authentication-two-pane-20261229-en.webp)
+![System settings › Authentication：1 ログイン方式とセッションのタブ、2 ログイン方式の一覧と追加ボタン、3 設定画面とすぐに反映されるスイッチ、4 パスワード・登録・再設定のタブ](https://static-docs.nocobase.com/authentication-two-pane-20261229-en.webp)
 
 1. **ログイン方式とセッションのタブ**：**Authenticators** ですべてのログイン方式を管理し、**Sessions & security** でログインの有効期間、セッションの保存先、ログイン回数の制限を調整します。
 2. **ログイン方式の一覧と追加ボタン**：各項目の左の点で、オンかオフかがわかります。一覧の上の **`+`** から、ソーシャルログイン、OIDC、パスキー、業務プラットフォームを追加できます。同梱のプラグインがまだ有効でない場合は、コピーして使える 1 行のコマンドが表示されます。自分で追加した方式は、項目の右のメニューから削除できます（通知チャネルで使用中の場合は、先に関連付けを解除します）。
@@ -51,7 +51,7 @@ pnpm nocobase plugin register wecom     # WeCom
 2. アプリを再起動します。
 3. **System settings › Authentication** に戻り、 **`+`** からプラットフォームを選びます。認証情報を入力し、画面の案内に沿ってコールバック URL を登録します。**Test connection** に成功したら **Add and turn on** をクリックします。すぐに利用できます。
 
-![System settings › Authentication での Feishu / Lark の設定：1 接続テストとオン・オフの切り替え、2 コールバック URL、3 プラットフォームとアプリの認証情報、4 クライアント内での自動ログイン](https://static-docs.nocobase.com/v3/manual/foundation/authentication-im-platform-20261229-en.webp)
+![System settings › Authentication での Feishu / Lark の設定：1 接続テストとオン・オフの切り替え、2 コールバック URL、3 プラットフォームとアプリの認証情報、4 クライアント内での自動ログイン](https://static-docs.nocobase.com/authentication-im-platform-20261229-en.webp)
 
 ### 各プラットフォームで申請する権限
 
@@ -108,14 +108,14 @@ pnpm nocobase plugin register auth-passkey
 2. アプリを再起動します。
 3. **System settings › Authentication** で **`+`** をクリックし、**Passkey** を追加してオンにします。
 
-![System settings › Authentication でのパスキーの設定：1 パスキーの項目、2 オン・オフの切り替え、3 ブラウザーに表示される名前](https://static-docs.nocobase.com/v3/manual/foundation/authentication-passkey-20261229-en.webp)
+![System settings › Authentication でのパスキーの設定：1 パスキーの項目、2 オン・オフの切り替え、3 ブラウザーに表示される名前](https://static-docs.nocobase.com/authentication-passkey-20261229-en.webp)
 
 - ブラウザーでパスキーを使えるのは、HTTPS または `localhost` でアクセスした場合だけです（IP アドレスでは使えません）。パスキーでログインするときは、二要素認証のコードを入力する必要はありません。
 - オンにすると、メンバーは **Personal settings › Account & security** で自分のパスキーを追加、名前変更、削除できます。ほかのログイン方式を 1 つ以上残す必要があり、パスキーだけにすることはできません。
 
 ログインページには、オンになっている方式が自動で表示されます（外部サービスとパスキーが合わせて 3 つ以上になると、アイコンだけの表示になります）。
 
-![ログインページ：1 アカウントとパスワードの入力欄、2 Feishu・DingTalk・WeCom のボタン、3 パスキーでのログイン](https://static-docs.nocobase.com/v3/manual/foundation/authentication-login-20261229-en.webp)
+![ログインページ：1 アカウントとパスワードの入力欄、2 Feishu・DingTalk・WeCom のボタン、3 パスキーでのログイン](https://static-docs.nocobase.com/authentication-login-20261229-en.webp)
 
 ## セッションとセキュリティの設定
 
@@ -135,7 +135,7 @@ pnpm nocobase plugin register auth-passkey
 - **二要素認証とパスキー**：管理者がオンにすると表示されます。QR コードを読み取って認証アプリを登録し、バックアップコードを保存または再発行できます。パスキーは **Add passkey** をクリックし、指紋、顔、画面ロック、セキュリティキーの案内に沿って登録します。
 - **ログイン中のデバイス**：ブラウザーとコマンドラインの有効なセッションを確認し、個別にログアウトするか、**Sign out of all other devices** でほかのすべてのデバイスからログアウトします。
 
-![Personal settings › Account & security：1 外部アカウントの連携、2 二要素認証、3 パスキーの管理、4 ログイン中のデバイス](https://static-docs.nocobase.com/v3/manual/foundation/authentication-security-20261229-en.webp)
+![Personal settings › Account & security：1 外部アカウントの連携、2 二要素認証、3 パスキーの管理、4 ログイン中のデバイス](https://static-docs.nocobase.com/authentication-security-20261229-en.webp)
 
 ## 管理権限
 

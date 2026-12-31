@@ -48,7 +48,8 @@ For a disk added on the page, **Delete** is unavailable, and the page says why, 
 
 - it is the default disk;
 - a setting names it, such as the disk for build artifacts or backups in application hosting;
-- a feature stores new files on it, or files are still stored on it.
+- a feature stores new files on it, or files are still stored on it;
+- the files of a feature could not be counted.
 
 Deleting a disk removes its configuration only. It does not move files.
 

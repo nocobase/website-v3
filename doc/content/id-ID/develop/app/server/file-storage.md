@@ -388,7 +388,7 @@ if (this.app.container.has(serverFileRepositoryManagerToken)) {
 }
 ```
 
-Tabel file memerlukan bidang `disk` yang berisi nama disk dan bidang `size` dalam byte, jika tidak file-filenya tidak akan dihitung. Setelah terdaftar, disk tidak dapat dihapus di halaman pengaturan selama fitur masih menulis ke sana atau masih ada file di dalamnya. Jika kunci objek tidak berada di bidang `key`, tentukan bidangnya dengan `objectKey: { field, prefix }`.
+Tabel file memerlukan bidang `disk` yang berisi nama disk dan bidang `size` dalam byte; jika tidak, file-filenya tidak dapat dihitung dan tidak ada disk yang ditambahkan di halaman pengaturan yang bisa dihapus. Setelah terdaftar, disk tidak dapat dihapus di halaman pengaturan selama fitur masih menulis ke sana atau masih ada file di dalamnya. Jika kunci objek tidak berada di bidang `key`, tentukan bidangnya dengan `objectKey: { field, prefix }`.
 
 Jika salah satu pengaturan plugin Anda menyimpan nama disk, deklarasikan referensinya agar disk yang disebut tersebut juga tidak dapat dihapus. Jalur di `fields` bersifat relatif terhadap bagian konfigurasi: tulis `disk` untuk bidang tingkat atas dan `'artifacts.disk'` untuk bidang bersarang, tanpa menyertakan nama bagiannya.
 
@@ -400,7 +400,7 @@ defineAppConfig({
 ```
 
 - **Menonaktifkan atau melakukan eject rute manajemen**: halaman manajemen penyimpanan bawaan (`/settings/file-storage`) beserta endpoint untuk melihat, memeriksa, dan mengubah disk otomatis terdaftar ketika plugin autentikasi dan otorisasi keduanya aktif (lihat [Penyimpanan file](../../../manual/foundation/file-storage.md) di panduan pengguna untuk detail izin dan pengelolaan). Untuk menonaktifkan endpoint ini, gunakan `createFileServerPlugin({ storageManagementRoutes: false })` di `server/plugins.ts`. Untuk mengustomisasi halaman atau endpoint, jalankan `pnpm nocobase plugin eject file`.
-- **Penyimpanan kustom**: Untuk satu disk yang pengaturannya tetap berada di kode, berikan fungsi pabrik sinkron tanpa argumen yang mengembalikan `DriverContract` di bawah `disks` pada `server/config/drive.ts`; halaman pengaturan menampilkannya sebagai baca-saja. Agar administrator dapat menambahkan jenis penyimpanan ini di halaman, definisikan driver di dalam plugin: deklarasikan konfigurasinya dengan `defineDriveDriverVariant()` dan daftarkan di `boot()` menggunakan `driveDriversToken`, keduanya dari `@nocobase/app-server/drive`. Halaman akan menyusun formulir dari `fields` driver tersebut. Untuk memakai ikon atau formulir sendiri, daftarkan juga dengan `clientDriveDriversToken` dari `@nocobase/app-plugin-file/client`.
+- **Penyimpanan kustom**: Untuk satu disk yang pengaturannya tetap berada di kode, berikan fungsi pabrik sinkron tanpa argumen yang mengembalikan `DriverContract` di bawah `disks` pada `server/config/drive.ts`; halaman pengaturan menampilkannya sebagai baca-saja. Agar administrator dapat menambahkan jenis penyimpanan ini di halaman, definisikan driver di dalam plugin: deklarasikan konfigurasinya dengan `defineDriveDriverVariant()` lalu masukkan ke `configVariants` milik plugin server, kemudian daftarkan driver di `boot()` menggunakan `driveDriversToken`, keduanya dari `@nocobase/app-server/drive`. Halaman akan menyusun formulir dari `fields` driver tersebut. Untuk memakai ikon atau formulir sendiri, daftarkan juga dengan `clientDriveDriversToken` dari `@nocobase/app-plugin-file/client`.
 
 ## Dokumentasi terkait
 

@@ -388,7 +388,7 @@ if (this.app.container.has(serverFileRepositoryManagerToken)) {
 }
 ```
 
-Bảng tệp cần có trường `disk` lưu tên ổ đĩa và trường `size` tính bằng byte, nếu không tệp của bảng đó sẽ không được tính vào thống kê. Sau khi đăng ký, trang cài đặt sẽ không cho xóa ổ đĩa khi tính năng đó vẫn đang ghi vào ổ đĩa hoặc trên đó vẫn còn tệp. Nếu khóa đối tượng không nằm trong trường `key`, hãy khai báo bằng `objectKey: { field, prefix }`.
+Bảng tệp cần có trường `disk` lưu tên ổ đĩa và trường `size` tính bằng byte; nếu không, tệp của tính năng này sẽ không thể thống kê và mọi ổ đĩa được thêm trên trang cài đặt đều không thể xóa. Sau khi đăng ký, trang cài đặt sẽ không cho xóa ổ đĩa khi tính năng đó vẫn đang ghi vào ổ đĩa hoặc trên đó vẫn còn tệp. Nếu khóa đối tượng không nằm trong trường `key`, hãy khai báo bằng `objectKey: { field, prefix }`.
 
 Nếu một cài đặt của plugin lưu tên ổ đĩa, hãy khai báo tham chiếu để ổ đĩa được chỉ định cũng không thể bị xóa. Đường dẫn trong `fields` là tương đối so với mục cấu hình: viết `disk` cho trường cấp cao nhất và `'artifacts.disk'` cho trường lồng nhau, không kèm tên mục cấu hình.
 
@@ -400,7 +400,7 @@ defineAppConfig({
 ```
 
 - **Tắt hoặc eject các route quản trị**: trang quản lý lưu trữ tích hợp sẵn (`/settings/file-storage`) cùng các endpoint xem, kiểm tra và thay đổi ổ đĩa được tự động đăng ký khi cả hai plugin xác thực và phân quyền đều đang bật (xem [Lưu trữ tệp](../../../manual/foundation/file-storage.md) trong tài liệu hướng dẫn sử dụng để biết chi tiết quyền và cách quản lý). Để tắt các endpoint này, hãy dùng `createFileServerPlugin({ storageManagementRoutes: false })` trong `server/plugins.ts`. Để tùy biến trang hoặc endpoint, chạy `pnpm nocobase plugin eject file`.
-- **Lưu trữ tùy chỉnh**: Với một ổ đĩa duy nhất có cấu hình cố định trong mã nguồn, hãy truyền một hàm factory đồng bộ không tham số trả về `DriverContract` vào mục `disks` trong `server/config/drive.ts`; trang cài đặt sẽ hiển thị ổ đĩa này ở chế độ chỉ đọc. Để quản trị viên có thể thêm loại lưu trữ này ngay trên trang, hãy định nghĩa driver trong một plugin: khai báo cấu hình bằng `defineDriveDriverVariant()` và đăng ký trong `boot()` qua `driveDriversToken`, cả hai đều từ `@nocobase/app-server/drive`. Trang cài đặt sẽ tự dựng biểu mẫu từ `fields` của driver. Nếu cần biểu tượng hoặc biểu mẫu riêng, hãy đăng ký thêm qua `clientDriveDriversToken` từ `@nocobase/app-plugin-file/client`.
+- **Lưu trữ tùy chỉnh**: Với một ổ đĩa duy nhất có cấu hình cố định trong mã nguồn, hãy truyền một hàm factory đồng bộ không tham số trả về `DriverContract` vào mục `disks` trong `server/config/drive.ts`; trang cài đặt sẽ hiển thị ổ đĩa này ở chế độ chỉ đọc. Để quản trị viên có thể thêm loại lưu trữ này ngay trên trang, hãy định nghĩa driver trong một plugin: khai báo cấu hình bằng `defineDriveDriverVariant()` và đưa vào `configVariants` của server plugin, rồi đăng ký driver trong `boot()` qua `driveDriversToken`, cả hai đều từ `@nocobase/app-server/drive`. Trang cài đặt sẽ tự dựng biểu mẫu từ `fields` của driver. Nếu cần biểu tượng hoặc biểu mẫu riêng, hãy đăng ký thêm qua `clientDriveDriversToken` từ `@nocobase/app-plugin-file/client`.
 
 ## Tài liệu liên quan
 

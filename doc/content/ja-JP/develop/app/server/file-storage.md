@@ -388,7 +388,7 @@ if (this.app.container.has(serverFileRepositoryManagerToken)) {
 }
 ```
 
-ファイルテーブルにはディスク名を記録する `disk` フィールドとバイト単位の `size` フィールドが必要です。どちらかがないと集計対象になりません。登録後は、その機能が書き込み先として使っている間やファイルが残っている間、設定画面から該当ディスクを削除できなくなります。オブジェクトキーを `key` 以外のフィールドに保存している場合は `objectKey: { field, prefix }` で指定してください。
+ファイルテーブルにはディスク名を記録する `disk` フィールドとバイト単位の `size` フィールドが必要です。どちらかがないとその機能のファイルを集計できず、設定画面から追加したすべてのディスクが削除できなくなります。登録後は、その機能が書き込み先として使っている間やファイルが残っている間、設定画面から該当ディスクを削除できなくなります。オブジェクトキーを `key` 以外のフィールドに保存している場合は `objectKey: { field, prefix }` で指定してください。
 
 プラグインの設定項目にディスク名を保存する場合は参照を宣言してください。これにより指定されたディスクも削除保護の対象になります。`fields` のパスは設定セクションからの相対指定とし、トップレベルなら `disk`、ネスト項目なら `'artifacts.disk'` のようにセクション名を付けずに記述します。
 
@@ -400,7 +400,7 @@ defineAppConfig({
 ```
 
 - **管理 API の無効化またはイジェクト**：組み込みのストレージ管理ページ（`/settings/file-storage`）と、参照・チェック・変更用の各 API は、認証および認可プラグインがともに有効な場合に自動登録されます（権限詳細や管理手順はユーザーマニュアルの [ファイルストレージ](../../../manual/foundation/file-storage.md) を参照）。これらの組み込み管理 API を無効化する場合は、`server/plugins.ts` で `createFileServerPlugin({ storageManagementRoutes: false })` を使用します。ページや API をカスタマイズしたい場合は `pnpm nocobase plugin eject file` を実行してください。
-- **カスタムストレージ**：コードに固定した設定のディスクが 1 つだけ必要な場合は、`server/config/drive.ts` の `disks` に `DriverContract` を返す引数なしの同期ファクトリー関数を渡します（設定画面では読み取り専用表示になります）。管理者が設定画面からその種類のストレージを追加できるようにしたい場合は、プラグインでドライバーを定義します。`@nocobase/app-server/drive` の `defineDriveDriverVariant()` で設定を宣言し、`boot()` 内で同じく `driveDriversToken` を使って登録します。設定画面はドライバーの `fields` からフォームを自動生成します。独自アイコンや独自フォームを使う場合は、`@nocobase/app-plugin-file/client` の `clientDriveDriversToken` でも登録してください。
+- **カスタムストレージ**：コードに固定した設定のディスクが 1 つだけ必要な場合は、`server/config/drive.ts` の `disks` に `DriverContract` を返す引数なしの同期ファクトリー関数を渡します（設定画面では読み取り専用表示になります）。管理者が設定画面からその種類のストレージを追加できるようにしたい場合は、プラグインでドライバーを定義します。`@nocobase/app-server/drive` の `defineDriveDriverVariant()` で設定を宣言してサーバープラグインの `configVariants` に追加し、`boot()` 内で同じく `driveDriversToken` を使ってドライバーを登録します。設定画面はドライバーの `fields` からフォームを自動生成します。独自アイコンや独自フォームを使う場合は、`@nocobase/app-plugin-file/client` の `clientDriveDriversToken` でも登録してください。
 
 ## 関連ドキュメント
 

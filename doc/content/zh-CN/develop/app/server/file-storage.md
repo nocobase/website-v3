@@ -387,7 +387,7 @@ if (this.app.container.has(serverFileRepositoryManagerToken)) {
 }
 ```
 
-文件表需要有记录磁盘名称的 `disk` 字段和以字节为单位的 `size` 字段，否则不会计入统计。登记之后，只要该功能仍会写入某个磁盘，或仍有文件留在上面，这个磁盘就不能在设置页面删除。对象键不在 `key` 字段时，用 `objectKey: { field, prefix }` 指明。
+文件表需要有记录磁盘名称的 `disk` 字段和以字节为单位的 `size` 字段，否则该功能的文件无法统计，且所有在设置页面上添加的磁盘都将无法删除。登记之后，只要该功能仍会写入某个磁盘，或仍有文件留在上面，这个磁盘就不能在设置页面删除。对象键不在 `key` 字段时，用 `objectKey: { field, prefix }` 指明。
 
 如果插件的配置项保存的是磁盘名称，请声明引用，这样被指定的磁盘也不能删除。`fields` 中的路径相对于该配置段：顶层字段写 `disk`，嵌套字段写 `'artifacts.disk'`，不要带上配置段的名称。
 
@@ -399,7 +399,7 @@ defineAppConfig({
 ```
 
 - **关闭或弹出管理接口**：内置的存储管理页（`/settings/file-storage`）及其查看、检查和修改接口在同时启用认证与授权插件时自动注册（详细权限与管理说明见使用手册 [文件存储](../../../manual/foundation/file-storage.md)）；如需关闭这些内置管理接口，可在 `server/plugins.ts` 改用 `createFileServerPlugin({ storageManagementRoutes: false })`；如需定制页面或接口，运行 `pnpm nocobase plugin eject file`。
-- **自定义存储**：只需要一个由代码固定配置的磁盘时，在 `server/config/drive.ts` 的 `disks` 中传入返回 `DriverContract` 的无参同步工厂函数；它在设置页面上只读。希望管理员能在页面上添加这种存储时，在插件中定义驱动：用 `defineDriveDriverVariant()` 声明配置，并在 `boot()` 中通过 `driveDriversToken` 注册，两者都来自 `@nocobase/app-server/drive`。页面会根据驱动的 `fields` 生成表单；需要自己的图标或表单时，再用 `@nocobase/app-plugin-file/client` 的 `clientDriveDriversToken` 注册。
+- **自定义存储**：只需要一个由代码固定配置的磁盘时，在 `server/config/drive.ts` 的 `disks` 中传入返回 `DriverContract` 的无参同步工厂函数；它在设置页面上只读。希望管理员能在页面上添加这种存储时，在插件中定义驱动：用 `defineDriveDriverVariant()` 声明配置并加入服务端插件的 `configVariants`，再在 `boot()` 中通过 `driveDriversToken` 注册驱动，两者都来自 `@nocobase/app-server/drive`。页面会根据驱动的 `fields` 生成表单；需要自己的图标或表单时，再用 `@nocobase/app-plugin-file/client` 的 `clientDriveDriversToken` 注册。
 
 ## 相关文档
 

@@ -48,7 +48,8 @@ Untuk disk yang ditambahkan di halaman ini, **Delete** tidak tersedia (dan halam
 
 - disk tersebut adalah disk default;
 - ada pengaturan yang menyebutnya, seperti disk untuk artefak build atau cadangan di hosting aplikasi;
-- ada fitur yang menyimpan file baru di sana, atau masih ada file yang tersimpan di dalamnya.
+- ada fitur yang menyimpan file baru di sana, atau masih ada file yang tersimpan di dalamnya;
+- file dari suatu fitur tidak dapat dihitung.
 
 Menghapus disk hanya menghapus konfigurasinya dan tidak memindahkan file.
 

@@ -191,7 +191,7 @@ pnpm nocobase config store clear
 ## 相关文档
 
 - 在后台直接管理品牌外观与默认语言：[外观](../foundation/appearance.md)
-- 配置对象存储与后台连通性巡检：[文件存储](../foundation/file-storage.md)
+- 在后台管理和检查存储磁盘：[文件存储](../foundation/file-storage.md)
 - 生产上线与集群共享后端配置：[生产部署](deployment/overview.md)、[集群部署](cluster/overview.md)
 - 完整 29 个内置配置分区、环境变量与错误码字典：[配置项参考](../../develop/reference/configuration.md)、[命令行参考](../../develop/reference/cli.md)
 - 深入了解五层加载原理与自定义配置开发：[配置加载机制](../../develop/framework/configuration-loading.md)、[服务端配置](../../develop/app/server/configuration.md)

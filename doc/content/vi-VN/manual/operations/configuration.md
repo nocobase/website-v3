@@ -191,7 +191,7 @@ Tôi muốn chuyển cơ sở dữ liệu production sang PostgreSQL và khóa a
 ## Tài liệu liên quan
 
 - Quản lý nhận diện thương hiệu, giao diện và ngôn ngữ mặc định trên UI: [Giao diện](../foundation/appearance.md)
-- Cấu hình lưu trữ đối tượng và chạy kiểm tra kết nối trên UI: [Lưu trữ tệp](../foundation/file-storage.md)
+- Quản lý và kiểm tra ổ đĩa lưu trữ trên giao diện quản trị: [Lưu trữ tệp](../foundation/file-storage.md)
 - Triển khai production và backend cụm dùng chung: [Triển khai production](deployment/overview.md), [Triển khai cụm](cluster/overview.md)
 - Đầy đủ 29 mục cấu hình tích hợp sẵn, biến môi trường và từ điển mã lỗi: [Tài liệu tham khảo cấu hình](../../develop/reference/configuration.md), [Tài liệu tham khảo CLI](../../develop/reference/cli.md)
 - Tìm hiểu sâu mô hình nạp 5 lớp và phát triển cấu hình tùy chỉnh: [Nạp cấu hình](../../develop/framework/configuration-loading.md), [Cấu hình server](../../develop/app/server/configuration.md)

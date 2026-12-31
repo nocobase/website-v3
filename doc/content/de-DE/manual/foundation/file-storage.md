@@ -48,7 +48,8 @@ Bei einem über die Seite hinzugefügten Datenträger ist **Delete** nicht verf�
 
 - er der Standarddatenträger ist;
 - eine Einstellung ihn benennt, zum Beispiel der Datenträger für Build-Artefakte oder Backups beim Anwendungs-Hosting;
-- eine Funktion neue Dateien darauf speichert oder noch Dateien darauf liegen.
+- eine Funktion neue Dateien darauf speichert oder noch Dateien darauf liegen;
+- die Dateien einer Funktion nicht gezählt werden konnten.
 
 Das Löschen eines Datenträgers entfernt nur seine Konfiguration; Dateien werden nicht verschoben.
 

@@ -191,7 +191,7 @@ Ich möchte die Produktionsdatenbank auf PostgreSQL umstellen und audit.retentio
 ## Weiterführende Dokumentation
 
 - Branding, Erscheinungsbild und Standardsprache in der Oberfläche verwalten: [Erscheinungsbild](../foundation/appearance.md)
-- Objektspeicher konfigurieren und Verbindungstests in der Oberfläche ausführen: [Dateispeicher](../foundation/file-storage.md)
+- Speicher-Datenträger in der Oberfläche verwalten und prüfen: [Dateispeicher](../foundation/file-storage.md)
 - Produktiver Rollout und gemeinsame Cluster-Backends: [Produktions-Deployment](deployment/overview.md), [Cluster-Deployment](cluster/overview.md)
 - Alle 29 integrierten Abschnitte, Umgebungsvariablen und Fehlercode-Übersicht: [Konfigurationsreferenz](../../develop/reference/configuration.md), [CLI-Referenz](../../develop/reference/cli.md)
 - Vertiefung des 5-Schichten-Lademodells und Entwicklung eigener Konfigurationen: [Konfigurationsladung](../../develop/framework/configuration-loading.md), [Server-Konfiguration](../../develop/app/server/configuration.md)

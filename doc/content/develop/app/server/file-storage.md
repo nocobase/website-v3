@@ -388,7 +388,7 @@ if (this.app.container.has(serverFileRepositoryManagerToken)) {
 }
 ```
 
-The file table needs a `disk` field with the disk's name and a `size` field in bytes, or its files are not counted. Once registered, a disk cannot be deleted on the settings page while the feature still writes to it or still has files on it. If object keys are not in a `key` field, name the field with `objectKey: { field, prefix }`.
+The file table needs a `disk` field with the disk's name and a `size` field in bytes; otherwise its files cannot be counted, and no disk added on the settings page can be deleted. Once registered, a disk cannot be deleted on the settings page while the feature still writes to it or still has files on it. If object keys are not in a `key` field, name the field with `objectKey: { field, prefix }`.
 
 If one of your plugin's settings holds a disk name, declare the reference, so the disk it names cannot be deleted either. Paths in `fields` are relative to the configuration section: write `disk` for a top-level field and `'artifacts.disk'` for a nested one, without the section's name.
 
@@ -400,7 +400,7 @@ defineAppConfig({
 ```
 
 - **Disabling or ejecting management routes**: the built-in storage management page (`/settings/file-storage`) and its endpoints for viewing, checking and changing disks are registered automatically when both the authentication and authorization plugins are enabled (see [File storage](../../../manual/foundation/file-storage.md) in the user manual for permissions and management details). To disable these endpoints, use `createFileServerPlugin({ storageManagementRoutes: false })` in `server/plugins.ts`. To customize the page or endpoints, run `pnpm nocobase plugin eject file`.
-- **Custom storage**: For a single disk whose settings stay in code, pass a zero-argument synchronous factory function returning a `DriverContract` under `disks` in `server/config/drive.ts`; the settings page shows it as read-only. To let administrators add this kind of storage on the page, define a driver in a plugin: declare its configuration with `defineDriveDriverVariant()` and register it in `boot()` with `driveDriversToken`, both from `@nocobase/app-server/drive`. The page builds the form from the driver's `fields`. To use an icon or a form of your own, also register it with `clientDriveDriversToken` from `@nocobase/app-plugin-file/client`.
+- **Custom storage**: For a single disk whose settings stay in code, pass a zero-argument synchronous factory function returning a `DriverContract` under `disks` in `server/config/drive.ts`; the settings page shows it as read-only. To let administrators add this kind of storage on the page, define a driver in a plugin: declare its configuration with `defineDriveDriverVariant()` and add it to the server plugin's `configVariants`, then register the driver in `boot()` with `driveDriversToken`, both from `@nocobase/app-server/drive`. The page builds the form from the driver's `fields`. To use an icon or a form of your own, also register it with `clientDriveDriversToken` from `@nocobase/app-plugin-file/client`.
 
 ## Related documentation
 

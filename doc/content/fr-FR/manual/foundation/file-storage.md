@@ -48,7 +48,8 @@ Pour un disque ajouté sur la page, **Delete** est indisponible (la page en indi
 
 - c'est le disque par défaut ;
 - un paramètre le référence, par exemple le disque des artefacts de build ou des sauvegardes dans l'hébergement d'applications ;
-- une fonctionnalité y stocke de nouveaux fichiers ou des fichiers y sont encore présents.
+- une fonctionnalité y stocke de nouveaux fichiers ou des fichiers y sont encore présents ;
+- les fichiers d'une fonctionnalité n'ont pas pu être comptabilisés.
 
 Supprimer un disque ne retire que sa configuration ; aucun fichier n'est déplacé.
 

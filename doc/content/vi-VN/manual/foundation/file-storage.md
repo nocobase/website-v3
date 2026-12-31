@@ -48,7 +48,8 @@ Với ổ đĩa được thêm trên trang, nút **Delete** sẽ bị vô hiệu
 
 - đó là ổ đĩa mặc định;
 - có cài đặt đang tham chiếu tới nó, chẳng hạn ổ đĩa cho artifact build hoặc bản sao lưu trong tính năng lưu trữ ứng dụng (application hosting);
-- có tính năng đang lưu tệp mới lên ổ đĩa đó, hoặc trên đó vẫn còn tệp.
+- có tính năng đang lưu tệp mới lên ổ đĩa đó, hoặc trên đó vẫn còn tệp;
+- không thể thống kê được tệp của một tính năng nào đó.
 
 Xóa ổ đĩa chỉ gỡ bỏ cấu hình và không di chuyển tệp.
 

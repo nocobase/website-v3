@@ -24,6 +24,8 @@ Sinkronisasi departemen juga memerlukan plugin departemen, yang sudah termasuk d
 
 ## Menambahkan sumber
 
+Kelola sumber di halaman ini. Pengaturan tersimpan di basis data. Tambahkan sumber yang sebelumnya hanya ada di `config.yml`. Jika sudah ada riwayat sinkronisasi, minta administrator memigrasikan sumber dengan ID asli terlebih dahulu.
+
 Satu sumber mewakili satu direktori atau sebagian darinya. Di tab **Sources**, klik **Add source**, isi nama, pilih jenis sumber **LDAP / Active Directory**, lalu pilih mode koneksi:
 
 | | Link existing authenticator (disarankan) | Standalone |
@@ -34,6 +36,8 @@ Satu sumber mewakili satu direktori atau sebagian darinya. Di tab **Sources**, k
 | Set izin akun baru | Diberikan sesuai pengaturan metode masuk | Hanya izin bawaan sistem |
 
 Setelah ada data yang ditulis, mode koneksi, metode masuk, dan atribut ID eksternal tidak dapat diganti lagi.
+
+Menghapus autentikator menghentikan sinkronisasi. Buat kembali dengan nama, jenis, dan atribut ID eksternal yang sama. Perubahan atribut hanya memerlukan konfirmasi jika ada akun tertaut.
 
 ### Menautkan metode masuk yang ada
 
@@ -61,7 +65,7 @@ Alamat server harus memakai `ldaps://`, atau `ldap://` yang dienkripsi dengan St
 | **Link users by username**, **Link users by email** | Menautkan akun yang ada secara otomatis jika nama pengguna atau email cocok dan namanya juga sama. Jika dimatikan, administrator mengonfirmasi satu per satu |
 | **Create accounts for new users** | Jika dimatikan, akun yang ada hanya ditautkan dan diperbarui. Harus aktif jika kedua pengaturan di atas dimatikan |
 | **Parent department** | Departemen tempat departemen dari sumber diletakkan. Jika kosong, semuanya berada di tingkat teratas |
-| **Create a department** | Sinkronisasi pertama membuat satu departemen di bawah departemen induk dan meletakkan semua departemen sumber di bawahnya |
+| **Create a department** | Departemen dibuat di bawah induk yang dipilih saat sumber disimpan. Pilih nama lain jika sudah ada nama yang sama di tingkat tersebut. |
 
 Jika ada beberapa sumber, sebaiknya tetapkan departemen induk dan aktifkan **Create a department** untuk setiap sumber tambahan sebelum sinkronisasi pertamanya. Misalnya, letakkan semua departemen dari direktori pabrik di bawah "Kantor pusat / Pabrik Suzhou" agar tidak bentrok dengan departemen bernama sama di kantor pusat.
 

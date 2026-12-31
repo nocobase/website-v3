@@ -196,6 +196,8 @@ Ajoutez `HrSyncProvider` aux `serviceProviders` de `defineServerPlugin()`. Voir 
 
 Le formulaire de paramètres est généré à partir des champs déclarés. `connectionFields` décrit la connexion et `optionFields` ce qu'il faut synchroniser. Fournissez au moins `connectionFields` ou `authenticator`.
 
+La synchronisation stocke les sources dans `userSyncSources` et chiffre ensemble `connection` et `options`. Les paramètres sont conservés quand le plugin est désactivé. Il est inutile de les déclarer dans la configuration de l’application.
+
 ### Paramètres de connexion et secrets
 
 - Marquez chaque mot de passe, jeton et clé avec `secret: true`. La valeur est chiffrée à l'enregistrement et n'est jamais renvoyée à la page. `test()` et `read()` reçoivent la valeur déchiffrée.

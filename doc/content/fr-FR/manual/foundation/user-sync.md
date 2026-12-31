@@ -24,6 +24,8 @@ La synchronisation des départements nécessite aussi le plugin des département
 
 ## Ajouter une source
 
+Gérez les sources sur cette page. Elles sont enregistrées en base de données. Ajoutez les sources qui figuraient uniquement dans `config.yml`. Si une source a un historique, demandez d’abord à l’administrateur de la migrer avec son identifiant initial.
+
 Une source correspond à un annuaire ou à une partie d'annuaire. Dans l'onglet **Sources**, cliquez sur **Add source**, saisissez un nom, choisissez le type **LDAP / Active Directory**, puis le mode de connexion :
 
 | | Link existing authenticator (recommandé) | Standalone |
@@ -34,6 +36,8 @@ Une source correspond à un annuaire ou à une partie d'annuaire. Dans l'onglet 
 | Ensembles de permissions des nouveaux comptes | Attribués selon la méthode de connexion | Permissions par défaut du système uniquement |
 
 Une fois des données écrites, le mode de connexion, la méthode de connexion et l'attribut d'ID externe ne peuvent plus être changés.
+
+La suppression de l’authentificateur interrompt la synchronisation. Recréez-le avec les mêmes nom, type et attribut d’identifiant externe. Seule la présence de comptes liés impose de confirmer un changement d’attribut.
 
 ### Associer une méthode de connexion existante
 
@@ -61,7 +65,7 @@ L'adresse du serveur doit utiliser `ldaps://`, ou `ldap://` chiffré par StartTL
 | **Link users by username**, **Link users by email** | Associe automatiquement un compte existant lorsque l'identifiant ou l'e-mail correspond et que le nom est identique. Si l'option est désactivée, un administrateur confirme chaque cas |
 | **Create accounts for new users** | Si l'option est désactivée, les comptes existants sont associés et mis à jour, mais aucun n'est créé. Elle doit être activée lorsque les deux options précédentes sont désactivées |
 | **Parent department** | Département sous lequel placer ceux de la source. S'il est vide, ils sont placés au premier niveau |
-| **Create a department** | La première synchronisation crée un département sous le département parent et y place tous ceux de la source |
+| **Create a department** | L’enregistrement crée le service sous le parent choisi. Si un service du même niveau porte déjà ce nom, choisissez-en un autre. |
 
 Si vous avez plusieurs sources, définissez un département parent et activez **Create a department** pour chaque source supplémentaire avant sa première synchronisation. Par exemple, placez tous les départements d'une usine sous « Siège / Usine de Suzhou » : ils n'entreront pas en conflit avec les départements homonymes du siège.
 

@@ -10,7 +10,7 @@ Plugin sumber menghubungkan sistem eksternal, seperti sistem HR atau direktori p
 
 ## Menjalankan contoh HR
 
-[Contoh HR](https://github.com/nocobase/nocobase/tree/9fe0d7d5a8ae8569c3a360ef163f09f36e359456/packages/examples/app-plugin-user-sync-example) adalah plugin sumber minimal yang lengkap dengan API HR simulasi. Contoh ini tidak diterbitkan ke npm dan harus dijalankan di repositori kode sumber NocoBase.
+[Contoh HR](https://github.com/nocobase/nocobase/tree/914da4ef1a5e417119059f67aee44e7455bd9e41/packages/plugins/app-plugin-user-sync/examples/hr) adalah sumber sinkronisasi minimal yang lengkap dengan API HR simulasi. Contoh ini berada di dalam kode sumber plugin sinkronisasi pengguna, tidak termasuk dalam paket npm yang diterbitkan, dan harus dijalankan di repositori kode sumber NocoBase.
 
 1. Pasang dependensi di direktori akar repositori, masuk ke templat bawaan, lalu buat konfigurasinya. Di sini digunakan SQLite sebagai contoh:
 
@@ -20,23 +20,32 @@ Plugin sumber menghubungkan sistem eksternal, seperti sistem HR atau direktori p
    pnpm nocobase config init --dialect sqlite
    ```
 
-2. Daftarkan plugin sinkronisasi pengguna dan plugin contoh, lalu jalankan aplikasi:
+2. Daftarkan plugin sinkronisasi pengguna, lalu salin contoh ke dalam aplikasi:
 
    ```bash
    pnpm nocobase plugin register user-sync --workspace-root ../../.. --app app-template-default
-   pnpm nocobase plugin register @nocobase/app-plugin-user-sync-example --workspace-root ../../.. --app app-template-default
-   pnpm dev
+   cp -R ../../plugins/app-plugin-user-sync/examples/hr server/hr-example
    ```
 
-3. Masuk sebagai administrator, buka **System settings › User sync**, klik **Add source**, lalu pilih jenis sumber **HR system**.
-4. Isi **API URL** dengan alamat `Local:` yang ditampilkan saat aplikasi dimulai ditambah `/api/userSyncExample`, misalnya `http://127.0.0.1:13000/main/api/userSyncExample`. Isi **API key** dengan `demo-hr-key`.
-5. Klik **Test connection**, lalu **Save and start sync**, dan klik **Confirm and write** di pratinjau.
+3. Tambahkan contoh di `server/app.ts`, lalu jalankan aplikasi dengan `pnpm dev`:
+
+   ```ts
+   import { addHrExample } from './hr-example/index.js';
+
+   // Di dalam createApp():
+   app.addRuntimeContributions(runtime);
+   addHrExample(app);
+   ```
+
+4. Masuk sebagai administrator, buka **System settings › User sync**, klik **Add source**, lalu pilih jenis sumber **HR system**.
+5. Isi **API URL** dengan alamat `Local:` yang ditampilkan saat aplikasi dimulai ditambah `/api/userSyncExample`, misalnya `http://127.0.0.1:13000/main/api/userSyncExample`. Isi **API key** dengan `demo-hr-key`.
+6. Klik **Test connection**, lalu **Save and start sync**, dan klik **Confirm and write** di pratinjau.
 
 ![Menambahkan sumber sistem HR: isi URL dan kunci API, uji koneksi berhasil (tangkapan layar menampilkan antarmuka berbahasa Mandarin)](/assets/develop/plugins/user-sync-hr-source-zh.webp)
 
 **Selesai jika**: di aplikasi kosong, pratinjau menampilkan 4 departemen dan 7 pengguna yang akan dibuat. Setelah ditulis, sinkronisasi ulang menampilkan "Everything is up to date".
 
-Data contoh mencakup karyawan tanpa email, dengan email bersama, dengan nama pengguna yang tidak sesuai aturan, dan yang sudah keluar. Bandingkan dengan catatan di pratinjau untuk melihat cara setiap kasus ditangani. Perintah di atas mengubah `package.json` templat, berkas pendaftaran plugin, dan berkas kunci. Kembalikan semuanya sebelum melakukan commit kode.
+Data contoh mencakup karyawan tanpa email, dengan email bersama, dengan nama pengguna yang tidak sesuai aturan, dan yang sudah keluar. Bandingkan dengan catatan di pratinjau untuk melihat cara setiap kasus ditangani. Langkah-langkah di atas mengubah `package.json` templat, berkas pendaftaran plugin, `server/app.ts`, dan berkas kunci. Kembalikan semuanya dan hapus `server/hr-example` sebelum melakukan commit kode.
 
 ## Membuat plugin sumber
 
@@ -310,7 +319,7 @@ Pengecualian lain ditulis ke log server, dan administrator hanya melihat "The co
 
 ## Menguji dan memeriksa
 
-Pengujian otomatis dapat menjalankan server HTTP lokal sebagai pengganti sistem eksternal. Lihat [pengujian contoh HR](https://github.com/nocobase/nocobase/blob/9fe0d7d5a8ae8569c3a360ef163f09f36e359456/packages/examples/app-plugin-user-sync-example/tests/hr-source.test.ts). Cakup setidaknya:
+Pengujian otomatis dapat menjalankan server HTTP lokal sebagai pengganti sistem eksternal. Lihat [pengujian contoh HR](https://github.com/nocobase/nocobase/blob/914da4ef1a5e417119059f67aee44e7455bd9e41/packages/plugins/app-plugin-user-sync/tests/server/hr-example.test.ts). Cakup setidaknya:
 
 - kunci yang benar dan salah, server yang tidak dapat dijangkau, dan format respons yang salah;
 - sinkronisasi pengguna saja dan departemen saja;

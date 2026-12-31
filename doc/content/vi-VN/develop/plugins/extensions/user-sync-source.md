@@ -10,7 +10,7 @@ Plugin nguồn kết nối các hệ thống bên ngoài, như hệ thống nhâ
 
 ## Chạy ví dụ nhân sự
 
-[Ví dụ nhân sự](https://github.com/nocobase/nocobase/tree/9fe0d7d5a8ae8569c3a360ef163f09f36e359456/packages/examples/app-plugin-user-sync-example) là một plugin nguồn tối giản nhưng hoàn chỉnh, có sẵn API nhân sự mô phỏng. Ví dụ này không được phát hành trên npm mà cần chạy trong kho mã nguồn NocoBase.
+[Ví dụ nhân sự](https://github.com/nocobase/nocobase/tree/914da4ef1a5e417119059f67aee44e7455bd9e41/packages/plugins/app-plugin-user-sync/examples/hr) là một nguồn đồng bộ tối giản nhưng hoàn chỉnh, có sẵn API nhân sự mô phỏng. Ví dụ này nằm trong mã nguồn của plugin đồng bộ người dùng, không có trong gói npm được phát hành, nên cần chạy trong kho mã nguồn NocoBase.
 
 1. Cài đặt các gói phụ thuộc ở thư mục gốc của kho mã, vào mẫu mặc định và tạo cấu hình. Ở đây dùng SQLite làm ví dụ:
 
@@ -20,23 +20,32 @@ Plugin nguồn kết nối các hệ thống bên ngoài, như hệ thống nhâ
    pnpm nocobase config init --dialect sqlite
    ```
 
-2. Đăng ký plugin đồng bộ người dùng và plugin ví dụ, rồi khởi động ứng dụng:
+2. Đăng ký plugin đồng bộ người dùng và sao chép ví dụ vào ứng dụng:
 
    ```bash
    pnpm nocobase plugin register user-sync --workspace-root ../../.. --app app-template-default
-   pnpm nocobase plugin register @nocobase/app-plugin-user-sync-example --workspace-root ../../.. --app app-template-default
-   pnpm dev
+   cp -R ../../plugins/app-plugin-user-sync/examples/hr server/hr-example
    ```
 
-3. Đăng nhập bằng tài khoản quản trị viên, mở **System settings › User sync**, nhấp **Add source** và chọn loại nguồn **HR system**.
-4. Ở **API URL**, nhập địa chỉ `Local:` hiển thị khi khởi động kèm theo `/api/userSyncExample`, ví dụ `http://127.0.0.1:13000/main/api/userSyncExample`. Ở **API key**, nhập `demo-hr-key`.
-5. Nhấp **Test connection**, sau đó nhấp **Save and start sync**, rồi nhấp **Confirm and write** trong phần xem trước.
+3. Thêm ví dụ vào `server/app.ts`, rồi khởi động ứng dụng bằng `pnpm dev`:
+
+   ```ts
+   import { addHrExample } from './hr-example/index.js';
+
+   // Trong createApp():
+   app.addRuntimeContributions(runtime);
+   addHrExample(app);
+   ```
+
+4. Đăng nhập bằng tài khoản quản trị viên, mở **System settings › User sync**, nhấp **Add source** và chọn loại nguồn **HR system**.
+5. Ở **API URL**, nhập địa chỉ `Local:` hiển thị khi khởi động kèm theo `/api/userSyncExample`, ví dụ `http://127.0.0.1:13000/main/api/userSyncExample`. Ở **API key**, nhập `demo-hr-key`.
+6. Nhấp **Test connection**, sau đó nhấp **Save and start sync**, rồi nhấp **Confirm and write** trong phần xem trước.
 
 ![Thêm nguồn hệ thống nhân sự: nhập URL và khóa API, kiểm tra kết nối thành công (ảnh chụp màn hình dùng giao diện tiếng Trung)](/assets/develop/plugins/user-sync-hr-source-zh.webp)
 
 **Hoàn tất khi**: trong ứng dụng trống, phần xem trước cho thấy sẽ tạo 4 phòng ban và 7 người dùng. Sau khi ghi, đồng bộ lại sẽ hiển thị "Everything is up to date".
 
-Dữ liệu ví dụ gồm nhân viên không có email, dùng chung email, có tên đăng nhập không đúng quy tắc và đã nghỉ việc. Bạn có thể đối chiếu với ghi chú trong phần xem trước để biết từng trường hợp được xử lý thế nào. Các lệnh trên thay đổi `package.json` của mẫu, các tệp đăng ký plugin và tệp khóa. Hãy khôi phục chúng trước khi commit mã.
+Dữ liệu ví dụ gồm nhân viên không có email, dùng chung email, có tên đăng nhập không đúng quy tắc và đã nghỉ việc. Bạn có thể đối chiếu với ghi chú trong phần xem trước để biết từng trường hợp được xử lý thế nào. Các bước trên thay đổi `package.json` của mẫu, các tệp đăng ký plugin, `server/app.ts` và tệp khóa. Hãy khôi phục chúng và xóa `server/hr-example` trước khi commit mã.
 
 ## Tạo plugin nguồn
 
@@ -310,7 +319,7 @@ Các ngoại lệ khác được ghi vào nhật ký máy chủ, còn quản tr�
 
 ## Kiểm thử và xác minh
 
-Kiểm thử tự động có thể khởi động một máy chủ HTTP cục bộ thay cho hệ thống bên ngoài. Tham khảo [kiểm thử của ví dụ nhân sự](https://github.com/nocobase/nocobase/blob/9fe0d7d5a8ae8569c3a360ef163f09f36e359456/packages/examples/app-plugin-user-sync-example/tests/hr-source.test.ts). Tối thiểu cần bao quát:
+Kiểm thử tự động có thể khởi động một máy chủ HTTP cục bộ thay cho hệ thống bên ngoài. Tham khảo [kiểm thử của ví dụ nhân sự](https://github.com/nocobase/nocobase/blob/914da4ef1a5e417119059f67aee44e7455bd9e41/packages/plugins/app-plugin-user-sync/tests/server/hr-example.test.ts). Tối thiểu cần bao quát:
 
 - khóa đúng và khóa sai, không kết nối được, định dạng trả về sai;
 - chỉ đồng bộ người dùng, chỉ đồng bộ phòng ban;

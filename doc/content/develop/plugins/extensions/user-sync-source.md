@@ -10,7 +10,7 @@ A source plugin connects an external system, such as an HR system or a company d
 
 ## Run the HR example
 
-The [HR example](https://github.com/nocobase/nocobase/tree/9fe0d7d5a8ae8569c3a360ef163f09f36e359456/packages/examples/app-plugin-user-sync-example) is a complete, minimal source plugin with its own simulated HR API. It is not published to npm, so run it in the NocoBase source repository.
+The [HR example](https://github.com/nocobase/nocobase/tree/914da4ef1a5e417119059f67aee44e7455bd9e41/packages/plugins/app-plugin-user-sync/examples/hr) is a complete, minimal sync source with its own simulated HR API. It is example code in the source of the user sync plugin and not part of the published npm package, so run it in the NocoBase source repository.
 
 1. Install the dependencies in the repository root, go to the default template and create its configuration. This example uses SQLite:
 
@@ -20,23 +20,32 @@ The [HR example](https://github.com/nocobase/nocobase/tree/9fe0d7d5a8ae8569c3a36
    pnpm nocobase config init --dialect sqlite
    ```
 
-2. Register the user sync plugin and the example plugin, then start the application:
+2. Register the user sync plugin and copy the example into the application:
 
    ```bash
    pnpm nocobase plugin register user-sync --workspace-root ../../.. --app app-template-default
-   pnpm nocobase plugin register @nocobase/app-plugin-user-sync-example --workspace-root ../../.. --app app-template-default
-   pnpm dev
+   cp -R ../../plugins/app-plugin-user-sync/examples/hr server/hr-example
    ```
 
-3. Sign in as an administrator, open **System settings › User sync**, click **Add source** and choose the source type **HR system**.
-4. For **API URL**, enter the `Local:` address shown at startup followed by `/api/userSyncExample`, such as `http://127.0.0.1:13000/main/api/userSyncExample`. For **API key**, enter `demo-hr-key`.
-5. Click **Test connection**, then **Save and start sync**, and click **Confirm and write** in the preview.
+3. Add the example in `server/app.ts`, then start the application with `pnpm dev`:
+
+   ```ts
+   import { addHrExample } from './hr-example/index.js';
+
+   // In createApp():
+   app.addRuntimeContributions(runtime);
+   addHrExample(app);
+   ```
+
+4. Sign in as an administrator, open **System settings › User sync**, click **Add source** and choose the source type **HR system**.
+5. For **API URL**, enter the `Local:` address shown at startup followed by `/api/userSyncExample`, such as `http://127.0.0.1:13000/main/api/userSyncExample`. For **API key**, enter `demo-hr-key`.
+6. Click **Test connection**, then **Save and start sync**, and click **Confirm and write** in the preview.
 
 ![Add an HR system source: enter the API URL and key, and the connection test succeeds (the screenshot shows the Chinese interface)](/assets/develop/plugins/user-sync-hr-source-zh.webp)
 
 **Done when**: in an empty application, the preview shows 4 departments and 7 users to create. After writing, sync again and the page shows "Everything is up to date".
 
-The example data includes employees without an email, with a shared email, with an invalid username, and who have left. Compare them with the notes in the preview to see how each case is handled. The commands above change the `package.json` of the template, the plugin registration files and the lockfile. Restore them before you commit code.
+The example data includes employees without an email, with a shared email, with an invalid username, and who have left. Compare them with the notes in the preview to see how each case is handled. The steps above change the `package.json` of the template, the plugin registration files, `server/app.ts` and the lockfile. Restore them and delete `server/hr-example` before you commit code.
 
 ## Create a source plugin
 
@@ -310,7 +319,7 @@ Other exceptions go to the server log, and the administrator only sees "The conn
 
 ## Test and verify
 
-Automated tests can start a local HTTP server in place of the external system. See the [tests of the HR example](https://github.com/nocobase/nocobase/blob/9fe0d7d5a8ae8569c3a360ef163f09f36e359456/packages/examples/app-plugin-user-sync-example/tests/hr-source.test.ts). Cover at least:
+Automated tests can start a local HTTP server in place of the external system. See the [tests of the HR example](https://github.com/nocobase/nocobase/blob/914da4ef1a5e417119059f67aee44e7455bd9e41/packages/plugins/app-plugin-user-sync/tests/server/hr-example.test.ts). Cover at least:
 
 - a correct and a wrong key, an unreachable server and a wrong response format;
 - syncing users only and departments only;

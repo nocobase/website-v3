@@ -11,6 +11,8 @@ Di **System settings › Approvals**, administrator persetujuan dapat melihat se
 
 Pada tab System settings di **System settings › Roles & permissions**, izinkan peran membuka halaman Approvals, lalu pilih izinnya. Minimal satu dari izin "View approval flows" atau "View all approvals" diperlukan untuk membuka manajemen persetujuan.
 
+![Mengatur akses halaman dan izin operasi Approvals pada tab System settings di Roles & permissions](https://static-docs.nocobase.com/v3/manual/foundation/approvals/admin-permissions-20261231.webp)
+
 | Hal yang ingin dilakukan | Izin yang diperlukan |
 | --- | --- |
 | Melihat persetujuan dan versi | View approval flows |

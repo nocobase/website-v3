@@ -9,6 +9,8 @@ In **System settings › Approvals**, approval administrators see every approval
 
 On the System settings tab of **System settings › Roles & permissions**, let the role enter the Approvals page, then select its permissions. At least one of "View approval flows" and "View all approvals" is required to open approval management.
 
+![Configuring Approvals page access and operation permissions on the System settings tab of Roles & permissions](https://static-docs.nocobase.com/v3/manual/foundation/approvals/admin-permissions-20261231.webp)
+
 | What you want to do | Permission needed |
 | --- | --- |
 | View approvals and versions | View approval flows |

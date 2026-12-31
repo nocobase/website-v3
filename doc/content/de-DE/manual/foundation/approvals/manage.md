@@ -11,6 +11,8 @@ Unter **System settings › Approvals** sehen Freigabe-Administratoren alle Frei
 
 Gewähren Sie der Rolle unter **System settings › Roles & permissions** im Tab **System settings** zunächst den Zugriff auf die Seite **Approvals** und wählen Sie anschließend die gewünschten Berechtigungen aus. Um die Freigabeverwaltung öffnen zu können, ist mindestens „View approval flows“ oder „View all approvals“ erforderlich.
 
+![Konfiguration von Seitenzugriff und Aktionsberechtigungen für Approvals im Tab System settings unter Roles & permissions](https://static-docs.nocobase.com/v3/manual/foundation/approvals/admin-permissions-20261231.webp)
+
 | Aufgabe | Erforderliche Berechtigung |
 | --- | --- |
 | Freigaben und Versionen ansehen | View approval flows |

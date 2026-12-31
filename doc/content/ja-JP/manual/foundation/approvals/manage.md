@@ -9,6 +9,8 @@ description: "承認管理の権限設定、すべての承認申請の閲覧と
 
 **システム設定 › Roles & permissions** の **System settings** タブで、ロールが「Approvals」ページを開けるようにし、権限を選びます。承認管理を開くには、「View approval flows」と「View all approvals」の少なくとも一方が必要です。
 
+![Roles & permissions の System settings タブで Approvals のページアクセスと操作権限を設定する画面](https://static-docs.nocobase.com/v3/manual/foundation/approvals/admin-permissions-20261231.webp)
+
 | したいこと | 必要な権限 |
 | --- | --- |
 | 承認とバージョンの閲覧 | View approval flows |

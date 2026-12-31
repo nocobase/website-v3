@@ -11,6 +11,8 @@ Trong **System settings › Approvals**, quản trị viên phê duyệt có th�
 
 Trên tab System settings của **System settings › Roles & permissions**, cấp quyền truy cập trang Approvals cho vai trò, sau đó chọn các quyền chi tiết tương ứng. Vai trò cần ít nhất một trong hai quyền "View approval flows" hoặc "View all approvals" để mở trang quản lý phê duyệt.
 
+![Cấu hình quyền truy cập trang và các quyền thao tác cho Approvals trên tab System settings trong Roles & permissions](https://static-docs.nocobase.com/v3/manual/foundation/approvals/admin-permissions-20261231.webp)
+
 | Nhu cầu thao tác | Quyền cần cấp |
 | --- | --- |
 | Xem quy trình phê duyệt và phiên bản | View approval flows |

@@ -11,6 +11,8 @@ Dans **System settings › Approvals**, les administrateurs de validation ont un
 
 Dans l'onglet **System settings** de **System settings › Roles & permissions**, autorisez le rôle à accéder à la page **Approvals**, puis cochez ses permissions. Au moins l'une des deux permissions « View approval flows » ou « View all approvals » est requise pour ouvrir la gestion des validations.
 
+![Configuration de l'accès à la page Approvals et de ses permissions dans l'onglet System settings de Roles & permissions](https://static-docs.nocobase.com/v3/manual/foundation/approvals/admin-permissions-20261231.webp)
+
 | Action souhaitée | Permissions requises |
 | --- | --- |
 | Consulter les validations et versions | View approval flows |

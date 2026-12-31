@@ -34,11 +34,11 @@ Open **System settings › File storage** (`/main/settings/file-storage`) to man
 - **The built-in `local` disk**: Only its maximum file size can change, whether or not it is the default, and it cannot be deleted.
 - **Restore deployment settings**: Returns a disk that comes from the deployment, and was changed on this page, to its deployed settings. The disk is checked first here too.
 
-<!-- TODO(screenshot): ![System settings › File storage with the configured disks, their check results and the Add storage button](to be retaken and uploaded to OSS v3/manual/foundation/) -->
+![System settings › File storage: 1 buttons to check all disks and add storage, 2 check result of each disk, 3 row menu with the actions for one disk](https://static-docs.nocobase.com/v3/manual/foundation/file-storage-disks-v3.webp)
 
 ### Check that a disk works
 
-When someone with the **Check storage** permission opens the page, every fully configured disk without a result is checked once. You can also click **Check disk** or **Check all disks** at any time. A check only writes, reads and deletes a temporary file in the disk's `nocobase-check/` directory, never touches business files, and is recorded in [Audit logs](audit-logs.md). With several instances, only the instance that answers is checked.
+When someone with the **Check storage** permission opens the page, every fully configured disk without a result is checked once. You can also choose **Check storage** from a disk's row menu, or click **Check all disks**, at any time. A check only writes, reads and deletes a temporary file in the disk's `nocobase-check/` directory, never touches business files, and is recorded in [Audit logs](audit-logs.md). With several instances, only the instance that answers is checked.
 
 ### Disks that cannot be deleted
 
@@ -57,7 +57,7 @@ Deleting a disk removes its configuration only. It does not move files.
 
 The **Features** tab lists each feature that stores files, the disk it uses, whether downloads need sign-in and permission, and the number and total size of its files. With the matching plugins enabled, audit exports and the build artifacts of application hosting are listed too.
 
-<!-- TODO(screenshot): ![System settings › File storage › Features with each feature's disk, download method and file count](to be retaken and uploaded to OSS v3/manual/foundation/) -->
+![System settings › File storage › Features: 1 Features tab, 2 disk each feature uses, 3 download method, 4 number and total size of files](https://static-docs.nocobase.com/v3/manual/foundation/file-storage-features-v3.webp)
 
 ## Operational boundaries
 

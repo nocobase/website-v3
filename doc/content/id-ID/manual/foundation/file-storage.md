@@ -34,11 +34,11 @@ Buka **System settings › File storage** (`/main/settings/file-storage`) untuk 
 - **Disk bawaan `local`**: Baik berstatus default maupun tidak, hanya batas ukuran maksimum per file yang dapat diubah, dan disk ini tidak dapat dihapus.
 - **Pulihkan pengaturan deployment**: Mengembalikan disk yang berasal dari deployment dan sempat diubah di halaman ini ke pengaturan deployment semula. Disk juga diperiksa terlebih dahulu sebelum dipulihkan.
 
-<!-- TODO(screenshot): ![System settings › File storage menampilkan disk terkonfigurasi, hasil pemeriksaan, dan tombol Add storage](to be retaken and uploaded to OSS v3/manual/foundation/) -->
+![System settings › File storage: 1 tombol untuk memeriksa semua disk dan menambah penyimpanan, 2 hasil pemeriksaan tiap disk, 3 menu baris berisi tindakan untuk satu disk](https://static-docs.nocobase.com/v3/manual/foundation/file-storage-disks-v3.webp)
 
 ### Periksa apakah disk berfungsi
 
-Saat pengguna yang memiliki izin **Check storage** membuka halaman ini, setiap disk dengan konfigurasi lengkap yang belum memiliki hasil pemeriksaan akan diperiksa satu kali secara otomatis. Anda juga dapat mengeklik **Check disk** atau **Check all disks** kapan saja. Pemeriksaan hanya menulis, membaca, dan menghapus file sementara di direktori `nocobase-check/` pada disk tanpa menyentuh file bisnis, lalu mencatatnya di [Log audit](audit-logs.md). Pada deployment multi-instans, hanya instans yang merespons yang diperiksa.
+Saat pengguna yang memiliki izin **Check storage** membuka halaman ini, setiap disk dengan konfigurasi lengkap yang belum memiliki hasil pemeriksaan akan diperiksa satu kali secara otomatis. Anda juga dapat mengeklik **Check storage** di menu baris suatu disk, atau **Check all disks**, kapan saja. Pemeriksaan hanya menulis, membaca, dan menghapus file sementara di direktori `nocobase-check/` pada disk tanpa menyentuh file bisnis, lalu mencatatnya di [Log audit](audit-logs.md). Pada deployment multi-instans, hanya instans yang merespons yang diperiksa.
 
 ### Disk yang tidak dapat dihapus
 
@@ -57,7 +57,7 @@ Menghapus disk hanya menghapus konfigurasinya dan tidak memindahkan file.
 
 Tab **Features** mencantumkan setiap fitur yang menyimpan file, disk yang digunakan, apakah unduhan memerlukan masuk dan izin, serta jumlah dan ukuran total filenya. Jika plugin terkait aktif, ekspor log audit dan artefak build dari hosting aplikasi juga tercantum di sini.
 
-<!-- TODO(screenshot): ![System settings › File storage › Features menampilkan disk, metode unduhan, dan jumlah file tiap fitur](to be retaken and uploaded to OSS v3/manual/foundation/) -->
+![System settings › File storage › Features: 1 tab Features, 2 disk yang digunakan tiap fitur, 3 metode unduhan, 4 jumlah dan ukuran total file](https://static-docs.nocobase.com/v3/manual/foundation/file-storage-features-v3.webp)
 
 ## Batasan operasional
 

@@ -34,11 +34,11 @@ Ouvrez **System settings › File storage** (`/main/settings/file-storage`) pour
 - **Disque intégré `local`** : qu'il soit ou non le disque par défaut, seule sa taille maximale par fichier peut être modifiée, et il ne peut pas être supprimé.
 - **Restaurer les paramètres du déploiement** : rétablit les paramètres déployés d'un disque issu du déploiement qui a été modifié depuis cette page. Là aussi, le disque est vérifié avant restauration.
 
-<!-- TODO(screenshot): ![System settings › File storage affichant les disques configurés, leurs résultats de vérification et le bouton Add storage](to be retaken and uploaded to OSS v3/manual/foundation/) -->
+![System settings › File storage : 1 boutons pour vérifier tous les disques et ajouter un stockage, 2 résultat de la vérification de chaque disque, 3 menu de ligne avec les actions d'un disque](https://static-docs.nocobase.com/v3/manual/foundation/file-storage-disks-v3.webp)
 
 ### Vérifier qu'un disque fonctionne
 
-Lorsqu'une personne disposant de la permission **Check storage** ouvre la page, chaque disque entièrement configuré n'ayant pas encore de résultat est vérifié une fois automatiquement. Vous pouvez aussi cliquer à tout moment sur **Check disk** ou **Check all disks**. Une vérification se limite à écrire, lire et supprimer un fichier temporaire dans le répertoire `nocobase-check/` du disque, sans jamais toucher aux fichiers métier, et est consignée dans les [journaux d'audit](audit-logs.md). Dans un déploiement multi-instances, seule l'instance qui répond est vérifiée.
+Lorsqu'une personne disposant de la permission **Check storage** ouvre la page, chaque disque entièrement configuré n'ayant pas encore de résultat est vérifié une fois automatiquement. Vous pouvez aussi cliquer à tout moment sur **Check storage** dans le menu de la ligne d'un disque, ou sur **Check all disks**. Une vérification se limite à écrire, lire et supprimer un fichier temporaire dans le répertoire `nocobase-check/` du disque, sans jamais toucher aux fichiers métier, et est consignée dans les [journaux d'audit](audit-logs.md). Dans un déploiement multi-instances, seule l'instance qui répond est vérifiée.
 
 ### Disques ne pouvant pas être supprimés
 
@@ -57,7 +57,7 @@ Supprimer un disque ne retire que sa configuration ; aucun fichier n'est déplac
 
 L'onglet **Features** liste chaque fonctionnalité qui stocke des fichiers, le disque utilisé, si les téléchargements requièrent connexion et permission, ainsi que le nombre et la taille totale des fichiers. Lorsque les plugins correspondants sont activés, les exports d'audit et les artefacts de build de l'hébergement d'applications y figurent également.
 
-<!-- TODO(screenshot): ![System settings › File storage › Features affichant le disque, la méthode de téléchargement et le nombre de fichiers par fonctionnalité](to be retaken and uploaded to OSS v3/manual/foundation/) -->
+![System settings › File storage › Features : 1 onglet Features, 2 disque utilisé par chaque fonctionnalité, 3 méthode de téléchargement, 4 nombre et taille totale des fichiers](https://static-docs.nocobase.com/v3/manual/foundation/file-storage-features-v3.webp)
 
 ## Limites opérationnelles
 

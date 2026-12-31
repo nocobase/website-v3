@@ -34,11 +34,11 @@ Administratoren fügen Datenträger unter **System settings › File storage** h
 - **Integrierter Datenträger `local`**: Unabhängig davon, ob er als Standard dient oder nicht, lässt sich nur seine maximale Dateigröße ändern; löschen lässt er sich nicht.
 - **Deployment-Einstellungen wiederherstellen**: Setzt einen aus dem Deployment stammenden und auf dieser Seite geänderten Datenträger auf die bereitgestellten Einstellungen zurück. Auch hier wird der Datenträger zuvor geprüft.
 
-<!-- TODO(screenshot): ![System settings › File storage mit konfigurierten Datenträgern, Prüfergebnissen und der Schaltfläche Add storage](to be retaken and uploaded to OSS v3/manual/foundation/) -->
+![System settings › File storage: 1 Schaltflächen zum Prüfen aller Datenträger und zum Hinzufügen von Speicher, 2 Prüfergebnis je Datenträger, 3 Zeilenmenü mit den Aktionen für einen Datenträger](https://static-docs.nocobase.com/v3/manual/foundation/file-storage-disks-v3.webp)
 
 ### Prüfen, ob ein Datenträger funktioniert
 
-Wenn jemand mit der Berechtigung **Check storage** die Seite öffnet, wird jeder vollständig konfigurierte Datenträger ohne Ergebnis einmal automatisch geprüft. Sie können außerdem jederzeit auf **Check disk** oder **Check all disks** klicken. Eine Prüfung schreibt, liest und löscht lediglich eine temporäre Datei im Verzeichnis `nocobase-check/` des Datenträgers, tastet keine Geschäftsdateien an und wird in den [Audit-Protokollen](audit-logs.md) festgehalten. Bei mehreren Instanzen wird nur die antwortende Instanz geprüft.
+Wenn jemand mit der Berechtigung **Check storage** die Seite öffnet, wird jeder vollständig konfigurierte Datenträger ohne Ergebnis einmal automatisch geprüft. Sie können außerdem jederzeit im Zeilenmenü eines Datenträgers auf **Check storage** oder oben auf **Check all disks** klicken. Eine Prüfung schreibt, liest und löscht lediglich eine temporäre Datei im Verzeichnis `nocobase-check/` des Datenträgers, tastet keine Geschäftsdateien an und wird in den [Audit-Protokollen](audit-logs.md) festgehalten. Bei mehreren Instanzen wird nur die antwortende Instanz geprüft.
 
 ### Datenträger, die nicht gelöscht werden können
 
@@ -57,7 +57,7 @@ Das Löschen eines Datenträgers entfernt nur seine Konfiguration; Dateien werde
 
 Der Tab **Features** listet jede Funktion auf, die Dateien speichert, den verwendeten Datenträger, ob Downloads Anmeldung und Berechtigung erfordern sowie Anzahl und Gesamtgröße der Dateien. Sind die entsprechenden Plugins aktiviert, erscheinen hier auch Audit-Exporte und Build-Artefakte des Anwendungs-Hostings.
 
-<!-- TODO(screenshot): ![System settings › File storage › Features mit Datenträger, Download-Methode und Dateianzahl je Funktion](to be retaken and uploaded to OSS v3/manual/foundation/) -->
+![System settings › File storage › Features: 1 Tab Features, 2 verwendeter Datenträger je Funktion, 3 Download-Methode, 4 Anzahl und Gesamtgröße der Dateien](https://static-docs.nocobase.com/v3/manual/foundation/file-storage-features-v3.webp)
 
 ## Betriebliche Rahmenbedingungen
 

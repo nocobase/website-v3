@@ -34,11 +34,11 @@ Mở **System settings › File storage** (`/main/settings/file-storage`) để 
 - **Ổ đĩa tích hợp `local`**: Dù có phải ổ mặc định hay không, chỉ có thể thay đổi giới hạn dung lượng mỗi tệp và không thể xóa.
 - **Khôi phục cài đặt triển khai**: Đưa ổ đĩa vốn xuất phát từ cấu hình triển khai nhưng đã được chỉnh trên trang trở về cấu hình triển khai ban đầu. Ổ đĩa cũng được kiểm tra trước khi khôi phục.
 
-<!-- TODO(screenshot): ![System settings › File storage hiển thị các ổ đĩa đã cấu hình, kết quả kiểm tra và nút Add storage](to be retaken and uploaded to OSS v3/manual/foundation/) -->
+![System settings › File storage: 1 nút kiểm tra tất cả ổ đĩa và thêm nơi lưu trữ, 2 kết quả kiểm tra của từng ổ đĩa, 3 menu thao tác trên hàng của một ổ đĩa](https://static-docs.nocobase.com/v3/manual/foundation/file-storage-disks-v3.webp)
 
 ### Kiểm tra ổ đĩa có hoạt động không
 
-Khi người có quyền **Check storage** mở trang, mọi ổ đĩa đã cấu hình đầy đủ nhưng chưa có kết quả kiểm tra sẽ tự động được kiểm tra một lần. Bạn cũng có thể nhấn **Check disk** hoặc **Check all disks** bất cứ lúc nào. Lần kiểm tra chỉ ghi, đọc và xóa một tệp tạm trong thư mục `nocobase-check/` của ổ đĩa, không chạm vào tệp nghiệp vụ, và được ghi vào [Nhật ký kiểm toán](audit-logs.md). Khi chạy nhiều bản sao, chỉ bản sao phản hồi yêu cầu được kiểm tra.
+Khi người có quyền **Check storage** mở trang, mọi ổ đĩa đã cấu hình đầy đủ nhưng chưa có kết quả kiểm tra sẽ tự động được kiểm tra một lần. Bạn cũng có thể nhấn **Check storage** trong menu trên hàng của ổ đĩa, hoặc nhấn **Check all disks**, bất cứ lúc nào. Lần kiểm tra chỉ ghi, đọc và xóa một tệp tạm trong thư mục `nocobase-check/` của ổ đĩa, không chạm vào tệp nghiệp vụ, và được ghi vào [Nhật ký kiểm toán](audit-logs.md). Khi chạy nhiều bản sao, chỉ bản sao phản hồi yêu cầu được kiểm tra.
 
 ### Những ổ đĩa không thể xóa
 
@@ -57,7 +57,7 @@ Xóa ổ đĩa chỉ gỡ bỏ cấu hình và không di chuyển tệp.
 
 Tab **Features** liệt kê từng tính năng lưu tệp, ổ đĩa sử dụng, việc tải xuống có cần đăng nhập và phân quyền hay không, cùng số lượng và tổng dung lượng tệp. Khi bật các plugin tương ứng, tệp xuất nhật ký kiểm toán và artifact build của tính năng lưu trữ ứng dụng cũng xuất hiện tại đây.
 
-<!-- TODO(screenshot): ![System settings › File storage › Features hiển thị ổ đĩa, cách tải xuống và số tệp của từng tính năng](to be retaken and uploaded to OSS v3/manual/foundation/) -->
+![System settings › File storage › Features: 1 tab Features, 2 ổ đĩa mà từng tính năng sử dụng, 3 cách tải xuống, 4 số tệp và tổng dung lượng](https://static-docs.nocobase.com/v3/manual/foundation/file-storage-features-v3.webp)
 
 ## Ranh giới vận hành
 

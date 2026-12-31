@@ -34,11 +34,11 @@ metaDescription: NocoBase のファイルストレージの役割、対応スト
 - **組み込みの `local` ディスク**：既定ディスクであるかどうかに関わらず変更できるのは 1 ファイル上限のみで、削除できません。
 - **デプロイ設定の復元**：デプロイ設定に由来し、この画面で上書き変更したディスクをデプロイ時の設定へ戻します。復元前にも同様にチェックを実行します。
 
-<!-- TODO(screenshot): ![System settings › File storage：構成済みディスク、チェック結果、Add storage ボタン](to be retaken and uploaded to OSS v3/manual/foundation/) -->
+![System settings › File storage：1 すべてのディスクのチェックとストレージ追加のボタン、2 各ディスクのチェック結果、3 ディスクごとの操作メニュー](https://static-docs.nocobase.com/v3/manual/foundation/file-storage-disks-v3.webp)
 
 ### ディスクの動作確認
 
-**Check storage** 権限を持つメンバーが画面を開くと、設定が完了していてまだチェック結果がないディスクが 1 回自動チェックされます。いつでも **Check disk** または **Check all disks** をクリックして手動実行することもできます。チェックは対象ディスクの `nocobase-check/` ディレクトリ内で一時ファイルの書き込み・読み込み・削除を行うだけで業務ファイルには触れず、実行記録は[監査ログ](audit-logs.md)に残ります。複数インスタンス構成では、応答したインスタンスのみチェックします。
+**Check storage** 権限を持つメンバーが画面を開くと、設定が完了していてまだチェック結果がないディスクが 1 回自動チェックされます。いつでもディスクの行メニューの **Check storage**、または **Check all disks** をクリックして手動実行することもできます。チェックは対象ディスクの `nocobase-check/` ディレクトリ内で一時ファイルの書き込み・読み込み・削除を行うだけで業務ファイルには触れず、実行記録は[監査ログ](audit-logs.md)に残ります。複数インスタンス構成では、応答したインスタンスのみチェックします。
 
 ### 削除できないディスク
 
@@ -57,7 +57,7 @@ metaDescription: NocoBase のファイルストレージの役割、対応スト
 
 **Features** タブには、ファイルを保存する各機能、使用しているディスク、ダウンロードにログインと権限が必要かどうか、ファイル数と合計サイズが表示されます。対応するプラグインを有効にすると、監査ログのエクスポートファイルやアプリホスティングのビルド成果物もここに一覧表示されます。
 
-<!-- TODO(screenshot): ![System settings › File storage › Features：各機能の使用ディスク、ダウンロード方式、ファイル数](to be retaken and uploaded to OSS v3/manual/foundation/) -->
+![System settings › File storage › Features：1 Features タブ、2 各機能が使用するディスク、3 ダウンロード方式、4 ファイル数と合計サイズ](https://static-docs.nocobase.com/v3/manual/foundation/file-storage-features-v3.webp)
 
 ## 運用の境界
 

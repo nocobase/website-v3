@@ -13,7 +13,7 @@ Klik **Approvals** pada menu utama untuk membuka pusat persetujuan. Setiap pengg
 | Copied to me | Pengajuan yang ditembuskan kepada Anda |
 | Delegated by me (Pro) | Pengajuan yang ditangani oleh penerima delegasi Anda, dilengkapi tab Needs assignee, Pending, dan Handled |
 
-Edisi Pro juga menyediakan **Delegation rules** di bagian bawah sidebar untuk mengelola aturan delegasi pribadi Anda.
+Untuk aturan delegasi pribadi saat cuti atau dinas, lihat [Delegasi persetujuan](delegations.md).
 
 ## Ajukan persetujuan
 
@@ -64,64 +64,34 @@ Aksi yang tersedia bergantung pada jenis node dan pengaturan alur:
 
 **Aksi node persetujuan**
 
-| Aksi | Hasil |
-| --- | --- |
-| Approve | Melanjutkan ke tahap berikutnya, atau menunggu penyetuju lainnya |
-| Reject | Mengakhiri pengajuan |
-| Return | Mengembalikan pengajuan ke pemohon atau ke tahap sebelumnya |
+| Aksi | Hasil | Ketentuan komentar |
+| --- | --- | --- |
+| Approve | Melanjutkan ke tahap berikutnya, atau menunggu penyetuju lainnya | Opsional secara bawaan (dapat dikonfigurasi) |
+| Reject | Mengakhiri pengajuan | Wajib secara bawaan (dapat dikonfigurasi atau dinonaktifkan) |
+| Return | Mengembalikan pengajuan ke pemohon, tahap sebelumnya, atau tahap lebih awal yang pernah dilalui | Selalu wajib |
 
-Saat pemungutan suara menggunakan rasio atau jumlah, penolakan dihitung sebagai satu suara tidak setuju dan tidak langsung mengakhiri pengajuan. Aplikasi juga dapat menyediakan aksi kustom, seperti **Ask for feedback** pada tangkapan layar di bawah ini, untuk menanyakan masukan kepada peninjau sebelumnya.
+Saat pemungutan suara menggunakan rasio atau jumlah, penolakan dihitung sebagai satu suara tidak setuju dan tidak langsung mengakhiri pengajuan. Aplikasi juga dapat menyediakan [aksi kustom](../../../develop/app/approvals/extensions.md#tindakan-persetujuan-kustom), seperti **Ask for feedback** pada tangkapan layar di bawah ini, untuk menanyakan masukan kepada peninjau sebelumnya.
 
 **Aksi node penanganan**
 
-Node penanganan digunakan untuk melengkapi informasi atau menyelesaikan tugas, bukan untuk memberikan suara setuju atau tolak. Setelah semua bidang wajib diisi, klik **Complete** untuk meneruskan pengajuan ke tahap berikutnya.
+Node penanganan digunakan untuk melengkapi informasi atau menyelesaikan tugas, bukan untuk memberikan suara setuju atau tolak. Setelah semua bidang wajib diisi, klik **Complete** (komentar opsional secara bawaan) untuk meneruskan pengajuan ke tahap berikutnya.
 
 **Aksi umum**
 
-**Comment** dapat digunakan pada tahap mana pun untuk meninggalkan pesan tanpa memengaruhi rute alur.
+**Comment** dapat digunakan pada tahap mana pun untuk meninggalkan pesan (komentar wajib diisi) tanpa memengaruhi rute alur.
 
 ### Transfer dan tambah penanda tangan
 
 <span class="edition-badge professional" title="Tersedia pada edisi Professional dan Enterprise">Professional+</span>
 
-Kedua aksi ini berada di menu **More** pada kartu tugas:
+Kedua aksi ini berada di menu **More** pada kartu tugas (komentar opsional):
 
 - **Transfer**: meminta orang lain menangani tahap ini. Pilih pihak yang mengambil alih lalu jelaskan alasannya.
-- **Add signer**: meminta orang lain ikut menangani bersama Anda, atau memberikan pendapat terlebih dahulu. Pilih siapa yang ditambahkan lalu tuliskan hal yang perlu mereka konfirmasi.
+- **Add signer**: bekerja dalam salah satu dari dua mode yang dikonfigurasi pada node—baik **melanjutkan ke depan** (penanda tangan tambahan menyetujui, menolak, mengembalikan, atau menyelesaikan tahap sama seperti penanggung jawab asli) maupun **dikembalikan untuk keputusan** (penanda tangan tambahan mengirimkan **Agree** atau **Disagree**—dengan komentar wajib saat tidak setuju—tanpa menolak pengajuan, dan penanggung jawab asli mengambil keputusan akhir).
 
-Jika rentang orang dikonfigurasi untuk persetujuan atau tahap tersebut, pemilih hanya menampilkan orang di dalam rentang itu. Saat Anda ditambahkan sebagai penanda tangan untuk memberikan pendapat, pilih **Agree** atau **Disagree** beserta penjelasannya; penanggung jawab asli tetap mengambil keputusan akhir.
+Jika rentang orang dikonfigurasi untuk persetujuan atau tahap tersebut, pemilih hanya menampilkan orang di dalam rentang itu.
 
 ![Kartu tugas Pro: menu More menyediakan Transfer dan aksi kolaborasi lainnya, dengan aksi kustom Ask for feedback ditampilkan pada bilah aksi](https://static-docs.nocobase.com/v3/manual/foundation/approvals/task-more-menu-20261225.webp)
-
-## Delegasi persetujuan
-
-<span class="edition-badge professional" title="Tersedia pada edisi Professional dan Enterprise">Professional+</span>
-
-Sebelum bepergian atau mengambil cuti, Anda dapat menunjuk orang lain untuk menangani persetujuan yang masuk selama Anda tidak berada di tempat. Delegasi menggunakan dua menu di pusat persetujuan: **Delegation rules** di bagian bawah sidebar untuk mengelola aturan Anda, dan **Delegated by me** untuk menampilkan daftar pengajuan yang didelegasikan di samping setiap dokumen.
-
-### Aturan delegasi
-
-Buka **Delegation rules** di bagian bawah sidebar yang memiliki dua tab:
-
-- **My delegations**: klik **New delegation**, pilih penerima delegasi serta tanggal mulai dan berakhir (kedua tanggal termasuk), lalu simpan.
-  - Hanya persetujuan yang masuk selama periode aktif yang diteruskan ke penerima delegasi; pengajuan yang sudah ditugaskan sebelumnya tetap berada pada penanggung jawab asli.
-  - Tahap yang melarang delegasi tetap memerlukan penanggung jawab asli, dan penerima delegasi tidak pernah memutuskan pengajuannya sendiri.
-  - Delegasi hanya berlaku satu tingkat: persetujuan yang didelegasikan orang lain kepada Anda tidak diteruskan ke penerima delegasi Anda.
-  - Anda dapat mengedit atau membatalkan delegasi yang belum dimulai. Untuk delegasi yang sudah berlaku, gunakan **Change end date** atau **End now**.
-- **Delegated to me**: menampilkan delegasi yang diberikan orang lain kepada Anda. Pengajuan yang didelegasikan muncul langsung di **Waiting for me** dengan label nama orang yang Anda wakili, dan log aktivitas mencatat atas nama siapa aksi tersebut diambil.
-
-![Drawer New delegation: pilih penerima delegasi, tanggal, dan zona waktu, dilengkapi pratinjau periode di bagian bawah](https://static-docs.nocobase.com/v3/manual/foundation/approvals/delegation-new-20261225.webp)
-
-### Delegated by me dan penarikan kembali
-
-Buka **Delegated by me** di sidebar pusat persetujuan untuk memantau pengajuan yang didelegasikan di samping setiap dokumen melalui tab **All**, **Needs assignee**, **Pending**, dan **Handled**. Ketika masa delegasi berakhir, pengajuan yang belum ditangani penerima delegasi tidak kembali secara otomatis:
-
-- **Anda menariknya kembali**: pilih pengajuan di **Delegated by me** lalu klik **Recall** di header untuk menanganinya sendiri.
-- **Penerima delegasi mengembalikannya**: penerima delegasi mengeklik **Give back** di bawah menu **More** pada kartu tugas.
-
-Jika akun penerima delegasi dinonaktifkan atau penerima delegasi adalah pemohon itu sendiri, delegasi tidak berlaku dan pengajuan muncul di tab **Needs assignee** dengan lencana merah. Buka pengajuan tersebut lalu klik **Choose an assignee** untuk menugaskannya kepada diri sendiri atau orang lain.
-
-![Daftar dua panel Delegated by me dengan tab All, Needs assignee, Pending, dan Handled serta tombol Choose an assignee di sisi kanan](https://static-docs.nocobase.com/v3/manual/foundation/approvals/delegated-list-20261225.webp)
 
 ## Tembusan
 

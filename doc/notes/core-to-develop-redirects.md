@@ -3,7 +3,7 @@
 本文档记录 `/getting-started/`（5 页）、`/core/`（163 页）和 `/guides/`（31 页）下线后的 301 映射，以及阿里云 CDN EdgeScript 规则。
 
 - 三个目录在 7 个语种中的内容都已删除。301 已于 2026-12-29 在 `docs.nocobase.com` 生产环境上线并验证。
-- `/core/` 和 `/getting-started/` 逐页映射。审批开发参考直接下线，没有替代页面，也没有专门的规则。
+- `/core/` 和 `/getting-started/` 逐页映射；原审批开发参考 6 页（`/core/using-plugins/approvals/*`）已迁入开发手册 `/develop/app/approvals/{definition,hooks,form-pages,extensions,cli}/`（在 EdgeScript 更新前暂由现有目录兜底转往 `/manual/foundation/plugins/` 与 `/manual/foundation/approvals/overview/`）。
 - `/guides/` 和 `/faq/` 整体转到 `/manual/`，只有 6 个更早的旧址保留各自的目标。
 
 ## 一、关键约束
@@ -27,12 +27,18 @@
 
 ## 三、审批开发参考
 
-`/core/using-plugins/approvals/` 下的 6 页不单独映射，由已有的目录兜底处理：
+原 `/core/using-plugins/approvals/` 下的 6 页已迁入开发手册 **开发应用 › 审批**（`/develop/app/approvals/`，共 5 篇）。在 EdgeScript 按第七节“审批开发参考”更新前，已有目录兜底会先将它们转往 `/manual/foundation/plugins/` 与 `/manual/foundation/approvals/overview/`；更新后的目标映射如下：
 
 | 旧路径 | 目标路径 |
 | --- | --- |
-| `/core/using-plugins/approvals/` 及其 5 个子页面 | `/manual/foundation/plugins/` |
-| `/core/using-plugins/collaboration/{approvals,approval-flows}/{actions-and-extensions,form-pages,reference}/` | `/manual/foundation/approvals/overview/` |
+| `/core/using-plugins/approvals/`、`/core/using-plugins/approvals/files/` | `/develop/app/approvals/definition/` |
+| `/core/using-plugins/approvals/hooks/` | `/develop/app/approvals/hooks/` |
+| `/core/using-plugins/approvals/form-pages/` | `/develop/app/approvals/form-pages/` |
+| `/core/using-plugins/approvals/actions/` | `/develop/app/approvals/extensions/` |
+| `/core/using-plugins/approvals/cli/` | `/develop/app/approvals/cli/` |
+| `/core/using-plugins/collaboration/{approvals,approval-flows}/actions-and-extensions/` | `/develop/app/approvals/extensions/` |
+| `/core/using-plugins/collaboration/{approvals,approval-flows}/form-pages/` | `/develop/app/approvals/form-pages/` |
+| `/core/using-plugins/collaboration/{approvals,approval-flows}/reference/` | `/develop/app/approvals/definition/` |
 
 使用手册的旧址 `/manual/collaboration/approval-flows/` 不在 EdgeScript 中，由 `doc/astro.config.ts` 的静态跳页处理。
 
@@ -191,12 +197,12 @@
 | `/core/using-plugins/application-support/audit-logs/` | 审计日志 | `/manual/foundation/audit-logs/` | `manual` |
 | `/core/using-plugins/application-support/foundation/` | 应用底座 | `/manual/foundation/plugins/` | `manual` |
 | `/core/using-plugins/application-support/i18n/` | 多语言 | `/manual/foundation/appearance/` | `manual` |
-| `/core/using-plugins/approvals/` | 审批开发参考 | `/manual/foundation/plugins/` | `manual` |
-| `/core/using-plugins/approvals/actions/` | 审批操作 | `/manual/foundation/plugins/` | `manual` |
-| `/core/using-plugins/approvals/cli/` | 命令行与配置 | `/manual/foundation/plugins/` | `manual` |
-| `/core/using-plugins/approvals/files/` | 审批目录文件 | `/manual/foundation/plugins/` | `manual` |
-| `/core/using-plugins/approvals/form-pages/` | 自定义表单页 | `/manual/foundation/plugins/` | `manual` |
-| `/core/using-plugins/approvals/hooks/` | 钩子与通知事件 | `/manual/foundation/plugins/` | `manual` |
+| `/core/using-plugins/approvals/` | 审批开发参考 | `/develop/app/approvals/definition/` | `develop` |
+| `/core/using-plugins/approvals/actions/` | 审批操作 | `/develop/app/approvals/extensions/` | `develop` |
+| `/core/using-plugins/approvals/cli/` | 命令行与配置 | `/develop/app/approvals/cli/` | `develop` |
+| `/core/using-plugins/approvals/files/` | 审批目录文件 | `/develop/app/approvals/definition/` | `develop` |
+| `/core/using-plugins/approvals/form-pages/` | 自定义表单页 | `/develop/app/approvals/form-pages/` | `develop` |
+| `/core/using-plugins/approvals/hooks/` | 钩子与通知事件 | `/develop/app/approvals/hooks/` | `develop` |
 | `/core/using-plugins/authentication/api-keys/` | API 密钥 | `/manual/foundation/api-keys/` | `manual` |
 | `/core/using-plugins/authentication/sign-in/` | 身份认证 | `/manual/foundation/authentication/` | `manual` |
 | `/core/using-plugins/authentication/users/` | 用户管理 | `/manual/foundation/users/` | `manual` |
@@ -257,6 +263,7 @@
 | `/core/multi-app/*`（10 组） | `/core/architecture/multi-app/*` | `/manual/platform/multi-app/` |
 | `/core/architecture/multi-app/{deployment,environments,migration,templates}/`（4 组） | `/core/architecture/multi-app/{nodes,external-apps,artifacts}/` | `/manual/platform/multi-app/` |
 | `/core/using-plugins/collaboration/{approval,task-center}/` | `/manual/foundation/approvals/overview/` | `/manual/foundation/approvals/overview/` |
+| `/core/using-plugins/collaboration/{approvals,approval-flows}/{actions-and-extensions,form-pages,reference}/` | `/core/using-plugins/approvals/{actions,form-pages,cli}/` | `/develop/app/approvals/{extensions,form-pages,definition}/` |
 
 ## 七、阿里云 CDN EdgeScript 301 规则参考
 
@@ -322,6 +329,32 @@ if and(not(handled), match_re(key, '^/core(/|$)')) {
 | 9 | `^/core/architecture/multi-portal(/\|$)` | `/develop/portal/start/when-to-write/` |
 | 10 | `^/core/deployment(/\|$)` | `/manual/operations/deployment/overview/` |
 | 11 | `^/core(/\|$)` | `/develop/` |
+
+精确映射必须写进 EdgeScript，不能留给 `doc/astro.config.ts` 的静态跳页：`^/core(/|$)` 在回源前就返回 301，请求到不了 Astro 生成的页面。
+
+### 审批开发参考（更新 EdgeScript）
+
+在映射表之后、目录兜底之前加入以下规则，即可将已下线的审批开发参考旧址一跳至 `/develop/app/approvals/`：
+
+```text
+# 审批旧页面映射（统一指向开发手册 › 开发应用 › 审批）
+if and(not(handled), match_re(key, '^/core/using-plugins/approvals(/files)?$')) {
+    rewrite(concat(lang, '/develop/app/approvals/definition/'), 'redirect', 301)
+    handled = true
+}
+if and(not(handled), match_re(key, '^/core/using-plugins/approvals/actions$')) {
+    rewrite(concat(lang, '/develop/app/approvals/extensions/'), 'redirect', 301)
+    handled = true
+}
+if and(not(handled), match_re(key, '^/core/using-plugins/approvals/(cli|hooks|form-pages)$')) {
+    m = capture_re(key, '^/core/using-plugins/approvals/(.*)$')
+    rewrite(concat(lang, '/develop/app/approvals/', get(m, 1), '/'), 'redirect', 301)
+    handled = true
+}
+```
+
+`collaboration/{approvals,approval-flows}/` 下的 `actions-and-extensions`、`form-pages`、`reference` 分别到 `/develop/app/approvals/extensions/`、`/develop/app/approvals/form-pages/`、`/develop/app/approvals/definition/`，写在同一位置。
+
 
 ### 发布与验证
 

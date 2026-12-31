@@ -18,32 +18,53 @@ import { getSite } from './src/lib/site.mjs';
 // DOCS_SITE_ORIGIN sets the site origin (docs.config.ts), DOCS_OUT_DIR the output directory (default doc/dist).
 const site = getSite();
 const { config } = site;
-// Pages of the approvals guide that were renamed or merged in place; the folder URL, linked from the plugin READMEs, leads to its overview page.
-const RENAMED_APPROVAL_PAGES: Record<string, string> = {
+// Approvals: the nine-page user guide lives in the User Manual (manual/foundation/approvals/) and the five-page developer reference lives under Develop (develop/app/approvals/).
+// Pages renamed or merged inside active sections (and the guide's former manual/collaboration/approval-flows/ addresses) redirect there; retired /core/ addresses are redirected with a 301 by the CDN.
+const RENAMED_MANUAL_APPROVAL_PAGES: Record<string, string> = {
   '': 'overview/',
-  'form-and-flow/': 'designer/',
-  'versions-and-release/': 'versions/',
+  'form-and-flow/': 'config/',
+  'designer/': 'config/',
+  'versions/': 'config/',
+  'versions-and-release/': 'config/',
+  'design-with-agent/': 'agent/',
   'notifications-and-operations/': 'manage/',
   'participate/': 'center/',
+  'mechanisms-and-config/': 'config/',
+  'reference/notifications/': 'config/',
 };
 // Pages of the guide at its former address, /manual/collaboration/approval-flows/.
 const MOVED_APPROVAL_PAGES: Record<string, string> = {
-  '': 'overview/',
-  'quickstart/': 'quickstart/',
-  'design-with-agent/': 'design-with-agent/',
-  'designer/': 'designer/',
-  'versions/': 'versions/',
-  'participate/': 'center/',
-  'manage/': 'manage/',
-  'operations/': 'manage/',
-  'faq/': 'faq/',
+  '': 'manual/foundation/approvals/overview/',
+  'quickstart/': 'manual/foundation/approvals/quickstart/',
+  'design-with-agent/': 'manual/foundation/approvals/agent/',
+  'designer/': 'manual/foundation/approvals/config/',
+  'versions/': 'manual/foundation/approvals/config/',
+  'participate/': 'manual/foundation/approvals/center/',
+  'manage/': 'manual/foundation/approvals/manage/',
+  'operations/': 'manual/foundation/approvals/manage/',
+  'faq/': 'manual/foundation/approvals/faq/',
+  'actions-and-extensions/': 'develop/app/approvals/extensions/',
+  'form-pages/': 'develop/app/approvals/form-pages/',
+  'reference/': 'develop/app/approvals/definition/',
 };
-const approvalRedirects = Object.fromEntries(
-  ['', '/zh-CN', '/ja-JP'].flatMap(lang => [
-    ...Object.entries(RENAMED_APPROVAL_PAGES).map(([page, target]) => [`${lang}/manual/foundation/approvals/${page}`, `${lang}/manual/foundation/approvals/${target}`]),
-    ...Object.entries(MOVED_APPROVAL_PAGES).map(([page, target]) => [`${lang}/manual/collaboration/approval-flows/${page}`, `${lang}/manual/foundation/approvals/${target}`]),
+const approvalLangPrefixes = config.languages.map(l => (l.dir ? `/${l.dir}` : ''));
+const approvalRedirects = Object.fromEntries([
+  ...approvalLangPrefixes.flatMap(lang => [
+    ...Object.entries(RENAMED_MANUAL_APPROVAL_PAGES).map(([page, target]) => [`${lang}/manual/foundation/approvals/${page}`, `${lang}/manual/foundation/approvals/${target}`]),
+    [`${lang}/manual/foundation/approvals/reference/`, `${lang}/develop/app/approvals/definition/`],
+    [`${lang}/manual/foundation/approvals/reference/files/`, `${lang}/develop/app/approvals/definition/`],
+    [`${lang}/manual/foundation/approvals/reference/hooks/`, `${lang}/develop/app/approvals/hooks/`],
+    [`${lang}/manual/foundation/approvals/reference/form-pages/`, `${lang}/develop/app/approvals/form-pages/`],
+    [`${lang}/manual/foundation/approvals/reference/extensions/`, `${lang}/develop/app/approvals/extensions/`],
+    [`${lang}/manual/foundation/approvals/reference/cli/`, `${lang}/develop/app/approvals/cli/`],
+    [`${lang}/develop/app/server/approvals/`, `${lang}/develop/app/approvals/definition/`],
+    [`${lang}/develop/app/approvals/`, `${lang}/develop/app/approvals/definition/`],
+    [`${lang}/develop/app/approvals/files/`, `${lang}/develop/app/approvals/definition/`],
   ]),
-);
+  ...['', '/zh-CN', '/ja-JP'].flatMap(lang =>
+    Object.entries(MOVED_APPROVAL_PAGES).map(([page, target]) => [`${lang}/manual/collaboration/approval-flows/${page}`, `${lang}/${target}`]),
+  ),
+]);
 // Exclude placeholder pages and pages with front matter `deprecated: true` from sitemap-0.xml, without adding noindex to the deprecated ones before their 301 cutover.
 const noindex = [...site.pages.filter(p => p.placeholder || isDeprecatedPage(p)).map(p => p.url), '/404.html'];
 

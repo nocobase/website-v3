@@ -35,7 +35,7 @@ You may have set up a delegation, or an administrator may have reassigned this s
 
 ### A company print template is missing
 
-The request may not be in a status allowed by the template, or you are outside the permitted print scope. Ask an approval administrator to check the [print settings](designer.md#basic-information) in the designer.
+The request may not be in a status allowed by the template, or you are outside the permitted print scope. Ask an approval administrator to check the [print settings](config.md#basic-information) in the designer.
 
 ## Approval administrators
 
@@ -45,11 +45,11 @@ Your role needs both the Approvals page and at least one view permission. See [P
 
 ### There is no New approval button in Community
 
-In Community, a [local Agent](design-with-agent.md#local-orchestration-and-review) creates and changes approvals in the application repository. To do it inside the application, [install Pro](quickstart.md#install-pro-optional).
+In Community, a [local Agent](agent.md#configure-approvals-with-a-local-agent) creates and changes approvals in the application repository. To do it inside the application, [install Pro](quickstart.md#install-pro-optional).
 
 ### Departments and superiors are missing when I choose handlers
 
-These options come with Pro and also need the departments plugin. See [Handler rules](designer.md#handler-rules).
+These options come with Pro and also need the departments plugin. See [Handler rules](nodes.md#approve).
 
 ### A table is missing when importing fields
 
@@ -57,7 +57,7 @@ Ask a developer to register the table, and confirm that you have read permission
 
 ### Why can't I change this version?
 
-It has had a request, so the change has to go into a new version. See [Version states](versions.md#version-states).
+It has had a request, so the change has to go into a new version. See [Version states](config.md#version-control).
 
 ### I deployed or imported a new version. Why do new requests still follow the old one?
 
@@ -67,7 +67,7 @@ After a new version reaches the environment, a person still has to switch to it.
 - **Use this version**: a person switches the version in effect, and requests started from then on follow it.
 - **Enable the approval**: lets people start requests. It does not switch versions.
 
-Review the candidate version and click **Use this version**. See [Switch and roll back](versions.md#switch-and-roll-back).
+Review the candidate version and click **Use this version**. See [Switch and roll back](config.md#version-control).
 
 ### How do I check which business data a version reads or writes before using it?
 
@@ -75,4 +75,34 @@ The Pro confirmation dialog lists data access that was added or removed. If some
 
 ### After a handover, the original person still receives new approvals
 
-A [task handover](manage.md#task-handover) moves only existing tasks. Adjust the person's roles, and if a flow names them directly, [replace them](designer.md#replace-a-person) as well.
+A [task handover](manage.md#task-handover) moves only existing tasks. Adjust the person's roles, and if a flow names them directly, [replace them](config.md#flow-design) as well.
+
+## Configuration and startup troubleshooting
+
+### `config check` says `approvals` is not a known section
+
+The approvals config section has not been registered yet (`config set` also reports `UNKNOWN_KEY`). From the application root, re-run `pnpm nocobase plugin register approvals` (or `pnpm nocobase plugin register approvals approvals-pro` for Pro) to register the config section.
+
+### Changes to `approvals` in `config.yml` have no effect
+
+A matching `APPROVALS_*` environment variable (such as `APPROVALS_UI_PACKAGES` or `APPROVALS_DIR`) is set in the environment and replaces the `config.yml` value completely. Update or unset the environment variable and restart the application.
+
+### Startup fails with `APPROVALS_… is set but empty`
+
+The environment variable is defined with an empty string. Empty values neither keep `config.yml` nor fall back to defaults and prevent the application from starting. Unset the variable or provide a valid value, then restart.
+
+## Common error codes
+
+The table below lists runtime error codes you may encounter during daily use, administration, or deployment. For approval package authoring, hook type, and custom form page compilation error codes, see [Develop › Development and compilation error codes](../../../develop/app/approvals/cli.md#development-and-compilation-error-codes).
+
+| Error code | Meaning and action |
+| --- | --- |
+| `NOT_INITIATOR` / `NOT_PARTICIPANT` / `APPROVAL_DISABLED` | Outside initiator scope, not a participant or viewer of the request, or the approval is disabled |
+| `ACTION_NOT_ALLOWED` / `WITHDRAW_NOT_ALLOWED` / `COMMENT_REQUIRED` / `FIELD_NOT_WRITABLE` | Action disabled on the node, withdrawal rule forbids withdrawal, required comment missing, or read-only/hidden field submitted |
+| `URGE_TOO_FREQUENT` / `DOCUMENT_CHANGED` / `APPROVAL_BUSY` | Already reminded within the last hour (Pro), request modified by someone else (refresh and retry), or import/version switch in progress |
+| `NO_ASSIGNEE` | No handler found and vacant-handler policy is set to fail; fill the role or handler and retry |
+| `ENV_MISSING` / `ENV_UNUSED` | A step lacks assignees in this environment (assign before activating), or the people file still contains unused entries |
+| `VERSION_ACTIVE` / `VERSION_FROZEN` | Active version cannot be edited directly by an Agent, and used versions are immutable; copy to a new version first |
+| `HOOK_REJECTED` / `HOOK_FAILED` | An approval event validation rejected the action, or a synchronous event/external function failed and rolled back |
+| `CODE_NOT_ALLOWED` / `AGENT_NOT_ALLOWED` / `PERMISSION_DENIED` | Missing "Manage approval flows" or required permission, or the high-risk action is human-only |
+| `KEY_EXISTS` | Approval key is already taken; choose another key |

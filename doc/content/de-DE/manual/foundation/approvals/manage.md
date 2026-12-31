@@ -1,11 +1,12 @@
 ---
 title: Freigabeverwaltung
-description: Verwaltungsberechtigungen für Freigaben festlegen, alle Anträge einsehen, blockierte Anträge lösen, Anträge abbrechen, Aufgaben übergeben und die Standardbenachrichtigungen der Anwendung konfigurieren.
+description: "Berechtigungen der Freigabeverwaltung einrichten, alle Anträge verwalten (Neu zuweisen, Bearbeiter zuweisen, externe Synchronisierung wiederholen, abbrechen) und Aufgaben übergeben."
 ---
 
 Unter **System settings › Approvals** sehen Freigabe-Administratoren alle Freigaben und Anträge der Anwendung und greifen bei blockierten Vorgängen ein. Wenn Sie lediglich Ihre eigenen Freigaben bearbeiten, genügt das [Freigabecenter](center.md).
 
 <span id="permissions"></span>
+
 ## Berechtigungen
 
 Gewähren Sie der Rolle unter **System settings › Roles & permissions** im Tab **System settings** zunächst den Zugriff auf die Seite **Approvals** und wählen Sie anschließend die gewünschten Berechtigungen aus. Um die Freigabeverwaltung öffnen zu können, ist mindestens „View approval flows“ oder „View all approvals“ erforderlich.
@@ -23,15 +24,13 @@ Gewähren Sie der Rolle unter **System settings › Roles & permissions** im Tab
 - Für Änderungen an den Bearbeitern der aktuellen Version ist zusätzlich „Manage approval flows“ erforderlich.
 - „Manage approval flows“ entspricht Systemadministrator-Rechten und sollte ausschließlich Systemadministratoren zugewiesen werden.
 
-## Alle Anträge einsehen
+## Dokumentverwaltung
 
 Öffnen Sie den Tab **Items**, um Anträge nach Status zu durchsuchen. Sie können nach Freigabe filtern oder nach Nummer, Titel oder Antragsteller suchen. Sortieren Sie nach **Waiting longest**, um die am längsten wartenden Vorgänge ganz oben zu sehen.
 
 Klicken Sie auf eine Zeile, um den Antrag mit allen Details und Kommentaren aus jedem Schritt zu öffnen.
 
 ![Der Tab Items in der Freigabeverwaltung mit allen Anträgen nach Status samt aktuellem Schritt](https://static-docs.nocobase.com/v3/manual/foundation/approvals/admin-items-20261225.webp)
-
-## Blockierte Anträge lösen
 
 ### Als Administrator neu zuweisen
 
@@ -59,11 +58,12 @@ Schlägt das Übermitteln eines Freigabeergebnisses an ein externes System auch 
 
 Lassen Sie das externe System von der zuständigen Stelle wiederherstellen, klicken Sie dann im Antrag auf **Retry external sync** und prüfen Sie, ob im Protokoll „External sync complete“ erscheint. Fehlt die Schaltfläche, darf die Nachricht verworfen werden und es ist kein Eingriff nötig.
 
-## Einen Antrag abbrechen
+### Einen Antrag abbrechen
 
 Öffnen Sie einen laufenden oder zur Überarbeitung stehenden Antrag, klicken Sie auf **More actions › Terminate** und geben Sie einen Grund an. Der Antrag endet sofort, der Antragsteller wird benachrichtigt und die Begründung bleibt im Aktivitätsprotokoll erhalten.
 
 <span id="task-handover"></span>
+
 ## Aufgabenübergabe
 
 <span class="edition-badge professional" title="Verfügbar in der Professional- und Enterprise-Edition">Professional+</span>
@@ -85,24 +85,3 @@ Beachten Sie dabei:
 - Liegt die übernehmende Person außerhalb des Personenkreises eines Schritts oder hat sie im selben Schritt bereits eine Aufgabe, führt die Vorschau diese Aufgaben getrennt mit dem jeweiligen Grund als übersprungen auf; die übrigen berechtigten Aufgaben lassen sich dennoch übergeben.
 
 <span id="default-notifications"></span>
-## Standardbenachrichtigungen
-
-Community und Pro nutzen beide die Standardbenachrichtigungen der Anwendung, die Sie unter **System settings › Notifications › Notification templates** anpassen. Es gibt acht integrierte Benachrichtigungstypen:
-
-| Benachrichtigung | Empfänger |
-| --- | --- |
-| New task | Bearbeiter |
-| Copy | Personen in Kopie |
-| Approved | Antragsteller |
-| Rejected | Antragsteller |
-| Returned for changes | Antragsteller |
-| Terminated | Antragsteller |
-| Missing assignee (Pro) | Administratoren |
-| Reminder (Pro) | Bearbeiter |
-
-- **Kanäle**: Standardmäßig In-App-Nachrichten, E-Mail und Web-Push. Kopien versenden standardmäßig keine E-Mail.
-- **Sprache**: Jeder Empfänger erhält Benachrichtigungen in seiner bevorzugten Sprache; Texte werden pro Sprache getrennt gespeichert.
-- **Feldberechtigungen**: Felder, die ein Empfänger in diesem Schritt nicht sehen darf, erscheinen nicht in der Benachrichtigung.
-- **Wirkung von Änderungen**: Auch laufende Anträge verwenden den neuen Text. Mit **Restore built-in text** stellen Sie den Originaltext wieder her.
-
-In Pro lassen sich [Benachrichtigungen je Ablauf oder Knoten individuell überschreiben](designer.md#notification-overrides).

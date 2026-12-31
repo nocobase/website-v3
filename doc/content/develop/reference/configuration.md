@@ -50,7 +50,7 @@ The default template registers 28 sections in `server/config/index.ts` (29 total
 | `spa` | No | None | `viteDevUrl` (Vite dev proxy URL; `false` or `0` serves built assets directly) |
 | `logging` | No | `level` (`live`); console & file options (`restart`) | Log level, console formatting, and file rotation (`retentionDays`, `maxFileSizeMB`, `maxTotalSizeMB`) |
 | `audit` | No | `retentionDays` (`live`) | Audit transports, redaction, and Enterprise database audit retention days |
-| `drive` | No | `disks.*` (dynamic, `restart`; `local` protected) | File storage disks (`fs`, `s3`, `oss`) and default disk |
+| `drive` | No | `default` (`live`); `disks.*` (dynamic, `live`; `local` protected, only `maxFileSizeMb` can change) | File storage disks (`fs`, `s3`, `oss`, and types from plugins) and default disk |
 | `caching` | No | None | Cache namespace default provider (in-memory or Enterprise Redis) |
 | `concurrency` | No | `default` (`live`) | Concurrency lock backend (local `mutex` or Enterprise Redis) |
 | `queue` | No | None | Queue backend (`inMemory` or Enterprise Redis) and channel options |

@@ -61,7 +61,7 @@ Les déploiements mono-instance fonctionnent immédiatement avec les valeurs par
 
 | Section | Quand la configurer | Remarques |
 | --- | --- | --- |
-| `drive` | Stocker des pièces jointes sur S3 ou Alibaba Cloud OSS | Utilise le disque local `storage/` par défaut ; la page d'administration [Stockage de fichiers](../foundation/file-storage.md) permet l'inspection en lecture seule et les tests de connectivité, tandis que les définitions de disques s'éditent dans `config.yml` |
+| `drive` | Stocker des pièces jointes sur S3 ou Alibaba Cloud OSS | Utilise le disque local `storage/` par défaut ; ajoutez ou modifiez des disques et choisissez le disque par défaut sur la page d'administration [Stockage de fichiers](../foundation/file-storage.md) avec effet immédiat, ou configurez-les dans `config.yml` puis redémarrez |
 | `logging` | Ajuster la durée de rétention des journaux, la taille maximale des fichiers ou le formatage console | `logging.level` peut être modifié à chaud via la CLI ; la rotation des fichiers et les formats de sortie nécessitent de modifier `config.yml` puis de redémarrer |
 | `api` | Appliquer des limites globales de corps de requête, des délais d'expiration ou une limitation de débit API | Contrôle `bodyLimit`, `timeout` et `rateLimit` (variables d'environnement `API_BODY_LIMIT`, `API_TIMEOUT`) |
 | `audit.transports` | Activer la collecte des événements d'audit | Désactivée par défaut ; configurez des fichiers `.jsonl` locaux (`driver: file`) ou le stockage d'audit en base de données Enterprise (`driver: database`, voir [Journaux d'audit](../foundation/audit-logs.md)) |
@@ -191,7 +191,7 @@ Je souhaite basculer la base de données de production sur PostgreSQL et verroui
 ## Documentation associée
 
 - Gérer l'identité visuelle, l'apparence et la langue par défaut depuis l'interface : [Apparence](../foundation/appearance.md)
-- Configurer le stockage objet et exécuter les tests de connectivité depuis l'interface : [Stockage de fichiers](../foundation/file-storage.md)
+- Gérer et vérifier les disques de stockage depuis l'interface : [Stockage de fichiers](../foundation/file-storage.md)
 - Mise en production et backends partagés de cluster : [Déploiement en production](deployment/overview.md), [Déploiement en cluster](cluster/overview.md)
 - Les 29 sections intégrées complètes, variables d'environnement et dictionnaire des codes d'erreur : [Référence de configuration](../../develop/reference/configuration.md), [Référence CLI](../../develop/reference/cli.md)
 - Approfondir le modèle de chargement en 5 couches et le développement de configurations personnalisées : [Chargement de la configuration](../../develop/framework/configuration-loading.md), [Configuration serveur](../../develop/app/server/configuration.md)

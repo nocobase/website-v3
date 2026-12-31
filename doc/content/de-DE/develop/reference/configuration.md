@@ -50,7 +50,7 @@ Die Standardvorlage registriert 28 Abschnitte in `server/config/index.ts` (insge
 | `spa` | Nein | Keiner | `viteDevUrl` (Vite-Dev-Proxy-URL; `false` oder `0` liefert gebaute Assets direkt aus) |
 | `logging` | Nein | `level` (`live`); Konsolen- und Dateioptionen (`restart`) | Log-Level, Konsolenformatierung und Dateirotation (`retentionDays`, `maxFileSizeMB`, `maxTotalSizeMB`) |
 | `audit` | Nein | `retentionDays` (`live`) | Audit-Transports, Schwärzung und Aufbewahrungstage für das Enterprise-Datenbank-Auditing |
-| `drive` | Nein | `disks.*` (dynamisch, `restart`; `local` geschützt) | Dateispeicher-Datenträger (`fs`, `s3`, `oss`) und Standarddatenträger |
+| `drive` | Nein | `default` (`live`); `disks.*` (dynamisch, `live`; `local` geschützt, nur `maxFileSizeMb` änderbar) | Dateispeicher-Datenträger (`fs`, `s3`, `oss` sowie Typen aus Plugins) und Standarddatenträger |
 | `caching` | Nein | Keiner | Standard-Provider für Cache-Namespaces (In-Memory oder Enterprise Redis) |
 | `concurrency` | Nein | `default` (`live`) | Concurrency-Lock-Backend (lokales `mutex` oder Enterprise Redis) |
 | `queue` | Nein | Keiner | Queue-Backend (`inMemory` oder Enterprise Redis) und Kanaloptionen |

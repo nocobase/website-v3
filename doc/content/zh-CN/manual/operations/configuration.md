@@ -61,7 +61,7 @@ users:
 
 | 配置分区 | 什么时候需要配 | 说明 |
 | --- | --- | --- |
-| `drive` | 需要把附件存到 S3 或阿里云 OSS 时 | 默认使用本地 `storage/` 磁盘；[文件存储](../foundation/file-storage.md)后台页仅提供只读巡检与连通性测试，磁盘增改在 `config.yml` 完成 |
+| `drive` | 需要把附件存到 S3 或阿里云 OSS 时 | 默认使用本地 `storage/` 磁盘；可在[文件存储](../foundation/file-storage.md)后台页添加、修改磁盘和切换默认磁盘，立即生效，也可在 `config.yml` 中配置后重启 |
 | `logging` | 调整日志文件保留天数、单文件上限或控制台格式时 | `logging.level` 可通过 CLI 在线调整，文件轮换与输出格式需在 `config.yml` 修改后重启 |
 | `api` | 需要限制全局请求体大小、超时或接口限流时 | 对应 `bodyLimit`、`timeout` 与 `rateLimit`（环境变量 `API_BODY_LIMIT`、`API_TIMEOUT`） |
 | `audit.transports` | 需要开启操作审计采集时 | 默认未开启采集；可配置本地 `.jsonl` 文件（`driver: file`）或企业版数据库审计台（`driver: database`，见[审计日志](../foundation/audit-logs.md)） |
@@ -191,7 +191,7 @@ pnpm nocobase config store clear
 ## 相关文档
 
 - 在后台直接管理品牌外观与默认语言：[外观](../foundation/appearance.md)
-- 配置对象存储与后台连通性巡检：[文件存储](../foundation/file-storage.md)
+- 在后台管理和检查存储磁盘：[文件存储](../foundation/file-storage.md)
 - 生产上线与集群共享后端配置：[生产部署](deployment/overview.md)、[集群部署](cluster/overview.md)
 - 完整 29 个内置配置分区、环境变量与错误码字典：[配置项参考](../../develop/reference/configuration.md)、[命令行参考](../../develop/reference/cli.md)
 - 深入了解五层加载原理与自定义配置开发：[配置加载机制](../../develop/framework/configuration-loading.md)、[服务端配置](../../develop/app/server/configuration.md)

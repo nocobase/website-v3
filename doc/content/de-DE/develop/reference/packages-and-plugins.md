@@ -105,8 +105,8 @@ Importieren Sie ausschließlich aus Paketwurzeln oder öffentlichen Unterpfaden,
 | `@nocobase/db-testing` | Community | Portable isolierte Datenbank-Fixtures für Unit- und Integrationstests |
 | `@nocobase/db-testkit` | Community | Gemeinsame Integrationstest-Verträge für `@nocobase/db`-Dialekte |
 | `@nocobase/dev-config` | Community | Gemeinsame TypeScript-, Oxlint-, ESLint-, Prettier-, Vitest- und Vite-Konfigurationen |
-| `@nocobase/create-app` | Community | Anwendungs-Scaffolding (`pnpm create @nocobase/app@beta`) |
-| `@nocobase/create-plugin` | Community | Plugin-Scaffolding (`pnpm create @nocobase/plugin@beta`) |
+| `@nocobase/create-app` | Community | Anwendungs-Scaffolding (`pnpm create @nocobase/app`) |
+| `@nocobase/create-plugin` | Community | Plugin-Scaffolding (`pnpm create @nocobase/plugin`) |
 | `@nocobase/app-installer` | Community | Gebaute Anwendungsarchive auf Servern installieren, aktualisieren und zurückrollen |
 | `@nocobase/typescript7` | Community | Native TypeScript-Compiler-Werkzeuge für die Anwendungsentwicklung |
 | `@nocobase/create-portal` | Enterprise | Ein Geschäftsportal innerhalb einer Multi-Portal-Anwendung anlegen |
@@ -188,7 +188,7 @@ Die folgenden Plugins tragen `nocobase.pluginPolicy: "deprecated"`. Bestehende A
 ## Versionierung und Scaffolding
 
 - Pakete werden unabhängig voneinander versioniert; die Hauptversionsnummer eines Pakets allein zeigt nicht an, ob es sich um NocoBase 2 oder 3 handelt. Reproduzieren Sie Installationen immer über `pnpm-lock.yaml` und prüfen Sie bei Upgrades die Peer-Dependencies gemeinsam.
-- Erstellen Sie eine neue Anwendung mit `pnpm create @nocobase/app@beta` (`@nocobase/create-app`) und ein neues Plugin mit `pnpm create @nocobase/plugin@beta` (`@nocobase/create-plugin`); Enterprise-Multi-Portal-Anwendungen können Geschäftsportale zusätzlich mit `@nocobase/create-portal` anlegen.
+- Erstellen Sie eine neue Anwendung mit `pnpm create @nocobase/app` (`@nocobase/create-app`) und ein neues Plugin mit `pnpm create @nocobase/plugin` (`@nocobase/create-plugin`); Enterprise-Multi-Portal-Anwendungen können Geschäftsportale zusätzlich mit `@nocobase/create-portal` anlegen.
 - Siehe [CLI-Referenz](cli.md) für `plugin register`, `plugin unregister`, `plugin remove`, `plugin update`, `plugin inspect` und `plugin eject` sowie [Cluster-Anpassung](../app/deployment.md) für das Zusammenspiel von Redis, RabbitMQ, Snowflake Worker und Cluster Readiness in Multi-Instanz-Deployments.
 
 ## Weiterführende Dokumentation

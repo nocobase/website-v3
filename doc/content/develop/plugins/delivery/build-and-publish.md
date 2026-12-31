@@ -70,7 +70,7 @@ Keep the `packages/app-plugin-announcements/` directory and make sure the pre-pu
 | Client / Server declarations | Update `packageName`, translation namespaces, tests, and package name references in `skills/` |
 | Host App files | If you renamed the package, update the root `package.json` (keeping `workspace:*`) and the `plugins.ts` import paths for each surface, then run `pnpm install` |
 
-> When creating a new plugin intended for sharing, pass the full package name directly to `pnpm create @nocobase/plugin@beta @my-company/app-plugin-announcements ...` to avoid renaming later. If the plugin depends on other workspace packages, publish those dependencies first.
+> When creating a new plugin intended for sharing, pass the full package name directly to `pnpm create @nocobase/plugin @my-company/app-plugin-announcements ...` to avoid renaming later. If the plugin depends on other workspace packages, publish those dependencies first.
 
 ### 3. Check and inspect the tarball
 

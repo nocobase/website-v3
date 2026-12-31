@@ -15,7 +15,7 @@ Bài hướng dẫn này xây dựng một portal `inventory` từ đầu ngay b
 
 ```bash
 # Xem trước kế hoạch khởi tạo mà không ghi ra đĩa
-pnpm create @nocobase/portal@beta inventory \
+pnpm create @nocobase/portal inventory \
   --title 'en-US=Inventory' --title 'zh-CN=库存管理' \
   --description 'en-US=Manage materials and stock.' \
   --description 'zh-CN=管理物料与库存。' \
@@ -23,7 +23,7 @@ pnpm create @nocobase/portal@beta inventory \
   --dry-run --json
 
 # Tạo tệp, cài đặt phụ thuộc và đăng ký điểm vào Client/Server
-pnpm create @nocobase/portal@beta inventory \
+pnpm create @nocobase/portal inventory \
   --title 'en-US=Inventory' --title 'zh-CN=库存管理' \
   --description 'en-US=Manage materials and stock.' \
   --description 'zh-CN=管理物料与库存。' \

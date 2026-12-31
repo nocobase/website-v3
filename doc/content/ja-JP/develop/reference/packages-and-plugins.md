@@ -105,8 +105,8 @@ metaDescription: NocoBase 3 のランタイム、コアライブラリ、オー�
 | `@nocobase/db-testing` | Community | ポータブルで分離されたデータベーステスト環境フィクスチャ |
 | `@nocobase/db-testkit` | Community | `@nocobase/db` 方言共通の結合テスト契約 |
 | `@nocobase/dev-config` | Community | 共通の TypeScript、Oxlint、ESLint、Prettier、Vitest、Vite 設定 |
-| `@nocobase/create-app` | Community | アプリ作成スキャフォールディング（`pnpm create @nocobase/app@beta`） |
-| `@nocobase/create-plugin` | Community | プラグイン作成スキャフォールディング（`pnpm create @nocobase/plugin@beta`） |
+| `@nocobase/create-app` | Community | アプリ作成スキャフォールディング（`pnpm create @nocobase/app`） |
+| `@nocobase/create-plugin` | Community | プラグイン作成スキャフォールディング（`pnpm create @nocobase/plugin`） |
 | `@nocobase/app-installer` | Community | デプロイアーカイブからサーバー上へアプリをインストール、更新、ロールバック |
 | `@nocobase/typescript7` | Community | アプリ開発向けネイティブ TypeScript コンパイラツール |
 | `@nocobase/create-portal` | Enterprise | Multi-portal アプリ内に業務ポータルを作成 |
@@ -188,7 +188,7 @@ metaDescription: NocoBase 3 のランタイム、コアライブラリ、オー�
 ## バージョン管理とスキャフォールディング
 
 - 各パッケージは独立したバージョン番号を持ち、メジャーバージョンだけでは NocoBase 2 と 3 を判別できません。依存の再現には `pnpm-lock.yaml` を使い、アップグレード時はテンプレート、ランタイム、プラグインのピア依存、データベース方言をあわせて確認してください。
-- 新規アプリ作成には `pnpm create @nocobase/app@beta`（`@nocobase/create-app`）、新規プラグイン作成には `pnpm create @nocobase/plugin@beta`（`@nocobase/create-plugin`）を使用します。Enterprise の Multi-portal アプリ内に業務ポータルを作成する場合は `@nocobase/create-portal` を使用します。
+- 新規アプリ作成には `pnpm create @nocobase/app`（`@nocobase/create-app`）、新規プラグイン作成には `pnpm create @nocobase/plugin`（`@nocobase/create-plugin`）を使用します。Enterprise の Multi-portal アプリ内に業務ポータルを作成する場合は `@nocobase/create-portal` を使用します。
 - `plugin register`、`plugin unregister`、`plugin remove`、`plugin update`、`plugin inspect`、`plugin eject` の詳細は [CLI リファレンス](cli.md)、マルチインスタンス構成での Redis、RabbitMQ、Snowflake Worker、Cluster Readiness の組み合わせは [クラスター対応](../app/deployment.md) を参照してください。
 
 ## 関連ドキュメント

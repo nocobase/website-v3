@@ -171,7 +171,7 @@ pnpm nocobase skills sync --dry-run
 Führen Sie diesen Befehl im Stammverzeichnis einer bestehenden App aus, um ein lokales Plugin unter `packages/app-plugin-<name>/` anzulegen und in den pnpm-Workspace einzubinden (geben Sie mindestens ein `--with` oder `--empty` an; beide lassen sich nicht kombinieren):
 
 ```bash
-pnpm create @nocobase/plugin@beta <name> (--with <capability>... | --empty) [options]
+pnpm create @nocobase/plugin <name> (--with <capability>... | --empty) [options]
 ```
 
 | Option | Zweck |
@@ -190,7 +190,7 @@ Kurznamen (etwa `audit-log`) werden standardmäßig zu `@nocobase/app-plugin-aud
 Führen Sie diesen Befehl im Stammverzeichnis einer Enterprise-App aus, in der `@nocobase/app-plugin-multi-portal` installiert sowie auf Client und Server registriert ist, um ein lokales Portal unter `packages/app-portal-<name>/` anzulegen, Abhängigkeiten zu installieren und seine Client- und Server-Einstiegspunkte zu registrieren:
 
 ```bash
-pnpm create @nocobase/portal@beta <name> [options]
+pnpm create @nocobase/portal <name> [options]
 ```
 
 | Option | Zweck |

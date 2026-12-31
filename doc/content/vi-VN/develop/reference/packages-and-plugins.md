@@ -105,8 +105,8 @@ Chỉ import từ gốc gói hoặc các subpath công khai được khai báo t
 | `@nocobase/db-testing` | Community | Fixture cơ sở dữ liệu cô lập khả chuyển cho kiểm thử đơn vị và tích hợp |
 | `@nocobase/db-testkit` | Community | Bộ kiểm thử tích hợp chuẩn dùng chung cho các dialect `@nocobase/db` |
 | `@nocobase/dev-config` | Community | Cấu hình dùng chung cho TypeScript, Oxlint, ESLint, Prettier, Vitest và Vite |
-| `@nocobase/create-app` | Community | Công cụ khởi tạo dự án ứng dụng (`pnpm create @nocobase/app@beta`) |
-| `@nocobase/create-plugin` | Community | Công cụ khởi tạo plugin (`pnpm create @nocobase/plugin@beta`) |
+| `@nocobase/create-app` | Community | Công cụ khởi tạo dự án ứng dụng (`pnpm create @nocobase/app`) |
+| `@nocobase/create-plugin` | Community | Công cụ khởi tạo plugin (`pnpm create @nocobase/plugin`) |
 | `@nocobase/app-installer` | Community | Cài đặt, nâng cấp và hoàn tác các gói ứng dụng đã build trên máy chủ |
 | `@nocobase/typescript7` | Community | Bộ công cụ biên dịch TypeScript gốc phục vụ phát triển ứng dụng |
 | `@nocobase/create-portal` | Enterprise | Khởi tạo một portal nghiệp vụ bên trong ứng dụng Multi-portal |
@@ -188,7 +188,7 @@ Các plugin sau mang đánh dấu `nocobase.pluginPolicy: "deprecated"`. Các �
 ## Đánh phiên bản và khởi tạo dự án
 
 - Các gói được đánh phiên bản độc lập; chỉ riêng số phiên bản chính (major) không phân biệt NocoBase 2 hay 3. Luôn tái lập cài đặt từ `pnpm-lock.yaml` và kiểm tra đồng bộ `peerDependencies` trong quá trình nâng cấp.
-- Tạo ứng dụng mới bằng `pnpm create @nocobase/app@beta` (`@nocobase/create-app`) và plugin mới bằng `pnpm create @nocobase/plugin@beta` (`@nocobase/create-plugin`); các ứng dụng Multi-portal bản Enterprise còn có thể khởi tạo portal nghiệp vụ bằng `@nocobase/create-portal`.
+- Tạo ứng dụng mới bằng `pnpm create @nocobase/app` (`@nocobase/create-app`) và plugin mới bằng `pnpm create @nocobase/plugin` (`@nocobase/create-plugin`); các ứng dụng Multi-portal bản Enterprise còn có thể khởi tạo portal nghiệp vụ bằng `@nocobase/create-portal`.
 - Xem [Tham chiếu CLI](cli.md) cho các lệnh `plugin register`, `plugin unregister`, `plugin remove`, `plugin update`, `plugin inspect` và `plugin eject`, cùng [Thích ứng triển khai cụm](../app/deployment.md) để kết hợp Redis, RabbitMQ, Snowflake Worker và Cluster Readiness trong mô hình đa instance.
 
 ## Tài liệu liên quan

@@ -15,12 +15,12 @@ Gunakan `@nocobase/create-plugin` untuk membuat kerangka plugin dengan kapabilit
 
 ```bash
 # Pratinjau berkas yang dihasilkan dan perubahan workspace root tanpa menulis ke disk
-pnpm create @nocobase/plugin@beta announcements \
+pnpm create @nocobase/plugin announcements \
   --with client.routes --with client.locales --with server.routes \
   --dry-run --json
 
 # Buat plugin dan sinkronkan dependensi
-pnpm create @nocobase/plugin@beta announcements \
+pnpm create @nocobase/plugin announcements \
   --with client.routes --with client.locales --with server.routes
 ```
 

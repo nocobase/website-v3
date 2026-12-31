@@ -171,7 +171,7 @@ pnpm nocobase skills sync --dry-run
 Chạy từ thư mục gốc của một ứng dụng hiện có để khởi tạo một plugin cục bộ trong `packages/app-plugin-<name>/` và nối vào workspace pnpm (truyền ít nhất một `--with` hoặc `--empty`; không dùng đồng thời cả hai):
 
 ```bash
-pnpm create @nocobase/plugin@beta <name> (--with <capability>... | --empty) [options]
+pnpm create @nocobase/plugin <name> (--with <capability>... | --empty) [options]
 ```
 
 | Tùy chọn | Mục đích |
@@ -190,7 +190,7 @@ Tên ngắn (như `audit-log`) mặc định thành `@nocobase/app-plugin-audit-
 Chạy từ thư mục gốc một ứng dụng Enterprise đã cài đặt và đăng ký `@nocobase/app-plugin-multi-portal` ở cả Client và Server để khởi tạo một portal cục bộ trong `packages/app-portal-<name>/`, cài phụ thuộc và đăng ký các điểm vào Client và Server của nó:
 
 ```bash
-pnpm create @nocobase/portal@beta <name> [options]
+pnpm create @nocobase/portal <name> [options]
 ```
 
 | Tùy chọn | Mục đích |

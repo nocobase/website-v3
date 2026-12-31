@@ -15,12 +15,12 @@ Verwenden Sie `@nocobase/create-plugin`, um das Plugin mit expliziten `--with`-F
 
 ```bash
 # Erzeugte Dateien und Workspace-Änderungen ohne Schreibzugriff in der Vorschau prüfen
-pnpm create @nocobase/plugin@beta announcements \
+pnpm create @nocobase/plugin announcements \
   --with client.routes --with client.locales --with server.routes \
   --dry-run --json
 
 # Plugin erstellen und Abhängigkeiten synchronisieren
-pnpm create @nocobase/plugin@beta announcements \
+pnpm create @nocobase/plugin announcements \
   --with client.routes --with client.locales --with server.routes
 ```
 

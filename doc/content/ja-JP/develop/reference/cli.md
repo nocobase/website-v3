@@ -171,7 +171,7 @@ pnpm nocobase skills sync --dry-run
 既存 App のルートで実行し、`packages/app-plugin-<name>/` にローカルプラグインを生成して pnpm ワークスペースへ組み込みます（`--with` を 1 つ以上、または `--empty` のいずれかが必須で併用不可）。
 
 ```bash
-pnpm create @nocobase/plugin@beta <name> (--with <capability>... | --empty) [options]
+pnpm create @nocobase/plugin <name> (--with <capability>... | --empty) [options]
 ```
 
 | オプション | 用途 |
@@ -190,7 +190,7 @@ pnpm create @nocobase/plugin@beta <name> (--with <capability>... | --empty) [opt
 `@nocobase/app-plugin-multi-portal` をインストールしクライアントとサーバーの両方で登録済みのエンタープライズ版 App ルートで実行し、`packages/app-portal-<name>/` にローカルポータルを生成、依存インストールとエントリー登録まで自動で行います。
 
 ```bash
-pnpm create @nocobase/portal@beta <name> [options]
+pnpm create @nocobase/portal <name> [options]
 ```
 
 | オプション | 用途 |

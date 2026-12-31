@@ -13,6 +13,8 @@ minimumEdition: enterprise
 > [!NOTE] NOCOBASE_TENANT_ID を重複宣言しない
 > `tenant` 機能が `NOCOBASE_TENANT_ID` を自動宣言します。手動宣言が残っている場合は起動エラーを防ぐため削除してください。未宣言のアーカイブはプラットフォームへのインポート時に拒否されます。
 
+標準のエンタープライズ版 `tenant` テンプレートは、**プラットフォームがホストする**テナントを対象とし、ライセンスのオンライン同期、Platform SSO、ポータルの即時ライセンス反映、バージョンアップグレードに対応します。
+
 ## マルチポータルによる販売モジュール分割
 
 顧客契約ごとに機能モジュールを出し分けてオンライン追加契約に対応したい場合は、`tenant` の**後に** Coding Agent へ指示して[マルチポータル](../multi-portal.md)を有効化し、各業務モジュールをポータルとして追加します（ポータルの作成と開発方法は[マルチポータル](../multi-portal.md)を参照）。マルチテナント基盤へ公開する際は次の 3 点を守ります。
@@ -61,15 +63,19 @@ Coding Agent を使わない場合や CI パイプライン構築時の参考コ
    ```bash
    # 新規作成
    PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app my-tenant-app --template tenant
-   cd my-tenant-app && pnpm nocobase config init && pnpm nocobase config check
+   cd my-tenant-app && pnpm nocobase config init --dialect sqlite && pnpm nocobase config check
 
    # 既存エンタープライズアプリで有効化
    pnpm app:enable tenant && pnpm app:enable tenant --apply
-   pnpm install && pnpm nocobase config init && pnpm nocobase config check
+   pnpm install && pnpm nocobase config init --dialect sqlite && pnpm nocobase config check
    ```
+
+   `--dialect` は対象データベースを指定し、そのドライバーをルートの `dependencies` に移して、アーカイブに含まれるようにします。例では `sqlite` を使っています。必要に応じて `postgres` や `mysql` などに置き換えてください。スクリプトや CI で省略すると `DIALECT_REQUIRED` で停止します。SQLite 以外では、`config.yml` の `database.connections.main` を設定してから `config check` を実行します。既存アプリに `config.yml` がある場合は、現在使用中のデータベースを指定してください。
+
 2. **マルチポータル有効化と業務ポータル生成**：
    ```bash
    pnpm app:enable multi-portal && pnpm app:enable multi-portal --apply
+   pnpm install
    PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/portal inventory \
      --title 'en-US=Spare Parts' --title 'ja-JP=予備品在庫' --icon Warehouse
    ```

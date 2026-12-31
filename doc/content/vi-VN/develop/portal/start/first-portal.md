@@ -74,11 +74,7 @@ import {
   portalSurface,
 } from '@nocobase/app-plugin-multi-portal/shared';
 import manifest from '../../package.json' with { type: 'json' };
-import {
-  MATERIALS_RESOURCE,
-  OVERVIEW_RESOURCE,
-  PORTAL_ID,
-} from '../access.js';
+import { MATERIALS_RESOURCE, OVERVIEW_RESOURCE, PORTAL_ID } from '../access.js';
 
 export class PortalProvider extends ServiceProvider<AppPluginApplication> {
   public readonly name: string = '@nocobase/app-portal-inventory';
@@ -174,7 +170,10 @@ const routes: AppApiRouteContribution<AppPluginApplication> =
             operationId: 'inventoryGetSummary',
             summary: 'Get the portal summary',
             description: `Requires the ${OVERVIEW_RESOURCE} view action.`,
-            responses: { 200: dataResponse(summarySchema), ...apiErrorResponses },
+            responses: {
+              200: dataResponse(summarySchema),
+              ...apiErrorResponses,
+            },
           }),
           (c) => c.json({ data: { portal: c.var.portal.id } }),
         )
@@ -210,12 +209,47 @@ export default routes;
 
 ## 4. Thêm trang Materials, route và bản dịch
 
-Mẫu `minimal` không khai báo sẵn `@tanstack/react-query`, `lucide-react` hay `react` trong `peerDependencies`. Trước khi thêm trang và các câu lệnh import biểu tượng, hãy khai báo ba gói này trong `peerDependencies` của `packages/app-portal-inventory/package.json` (khớp với phiên bản của ứng dụng chủ) rồi chạy `pnpm install` từ thư mục gốc ứng dụng.
+Danh sách trên trang này dùng `DataTable`, thành phần mà bước kiểm tra cổng yêu cầu cho danh sách bản ghi. Cổng chỉ import thành phần từ chính gói của mình, vì vậy hãy sao chép `DataTable` và các thành phần liên quan từ ứng dụng:
+
+```bash
+mkdir -p packages/app-portal-inventory/client/components/ui
+cp -R client/components/data-table packages/app-portal-inventory/client/components/
+cp client/components/{brand-loading-mark.tsx,brand-mark-geometry.ts,list-feedback.tsx,loading.tsx,pending-button.tsx} \
+  packages/app-portal-inventory/client/components/
+cp client/components/ui/{alert,button,drawer,dropdown-menu,empty,input-group,input,popover,select,table,textarea}.tsx \
+  packages/app-portal-inventory/client/components/ui/
+```
+
+Các thành phần vừa sao chép là mã nguồn shadcn/ui: chúng export biến thể cùng tệp với thành phần và không ghi rõ kiểu trả về. Hãy cho phép cả hai điều này trong gói cổng. Thay nội dung `packages/app-portal-inventory/oxlint.config.ts` bằng đoạn sau để áp dụng cùng các ngoại lệ mà ứng dụng đang dùng:
+
+```ts
+import {
+  createClientLibraryConfig,
+  createShadcnRegistryConfig,
+} from '@nocobase/dev-config/oxlint';
+
+export default createClientLibraryConfig({
+  overrides: createShadcnRegistryConfig(),
+});
+```
+
+Sau đó thêm `isolatedDeclarations` vào `compilerOptions` trong `packages/app-portal-inventory/tsconfig.json` và giữ nguyên các tùy chọn khác:
+
+```json
+{
+  "compilerOptions": {
+    "isolatedDeclarations": false
+  }
+}
+```
+
+Tiếp theo, khai báo các gói client mà trang và những thành phần này import. Trong `packages/app-portal-inventory/package.json`, thêm `@base-ui/react`, `@tanstack/react-query`, `@tanstack/react-table`, `class-variance-authority`, `cn`, `lucide-react`, `react` và `react-router` vào `peerDependencies`, lấy đúng khoảng phiên bản từ `package.json` ở thư mục gốc ứng dụng. Rồi chạy `pnpm install` từ thư mục gốc ứng dụng.
 
 Tạo `packages/app-portal-inventory/client/pages/materials.tsx`, sử dụng `usePortalApi()` và `api.portalQueryKey('materials')` cùng TanStack Query:
 
 ```tsx
 import type { ReactElement } from 'react';
+import type { ColumnDef } from '@tanstack/react-table';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from '@nocobase/i18n/client';
 import {
@@ -223,6 +257,7 @@ import {
   usePortalApi,
 } from '@nocobase/app-plugin-multi-portal/client/layout';
 import { PortalPage } from '@nocobase/app-plugin-multi-portal/client/page';
+import { DataTable } from '#components/data-table/data-table';
 
 interface Material {
   readonly id: string;
@@ -247,7 +282,17 @@ export default function MaterialsPage(): ReactElement | null {
 
   if (!portal) return null;
 
-  const items = data?.data ?? [];
+  const columns: ColumnDef<Material>[] = [
+    { accessorKey: 'name', header: t('name') },
+    { accessorKey: 'sku', header: t('sku') },
+    {
+      accessorKey: 'quantity',
+      header: t('quantity'),
+      cell: ({ row }) => (
+        <span className='tabular-nums'>{row.original.quantity}</span>
+      ),
+    },
+  ];
 
   return (
     <PortalPage portal={portal} title={t('materials')}>
@@ -260,20 +305,12 @@ export default function MaterialsPage(): ReactElement | null {
           {t('loadFailed')}
         </p>
       ) : (
-        <ul className='space-y-2'>
-          {items.map((item) => (
-            <li
-              key={item.id}
-              className='flex items-center justify-between rounded-lg border px-4 py-3 text-sm'
-            >
-              <span>
-                <span className='font-medium'>{item.name}</span>{' '}
-                <span className='text-muted-foreground'>({item.sku})</span>
-              </span>
-              <span className='tabular-nums'>{item.quantity}</span>
-            </li>
-          ))}
-        </ul>
+        <DataTable
+          columns={columns}
+          data={data.data}
+          getRowId={(item) => item.id}
+          pagination={false}
+        />
       )}
     </PortalPage>
   );
@@ -317,7 +354,7 @@ const routes: AppClientRouteContribution = definePortalRoutes({
 export default routes;
 ```
 
-Cập nhật `packages/app-portal-inventory/client/locales/index.ts` để bổ sung các bản dịch `materials`, `loading` và `loadFailed`, đồng thời giữ đủ toàn bộ 12 khóa ngôn ngữ được hỗ trợ cho lệnh `locales check` (nhớ bổ sung các ngôn ngữ còn lại trước khi phát hành production):
+Cập nhật `packages/app-portal-inventory/client/locales/index.ts` để bổ sung bản dịch cho tiêu đề trang, trạng thái tải và tiêu đề cột, đồng thời giữ đủ toàn bộ 12 khóa ngôn ngữ được hỗ trợ cho lệnh `locales check` (nhớ bổ sung các ngôn ngữ còn lại trước khi phát hành production):
 
 ```ts
 import type { LocaleLoaders } from '@nocobase/i18n';
@@ -345,6 +382,9 @@ const messages: Record<string, Record<string, string>> = {
     materials: 'Materials',
     loading: 'Loading materials…',
     loadFailed: 'Could not load materials. Please try again.',
+    name: 'Name',
+    sku: 'SKU',
+    quantity: 'Quantity',
   },
   'zh-CN': {
     overview: '概览',
@@ -353,6 +393,9 @@ const messages: Record<string, Record<string, string>> = {
     materials: '物料清单',
     loading: '正在加载物料…',
     loadFailed: '物料加载失败，请重试。',
+    name: '名称',
+    sku: 'SKU',
+    quantity: '库存数量',
   },
   'ja-JP': {
     overview: '概要',
@@ -361,6 +404,9 @@ const messages: Record<string, Record<string, string>> = {
     materials: '資材一覧',
     loading: '資材を読み込み中…',
     loadFailed: '資材を読み込めませんでした。再試行してください。',
+    name: '名称',
+    sku: 'SKU',
+    quantity: '在庫数',
   },
 };
 

@@ -13,6 +13,8 @@ In an empty folder or an existing Enterprise app workspace, ask your Coding Agen
 > [!NOTE] Avoid duplicate NOCOBASE_TENANT_ID declarations
 > The `tenant` capability declares `NOCOBASE_TENANT_ID` automatically—remove any previous manual declaration or startup will fail. The platform validates this declaration on upload and rejects archives that omit it.
 
+The standard Enterprise `tenant` template covers **platform-hosted** tenants: online license sync, Platform SSO, live portal licensing, and version upgrades.
+
 ## Split sellable modules with Multi-portal
 
 To sell business modules per contract and enable add-ons live, ask your Coding Agent to enable [Multi-portal](../multi-portal.md) **after** enabling `tenant` and add each module as a portal (see [Multi-portal](../multi-portal.md) for creating and developing portals). Follow three release rules for the Multi-tenant Platform:
@@ -61,15 +63,19 @@ When working without a Coding Agent or wiring CI pipelines:
    ```bash
    # New project
    PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app my-tenant-app --template tenant
-   cd my-tenant-app && pnpm nocobase config init && pnpm nocobase config check
+   cd my-tenant-app && pnpm nocobase config init --dialect sqlite && pnpm nocobase config check
 
    # Existing Enterprise app
    pnpm app:enable tenant && pnpm app:enable tenant --apply
-   pnpm install && pnpm nocobase config init && pnpm nocobase config check
+   pnpm install && pnpm nocobase config init --dialect sqlite && pnpm nocobase config check
    ```
+
+   `--dialect` selects the target database and moves its driver into root `dependencies`, so the driver is included in the archive. The example uses `sqlite`; replace it with `postgres`, `mysql`, or another database as needed. Without this option, scripts and CI stop with `DIALECT_REQUIRED`. For databases other than SQLite, fill in `database.connections.main` in `config.yml` before running `config check`. If an existing app already has `config.yml`, pass the database it currently uses.
+
 2. **Enable Multi-portal and scaffold a portal**:
    ```bash
    pnpm app:enable multi-portal && pnpm app:enable multi-portal --apply
+   pnpm install
    PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/portal inventory \
      --title 'en-US=Spare Parts' --title 'zh-CN=备件库存' --icon Warehouse
    ```

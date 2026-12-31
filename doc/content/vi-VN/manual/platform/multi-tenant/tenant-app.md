@@ -13,6 +13,8 @@ Trong một thư mục trống hoặc không gian làm việc của ứng dụng
 > [!NOTE] Tránh khai báo trùng NOCOBASE_TENANT_ID
 > Năng lực `tenant` tự động khai báo `NOCOBASE_TENANT_ID` — hãy xóa mọi khai báo thủ công trước đó, nếu không ứng dụng sẽ lỗi khi khởi động. Nền tảng sẽ kiểm tra khai báo này lúc tải lên và từ chối các gói lưu trữ thiếu biến này.
 
+Mẫu `tenant` tiêu chuẩn của bản Enterprise hỗ trợ tenant **do nền tảng lưu trữ**: đồng bộ giấy phép trực tuyến, Platform SSO, cấp phép cổng ngay khi đang chạy và nâng cấp phiên bản.
+
 ## Tách mô-đun bán theo hợp đồng bằng Multi-portal
 
 Để bán từng mô-đun nghiệp vụ theo hợp đồng và bật thêm gói mở rộng ngay khi hệ thống đang chạy, hãy yêu cầu coding agent bật [Multi-portal](../multi-portal.md) **sau khi** đã bật `tenant`, rồi thêm từng mô-đun dưới dạng một portal (xem [Multi-portal](../multi-portal.md) để biết cách tạo và phát triển portal). Cần tuân thủ ba quy tắc phát hành cho Nền tảng đa khách thuê:
@@ -62,15 +64,19 @@ Khi làm việc không dùng coding agent hoặc khi tích hợp vào pipeline C
    ```bash
    # Dự án mới
    PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app my-tenant-app --template tenant
-   cd my-tenant-app && pnpm nocobase config init && pnpm nocobase config check
+   cd my-tenant-app && pnpm nocobase config init --dialect sqlite && pnpm nocobase config check
 
    # Ứng dụng Enterprise hiện có
    pnpm app:enable tenant && pnpm app:enable tenant --apply
-   pnpm install && pnpm nocobase config init && pnpm nocobase config check
+   pnpm install && pnpm nocobase config init --dialect sqlite && pnpm nocobase config check
    ```
+
+   `--dialect` chọn cơ sở dữ liệu đích và chuyển driver tương ứng vào `dependencies` ở thư mục gốc để driver được đóng gói cùng gói lưu trữ. Ví dụ này dùng `sqlite`; hãy thay bằng `postgres`, `mysql` hoặc cơ sở dữ liệu khác khi cần. Nếu bỏ tùy chọn này, script và CI sẽ dừng với lỗi `DIALECT_REQUIRED`. Với cơ sở dữ liệu khác SQLite, hãy điền `database.connections.main` trong `config.yml` trước khi chạy `config check`. Nếu ứng dụng hiện có đã có `config.yml`, hãy truyền cơ sở dữ liệu đang dùng.
+
 2. **Bật Multi-portal và tạo khung một portal**:
    ```bash
    pnpm app:enable multi-portal && pnpm app:enable multi-portal --apply
+   pnpm install
    PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/portal inventory \
      --title 'en-US=Spare Parts' --title 'zh-CN=备件库存' --icon Warehouse
    ```

@@ -74,11 +74,7 @@ import {
   portalSurface,
 } from '@nocobase/app-plugin-multi-portal/shared';
 import manifest from '../../package.json' with { type: 'json' };
-import {
-  MATERIALS_RESOURCE,
-  OVERVIEW_RESOURCE,
-  PORTAL_ID,
-} from '../access.js';
+import { MATERIALS_RESOURCE, OVERVIEW_RESOURCE, PORTAL_ID } from '../access.js';
 
 export class PortalProvider extends ServiceProvider<AppPluginApplication> {
   public readonly name: string = '@nocobase/app-portal-inventory';
@@ -174,7 +170,10 @@ const routes: AppApiRouteContribution<AppPluginApplication> =
             operationId: 'inventoryGetSummary',
             summary: 'Obtenir le résumé du portail',
             description: `Nécessite l'action view sur ${OVERVIEW_RESOURCE}.`,
-            responses: { 200: dataResponse(summarySchema), ...apiErrorResponses },
+            responses: {
+              200: dataResponse(summarySchema),
+              ...apiErrorResponses,
+            },
           }),
           (c) => c.json({ data: { portal: c.var.portal.id } }),
         )
@@ -210,12 +209,47 @@ export default routes;
 
 ## 4. Ajouter la page Materials, sa route et ses traductions
 
-Le modèle `minimal` ne pré-déclare pas `@tanstack/react-query`, `lucide-react` ni `react` dans `peerDependencies`. Avant d'ajouter la page et les imports d'icônes, déclarez ces trois paquets dans `packages/app-portal-inventory/package.json` sous `peerDependencies` (alignés sur les versions de l'application) puis exécutez `pnpm install` à la racine de l'application.
+La liste de cette page utilise `DataTable`, le composant que la vérification du portail exige pour les listes d'enregistrements. Un portail n'importe des composants que depuis son propre paquet : copiez donc `DataTable` et les composants dont il dépend depuis l'application :
+
+```bash
+mkdir -p packages/app-portal-inventory/client/components/ui
+cp -R client/components/data-table packages/app-portal-inventory/client/components/
+cp client/components/{brand-loading-mark.tsx,brand-mark-geometry.ts,list-feedback.tsx,loading.tsx,pending-button.tsx} \
+  packages/app-portal-inventory/client/components/
+cp client/components/ui/{alert,button,drawer,dropdown-menu,empty,input-group,input,popover,select,table,textarea}.tsx \
+  packages/app-portal-inventory/client/components/ui/
+```
+
+Les composants copiés sont des fichiers source shadcn/ui : ils exportent des variantes à côté des composants et n'indiquent pas explicitement les types de retour. Autorisez ces deux points dans le paquet du portail. Remplacez `packages/app-portal-inventory/oxlint.config.ts` par le contenu suivant, qui applique les mêmes exceptions que l'application :
+
+```ts
+import {
+  createClientLibraryConfig,
+  createShadcnRegistryConfig,
+} from '@nocobase/dev-config/oxlint';
+
+export default createClientLibraryConfig({
+  overrides: createShadcnRegistryConfig(),
+});
+```
+
+Ajoutez ensuite `isolatedDeclarations` aux `compilerOptions` de `packages/app-portal-inventory/tsconfig.json`, en conservant les autres options :
+
+```json
+{
+  "compilerOptions": {
+    "isolatedDeclarations": false
+  }
+}
+```
+
+Déclarez ensuite les paquets client importés par la page et ces composants. Dans `packages/app-portal-inventory/package.json`, ajoutez `@base-ui/react`, `@tanstack/react-query`, `@tanstack/react-table`, `class-variance-authority`, `cn`, `lucide-react`, `react` et `react-router` à `peerDependencies`, en reprenant chaque plage de versions du `package.json` racine de l'application. Exécutez enfin `pnpm install` à la racine de l'application.
 
 Créez `packages/app-portal-inventory/client/pages/materials.tsx` en utilisant `usePortalApi()` et `api.portalQueryKey('materials')` avec TanStack Query :
 
 ```tsx
 import type { ReactElement } from 'react';
+import type { ColumnDef } from '@tanstack/react-table';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from '@nocobase/i18n/client';
 import {
@@ -223,6 +257,7 @@ import {
   usePortalApi,
 } from '@nocobase/app-plugin-multi-portal/client/layout';
 import { PortalPage } from '@nocobase/app-plugin-multi-portal/client/page';
+import { DataTable } from '#components/data-table/data-table';
 
 interface Material {
   readonly id: string;
@@ -247,7 +282,17 @@ export default function MaterialsPage(): ReactElement | null {
 
   if (!portal) return null;
 
-  const items = data?.data ?? [];
+  const columns: ColumnDef<Material>[] = [
+    { accessorKey: 'name', header: t('name') },
+    { accessorKey: 'sku', header: t('sku') },
+    {
+      accessorKey: 'quantity',
+      header: t('quantity'),
+      cell: ({ row }) => (
+        <span className='tabular-nums'>{row.original.quantity}</span>
+      ),
+    },
+  ];
 
   return (
     <PortalPage portal={portal} title={t('materials')}>
@@ -260,20 +305,12 @@ export default function MaterialsPage(): ReactElement | null {
           {t('loadFailed')}
         </p>
       ) : (
-        <ul className='space-y-2'>
-          {items.map((item) => (
-            <li
-              key={item.id}
-              className='flex items-center justify-between rounded-lg border px-4 py-3 text-sm'
-            >
-              <span>
-                <span className='font-medium'>{item.name}</span>{' '}
-                <span className='text-muted-foreground'>({item.sku})</span>
-              </span>
-              <span className='tabular-nums'>{item.quantity}</span>
-            </li>
-          ))}
-        </ul>
+        <DataTable
+          columns={columns}
+          data={data.data}
+          getRowId={(item) => item.id}
+          pagination={false}
+        />
       )}
     </PortalPage>
   );
@@ -317,7 +354,7 @@ const routes: AppClientRouteContribution = definePortalRoutes({
 export default routes;
 ```
 
-Mettez à jour `packages/app-portal-inventory/client/locales/index.ts` pour ajouter les traductions `materials`, `loading` et `loadFailed` tout en conservant les 12 clés de locales prises en charge enregistrées pour `locales check` (complétez les locales restantes avant la mise en production) :
+Mettez à jour `packages/app-portal-inventory/client/locales/index.ts` pour ajouter les traductions du titre de la page, des états de chargement et des en-têtes de colonnes tout en conservant les 12 clés de locales prises en charge enregistrées pour `locales check` (complétez les locales restantes avant la mise en production) :
 
 ```ts
 import type { LocaleLoaders } from '@nocobase/i18n';
@@ -345,6 +382,9 @@ const messages: Record<string, Record<string, string>> = {
     materials: 'Materials',
     loading: 'Loading materials…',
     loadFailed: 'Could not load materials. Please try again.',
+    name: 'Name',
+    sku: 'SKU',
+    quantity: 'Quantity',
   },
   'zh-CN': {
     overview: '概览',
@@ -353,6 +393,9 @@ const messages: Record<string, Record<string, string>> = {
     materials: '物料清单',
     loading: '正在加载物料…',
     loadFailed: '物料加载失败，请重试。',
+    name: '名称',
+    sku: 'SKU',
+    quantity: '库存数量',
   },
   'ja-JP': {
     overview: '概要',
@@ -361,6 +404,9 @@ const messages: Record<string, Record<string, string>> = {
     materials: '資材一覧',
     loading: '資材を読み込み中…',
     loadFailed: '資材を読み込めませんでした。再試行してください。',
+    name: '名称',
+    sku: 'SKU',
+    quantity: '在庫数',
   },
 };
 

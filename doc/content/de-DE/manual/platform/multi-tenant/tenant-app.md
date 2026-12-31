@@ -13,6 +13,8 @@ Bitten Sie Ihren Coding-Agent in einem leeren Verzeichnis oder einem bestehenden
 > [!NOTE] Doppelte NOCOBASE_TENANT_ID-Deklarationen vermeiden
 > Die Funktion `tenant` deklariert `NOCOBASE_TENANT_ID` automatisch – entfernen Sie eventuell vorhandene manuelle Deklarationen, da der Start sonst fehlschlägt. Die Plattform prüft diese Deklaration beim Upload und lehnt Archive ohne sie ab.
 
+Die Enterprise-Standardvorlage `tenant` deckt **von der Plattform gehostete** Mandanten ab: Online-Lizenzsynchronisation, Plattform-SSO, Portal-Lizenzierung im laufenden Betrieb und Versions-Upgrades.
+
 ## Verkäufliche Module mit Multi-Portal trennen
 
 Um Geschäftsmodule vertragsabhängig zu verkaufen und Zusatzmodule live freizuschalten, beauftragen Sie Ihren Coding-Agent, [Multi-Portal](../multi-portal.md) **nach** der Aktivierung von `tenant` einzuschalten und jedes Modul als eigenes Portal anzulegen (Details zum Erstellen und Entwickeln von Portalen finden Sie unter [Multi-Portal](../multi-portal.md)). Beachten Sie für die Multi-Tenant-Plattform drei Release-Regeln:
@@ -62,15 +64,19 @@ Wenn Sie ohne Coding-Agent arbeiten oder CI-Pipelines einrichten:
    ```bash
    # Neues Projekt
    PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app my-tenant-app --template tenant
-   cd my-tenant-app && pnpm nocobase config init && pnpm nocobase config check
+   cd my-tenant-app && pnpm nocobase config init --dialect sqlite && pnpm nocobase config check
 
    # Bestehende Enterprise-App
    pnpm app:enable tenant && pnpm app:enable tenant --apply
-   pnpm install && pnpm nocobase config init && pnpm nocobase config check
+   pnpm install && pnpm nocobase config init --dialect sqlite && pnpm nocobase config check
    ```
+
+   `--dialect` legt die Zieldatenbank fest und verschiebt deren Treiber in die `dependencies` im Stammverzeichnis, damit er im Archiv enthalten ist. Das Beispiel verwendet `sqlite`; ersetzen Sie es bei Bedarf durch `postgres`, `mysql` oder eine andere Datenbank. Ohne diese Option brechen Skripte und CI mit `DIALECT_REQUIRED` ab. Tragen Sie bei anderen Datenbanken als SQLite zuerst `database.connections.main` in `config.yml` ein und führen Sie dann `config check` aus. Hat eine bestehende App bereits eine `config.yml`, geben Sie die aktuell verwendete Datenbank an.
+
 2. **Multi-Portal aktivieren und ein Portal anlegen**:
    ```bash
    pnpm app:enable multi-portal && pnpm app:enable multi-portal --apply
+   pnpm install
    PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/portal inventory \
      --title 'en-US=Spare Parts' --title 'zh-CN=备件库存' --icon Warehouse
    ```

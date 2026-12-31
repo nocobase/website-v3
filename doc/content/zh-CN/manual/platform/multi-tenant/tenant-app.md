@@ -13,6 +13,8 @@ minimumEdition: enterprise
 > [!NOTE] 不要重复声明 NOCOBASE_TENANT_ID
 > `tenant` 能力已自动声明 `NOCOBASE_TENANT_ID`；若项目此前手动声明过，请先删除，否则启动会报错。上传版本包时平台会校验该声明，缺失则拒绝导入。
 
+标准企业版 `tenant` 模板覆盖**平台托管**的租户，包括在线授权同步、Platform SSO、门户热授权与版本升级。
+
 ## 用多门户拆分可售卖模块
 
 需要按客户合同勾选不同功能模块并支持在线增购时，让 Coding Agent 在启用 `tenant` **之后**再启用[多门户](../multi-portal.md)并创建各业务门户（如何开发和扩展门户详见[多门户](../multi-portal.md)）。面向多租户平台发布时需额外守住三条约束：
@@ -61,15 +63,19 @@ minimumEdition: enterprise
    ```bash
    # 新建项目
    PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app my-tenant-app --template tenant
-   cd my-tenant-app && pnpm nocobase config init && pnpm nocobase config check
+   cd my-tenant-app && pnpm nocobase config init --dialect sqlite && pnpm nocobase config check
 
    # 已有企业版应用启用
    pnpm app:enable tenant && pnpm app:enable tenant --apply
-   pnpm install && pnpm nocobase config init && pnpm nocobase config check
+   pnpm install && pnpm nocobase config init --dialect sqlite && pnpm nocobase config check
    ```
+
+   `--dialect` 用于指定目标数据库，并把对应驱动写入根 `dependencies`，确保驱动随归档一起打包。示例使用 `sqlite`，可按需换成 `postgres`、`mysql` 等。脚本或 CI 中省略该参数会报 `DIALECT_REQUIRED`。使用 SQLite 以外的数据库时，先在 `config.yml` 中填好 `database.connections.main`，再运行 `config check`。已有应用若已存在 `config.yml`，请传入当前使用的数据库。
+
 2. **启用多门户并创建业务门户**：
    ```bash
    pnpm app:enable multi-portal && pnpm app:enable multi-portal --apply
+   pnpm install
    PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/portal inventory \
      --title 'zh-CN=备件库存' --title 'en-US=Spare Parts' --icon Warehouse
    ```

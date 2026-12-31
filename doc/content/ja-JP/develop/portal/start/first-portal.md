@@ -74,11 +74,7 @@ import {
   portalSurface,
 } from '@nocobase/app-plugin-multi-portal/shared';
 import manifest from '../../package.json' with { type: 'json' };
-import {
-  MATERIALS_RESOURCE,
-  OVERVIEW_RESOURCE,
-  PORTAL_ID,
-} from '../access.js';
+import { MATERIALS_RESOURCE, OVERVIEW_RESOURCE, PORTAL_ID } from '../access.js';
 
 export class PortalProvider extends ServiceProvider<AppPluginApplication> {
   public readonly name: string = '@nocobase/app-portal-inventory';
@@ -174,7 +170,10 @@ const routes: AppApiRouteContribution<AppPluginApplication> =
             operationId: 'inventoryGetSummary',
             summary: 'Get the portal summary',
             description: `Requires the ${OVERVIEW_RESOURCE} view action.`,
-            responses: { 200: dataResponse(summarySchema), ...apiErrorResponses },
+            responses: {
+              200: dataResponse(summarySchema),
+              ...apiErrorResponses,
+            },
           }),
           (c) => c.json({ data: { portal: c.var.portal.id } }),
         )
@@ -210,12 +209,47 @@ export default routes;
 
 ## 4. 資材ページ、ルート、翻訳を追加する
 
-`minimal` テンプレートの既定 `peerDependencies` には `@tanstack/react-query`、`lucide-react`、`react` が含まれていません。新しいページとアイコンをインポートする前に、`packages/app-portal-inventory/package.json` の `peerDependencies` へこれら 3 つを追加し（バージョンは App ルートに合わせる）、App ルートで `pnpm install` を実行してください。
+このページの一覧には `DataTable` を使います。ポータルのチェックでも、レコード一覧には `DataTable` が求められます。ポータルがインポートできるのは自パッケージ内のコンポーネントだけなので、まず `DataTable` と依存コンポーネントを App からコピーします。
+
+```bash
+mkdir -p packages/app-portal-inventory/client/components/ui
+cp -R client/components/data-table packages/app-portal-inventory/client/components/
+cp client/components/{brand-loading-mark.tsx,brand-mark-geometry.ts,list-feedback.tsx,loading.tsx,pending-button.tsx} \
+  packages/app-portal-inventory/client/components/
+cp client/components/ui/{alert,button,drawer,dropdown-menu,empty,input-group,input,popover,select,table,textarea}.tsx \
+  packages/app-portal-inventory/client/components/ui/
+```
+
+コピーしたコンポーネントは shadcn/ui のソースで、コンポーネントとスタイルのバリアントを同じファイルからエクスポートし、戻り値の型も明示していません。ポータルパッケージでこの 2 点を許可します。`packages/app-portal-inventory/oxlint.config.ts` を次の内容に置き換え、App と同じ例外ルールを適用します。
+
+```ts
+import {
+  createClientLibraryConfig,
+  createShadcnRegistryConfig,
+} from '@nocobase/dev-config/oxlint';
+
+export default createClientLibraryConfig({
+  overrides: createShadcnRegistryConfig(),
+});
+```
+
+続いて `packages/app-portal-inventory/tsconfig.json` の `compilerOptions` に `isolatedDeclarations` を追加します。ほかのオプションはそのまま残します。
+
+```json
+{
+  "compilerOptions": {
+    "isolatedDeclarations": false
+  }
+}
+```
+
+次に、ページとこれらのコンポーネントがインポートするクライアントパッケージを宣言します。`packages/app-portal-inventory/package.json` の `peerDependencies` に `@base-ui/react`、`@tanstack/react-query`、`@tanstack/react-table`、`class-variance-authority`、`cn`、`lucide-react`、`react`、`react-router` を追加し、バージョン範囲は App ルートの `package.json` からそのまま写します。その後、App ルートで `pnpm install` を実行してください。
 
 `packages/app-portal-inventory/client/pages/materials.tsx` を新規作成し、`usePortalApi()` と `api.portalQueryKey('materials')` で TanStack Query から業務 API を呼び出します。
 
 ```tsx
 import type { ReactElement } from 'react';
+import type { ColumnDef } from '@tanstack/react-table';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from '@nocobase/i18n/client';
 import {
@@ -223,6 +257,7 @@ import {
   usePortalApi,
 } from '@nocobase/app-plugin-multi-portal/client/layout';
 import { PortalPage } from '@nocobase/app-plugin-multi-portal/client/page';
+import { DataTable } from '#components/data-table/data-table';
 
 interface Material {
   readonly id: string;
@@ -247,7 +282,17 @@ export default function MaterialsPage(): ReactElement | null {
 
   if (!portal) return null;
 
-  const items = data?.data ?? [];
+  const columns: ColumnDef<Material>[] = [
+    { accessorKey: 'name', header: t('name') },
+    { accessorKey: 'sku', header: t('sku') },
+    {
+      accessorKey: 'quantity',
+      header: t('quantity'),
+      cell: ({ row }) => (
+        <span className='tabular-nums'>{row.original.quantity}</span>
+      ),
+    },
+  ];
 
   return (
     <PortalPage portal={portal} title={t('materials')}>
@@ -260,20 +305,12 @@ export default function MaterialsPage(): ReactElement | null {
           {t('loadFailed')}
         </p>
       ) : (
-        <ul className='space-y-2'>
-          {items.map((item) => (
-            <li
-              key={item.id}
-              className='flex items-center justify-between rounded-lg border px-4 py-3 text-sm'
-            >
-              <span>
-                <span className='font-medium'>{item.name}</span>{' '}
-                <span className='text-muted-foreground'>({item.sku})</span>
-              </span>
-              <span className='tabular-nums'>{item.quantity}</span>
-            </li>
-          ))}
-        </ul>
+        <DataTable
+          columns={columns}
+          data={data.data}
+          getRowId={(item) => item.id}
+          pagination={false}
+        />
       )}
     </PortalPage>
   );
@@ -317,7 +354,7 @@ const routes: AppClientRouteContribution = definePortalRoutes({
 export default routes;
 ```
 
-`packages/app-portal-inventory/client/locales/index.ts` を更新して `materials`、`loading`、`loadFailed` の翻訳を追加します（`locales check` を満たすため 12 言語キーを維持し、本番公開前に残りの言語文言も整備してください）。
+`packages/app-portal-inventory/client/locales/index.ts` を更新して ページタイトル、読み込み状態、列見出しの翻訳を追加します（`locales check` を満たすため 12 言語キーを維持し、本番公開前に残りの言語文言も整備してください）。
 
 ```ts
 import type { LocaleLoaders } from '@nocobase/i18n';
@@ -345,6 +382,9 @@ const messages: Record<string, Record<string, string>> = {
     materials: 'Materials',
     loading: 'Loading materials…',
     loadFailed: 'Could not load materials. Please try again.',
+    name: 'Name',
+    sku: 'SKU',
+    quantity: 'Quantity',
   },
   'zh-CN': {
     overview: '概览',
@@ -353,6 +393,9 @@ const messages: Record<string, Record<string, string>> = {
     materials: '物料清单',
     loading: '正在加载物料…',
     loadFailed: '物料加载失败，请重试。',
+    name: '名称',
+    sku: 'SKU',
+    quantity: '库存数量',
   },
   'ja-JP': {
     overview: '概要',
@@ -361,6 +404,9 @@ const messages: Record<string, Record<string, string>> = {
     materials: '資材一覧',
     loading: '資材を読み込み中…',
     loadFailed: '資材を読み込めませんでした。再試行してください。',
+    name: '名称',
+    sku: 'SKU',
+    quantity: '在庫数',
   },
 };
 

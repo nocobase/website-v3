@@ -171,7 +171,7 @@ pnpm nocobase skills sync --dry-run
 在已有 App 根目录运行，将本地插件生成在 `packages/app-plugin-<name>/` 并自动接入 pnpm 工作区（必须至少传入一个 `--with` 或使用 `--empty`，两者不可混用）：
 
 ```bash
-pnpm create @nocobase/plugin@beta <name> (--with <capability>... | --empty) [options]
+pnpm create @nocobase/plugin <name> (--with <capability>... | --empty) [options]
 ```
 
 | 选项 | 说明 |
@@ -190,7 +190,7 @@ pnpm create @nocobase/plugin@beta <name> (--with <capability>... | --empty) [opt
 在已安装并双端注册 `@nocobase/app-plugin-multi-portal` 的企业版 App 根目录运行，将本地门户生成在 `packages/app-portal-<name>/`，默认安装依赖并自动注册 Client 与 Server 入口：
 
 ```bash
-pnpm create @nocobase/portal@beta <name> [options]
+pnpm create @nocobase/portal <name> [options]
 ```
 
 | 选项 | 说明 |

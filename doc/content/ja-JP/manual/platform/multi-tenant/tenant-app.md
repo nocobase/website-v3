@@ -60,7 +60,7 @@ Coding Agent を使わない場合や CI パイプライン構築時の参考コ
 1. **`tenant` 機能の作成・有効化**：
    ```bash
    # 新規作成
-   pnpm create @nocobase/app@beta my-tenant-app --template tenant --template-tag beta
+   PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app my-tenant-app --template tenant
    cd my-tenant-app && pnpm nocobase config init && pnpm nocobase config check
 
    # 既存エンタープライズアプリで有効化
@@ -70,7 +70,7 @@ Coding Agent を使わない場合や CI パイプライン構築時の参考コ
 2. **マルチポータル有効化と業務ポータル生成**：
    ```bash
    pnpm app:enable multi-portal && pnpm app:enable multi-portal --apply
-   pnpm create @nocobase/portal@beta inventory \
+   PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/portal inventory \
      --title 'en-US=Spare Parts' --title 'ja-JP=予備品在庫' --icon Warehouse
    ```
 3. **アーカイブビルドと公開前チェック**：

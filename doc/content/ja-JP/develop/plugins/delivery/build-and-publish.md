@@ -70,7 +70,7 @@ npm whoami --registry https://npm.example.com/
 | Client / Server 宣言 | `packageName`、翻訳名前空間、テスト、`skills/` 内のパッケージ名参照を同期 |
 | ホストアプリファイル | パッケージ名を変更した場合は、ルート `package.json`（`workspace:*` は維持）と各面の `plugins.ts` のインポートパスを更新し、`pnpm install` を実行 |
 
-> 共有前提のプラグインを新規作成する場合は、`pnpm create @nocobase/plugin@beta @my-company/app-plugin-announcements ...` の段階で最初から完全なパッケージ名を指定すると、後からの改名を防げます。他のワークスペースパッケージに依存している場合は、先に依存先パッケージを公開してください。
+> 共有前提のプラグインを新規作成する場合は、`pnpm create @nocobase/plugin @my-company/app-plugin-announcements ...` の段階で最初から完全なパッケージ名を指定すると、後からの改名を防げます。他のワークスペースパッケージに依存している場合は、先に依存先パッケージを公開してください。
 
 ### 3. チェックと tarball の中身確認
 

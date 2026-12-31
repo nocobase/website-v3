@@ -171,7 +171,7 @@ pnpm nocobase skills sync --dry-run
 Jalankan dari direktori root aplikasi yang sudah ada untuk membuat kerangka plugin lokal di bawah `packages/app-plugin-<name>/` dan menghubungkannya ke workspace pnpm (sertakan minimal satu `--with` atau `--empty`; keduanya tidak dapat digabungkan):
 
 ```bash
-pnpm create @nocobase/plugin@beta <name> (--with <capability>... | --empty) [options]
+pnpm create @nocobase/plugin <name> (--with <capability>... | --empty) [options]
 ```
 
 | Opsi | Kegunaan |
@@ -190,7 +190,7 @@ Nama singkat (seperti `audit-log`) secara default menjadi `@nocobase/app-plugin-
 Jalankan dari direktori root Aplikasi Enterprise tempat `@nocobase/app-plugin-multi-portal` sudah terpasang dan terdaftar pada Client maupun Server untuk membuat kerangka portal lokal di bawah `packages/app-portal-<name>/`, memasang dependensi, serta mendaftarkan entri Client dan Server-nya:
 
 ```bash
-pnpm create @nocobase/portal@beta <name> [options]
+pnpm create @nocobase/portal <name> [options]
 ```
 
 | Opsi | Kegunaan |

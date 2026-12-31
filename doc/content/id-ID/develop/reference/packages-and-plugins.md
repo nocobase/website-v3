@@ -105,8 +105,8 @@ Impor hanya dari root paket atau subpath publik yang dideklarasikan di `package.
 | `@nocobase/db-testing` | Community | Fixture basis data terisolasi portabel untuk pengujian unit dan integrasi |
 | `@nocobase/db-testkit` | Community | Kontrak pengujian integrasi bersama untuk dialek `@nocobase/db` |
 | `@nocobase/dev-config` | Community | Konfigurasi bersama TypeScript, Oxlint, ESLint, Prettier, Vitest, dan Vite |
-| `@nocobase/create-app` | Community | Pembuat kerangka aplikasi (`pnpm create @nocobase/app@beta`) |
-| `@nocobase/create-plugin` | Community | Pembuat kerangka plugin (`pnpm create @nocobase/plugin@beta`) |
+| `@nocobase/create-app` | Community | Pembuat kerangka aplikasi (`pnpm create @nocobase/app`) |
+| `@nocobase/create-plugin` | Community | Pembuat kerangka plugin (`pnpm create @nocobase/plugin`) |
 | `@nocobase/app-installer` | Community | Memasang, meningkatkan versi, dan melakukan rollback arsip aplikasi ter-build di server |
 | `@nocobase/typescript7` | Community | Perkakas kompilator TypeScript asli untuk pengembangan aplikasi |
 | `@nocobase/create-portal` | Enterprise | Membuat kerangka portal bisnis di dalam aplikasi Multi-portal |
@@ -188,7 +188,7 @@ Plugin berikut memiliki `nocobase.pluginPolicy: "deprecated"`. Aplikasi yang sud
 ## Pembuatan versi dan scaffolding
 
 - Setiap paket diberi versi secara independen; nomor versi mayor paket saja tidak menunjukkan NocoBase 2 vs 3. Selalu reproduksi pemasangan dari `pnpm-lock.yaml`, dan periksa peer dependencies bersamaan saat melakukan upgrade.
-- Buat aplikasi baru dengan `pnpm create @nocobase/app@beta` (`@nocobase/create-app`) dan plugin baru dengan `pnpm create @nocobase/plugin@beta` (`@nocobase/create-plugin`); aplikasi Multi-portal Enterprise juga dapat membuat kerangka portal bisnis dengan `@nocobase/create-portal`.
+- Buat aplikasi baru dengan `pnpm create @nocobase/app` (`@nocobase/create-app`) dan plugin baru dengan `pnpm create @nocobase/plugin` (`@nocobase/create-plugin`); aplikasi Multi-portal Enterprise juga dapat membuat kerangka portal bisnis dengan `@nocobase/create-portal`.
 - Lihat [Referensi CLI](cli.md) untuk `plugin register`, `plugin unregister`, `plugin remove`, `plugin update`, `plugin inspect`, dan `plugin eject`, serta [Deployment](../app/deployment.md) untuk menggabungkan Redis, RabbitMQ, Snowflake Worker, dan Cluster Readiness pada deployment multi-instans.
 
 ## Dokumentasi terkait

@@ -56,7 +56,7 @@ Der Agent prüft Ihre Umgebung, legt das Projektgerüst an, initialisiert die Ko
 Führen Sie diese Befehle im übergeordneten Verzeichnis Ihres Projekts aus:
 
 ```bash
-PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app@beta my-app --template-tag=beta
+PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app my-app
 cd my-app
 pnpm nocobase config init --dialect sqlite
 pnpm nocobase config check

@@ -15,7 +15,7 @@ metaDescription: 既存の NocoBase 3 エンタープライズ版アプリで在
 
 ```bash
 # 生成計画のプレビュー（ディスクへの書き込みなし）
-pnpm create @nocobase/portal@beta inventory \
+pnpm create @nocobase/portal inventory \
   --title 'en-US=Inventory' --title 'zh-CN=库存管理' \
   --description 'en-US=Manage materials and stock.' \
   --description 'zh-CN=管理物料与库存。' \
@@ -23,7 +23,7 @@ pnpm create @nocobase/portal@beta inventory \
   --dry-run --json
 
 # ポータル生成、依存インストール、クライアントとサーバーの登録を実行
-pnpm create @nocobase/portal@beta inventory \
+pnpm create @nocobase/portal inventory \
   --title 'en-US=Inventory' --title 'zh-CN=库存管理' \
   --description 'en-US=Manage materials and stock.' \
   --description 'zh-CN=管理物料与库存。' \

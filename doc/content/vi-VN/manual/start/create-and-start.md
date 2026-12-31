@@ -56,7 +56,7 @@ Agent sẽ kiểm tra môi trường, khởi tạo dự án, thiết lập cấu
 Chạy các lệnh sau tại thư mục cha chứa dự án của bạn:
 
 ```bash
-PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app@beta my-app --template-tag=beta
+PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app my-app
 cd my-app
 pnpm nocobase config init --dialect sqlite
 pnpm nocobase config check

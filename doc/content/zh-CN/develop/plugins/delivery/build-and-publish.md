@@ -70,7 +70,7 @@ npm whoami --registry https://npm.example.com/
 | Client / Server 声明 | 同步 `packageName`、翻译命名空间、测试与 `skills/` 中的包名引用 |
 | 宿主 App 文件 | 若修改了包名，同步更新根 `package.json`（保留 `workspace:*`）与各端 `plugins.ts` 导入路径，再执行 `pnpm install` |
 
-> 新建面向共享的插件时，可在 `pnpm create @nocobase/plugin@beta @my-company/app-plugin-announcements ...` 阶段直接传入完整包名，避免后期改名。若插件依赖其他工作区包，应先发布被依赖的包。
+> 新建面向共享的插件时，可在 `pnpm create @nocobase/plugin @my-company/app-plugin-announcements ...` 阶段直接传入完整包名，避免后期改名。若插件依赖其他工作区包，应先发布被依赖的包。
 
 ### 3. 检查并核对 tarball
 

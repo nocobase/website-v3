@@ -70,7 +70,7 @@ Conservez le répertoire `packages/app-plugin-announcements/` et assurez-vous qu
 | Déclarations client / serveur | Mettre à jour `packageName`, les espaces de noms de traduction, les tests et les références au nom du paquet dans `skills/` |
 | Fichiers de l'application hôte | Si vous avez renommé le paquet, mettre à jour le `package.json` racine (en conservant `workspace:*`) et les chemins d'import `plugins.ts` de chaque surface, puis exécuter `pnpm install` |
 
-> Lors de la création d'un nouveau plugin destiné au partage, transmettez directement le nom complet du paquet à `pnpm create @nocobase/plugin@beta @my-company/app-plugin-announcements ...` pour éviter d'avoir à le renommer par la suite. Si le plugin dépend d'autres paquets du workspace, publiez d'abord ces dépendances.
+> Lors de la création d'un nouveau plugin destiné au partage, transmettez directement le nom complet du paquet à `pnpm create @nocobase/plugin @my-company/app-plugin-announcements ...` pour éviter d'avoir à le renommer par la suite. Si le plugin dépend d'autres paquets du workspace, publiez d'abord ces dépendances.
 
 ### 3. Vérifier et inspecter l'archive tarball
 

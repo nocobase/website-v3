@@ -15,7 +15,7 @@ Stellen Sie sicher, dass Ihr Zielprojekt eine installierte NocoBase-3-Enterprise
 
 ```bash
 # Plan ohne Schreibzugriffe auf die Festplatte in der Vorschau prüfen
-pnpm create @nocobase/portal@beta inventory \
+pnpm create @nocobase/portal inventory \
   --title 'en-US=Inventory' --title 'zh-CN=库存管理' \
   --description 'en-US=Manage materials and stock.' \
   --description 'zh-CN=管理物料与库存。' \
@@ -23,7 +23,7 @@ pnpm create @nocobase/portal@beta inventory \
   --dry-run --json
 
 # Dateien erzeugen, Abhängigkeiten installieren sowie Client- und Server-Einstiegspunkte registrieren
-pnpm create @nocobase/portal@beta inventory \
+pnpm create @nocobase/portal inventory \
   --title 'en-US=Inventory' --title 'zh-CN=库存管理' \
   --description 'en-US=Manage materials and stock.' \
   --description 'zh-CN=管理物料与库存。' \

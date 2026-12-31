@@ -70,7 +70,7 @@ Behalten Sie das Verzeichnis `packages/app-plugin-announcements/` bei und achten
 | Client- / Server-Deklarationen | `packageName`, Übersetzungs-Namespaces, Tests und Paketnamen-Referenzen in `skills/` aktualisieren |
 | Dateien der Host-Anwendung | Nach einer Umbenennung des Pakets die Root-`package.json` (`workspace:*` beibehalten) sowie die Importpfade in `plugins.ts` jeder Fläche aktualisieren und anschließend `pnpm install` ausführen |
 
-> Wenn Sie ein neues Plugin gezielt zum Teilen erstellen, übergeben Sie den vollständigen Paketnamen direkt an `pnpm create @nocobase/plugin@beta @my-company/app-plugin-announcements ...`, um eine spätere Umbenennung zu vermeiden. Hängt das Plugin von weiteren Workspace-Paketen ab, veröffentlichen Sie diese Abhängigkeiten zuerst.
+> Wenn Sie ein neues Plugin gezielt zum Teilen erstellen, übergeben Sie den vollständigen Paketnamen direkt an `pnpm create @nocobase/plugin @my-company/app-plugin-announcements ...`, um eine spätere Umbenennung zu vermeiden. Hängt das Plugin von weiteren Workspace-Paketen ab, veröffentlichen Sie diese Abhängigkeiten zuerst.
 
 ### 3. Prüfen und Tarball inspizieren
 

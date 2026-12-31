@@ -56,7 +56,7 @@ Agen akan memeriksa lingkungan Anda, membuat kerangka proyek, menginisialisasi k
 Jalankan perintah berikut di direktori induk untuk proyek Anda:
 
 ```bash
-PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app@beta my-app --template-tag=beta
+PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app my-app
 cd my-app
 pnpm nocobase config init --dialect sqlite
 pnpm nocobase config check

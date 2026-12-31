@@ -70,7 +70,7 @@ Giữ nguyên thư mục `packages/app-plugin-announcements/` và đảm bảo m
 | Khai báo Client / Server | Cập nhật `packageName`, namespace dịch thuật, kiểm thử và các tham chiếu tên gói trong `skills/` |
 | Tệp của ứng dụng chủ | Nếu bạn đổi tên gói, hãy cập nhật `package.json` ở gốc (giữ `workspace:*`) và đường dẫn import trong `plugins.ts` của từng bề mặt, sau đó chạy `pnpm install` |
 
-> Khi tạo plugin mới có dự định chia sẻ, hãy truyền trực tiếp đầy đủ tên gói cho lệnh `pnpm create @nocobase/plugin@beta @my-company/app-plugin-announcements ...` để tránh phải đổi tên về sau. Nếu plugin phụ thuộc vào các gói workspace khác, hãy phát hành các gói phụ thuộc đó trước.
+> Khi tạo plugin mới có dự định chia sẻ, hãy truyền trực tiếp đầy đủ tên gói cho lệnh `pnpm create @nocobase/plugin @my-company/app-plugin-announcements ...` để tránh phải đổi tên về sau. Nếu plugin phụ thuộc vào các gói workspace khác, hãy phát hành các gói phụ thuộc đó trước.
 
 ### 3. Kiểm tra và rà soát tệp tarball
 

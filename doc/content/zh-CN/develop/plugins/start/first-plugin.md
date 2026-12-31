@@ -15,12 +15,12 @@ metaDescription: 在已有 NocoBase 3 应用中使用 @nocobase/create-plugin �
 
 ```bash
 # 预览生成计划（不写入磁盘）
-pnpm create @nocobase/plugin@beta announcements \
+pnpm create @nocobase/plugin announcements \
   --with client.routes --with client.locales --with server.routes \
   --dry-run --json
 
 # 正式创建并安装依赖
-pnpm create @nocobase/plugin@beta announcements \
+pnpm create @nocobase/plugin announcements \
   --with client.routes --with client.locales --with server.routes
 ```
 

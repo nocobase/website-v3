@@ -24,6 +24,8 @@ Für die Synchronisierung von Abteilungen ist außerdem das Abteilungs-Plugin n�
 
 ## Quelle hinzufügen
 
+Verwalten Sie Quellen auf dieser Seite. Die Einstellungen liegen in der Datenbank. Ergänzen Sie Quellen, die bisher nur in `config.yml` standen. Bei vorhandenem Verlauf lassen Sie zuerst die ursprüngliche Quell-ID migrieren.
+
 Eine Quelle entspricht einem Verzeichnis oder einem Teil davon. Klicken Sie im Tab **Sources** auf **Add source**, geben Sie einen Namen ein, wählen Sie den Quelltyp **LDAP / Active Directory** und anschließend die Verbindungsart:
 
 | | Link existing authenticator (empfohlen) | Standalone |
@@ -34,6 +36,8 @@ Eine Quelle entspricht einem Verzeichnis oder einem Teil davon. Klicken Sie im T
 | Berechtigungssätze neuer Konten | Gemäß den Einstellungen der Anmeldemethode | Nur die Standardberechtigungen des Systems |
 
 Sobald Daten geschrieben wurden, lassen sich Verbindungsart, Anmeldemethode und Attribut der externen ID nicht mehr ändern.
+
+Nach dem Löschen des Authentifikators stoppt die Synchronisierung. Erstellen Sie ihn mit demselben Namen, Typ und Attribut für die externe ID neu. Eine Änderung des Attributs erfordert nur bei verknüpften Konten eine Bestätigung.
 
 ### Vorhandene Anmeldemethode verknüpfen
 
@@ -61,7 +65,7 @@ Die Serveradresse muss `ldaps://` verwenden oder `ldap://` mit StartTLS-Verschl�
 | **Link users by username**, **Link users by email** | Verknüpft ein vorhandenes Konto automatisch, wenn Benutzername oder E-Mail und zusätzlich der Name übereinstimmen. Ist die Option aus, bestätigt ein Administrator jeden Fall einzeln |
 | **Create accounts for new users** | Ist die Option aus, werden nur vorhandene Konten verknüpft und aktualisiert. Sie muss aktiv sein, wenn beide vorherigen Optionen aus sind |
 | **Parent department** | Die Abteilung, unter der die Abteilungen der Quelle eingeordnet werden. Bleibt das Feld leer, kommen sie auf die oberste Ebene |
-| **Create a department** | Bei der ersten Synchronisierung wird unter der übergeordneten Abteilung eine Abteilung erstellt, die alle Abteilungen der Quelle aufnimmt |
+| **Create a department** | Beim Speichern wird die Abteilung unter der gewählten übergeordneten Abteilung erstellt. Bei gleichem Namen auf dieser Ebene wählen Sie einen anderen Namen. |
 
 Bei mehreren Quellen empfiehlt es sich, für jede weitere Quelle schon vor der ersten Synchronisierung eine übergeordnete Abteilung festzulegen und **Create a department** zu aktivieren. Liegen zum Beispiel alle Abteilungen eines Werksverzeichnisses unter „Zentrale / Werk Suzhou“, kollidieren sie nicht mit gleichnamigen Abteilungen der Zentrale.
 

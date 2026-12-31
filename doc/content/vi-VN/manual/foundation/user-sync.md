@@ -24,6 +24,8 @@ metaDescription: "Đồng bộ người dùng và phòng ban từ LDAP / Active 
 
 ## Thêm nguồn
 
+Quản lý nguồn trên trang này. Các thiết lập được lưu trong cơ sở dữ liệu. Hãy thêm nguồn trước đây chỉ có trong `config.yml`. Nếu có lịch sử đồng bộ, hãy nhờ quản trị viên chuyển nguồn với ID ban đầu trước.
+
 Mỗi nguồn ứng với một thư mục hoặc một phần của thư mục. Trong tab **Sources**, nhấp **Add source**, nhập tên, chọn loại nguồn **LDAP / Active Directory**, rồi chọn cách kết nối:
 
 | | Link existing authenticator (khuyến nghị) | Standalone |
@@ -34,6 +36,8 @@ Mỗi nguồn ứng với một thư mục hoặc một phần của thư mục.
 | Bộ quyền của tài khoản mới | Cấp theo cài đặt của phương thức đăng nhập | Chỉ có quyền mặc định của hệ thống |
 
 Sau khi đã ghi dữ liệu, bạn không thể đổi cách kết nối, phương thức đăng nhập và thuộc tính ID bên ngoài nữa.
+
+Xóa trình xác thực sẽ làm gián đoạn đồng bộ. Hãy tạo lại với cùng tên, loại và thuộc tính ID ngoài. Chỉ cần xác nhận thay đổi thuộc tính khi có tài khoản đã liên kết.
 
 ### Liên kết phương thức đăng nhập có sẵn
 
@@ -61,7 +65,7 @@ Phù hợp với thư mục chỉ cần đồng bộ, không cần đăng nhập
 | **Link users by username**, **Link users by email** | Tự động liên kết tài khoản có sẵn khi tên đăng nhập hoặc email trùng khớp và họ tên cũng giống nhau. Khi tắt, quản trị viên xác nhận từng trường hợp |
 | **Create accounts for new users** | Khi tắt, chỉ liên kết và cập nhật tài khoản có sẵn. Phải bật nếu cả hai cài đặt trên đều tắt |
 | **Parent department** | Phòng ban chứa các phòng ban của nguồn. Nếu để trống, chúng nằm ở cấp cao nhất |
-| **Create a department** | Lần đồng bộ đầu tiên tạo một phòng ban dưới phòng ban cấp trên và đặt mọi phòng ban của nguồn vào đó |
+| **Create a department** | Khi lưu nguồn, hệ thống tạo phòng ban dưới cấp trên đã chọn. Hãy chọn tên khác nếu có phòng ban trùng tên ở cùng cấp. |
 
 Khi có nhiều nguồn, bạn nên đặt phòng ban cấp trên và bật **Create a department** cho mỗi nguồn thêm sau, trước lần đồng bộ đầu tiên của nó. Ví dụ, đặt mọi phòng ban của thư mục nhà máy vào "Trụ sở chính / Nhà máy Tô Châu" thì chúng sẽ không xung đột với phòng ban cùng tên ở trụ sở.
 

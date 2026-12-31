@@ -205,6 +205,8 @@ Fügen Sie `HrSyncProvider` den `serviceProviders` von `defineServerPlugin()` hi
 
 Das Einstellungsformular wird aus den Felddeklarationen erzeugt. `connectionFields` beschreiben die Verbindung, `optionFields` den zu synchronisierenden Inhalt. Geben Sie mindestens `connectionFields` oder `authenticator` an.
 
+Die Benutzersynchronisierung speichert Quellen in `userSyncSources` und verschlüsselt `connection` und `options` gemeinsam. Die Einstellungen bleiben bei deaktiviertem Plugin erhalten. Eine Registrierung in der Anwendungskonfiguration ist nicht erforderlich.
+
 ### Verbindungseinstellungen und Geheimnisse
 
 - Kennzeichnen Sie jedes Passwort, Token und jeden Schlüssel mit `secret: true`. Der Wert wird verschlüsselt gespeichert und nie an die Seite zurückgegeben. `test()` und `read()` erhalten den entschlüsselten Wert.

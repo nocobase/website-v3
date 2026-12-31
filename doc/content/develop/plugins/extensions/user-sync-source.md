@@ -205,6 +205,8 @@ Add `HrSyncProvider` to `serviceProviders` of `defineServerPlugin()`. See [Serve
 
 The settings form is generated from the field declarations. `connectionFields` describe how to connect, and `optionFields` what to sync. Provide at least one of `connectionFields` and `authenticator`.
 
+User sync stores each source in `userSyncSources` and encrypts `connection` and `options` together. Disabling the source plugin keeps these settings. Do not register a configuration section for them.
+
 ### Connection settings and secrets
 
 - Mark every password, token and key with `secret: true`. It is encrypted when saved and never returned to the page. `test()` and `read()` receive the decrypted value.

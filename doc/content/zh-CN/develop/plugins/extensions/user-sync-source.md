@@ -205,6 +205,8 @@ export class HrSyncProvider extends ServiceProvider<AppPluginApplication> {
 
 设置表单根据字段声明自动生成。`connectionFields` 说明怎样连接，`optionFields` 说明从中同步什么。`connectionFields` 和 `authenticator` 至少提供一个。
 
+用户同步将来源保存在 `userSyncSources` 表中，将 `connection` 和 `options` 一起加密。停用来源插件后仍会保留设置。插件无需为这些字段注册应用配置。
+
 ### 连接设置与密钥
 
 - 密码、令牌和密钥都要标记 `secret: true`。保存后加密，不再返回页面，`test()` 和 `read()` 收到的是解密后的值。

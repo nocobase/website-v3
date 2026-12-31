@@ -205,6 +205,8 @@ export class HrSyncProvider extends ServiceProvider<AppPluginApplication> {
 
 設定フォームはフィールドの宣言から自動生成されます。`connectionFields` は接続方法を、`optionFields` は何を同期するかを表します。`connectionFields` と `authenticator` の少なくとも一方が必要です。
 
+ユーザー同期は同期元を `userSyncSources` に保存し、`connection` と `options` をまとめて暗号化します。プラグインを無効にしても設定は保持されます。アプリ設定への登録は不要です。
+
 ### 接続設定とシークレット
 
 - パスワード、トークン、キーには必ず `secret: true` を付けます。保存時に暗号化され、画面には返されません。`test()` と `read()` には復号した値が渡されます。

@@ -24,6 +24,8 @@ Syncing departments also requires the department plugin, which the default templ
 
 ## Add a source
 
+Manage sources on this page. The application stores them in the database. If an older deployment defined a source only in `config.yml`, add it here before syncing. For existing sync history, have the administrator migrate the original source ID first.
+
 A source stands for one directory, or part of one. On the **Sources** tab, click **Add source**, enter a name, choose the source type **LDAP / Active Directory**, and then choose a connection mode:
 
 | | Link existing authenticator (recommended) | Standalone |
@@ -34,6 +36,8 @@ A source stands for one directory, or part of one. On the **Sources** tab, click
 | Permission sets of new accounts | Assigned as set in the authenticator | Only the system default permissions |
 
 After data has been written, the connection mode, authenticator and external ID attribute can no longer be changed.
+
+Deleting the authenticator stops synchronization. To resume, recreate it with the same name, type, and external ID attribute. Only linked accounts trigger confirmation when you change that attribute.
 
 ### Link an existing authenticator
 
@@ -61,7 +65,7 @@ The server address must use `ldaps://`, or `ldap://` encrypted with StartTLS. If
 | **Link users by username**, **Link users by email** | Links an existing account automatically when the username or email matches and the name matches too. When off, an administrator confirms each one |
 | **Create accounts for new users** | When off, existing accounts are linked and updated but none are created. It must be on when both settings above are off |
 | **Parent department** | The department that holds the departments of this source. When empty, they go to the top level |
-| **Create a department** | The first sync creates a department under the parent department and puts all departments of the source below it |
+| **Create a department** | Saving creates the department under the selected parent. Choose another name if a sibling already has that name. |
 
 If you have several sources, set a parent department and turn on **Create a department** for each additional source before its first sync. For example, put all departments of a plant directory under "Head office / Suzhou plant", so they never conflict with departments of the same name at the head office.
 

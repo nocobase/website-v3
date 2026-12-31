@@ -205,6 +205,8 @@ Thêm `HrSyncProvider` vào `serviceProviders` của `defineServerPlugin()`. Xem
 
 Biểu mẫu cài đặt được tạo tự động từ khai báo trường. `connectionFields` mô tả cách kết nối, còn `optionFields` mô tả nội dung cần đồng bộ. Phải cung cấp ít nhất một trong hai: `connectionFields` hoặc `authenticator`.
 
+Tính năng đồng bộ lưu nguồn trong `userSyncSources` và mã hóa chung `connection` và `options`. Thiết lập vẫn được giữ khi tắt plugin. Bạn không cần đăng ký các trường này trong cấu hình ứng dụng.
+
 ### Cài đặt kết nối và thông tin bí mật
 
 - Mọi mật khẩu, token và khóa đều phải đánh dấu `secret: true`. Giá trị được mã hóa khi lưu và không bao giờ trả về trang. `test()` và `read()` nhận giá trị đã giải mã.

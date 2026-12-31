@@ -205,6 +205,8 @@ Tambahkan `HrSyncProvider` ke `serviceProviders` pada `defineServerPlugin()`. Li
 
 Formulir pengaturan dibuat otomatis dari deklarasi bidang. `connectionFields` menjelaskan cara terhubung, dan `optionFields` menjelaskan apa yang disinkronkan. Sediakan setidaknya salah satu dari `connectionFields` dan `authenticator`.
 
+Sinkronisasi pengguna menyimpan sumber di `userSyncSources` dan mengenkripsi `connection` serta `options` bersama-sama. Pengaturan tetap tersimpan saat plugin dinonaktifkan. Tidak perlu mendaftarkannya dalam konfigurasi aplikasi.
+
 ### Pengaturan koneksi dan rahasia
 
 - Tandai semua kata sandi, token, dan kunci dengan `secret: true`. Nilainya dienkripsi saat disimpan dan tidak pernah dikirim kembali ke halaman. `test()` dan `read()` menerima nilai yang sudah didekripsi.

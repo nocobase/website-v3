@@ -36,7 +36,6 @@ const UI = {
   lede: ['Learn about the latest features, improvements, and bug fixes.', '了解最新的功能、改进和问题修复。', '最新の機能、改善、バグ修正をご確認ください。'],
   v2: ['Changelog for NocoBase 2 and earlier: <a href="{v2}" target="_blank" rel="noopener">see the NocoBase 2 changelog<i data-lucide="arrow-up-right"></i></a>', 'NocoBase 2 及更早版本的更新日志：<a href="{v2}" target="_blank" rel="noopener">查看 NocoBase 2 更新日志<i data-lucide="arrow-up-right"></i></a>', 'NocoBase 2 以前の変更履歴：<a href="{v2}" target="_blank" rel="noopener">NocoBase 2 の変更履歴を見る<i data-lucide="arrow-up-right"></i></a>'],
   beta: ['Beta', '测试版', 'ベータ版'],
-  stable: ['Stable', '正式版', '安定版'],
   major: ['Major release', '大版本发布', 'メジャーリリース'],
   github: ['View release on GitHub', '在 GitHub 查看此版本', 'GitHub でリリースを見る'],
   read: ['Read the announcement', '阅读发布公告', 'お知らせを読む'],
@@ -220,7 +219,7 @@ function releaseCard(e, lang) {
   const heading = proOnly && !e.url ? title : `<a href="${pageSrc(1)}#${e.id}" title="${escapeAttr(ui('permalink', lang))}">${title}</a>`;
   return `<article class="cl-item" id="${e.id}">
   <div class="cl-card">
-    <header class="cl-hd"><h2>${heading}</h2><span class="pill ${e.channel === 'stable' ? 'pass' : 'beta'}">${ui(e.channel, lang)}</span></header>
+    <header class="cl-hd"><h2>${heading}</h2>${e.channel === 'beta' ? `<span class="pill beta">${ui('beta', lang)}</span>` : ''}</header>
     <div class="cl-notes prose"${own ? '' : ' lang="en"'}>${notes}</div>
     ${e.url ? `<p class="cl-gh"><a href="${escapeAttr(safeUrl(e.url) || GITHUB + '/releases')}" target="_blank" rel="noopener"><i data-lucide="github"></i>${ui('github', lang)}<i data-lucide="arrow-up-right"></i></a></p>` : ''}
   </div>

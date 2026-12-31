@@ -213,6 +213,18 @@ test('pages in English, Chinese and Japanese, with English notes when a language
   assert.equal(second.meta.title_zh, '更新日志 — 第 2 页 — NocoBase');
 });
 
+test('only beta releases show a channel badge', () => {
+  const [page] = changelogPages(dir({
+    'beta-2026-12-30.1': release('beta', '2026-12-30.1'),
+    'stable-2026-12-31.1': release('stable', '2026-12-31.1'),
+  }));
+  const card = (html, id) => new RegExp(`<article class="cl-item" id="${id}">[\\s\\S]*?</article>`).exec(html)[0];
+  for (const [html, label] of [[page.main, 'Beta'], [page.mains.zh, '测试版'], [page.mains.ja, 'ベータ版']]) {
+    assert.ok(card(html, 'beta-2026-12-30\\.1').includes(`<span class="pill beta">${label}</span>`));
+    assert.doesNotMatch(card(html, 'stable-2026-12-31\\.1'), /class="pill/);
+  }
+});
+
 test('a Studio card is a release card without the GitHub footer, with edition badges in each language', () => {
   const marked = '### 🎉 New Features\n\n- **[Quality]** {{edition:enterprise}} Review gates';
   const [page] = changelogPages(dir({

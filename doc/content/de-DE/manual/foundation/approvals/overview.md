@@ -62,6 +62,6 @@ Die Standard-Anwendungsvorlage enthält Community-Freigaben. Pro erweitert sie u
 | --- | --- |
 | Neu bei Freigaben | [Schnellstart](quickstart.md) |
 | Ablaufdesigner | [Mit Agenten arbeiten](agent.md), [Freigabekonfiguration](config.md), [Knotentypen](nodes.md) |
-| Antragsteller und Bearbeiter | [Freigabecenter](center.md), [Freigabedelegierung](delegations.md) |
+| Antragsteller und Bearbeiter | [Freigabecenter](center.md) |
 | Freigabeadministratoren | [Freigabeverwaltung](manage.md), [FAQ](faq.md) |
 | Anwendungs- und Plugin-Entwickler | [Entwickeln › Definition](../../../develop/app/approvals/definition.md), [Erweiterungsentwicklung](../../../develop/app/approvals/extensions.md) |

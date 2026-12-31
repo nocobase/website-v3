@@ -62,6 +62,6 @@ Le modèle d'application par défaut inclut les validations Community. L'éditio
 | --- | --- |
 | Nouveau dans les validations | [Démarrage rapide](quickstart.md) |
 | Concepteurs de flux | [Utiliser les Agents](agent.md), [Configuration des validations](config.md), [Types de nœuds](nodes.md) |
-| Demandeurs et intervenants | [Centre de validation](center.md), [Délégation de validation](delegations.md) |
+| Demandeurs et intervenants | [Centre de validation](center.md) |
 | Administrateurs de validation | [Gestion des validations](manage.md), [FAQ](faq.md) |
 | Développeurs d'applications et de plugins | [Développement › Définition](../../../develop/app/approvals/definition.md), [Développement d'extensions](../../../develop/app/approvals/extensions.md) |

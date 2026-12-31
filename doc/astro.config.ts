@@ -18,7 +18,7 @@ import { getSite } from './src/lib/site.mjs';
 // DOCS_SITE_ORIGIN sets the site origin (docs.config.ts), DOCS_OUT_DIR the output directory (default doc/dist).
 const site = getSite();
 const { config } = site;
-// Approvals: the nine-page user guide lives in the User Manual (manual/foundation/approvals/) and the five-page developer reference lives under Develop (develop/app/approvals/).
+// Approvals: the eight-page user guide lives in the User Manual (manual/foundation/approvals/) and the five-page developer reference lives under Develop (develop/app/approvals/).
 // Pages renamed or merged inside active sections (and the guide's former manual/collaboration/approval-flows/ addresses) redirect there; retired /core/ addresses are redirected with a 301 by the CDN.
 const RENAMED_MANUAL_APPROVAL_PAGES: Record<string, string> = {
   '': 'overview/',
@@ -29,6 +29,7 @@ const RENAMED_MANUAL_APPROVAL_PAGES: Record<string, string> = {
   'design-with-agent/': 'agent/',
   'notifications-and-operations/': 'manage/',
   'participate/': 'center/',
+  'delegations/': 'center/',
   'mechanisms-and-config/': 'config/',
   'reference/notifications/': 'config/',
 };

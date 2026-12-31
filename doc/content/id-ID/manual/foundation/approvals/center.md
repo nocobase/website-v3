@@ -13,8 +13,6 @@ Klik **Approvals** pada menu utama untuk membuka pusat persetujuan. Setiap pengg
 | Copied to me | Pengajuan yang ditembuskan kepada Anda |
 | Delegated by me (Pro) | Pengajuan yang ditangani oleh penerima delegasi Anda, dilengkapi tab Needs assignee, Pending, dan Handled |
 
-Untuk aturan delegasi pribadi saat cuti atau dinas, lihat [Delegasi persetujuan](delegations.md).
-
 ## Ajukan persetujuan
 
 1. Klik **Start an approval** lalu cari persetujuan atau temukan berdasarkan kategori.
@@ -105,6 +103,36 @@ Jika rentang orang dikonfigurasi untuk persetujuan atau tahap tersebut, pemilih 
 Pengajuan yang ditembuskan hanya bersifat informasi dan tidak memerlukan aksi persetujuan. Pilih pengajuan tersebut di **Copied to me** untuk membaca atau memberi komentar. Klik **Mark as read** setelah membaca; sekadar membuka pengajuan tidak otomatis menandainya sebagai sudah dibaca.
 
 ![Daftar dua panel Copied to me yang menampilkan pengajuan di bawah tab All, Unread, dan Read](https://static-docs.nocobase.com/v3/manual/foundation/approvals/center-cc-20261225.webp)
+
+## Delegasi persetujuan
+
+<span class="edition-badge professional" title="Tersedia pada edisi Professional dan Enterprise">Professional+</span>
+
+Sebelum bepergian atau mengambil cuti, Anda dapat menunjuk orang lain untuk menangani persetujuan yang masuk selama Anda tidak berada di tempat. Delegasi menggunakan dua menu di pusat persetujuan: **Delegation rules** di bagian bawah sidebar untuk mengelola aturan Anda, dan **Delegated by me** untuk menampilkan daftar pengajuan yang didelegasikan di samping setiap dokumen.
+
+### Aturan delegasi
+
+Buka **Delegation rules** di bagian bawah sidebar yang memiliki dua tab:
+
+- **My delegations**: klik **New delegation**, pilih penerima delegasi serta tanggal mulai dan berakhir (kedua tanggal termasuk), lalu simpan.
+  - Hanya persetujuan yang masuk selama periode aktif yang diteruskan ke penerima delegasi; pengajuan yang sudah ditugaskan sebelumnya tetap berada pada penanggung jawab asli.
+  - Tahap yang melarang delegasi tetap memerlukan penanggung jawab asli, dan penerima delegasi tidak pernah memutuskan pengajuannya sendiri.
+  - Delegasi hanya berlaku satu tingkat: persetujuan yang didelegasikan orang lain kepada Anda tidak diteruskan ke penerima delegasi Anda.
+  - Anda dapat mengedit atau membatalkan delegasi yang belum dimulai. Untuk delegasi yang sudah berlaku, gunakan **Change end date** atau **End now**.
+- **Delegated to me**: menampilkan delegasi yang diberikan orang lain kepada Anda. Pengajuan yang didelegasikan muncul langsung di **Waiting for me** dengan label nama orang yang Anda wakili, dan log aktivitas mencatat atas nama siapa aksi tersebut diambil.
+
+![Drawer New delegation: pilih penerima delegasi, tanggal, dan zona waktu, dilengkapi pratinjau periode di bagian bawah](https://static-docs.nocobase.com/v3/manual/foundation/approvals/delegation-new-20261225.webp)
+
+### Delegated by me dan penarikan kembali
+
+Buka **Delegated by me** di sidebar pusat persetujuan untuk memantau pengajuan yang didelegasikan di samping setiap dokumen melalui tab **All**, **Needs assignee**, **Pending**, dan **Handled**. Ketika masa delegasi berakhir, pengajuan yang belum ditangani penerima delegasi tidak kembali secara otomatis:
+
+- **Anda menariknya kembali**: pilih pengajuan di **Delegated by me** lalu klik **Recall** di header untuk menanganinya sendiri.
+- **Penerima delegasi mengembalikannya**: penerima delegasi mengeklik **Give back** di bawah menu **More** pada kartu tugas.
+
+Jika akun penerima delegasi dinonaktifkan atau penerima delegasi adalah pemohon itu sendiri, delegasi tidak berlaku dan pengajuan muncul di tab **Needs assignee** dengan lencana merah. Buka pengajuan tersebut lalu klik **Choose an assignee** untuk menugaskannya kepada diri sendiri atau orang lain.
+
+![Daftar dua panel Delegated by me dengan tab All, Needs assignee, Pending, dan Handled serta tombol Choose an assignee di sisi kanan](https://static-docs.nocobase.com/v3/manual/foundation/approvals/delegated-list-20261225.webp)
 
 ## Cetak dan ekspor
 

@@ -62,6 +62,6 @@ NocoBase 3 にはエンタープライズ向けの承認機能が組み込まれ
 | --- | --- |
 | 初めて承認を使う方 | [クイックスタート](quickstart.md) |
 | フロー設計者 | [Agent を使う](agent.md)、[承認設定](config.md)、[ノード種別](nodes.md) |
-| 申請者・処理者 | [承認センター](center.md)、[代理承認](delegations.md) |
+| 申請者・処理者 | [承認センター](center.md) |
 | 承認管理者 | [承認管理](manage.md)、[よくある質問](faq.md) |
 | アプリ・プラグイン開発者 | [開発マニュアル › 承認定義構造](../../../develop/app/approvals/definition.md)、[拡張開発](../../../develop/app/approvals/extensions.md) |

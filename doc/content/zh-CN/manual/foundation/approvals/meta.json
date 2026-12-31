@@ -27,10 +27,6 @@
     },
     {
       "type": "page",
-      "path": "delegations"
-    },
-    {
-      "type": "page",
       "path": "agent"
     },
     {

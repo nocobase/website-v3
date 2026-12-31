@@ -62,6 +62,6 @@ Templat aplikasi bawaan sudah menyertakan persetujuan edisi Community. Edisi Pro
 | --- | --- |
 | Baru mengenal persetujuan | [Mulai cepat](quickstart.md) |
 | Perancang alur | [Menggunakan Agen](agent.md), [Konfigurasi persetujuan](config.md), [Jenis node](nodes.md) |
-| Pengaju dan penangan | [Pusat persetujuan](center.md), [Delegasi persetujuan](delegations.md) |
+| Pengaju dan penangan | [Pusat persetujuan](center.md) |
 | Administrator persetujuan | [Manajemen persetujuan](manage.md), [FAQ](faq.md) |
 | Developer aplikasi dan plugin | [Pengembangan › Definisi](../../../develop/app/approvals/definition.md), [Pengembangan ekstensi](../../../develop/app/approvals/extensions.md) |

@@ -62,6 +62,6 @@ Mẫu ứng dụng mặc định đi kèm tính năng phê duyệt của bản C
 | --- | --- |
 | Mới bắt đầu với phê duyệt | [Bắt đầu nhanh](quickstart.md) |
 | Người thiết kế luồng | [Sử dụng Agent](agent.md), [Cấu hình phê duyệt](config.md), [Loại nút](nodes.md) |
-| Người nộp và người xử lý | [Trung tâm phê duyệt](center.md), [Ủy quyền phê duyệt](delegations.md) |
+| Người nộp và người xử lý | [Trung tâm phê duyệt](center.md) |
 | Quản trị viên phê duyệt | [Quản lý phê duyệt](manage.md), [Câu hỏi thường gặp](faq.md) |
 | Lập trình viên ứng dụng và plugin | [Phát triển › Cấu trúc định nghĩa](../../../develop/app/approvals/definition.md), [Phát triển mở rộng](../../../develop/app/approvals/extensions.md) |

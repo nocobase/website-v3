@@ -62,6 +62,6 @@ The default application template includes Community approvals. Pro builds on it 
 | --- | --- |
 | New to approvals | [Quick start](quickstart.md) |
 | Flow designers | [Working with Agents](agent.md), [Approval configuration](config.md), [Node types](nodes.md) |
-| Approvers and applicants | [Approval center](center.md), [Approval delegations](delegations.md) |
+| Approvers and applicants | [Approval center](center.md) |
 | Approval administrators | [Approval management](manage.md), [FAQ](faq.md) |
 | Application and plugin developers | [Develop › Definition](../../../develop/app/approvals/definition.md), [Extension development](../../../develop/app/approvals/extensions.md) |

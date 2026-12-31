@@ -8,7 +8,7 @@ NocoBase 3 divides file storage into two layers. The lower layer, `@nocobase/dri
 The default template already registers `DriveProvider` in `server/app.ts`, preconfigures a private local disk `local` (pointing to `paths.storage()`) in `server/config/drive.ts`, and registers `@nocobase/app-plugin-file/server` in `server/plugins.ts`. **In local development, you can read and write objects or mount business attachment endpoints directly with no extra configuration.**
 
 > [!TIP]
-> For administrators inspecting disk configurations, viewing usage statistics, and running connectivity checks in the console, see [File storage](../../../manual/foundation/file-storage.md) in the user manual. For choosing between small binary columns and dedicated file tables, see [Collections and fields](../database/collections.md). For multi-instance shared storage requirements, see [Deployment](../deployment.md).
+> For adding, changing and checking disks and viewing usage statistics in the console, see [File storage](../../../manual/foundation/file-storage.md) in the user manual. For choosing between small binary columns and dedicated file tables, see [Collections and fields](../database/collections.md). For multi-instance shared storage requirements, see [Deployment](../deployment.md).
 
 ## Responsibilities and choosing a layer
 
@@ -45,7 +45,17 @@ export async function saveDailyReport(
 ```
 
 - **Object keys must be relative to the disk root**: pass relative paths like `reports/2026-09-10.csv`, never OS absolute paths, full URLs, or pre-URL-encoded paths.
-- **Reuses singletons and bypasses the file plugin**: `drive.use(name)` lazily creates and caches driver instances. Direct writes neither create file metadata records nor enforce the file plugin's upload limits.
+- **Reuses singletons and bypasses the file plugin**: `drive.use(name)` creates a driver instance on first use and caches it until that disk's settings change. Direct writes neither create file metadata records nor enforce the file plugin's upload limits.
+- **Disks can change while the application runs**: Call `drive.use()` for each operation, and do not keep a disk instance or the name of the default disk in a service field. Record the disk's name together with the object key, and open the recorded disk with `useRecorded()` when reading. If another instance has just added that disk, `useRecorded()` reloads the configuration once first. Do not call it inside a database transaction.
+
+```ts
+const name = app.config.get<AppDriveConfig>('drive')!.default;
+await drive.use(name).put(key, content);
+// Save { disk: name, key } with your business record
+
+const disk = await drive.useRecorded(record.disk);
+const stream = await disk.getStream(record.key);
+```
 
 ### Scenario 2: uploading and downloading business attachments (`@nocobase/app-plugin-file`)
 
@@ -306,7 +316,7 @@ export async function attachOrderInvoice(
 The default template uses `defineDriveConfig()` in `server/config/drive.ts` to declare the protected `local` disk (located at `paths.storage()`, redirectable via `APP_STORAGE_DIR`) and automatically redact secret fields. Both Amazon S3 (including compatible services such as MinIO, Cloudflare R2, and Tencent Cloud COS) and native Alibaba Cloud OSS drivers are built into `@nocobase/drive`, with no commercial storage plugin required.
 
 > [!IMPORTANT]
-> `drive.disks.*` has **no built-in `DRIVE_*`, `S3_*`, or `OSS_*` environment variable mappings, and `config.yml` at the application root does not automatically expand `${VAR}`**. All disk configuration changes require restarting the application to take effect. In production, prefer IAM Roles or ECS RAM Roles; place static credentials in protected deployment config files or encrypted config storage, and never commit them to source control.
+> `drive.disks.*` has **no built-in `DRIVE_*`, `S3_*`, or `OSS_*` environment variable mappings, and `config.yml` at the application root does not automatically expand `${VAR}`**. Changes in `config.yml` or `server/config/drive.ts` require a restart; changes saved in **System settings › File storage** apply at once. In production, prefer IAM Roles or ECS RAM Roles; place static credentials in protected deployment config files or encrypted config storage, and never commit them to source control.
 
 ```yaml
 # config.yml (at the application root)
@@ -355,7 +365,7 @@ Key options and pitfalls for the three built-in drivers:
 
 | Driver | Required fields | Common settings and pitfalls |
 | --- | --- | --- |
-| `fs` | `location`, `visibility` | `url` only builds public links for `getUrl()`; it does not mount static file serving and does not support `getSignedUrl()`. Paths of `fs` disks added through runtime config storage are confined inside `storage/uploads`; configure external mounted volumes in `config.yml` or code config. |
+| `fs` | `location`, `visibility` | `url` only builds public links for `getUrl()`; it does not mount static file serving and does not support `getSignedUrl()`. An `fs` disk added on the settings page always uses `storage/uploads/<name>`, which cannot overlap another disk's directory; configure external mounted volumes in `config.yml` or code config. |
 | `s3` | `bucket`, `region`, `visibility` | Buckets with object ACLs disabled must explicitly set `supportsACL: false`. `cdnUrl` affects only public URLs and does not alter signed URLs. Omitting `credentials` falls back to the AWS SDK default credential chain / IAM Role. |
 | `oss` | `region`, `bucket`, `visibility`, `credentials` | `region` must use the `oss-<region>` format. `credentials` is required and strictly exclusive between `{ accessKeyId, accessKeySecret }` (note the field name) and `{ provider: 'aliyun-ecs-ram-role', roleName? }`. Custom `domain` must be a pathless `https://` origin (takes precedence over `internal`). |
 
@@ -378,8 +388,19 @@ if (this.app.container.has(serverFileRepositoryManagerToken)) {
 }
 ```
 
-- **Disabling or ejecting management routes**: the built-in storage management page (`/settings/file-storage`) and diagnostics endpoints are registered automatically when both the authentication and authorization plugins are enabled (see [File storage](../../../manual/foundation/file-storage.md) in the user manual for permissions and inspection details). To disable both built-in management endpoints, use `createFileServerPlugin({ storageManagementRoutes: false })` in `server/plugins.ts`. To customize the page or endpoints, run `pnpm nocobase plugin eject file`.
-- **Custom driver factories**: to integrate another storage backend, pass a zero-argument synchronous factory function returning a `DriverContract` under `disks` in `server/config/drive.ts` (not serializable into `config.yml`).
+The file table needs a `disk` field with the disk's name and a `size` field in bytes; otherwise its files cannot be counted, and no disk added on the settings page can be deleted. Once registered, a disk cannot be deleted on the settings page while the feature still writes to it or still has files on it. If object keys are not in a `key` field, name the field with `objectKey: { field, prefix }`.
+
+If one of your plugin's settings holds a disk name, declare the reference, so the disk it names cannot be deleted either. Paths in `fields` are relative to the configuration section: write `disk` for a top-level field and `'artifacts.disk'` for a nested one, without the section's name.
+
+```ts
+defineAppConfig({
+  fields: { disk: { type: 'string', references: 'drive.disks' } },
+  // ...
+});
+```
+
+- **Disabling or ejecting management routes**: the built-in storage management page (`/settings/file-storage`) and its endpoints for viewing, checking and changing disks are registered automatically when both the authentication and authorization plugins are enabled (see [File storage](../../../manual/foundation/file-storage.md) in the user manual for permissions and management details). To disable these endpoints, use `createFileServerPlugin({ storageManagementRoutes: false })` in `server/plugins.ts`. To customize the page or endpoints, run `pnpm nocobase plugin eject file`.
+- **Custom storage**: For a single disk whose settings stay in code, pass a zero-argument synchronous factory function returning a `DriverContract` under `disks` in `server/config/drive.ts`; the settings page shows it as read-only. To let administrators add this kind of storage on the page, define a driver in a plugin: declare its configuration with `defineDriveDriverVariant()` and add it to the server plugin's `configVariants`, then register the driver in `boot()` with `driveDriversToken`, both from `@nocobase/app-server/drive`. The page builds the form from the driver's `fields`. To use an icon or a form of your own, also register it with `clientDriveDriversToken` from `@nocobase/app-plugin-file/client`.
 
 ## Related documentation
 

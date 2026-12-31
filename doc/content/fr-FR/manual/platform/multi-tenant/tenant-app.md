@@ -64,7 +64,7 @@ Lorsque vous travaillez sans agent de code ou que vous configurez vos pipelines 
 1. **Créer ou activer la capacité `tenant`** :
    ```bash
    # Nouveau projet
-   pnpm create @nocobase/app@beta my-tenant-app --template tenant --template-tag beta
+   PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app my-tenant-app --template tenant
    cd my-tenant-app && pnpm nocobase config init --dialect sqlite && pnpm nocobase config check
 
    # Application Enterprise existante
@@ -78,7 +78,7 @@ Lorsque vous travaillez sans agent de code ou que vous configurez vos pipelines 
    ```bash
    pnpm app:enable multi-portal && pnpm app:enable multi-portal --apply
    pnpm install
-   pnpm create @nocobase/portal@beta inventory \
+   PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/portal inventory \
      --title 'en-US=Spare Parts' --title 'zh-CN=备件库存' --icon Warehouse
    ```
 3. **Compiler l'archive et exécuter les vérifications avant publication** :

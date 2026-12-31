@@ -15,7 +15,7 @@ Confirm that your target project is an installed NocoBase 3 Enterprise App with 
 
 ```bash
 # Preview the plan without writing to disk
-pnpm create @nocobase/portal@beta inventory \
+pnpm create @nocobase/portal inventory \
   --title 'en-US=Inventory' --title 'zh-CN=库存管理' \
   --description 'en-US=Manage materials and stock.' \
   --description 'zh-CN=管理物料与库存。' \
@@ -23,7 +23,7 @@ pnpm create @nocobase/portal@beta inventory \
   --dry-run --json
 
 # Create files, install dependencies, and register Client/Server entries
-pnpm create @nocobase/portal@beta inventory \
+pnpm create @nocobase/portal inventory \
   --title 'en-US=Inventory' --title 'zh-CN=库存管理' \
   --description 'en-US=Manage materials and stock.' \
   --description 'zh-CN=管理物料与库存。' \

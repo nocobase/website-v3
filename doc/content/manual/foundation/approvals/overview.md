@@ -22,10 +22,13 @@ If one person only marks a record as confirmed, a status field on the business t
 
 ## How approvals work
 
+- **One engine, two workflows**: Community and Pro share the same approval engine and approval package format. Community uses a local Agent in the application repository with Git delivery; Pro adds the browser flow designer, online Agent, and enterprise collaboration features on top of the same core.
 - **Agent orchestration**: describe business requirements in plain language, and a local or online Agent designs the form, flow, handlers and field permissions, then runs checks and tests before handing the result over for review.
 - **Versions do not change once used**: after a version has had a request, it can no longer be edited, and changes go into a new version. Requests already started finish under their original rules.
-- **Business data can be linked**: request data is stored separately, so no business table is needed first. When needed, hooks read or write business data on submission, approval, cancellation and at other moments. Writing hooks and syncing with external systems need Pro; Community only runs hooks that are delivered with the code repository and work on local business tables.
+- **Events and business data**: request data is stored separately, so no business table is needed first. When needed, events read or write business data on submission, approval, cancellation and at other moments. Community supports authoring and running basic events on local business tables and synchronous server functions via a local Agent; Pro adds the online Events view, online Agent authoring, external database write-back and asynchronous external sync.
 - **People make the decisions**: an Agent can create, change and test approvals. Enabling an approval, using a new version, and approving or rejecting a request are always done by a person.
+
+For approval package structure, data and permission guarantees, and CLI boundaries, see [Develop › Definition](../../../develop/app/approvals/definition.md).
 
 ## Community and Pro
 
@@ -39,7 +42,7 @@ The default application template includes Community approvals. Pro builds on it 
 | Several approvers | Any one, everyone, in order | By ratio or count, merged repeats |
 | Vacant handler | The action fails | Pass to administrator, auto-approve |
 | Handling | Approve, reject, return, comment | Transfer, add signer, remind, delegate |
-| Business data | Runs delivered local-table hooks | Write hooks, sync external systems |
+| Events | Author and run basic events (local tables and sync calls) | Online Events view, online Agent authoring, external DB write-back, async sync |
 | Output | View online | Print, Word templates, CSV |
 | Versions | History, switch, delete | Copy, compare, import, export |
 | Administration | View all, terminate | Reassign, assign, hand over tasks |
@@ -48,8 +51,8 @@ The default application template includes Community approvals. Pro builds on it 
 ## Getting started
 
 1. **Describe what you need**: tell the Agent who starts a request, who approves it and on what conditions, and let it [create the approval](quickstart.md).
-2. **Adjust the flow**: keep [asking the Agent for changes](design-with-agent.md), or change it directly in the Pro [designer](designer.md).
-3. **Review and enable**: check the flow, handlers and test results, then [enable the approval](versions.md#enable-an-approval).
+2. **Adjust the flow**: keep [asking the Agent for changes](agent.md), or change it directly in the Pro [designer](config.md).
+3. **Review and enable**: check the flow, handlers and test results, then [enable the approval](config.md#version-control).
 4. **Start and handle requests**: applicants and handlers work in the [approval center](center.md).
 
 ## Reading by role
@@ -57,6 +60,7 @@ The default application template includes Community approvals. Pro builds on it 
 | Role | Suggested reading |
 | --- | --- |
 | New to approvals | [Quick start](quickstart.md) |
-| Applicants and handlers | [Approval center](center.md), [FAQ](faq.md) |
-| Flow designers | [Design with an Agent](design-with-agent.md), [Flow designer](designer.md), [Versions and releases](versions.md) |
+| Flow designers | [Working with Agents](agent.md), [Approval configuration](config.md), [Node types](nodes.md) |
+| Approvers and applicants | [Approval center](center.md), [Approval delegations](delegations.md) |
 | Approval administrators | [Approval management](manage.md), [FAQ](faq.md) |
+| Application and plugin developers | [Develop › Definition](../../../develop/app/approvals/definition.md), [Extension development](../../../develop/app/approvals/extensions.md) |

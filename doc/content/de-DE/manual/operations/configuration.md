@@ -61,7 +61,7 @@ Einzelinstanz-Deployments funktionieren sofort mit den Standardwerten. Ergänzen
 
 | Abschnitt | Wann konfigurieren | Hinweise |
 | --- | --- | --- |
-| `drive` | Speichern von Anhängen auf S3 oder Alibaba Cloud OSS | Verwendet standardmäßig das lokale Laufwerk `storage/`; die Admin-Seite [Dateispeicher](../foundation/file-storage.md) bietet schreibgeschützte Einsicht und Verbindungstests, während Laufwerksdefinitionen in `config.yml` bearbeitet werden |
+| `drive` | Speichern von Anhängen auf S3 oder Alibaba Cloud OSS | Verwendet standardmäßig das lokale Laufwerk `storage/`; Datenträger lassen sich auf der Admin-Seite [Dateispeicher](../foundation/file-storage.md) hinzufügen, ändern und als Standard festlegen (wirkt sofort) oder in `config.yml` konfigurieren und per Neustart übernehmen |
 | `logging` | Anpassen von Aufbewahrungsdauer, maximaler Dateigröße oder Konsolenformatierung der Logs | `logging.level` lässt sich im laufenden Betrieb per CLI ändern; Dateirotation und Ausgabeformate erfordern eine Änderung in `config.yml` samt Neustart |
 | `api` | Durchsetzen globaler Request-Body-Limits, Timeouts oder API-Rate-Limits | Steuert `bodyLimit`, `timeout` und `rateLimit` (Umgebungsvariablen `API_BODY_LIMIT`, `API_TIMEOUT`) |
 | `audit.transports` | Aktivieren der Erfassung von Audit-Ereignissen | Standardmäßig deaktiviert; konfigurieren Sie lokale `.jsonl`-Dateien (`driver: file`) oder den Enterprise-Datenbank-Audit-Speicher (`driver: database`, siehe [Audit-Logs](../foundation/audit-logs.md)) |
@@ -191,7 +191,7 @@ Ich möchte die Produktionsdatenbank auf PostgreSQL umstellen und audit.retentio
 ## Weiterführende Dokumentation
 
 - Branding, Erscheinungsbild und Standardsprache in der Oberfläche verwalten: [Erscheinungsbild](../foundation/appearance.md)
-- Objektspeicher konfigurieren und Verbindungstests in der Oberfläche ausführen: [Dateispeicher](../foundation/file-storage.md)
+- Speicher-Datenträger in der Oberfläche verwalten und prüfen: [Dateispeicher](../foundation/file-storage.md)
 - Produktiver Rollout und gemeinsame Cluster-Backends: [Produktions-Deployment](deployment/overview.md), [Cluster-Deployment](cluster/overview.md)
 - Alle 29 integrierten Abschnitte, Umgebungsvariablen und Fehlercode-Übersicht: [Konfigurationsreferenz](../../develop/reference/configuration.md), [CLI-Referenz](../../develop/reference/cli.md)
 - Vertiefung des 5-Schichten-Lademodells und Entwicklung eigener Konfigurationen: [Konfigurationsladung](../../develop/framework/configuration-loading.md), [Server-Konfiguration](../../develop/app/server/configuration.md)

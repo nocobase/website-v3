@@ -61,7 +61,7 @@ Mô hình triển khai đơn node hoạt động ngay với các giá trị mặ
 
 | Mục cấu hình | Khi nào cần cấu hình | Ghi chú |
 | --- | --- | --- |
-| `drive` | Lưu tệp đính kèm trên S3 hoặc Alibaba Cloud OSS | Mặc định dùng ổ đĩa cục bộ `storage/`; trang quản trị [Lưu trữ tệp](../foundation/file-storage.md) hỗ trợ xem ở chế độ chỉ đọc và kiểm tra kết nối, còn định nghĩa ổ đĩa được chỉnh trong `config.yml` |
+| `drive` | Lưu tệp đính kèm trên S3 hoặc Alibaba Cloud OSS | Mặc định dùng ổ đĩa cục bộ `storage/`; có thể thêm, sửa ổ đĩa và chọn ổ mặc định trên trang quản trị [Lưu trữ tệp](../foundation/file-storage.md) với hiệu lực ngay lập tức, hoặc cấu hình trong `config.yml` rồi khởi động lại |
 | `logging` | Điều chỉnh số ngày lưu tệp log, dung lượng tệp tối đa hoặc định dạng console | `logging.level` có thể đổi trực tiếp qua CLI; xoay vòng tệp và định dạng đầu ra cần sửa `config.yml` rồi khởi động lại |
 | `api` | Áp đặt giới hạn dung lượng body yêu cầu toàn cục, timeout hoặc giới hạn tần suất (rate limit) API | Kiểm soát `bodyLimit`, `timeout` và `rateLimit` (biến môi trường `API_BODY_LIMIT`, `API_TIMEOUT`) |
 | `audit.transports` | Bật thu thập sự kiện kiểm toán | Mặc định tắt; cấu hình tệp `.jsonl` cục bộ (`driver: file`) hoặc kho kiểm toán cơ sở dữ liệu bản Enterprise (`driver: database`, xem [Nhật ký kiểm toán](../foundation/audit-logs.md)) |
@@ -191,7 +191,7 @@ Tôi muốn chuyển cơ sở dữ liệu production sang PostgreSQL và khóa a
 ## Tài liệu liên quan
 
 - Quản lý nhận diện thương hiệu, giao diện và ngôn ngữ mặc định trên UI: [Giao diện](../foundation/appearance.md)
-- Cấu hình lưu trữ đối tượng và chạy kiểm tra kết nối trên UI: [Lưu trữ tệp](../foundation/file-storage.md)
+- Quản lý và kiểm tra ổ đĩa lưu trữ trên giao diện quản trị: [Lưu trữ tệp](../foundation/file-storage.md)
 - Triển khai production và backend cụm dùng chung: [Triển khai production](deployment/overview.md), [Triển khai cụm](cluster/overview.md)
 - Đầy đủ 29 mục cấu hình tích hợp sẵn, biến môi trường và từ điển mã lỗi: [Tài liệu tham khảo cấu hình](../../develop/reference/configuration.md), [Tài liệu tham khảo CLI](../../develop/reference/cli.md)
 - Tìm hiểu sâu mô hình nạp 5 lớp và phát triển cấu hình tùy chỉnh: [Nạp cấu hình](../../develop/framework/configuration-loading.md), [Cấu hình server](../../develop/app/server/configuration.md)

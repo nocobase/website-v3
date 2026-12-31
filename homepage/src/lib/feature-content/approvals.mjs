@@ -88,10 +88,10 @@ export default {
   related: ['organization', 'lifecycles', 'notifications'],
   manual: [
     ['foundation/approvals/overview', '审批概览', 'Approvals overview'],
-    ['foundation/approvals/design-with-agent', '用 Agent 设计流程', 'Design with an Agent'],
-    ['foundation/approvals/designer', '流程设计器', 'Flow designer'],
-    ['foundation/approvals/versions', '版本与发布', 'Versions and releases'],
+    ['foundation/approvals/config', '审批配置', 'Approval configuration'],
+    ['foundation/approvals/nodes', '节点类型', 'Node types'],
     ['foundation/approvals/center', '审批中心', 'Approval center'],
     ['foundation/approvals/manage', '审批管理', 'Approval management'],
+    ['foundation/approvals/agent', '使用 Agent', 'Working with Agents'],
   ],
 };

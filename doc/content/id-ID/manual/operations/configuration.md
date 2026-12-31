@@ -61,7 +61,7 @@ Deployment satu node langsung berfungsi dengan nilai default. Tambahkan bagian b
 
 | Bagian | Kapan perlu dikonfigurasi | Catatan |
 | --- | --- | --- |
-| `drive` | Menyimpan lampiran di S3 atau Alibaba Cloud OSS | Menggunakan disk lokal `storage/` secara default; halaman admin [Penyimpanan berkas](../foundation/file-storage.md) menyediakan inspeksi baca-saja dan uji konektivitas, sedangkan definisi disk diedit di `config.yml` |
+| `drive` | Menyimpan lampiran di S3 atau Alibaba Cloud OSS | Menggunakan disk lokal `storage/` secara default; tambahkan atau ubah disk serta pilih disk default di halaman admin [Penyimpanan berkas](../foundation/file-storage.md) yang langsung berlaku, atau konfigurasikan di `config.yml` lalu restart |
 | `logging` | Menyesuaikan masa simpan berkas log, ukuran berkas maksimum, atau format konsol | `logging.level` dapat diubah secara langsung lewat CLI; rotasi berkas dan format keluaran memerlukan pengeditan `config.yml` serta restart |
 | `api` | Menerapkan batas ukuran body permintaan global, timeout, atau rate limit API | Mengatur `bodyLimit`, `timeout`, dan `rateLimit` (variabel lingkungan `API_BODY_LIMIT`, `API_TIMEOUT`) |
 | `audit.transports` | Mengaktifkan pengumpulan event audit | Nonaktif secara default; konfigurasikan berkas `.jsonl` lokal (`driver: file`) atau penyimpanan audit basis data Enterprise (`driver: database`, lihat [Log audit](../foundation/audit-logs.md)) |
@@ -191,7 +191,7 @@ Saya ingin mengalihkan basis data produksi ke PostgreSQL serta mengunci audit.re
 ## Dokumentasi terkait
 
 - Kelola merek, tampilan, dan bahasa default di UI: [Tampilan](../foundation/appearance.md)
-- Konfigurasikan penyimpanan objek dan jalankan pemeriksaan konektivitas UI: [Penyimpanan berkas](../foundation/file-storage.md)
+- Kelola dan periksa disk penyimpanan di UI: [Penyimpanan berkas](../foundation/file-storage.md)
 - Peluncuran produksi dan backend klaster bersama: [Deployment produksi](deployment/overview.md), [Deployment klaster](cluster/overview.md)
 - Seluruh 29 bagian bawaan, variabel lingkungan, dan kamus kode galat: [Referensi konfigurasi](../../develop/reference/configuration.md), [Referensi CLI](../../develop/reference/cli.md)
 - Penjelasan mendalam tentang model pemuatan 5 lapisan dan pengembangan konfigurasi kustom: [Pemuatan konfigurasi](../../develop/framework/configuration-loading.md), [Konfigurasi server](../../develop/app/server/configuration.md)

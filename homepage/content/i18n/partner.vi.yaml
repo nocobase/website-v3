@@ -5,7 +5,7 @@ notes: |-
   business systems = hệ thống nghiệp vụ；open source = mã nguồn mở；self-hosted = tự triển khai；at a glance = rõ ràng trong nháy mắt
   页面用语：partner = đối tác；consultant = tư vấn viên；channel distribution = phân phối；My issues 等产品界面名称照英文
 title: Chương trình đối tác NocoBase — Bàn giao nhiều dự án khách hàng hơn với đội agent
-description: "Trở thành đối tác NocoBase: hoa hồng phân phối 15%–40% tích lũy trọn đời, doanh thu dịch vụ 100% thuộc về bạn. Trên nền móng mã nguồn mở NocoBase, kết hợp Studio và ứng dụng mã nguồn mở, đội agent triển khai song song nhiều dự án khách hàng."
+description: "Trở thành đối tác NocoBase: hoa hồng phân phối 10%–35% tích lũy trọn đời, doanh thu dịch vụ 100% thuộc về bạn. Trên nền móng mã nguồn mở NocoBase, kết hợp Studio và ứng dụng mã nguồn mở, đội agent triển khai song song nhiều dự án khách hàng."
 strings:
   "000": Chương trình đối tác
   "001": AI đã thay đổi cách bàn giao phần mềm. <span class="m">Hãy biến nó thành công việc kinh doanh của bạn.</span>
@@ -52,7 +52,7 @@ strings:
   "042": chọn theo nhu cầu hoặc kết hợp tự do.
   "043": Phân phối
   "044": Giới thiệu và bán giấy phép thương mại NocoBase, nhận hoa hồng lũy tiến theo doanh số tích lũy.
-  "045": Tỷ lệ hoa hồng 15%–40%, xếp hạng theo doanh số tích lũy
+  "045": Tỷ lệ hoa hồng 10%–35%, xếp hạng theo doanh số tích lũy
   "046": Doanh số tích lũy trọn đời không bị xóa, tỷ lệ hoa hồng chỉ tăng không giảm
   "047": Trả một lần, giấy phép vĩnh viễn, không giới hạn số người dùng, rào cản mua của khách hàng thấp
   "048": Cung cấp trọn bộ tài liệu bán hàng, môi trường demo và cẩm nang so sánh đối thủ
@@ -109,7 +109,7 @@ strings:
   "100": Chương trình đào tạo và chứng nhận riêng
   "101": Hoa hồng
   "102": Kích hoạt sau khi bán giấy phép thương mại đầu tiên
-  "103": Xếp hạng theo doanh số tích lũy trọn đời, từ 15%, tối đa 40%, chỉ tăng không giảm
+  "103": Xếp hạng theo doanh số tích lũy trọn đời, từ 10%, tối đa 35%, chỉ tăng không giảm
   "104": Chứng nhận đối tác
   "105": Có mặt trong danh bạ đối tác
   "106": Hỗ trợ cộng đồng
@@ -219,7 +219,7 @@ strings:
   "210": Bốn hình thức hợp tác, tự do kết hợp.
   "211": Phân phối
   "212": Bán giấy phép thương mại NocoBase và nhận hoa hồng bậc thang theo doanh số tích lũy.
-  "213": Hoa hồng 15%–40%, chỉ tăng không giảm
+  "213": Hoa hồng 10%–35%, chỉ tăng không giảm
   "214": "Trả một lần, dùng vĩnh viễn, không giới hạn người dùng: khách hàng dễ mua"
   "215": Có sẵn tài liệu bán hàng, môi trường demo và bảng so sánh đối thủ
   "216": Dịch vụ triển khai
@@ -242,7 +242,7 @@ strings:
   "233": Ký kết miễn phí là có thể bắt đầu phân phối. Khi có giấy phép Professional, bạn có thể đăng ký trở thành đối tác chính thức.
   "234": Đăng ký miễn phí, ký thỏa thuận phân phối
   "235": Có giấy phép Professional, ký thỏa thuận đối tác
-  "236": 15%–40%, chỉ tăng không giảm
+  "236": 10%–35%, chỉ tăng không giảm
   "237": Hỗ trợ bán hàng
   "238": Tài liệu bán hàng, câu chuyện khách hàng, phân tích đối thủ và môi trường demo
   "239": Có thể yêu cầu đội ngũ của hãng demo cho dự án trọng điểm

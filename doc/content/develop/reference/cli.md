@@ -171,7 +171,7 @@ pnpm nocobase skills sync --dry-run
 Run from an existing App root to scaffold a local plugin under `packages/app-plugin-<name>/` and wire it into the pnpm workspace (pass at least one `--with` or `--empty`; they cannot be combined):
 
 ```bash
-pnpm create @nocobase/plugin@beta <name> (--with <capability>... | --empty) [options]
+pnpm create @nocobase/plugin <name> (--with <capability>... | --empty) [options]
 ```
 
 | Option | Purpose |
@@ -190,7 +190,7 @@ Short names (such as `audit-log`) default to `@nocobase/app-plugin-audit-log`; p
 Run from an Enterprise App root where `@nocobase/app-plugin-multi-portal` is installed and registered on both Client and Server to scaffold a local portal under `packages/app-portal-<name>/`, install dependencies, and register its Client and Server entries:
 
 ```bash
-pnpm create @nocobase/portal@beta <name> [options]
+pnpm create @nocobase/portal <name> [options]
 ```
 
 | Option | Purpose |

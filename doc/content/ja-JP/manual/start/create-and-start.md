@@ -56,7 +56,7 @@ Agent が環境確認、プロジェクト作成、初期設定、起動まで�
 プロジェクトを置くディレクトリで順に実行します。
 
 ```bash
-PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app@beta my-app --template-tag=beta
+PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app my-app
 cd my-app
 pnpm nocobase config init --dialect sqlite
 pnpm nocobase config check

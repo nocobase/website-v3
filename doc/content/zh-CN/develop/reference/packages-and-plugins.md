@@ -105,8 +105,8 @@ metaDescription: 完整索引 NocoBase 3 应用运行时、核心库、开源与
 | `@nocobase/db-testing` | 社区版 | 可移植的隔离数据库测试环境夹具 |
 | `@nocobase/db-testkit` | 社区版 | `@nocobase/db` 各方言共用的集成测试契约 |
 | `@nocobase/dev-config` | 社区版 | 共享 TypeScript、Oxlint、ESLint、Prettier、Vitest 与 Vite 配置 |
-| `@nocobase/create-app` | 社区版 | 应用脚手架（`pnpm create @nocobase/app@beta`） |
-| `@nocobase/create-plugin` | 社区版 | 插件脚手架（`pnpm create @nocobase/plugin@beta`） |
+| `@nocobase/create-app` | 社区版 | 应用脚手架（`pnpm create @nocobase/app`） |
+| `@nocobase/create-plugin` | 社区版 | 插件脚手架（`pnpm create @nocobase/plugin`） |
 | `@nocobase/app-installer` | 社区版 | 在服务器上从部署归档安装、升级与回滚应用 |
 | `@nocobase/typescript7` | 社区版 | 面向应用开发的原生 TypeScript 编译器工具 |
 | `@nocobase/create-portal` | 企业版 | 在多门户应用中脚手架创建业务门户 |
@@ -188,7 +188,7 @@ metaDescription: 完整索引 NocoBase 3 应用运行时、核心库、开源与
 ## 版本号与脚手架
 
 - 各包独立维护版本号，主版本号不代表 NocoBase 2 或 3。请始终通过 `pnpm-lock.yaml` 复现依赖，升级时一并核对模板、运行时、插件对等依赖与数据库方言。
-- 创建新应用使用 `pnpm create @nocobase/app@beta`（`@nocobase/create-app`），创建新插件使用 `pnpm create @nocobase/plugin@beta`（`@nocobase/create-plugin`）；在企业版多门户应用中创建业务门户可使用 `@nocobase/create-portal`。
+- 创建新应用使用 `pnpm create @nocobase/app`（`@nocobase/create-app`），创建新插件使用 `pnpm create @nocobase/plugin`（`@nocobase/create-plugin`）；在企业版多门户应用中创建业务门户可使用 `@nocobase/create-portal`。
 - 插件注册、注销、卸载、更新、检查与接管命令见[命令行参考](cli.md)；在多实例集群中组合使用 Redis、RabbitMQ、Snowflake Worker 与集群就绪检查见[集群适配](../app/deployment.md)。
 
 ## 相关文档

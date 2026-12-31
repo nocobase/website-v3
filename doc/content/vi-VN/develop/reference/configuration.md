@@ -50,7 +50,7 @@ Bản mẫu mặc định đăng ký 28 mục trong `server/config/index.ts` (t�
 | `spa` | Không | Không | `viteDevUrl` (URL proxy Vite dev; `false` hoặc `0` phục vụ trực tiếp tài nguyên đã build) |
 | `logging` | Không | `level` (`live`); tùy chọn console và file (`restart`) | Mức log, định dạng console và xoay vòng tệp (`retentionDays`, `maxFileSizeMB`, `maxTotalSizeMB`) |
 | `audit` | Không | `retentionDays` (`live`) | Transport kiểm toán, che ẩn bí mật và số ngày lưu trữ kiểm toán cơ sở dữ liệu bản Enterprise |
-| `drive` | Không | `disks.*` (động, `restart`; `local` được bảo vệ) | Ổ đĩa lưu trữ tệp (`fs`, `s3`, `oss`) và ổ đĩa mặc định |
+| `drive` | Không | `default` (`live`); `disks.*` (động, `live`; `local` được bảo vệ, chỉ đổi được `maxFileSizeMb`) | Ổ đĩa lưu trữ tệp (`fs`, `s3`, `oss` và các loại từ plugin) cùng ổ đĩa mặc định |
 | `caching` | Không | Không | Nhà cung cấp mặc định cho namespace cache (trên bộ nhớ hoặc Redis bản Enterprise) |
 | `concurrency` | Không | `default` (`live`) | Backend khóa đồng thời (`mutex` cục bộ hoặc Redis bản Enterprise) |
 | `queue` | Không | Không | Backend hàng đợi (`inMemory` hoặc Redis bản Enterprise) và tùy chọn kênh |

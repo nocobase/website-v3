@@ -1,11 +1,12 @@
 ---
 title: Quản lý phê duyệt
-description: Thiết lập phân quyền quản lý phê duyệt, xem tất cả yêu cầu, xử lý yêu cầu bị tắc, chấm dứt yêu cầu, bàn giao tác vụ và cấu hình thông báo phê duyệt mặc định cho ứng dụng.
+description: "Cấu hình quyền quản lý phê duyệt, xem và xử lý toàn bộ yêu cầu (phân công lại, chỉ định người xử lý, thử lại đồng bộ ngoài, chấm dứt yêu cầu) và bàn giao công việc."
 ---
 
 Trong **System settings › Approvals**, quản trị viên phê duyệt có thể xem toàn bộ quy trình và yêu cầu phê duyệt trong ứng dụng cũng như xử lý các trường hợp bị tắc. Nếu bạn chỉ cần xử lý các yêu cầu của riêng mình, [trung tâm phê duyệt](center.md) là đủ.
 
 <span id="permissions"></span>
+
 ## Phân quyền
 
 Trên tab System settings của **System settings › Roles & permissions**, cấp quyền truy cập trang Approvals cho vai trò, sau đó chọn các quyền chi tiết tương ứng. Vai trò cần ít nhất một trong hai quyền "View approval flows" hoặc "View all approvals" để mở trang quản lý phê duyệt.
@@ -23,15 +24,13 @@ Trên tab System settings của **System settings › Roles & permissions**, c�
 - Thay đổi người xử lý của phiên bản đang chạy cũng cần quyền "Manage approval flows".
 - Quyền "Manage approval flows" tương đương quyền quản trị viên hệ thống, chỉ nên cấp cho quản trị viên hệ thống.
 
-## Xem tất cả yêu cầu
+## Quản lý chứng từ
 
 Mở tab Items để xem danh sách yêu cầu theo trạng thái. Bạn có thể lọc theo quy trình phê duyệt, hoặc tìm theo mã phiếu, tiêu đề hay người đề xuất. Sắp xếp theo Waiting longest để ưu tiên rà soát các yêu cầu bị tồn đọng lâu nhất.
 
 Nhấn vào một dòng để mở chi tiết yêu cầu cùng nhận xét ở từng bước.
 
 ![Tab Items trong quản lý phê duyệt, liệt kê toàn bộ yêu cầu theo trạng thái kèm bước xử lý hiện tại](https://static-docs.nocobase.com/v3/manual/foundation/approvals/admin-items-20261225.webp)
-
-## Xử lý yêu cầu bị tắc
 
 ### Gán lại với tư cách quản trị viên
 
@@ -59,11 +58,12 @@ Khi kết quả phê duyệt gửi sang hệ thống bên ngoài vẫn thất b�
 
 Hãy nhờ người phụ trách khôi phục hệ thống bên ngoài, sau đó nhấn **Retry external sync** trong yêu cầu và xác nhận nhật ký chuyển sang "External sync complete". Nếu không thấy nút này, nghĩa là thông điệp được phép bỏ qua và không cần xử lý thêm.
 
-## Chấm dứt yêu cầu
+### Chấm dứt yêu cầu
 
 Mở một yêu cầu đang xử lý hoặc đang chờ chỉnh sửa, nhấn **More actions › Terminate** và nhập lý do. Yêu cầu sẽ kết thúc ngay lập tức, người đề xuất nhận được thông báo và lý do được lưu lại trong nhật ký hoạt động.
 
 <span id="task-handover"></span>
+
 ## Bàn giao tác vụ
 
 <span class="edition-badge professional" title="Có sẵn trên phiên bản Professional và Enterprise">Professional+</span>
@@ -85,24 +85,3 @@ Lưu ý:
 - Nếu người tiếp nhận nằm ngoài phạm vi nhân sự của bước hoặc đã có tác vụ ở cùng bước đó, khung xem trước sẽ tách riêng các tác vụ này sang mục bị bỏ qua kèm lý do, còn các tác vụ hợp lệ vẫn được bàn giao bình thường.
 
 <span id="default-notifications"></span>
-## Thông báo mặc định
-
-Cả Community và Pro đều dùng bộ thông báo mặc định của ứng dụng, cấu hình tại **System settings › Notifications › Notification templates**. Hệ thống có sẵn tám loại thông báo:
-
-| Loại thông báo | Người nhận |
-| --- | --- |
-| Tác vụ mới (New task) | Người xử lý |
-| Bản sao (Copy) | Người nhận bản sao |
-| Đã phê duyệt (Approved) | Người đề xuất |
-| Bị từ chối (Rejected) | Người đề xuất |
-| Trả về chỉnh sửa (Returned for changes) | Người đề xuất |
-| Đã chấm dứt (Terminated) | Người đề xuất |
-| Thiếu người xử lý (Missing assignee, Pro) | Quản trị viên |
-| Nhắc duyệt (Reminder, Pro) | Người xử lý |
-
-- **Kênh gửi**: mặc định gồm thông báo trong ứng dụng, email và thông báo đẩy trên web. Loại bản sao mặc định không gửi email.
-- **Ngôn ngữ**: mỗi người nhận sẽ nhận thông báo theo ngôn ngữ họ chọn, và nội dung từng ngôn ngữ được lưu riêng.
-- **Phân quyền trường**: trường nào người nhận không được xem ở bước đó sẽ không xuất hiện trong thông báo.
-- **Phạm vi ảnh hưởng khi sửa**: các yêu cầu đang chạy cũng áp dụng nội dung mới ngay. Nhấn **Restore built-in text** để khôi phục nội dung gốc.
-
-Bản Pro cho phép [thiết lập thông báo riêng theo từng quy trình hoặc từng nút](designer.md#notification-overrides).

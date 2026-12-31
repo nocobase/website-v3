@@ -35,7 +35,7 @@ Eventuell haben Sie eine Vertretung eingerichtet, oder ein Administrator hat die
 
 ### Eine Unternehmens-Druckvorlage fehlt
 
-Der Antrag befindet sich möglicherweise nicht in einem für die Vorlage zugelassenen Status, oder Sie gehören nicht zum berechtigten Druckkreis. Bitten Sie einen Freigabe-Administrator, die [Druckeinstellungen](designer.md#basic-information) im Designer zu prüfen.
+Der Antrag befindet sich möglicherweise nicht in einem für die Vorlage zugelassenen Status, oder Sie gehören nicht zum berechtigten Druckkreis. Bitten Sie einen Freigabe-Administrator, die [Druckeinstellungen](config.md#basisinformationen) im Designer zu prüfen.
 
 ## Freigabe-Administratoren
 
@@ -45,11 +45,11 @@ Ihre Rolle benötigt sowohl Zugriff auf die Seite **Approvals** als auch mindest
 
 ### In der Community-Edition fehlt die Schaltfläche „New approval“
 
-In Community erstellt und ändert ein [lokaler Agent](design-with-agent.md#local-orchestration-and-review) Freigaben direkt im Anwendungs-Repository. Um Freigaben innerhalb der Anwendung anzulegen, [installieren Sie Pro](quickstart.md#install-pro-optional).
+In Community erstellt und ändert ein [lokaler Agent](agent.md#freigaben-mit-einem-lokalen-agenten-konfigurieren) Freigaben direkt im Anwendungs-Repository. Um Freigaben innerhalb der Anwendung anzulegen, [installieren Sie Pro](quickstart.md#install-pro-optional).
 
 ### Abteilungen und Führungskräfte fehlen bei der Bearbeiterauswahl
 
-Diese Optionen sind Teil von Pro und setzen zusätzlich das Abteilungs-Plugin voraus. Siehe [Bearbeiterregeln](designer.md#handler-rules).
+Diese Optionen sind Teil von Pro und setzen zusätzlich das Abteilungs-Plugin voraus. Siehe [Bearbeiterregeln](nodes.md#freigabe).
 
 ### Beim Feldimport fehlt eine Tabelle
 
@@ -57,7 +57,7 @@ Bitten Sie eine Entwicklerin oder einen Entwickler, die Tabelle zu registrieren,
 
 ### Warum kann ich diese Version nicht bearbeiten?
 
-Für diese Version wurde bereits mindestens ein Antrag eingereicht, daher müssen Änderungen in einer neuen Version erfolgen. Siehe [Versionsstatus](versions.md#version-states).
+Für diese Version wurde bereits mindestens ein Antrag eingereicht, daher müssen Änderungen in einer neuen Version erfolgen. Siehe [Versionsstatus](config.md#versionskontrolle).
 
 ### Ich habe eine neue Version ausgerollt oder importiert – warum folgen neue Anträge noch der alten?
 
@@ -67,7 +67,7 @@ Nachdem eine neue Version in der Umgebung angekommen ist, muss ein Mensch sie no
 - **Use this version**: ein Mensch aktiviert die neue Version; ab diesem Zeitpunkt folgen neu gestartete Anträge ihr.
 - **Freigabe aktivieren**: erlaubt Benutzern das Starten von Anträgen, wechselt aber keine Versionen.
 
-Prüfen Sie die Kandidatenversion und klicken Sie auf **Use this version**. Siehe [Wechseln und zurücksetzen](versions.md#switch-and-roll-back).
+Prüfen Sie die Kandidatenversion und klicken Sie auf **Use this version**. Siehe [Wechseln und zurücksetzen](config.md#versionskontrolle).
 
 ### Wie prüfe ich vor der Aktivierung, welche Geschäftsdaten eine Version liest oder schreibt?
 
@@ -75,4 +75,34 @@ Der Pro-Bestätigungsdialog listet alle hinzugefügten oder entfernten Datenzugr
 
 ### Nach einer Aufgabenübergabe erhält die ursprüngliche Person weiterhin neue Freigaben
 
-Eine [Aufgabenübergabe](manage.md#task-handover) verschiebt ausschließlich bereits bestehende Aufgaben. Passen Sie zusätzlich die Rollen der Person an – und falls ein Ablauf sie direkt nennt, [ersetzen Sie sie auch dort](designer.md#replace-a-person).
+Eine [Aufgabenübergabe](manage.md#task-handover) verschiebt ausschließlich bereits bestehende Aufgaben. Passen Sie zusätzlich die Rollen der Person an – und falls ein Ablauf sie direkt nennt, [ersetzen Sie sie auch dort](config.md#ablaufdesign).
+
+## Fehlerbehebung bei Konfiguration und Start
+
+### `config check` meldet, dass `approvals` kein bekannter Abschnitt ist
+
+Der Konfigurationsabschnitt für Freigaben ist noch nicht registriert (`config set` meldet ebenfalls `UNKNOWN_KEY`). Führen Sie im Stammverzeichnis der Anwendung `pnpm nocobase plugin register approvals` (oder `pnpm nocobase plugin register approvals approvals-pro` für Pro) erneut aus, um den Konfigurationsabschnitt zu registrieren.
+
+### Änderungen an `approvals` in `config.yml` zeigen keine Wirkung
+
+Eine passende Umgebungsvariable `APPROVALS_*` (wie `APPROVALS_UI_PACKAGES` oder `APPROVALS_DIR`) ist in der Umgebung gesetzt und ersetzt den Wert aus `config.yml` vollständig. Aktualisieren oder entfernen Sie die Umgebungsvariable und starten Sie die Anwendung neu.
+
+### Der Start schlägt mit `APPROVALS_… is set but empty` fehl
+
+Die Umgebungsvariable ist mit einer leeren Zeichenkette definiert. Leere Werte übernehmen weder `config.yml` noch Standardwerte und verhindern den Start der Anwendung. Entfernen Sie die Variable oder setzen Sie einen gültigen Wert und starten Sie neu.
+
+## Häufige Fehlercodes
+
+Die folgende Tabelle listet Laufzeitfehlercodes auf, die im täglichen Betrieb, in der Administration oder beim Deployment auftreten können. Fehlercodes für das Erstellen von Freigabepaketen, Hook-Typprüfungen und die Kompilierung eigener Formularseiten finden Sie unter [Entwickeln › Entwicklungs- und Kompilierungsfehlercodes](../../../develop/app/approvals/cli.md#entwicklungs--und-kompilierungsfehlercodes).
+
+| Fehlercode | Bedeutung und Maßnahme |
+| --- | --- |
+| `NOT_INITIATOR` / `NOT_PARTICIPANT` / `APPROVAL_DISABLED` | Außerhalb des Starterkreises, kein Beteiligter oder Betrachter des Antrags oder die Freigabe ist deaktiviert |
+| `ACTION_NOT_ALLOWED` / `WITHDRAW_NOT_ALLOWED` / `COMMENT_REQUIRED` / `FIELD_NOT_WRITABLE` | Aktion am Knoten deaktiviert, Rückzugsregel verbietet das Zurückziehen, Pflichtkommentar fehlt oder schreibgeschütztes/verborgenes Feld übermittelt |
+| `URGE_TOO_FREQUENT` / `DOCUMENT_CHANGED` / `APPROVAL_BUSY` | Innerhalb der letzten Stunde bereits erinnert (Pro), Antrag wurde von jemand anderem geändert (neu laden und wiederholen) oder Import bzw. Versionswechsel läuft |
+| `NO_ASSIGNEE` | Kein Bearbeiter gefunden und die Richtlinie für vakante Bearbeiter steht auf Fehlschlagen; Rolle oder Bearbeiter ergänzen und erneut versuchen |
+| `ENV_MISSING` / `ENV_UNUSED` | Einem Schritt fehlen Bearbeiter in dieser Umgebung (vor der Aktivierung zuweisen) oder die Personendatei enthält noch ungenutzte Einträge |
+| `VERSION_ACTIVE` / `VERSION_FROZEN` | Die aktive Version kann nicht direkt von einem Agenten bearbeitet werden, und genutzte Versionen sind unveränderlich; zuerst als neue Version kopieren |
+| `HOOK_REJECTED` / `HOOK_FAILED` | Eine Ereignisprüfung hat die Aktion abgelehnt, oder ein synchrones Ereignis bzw. eine externe Funktion ist fehlgeschlagen und wurde zurückgerollt |
+| `CODE_NOT_ALLOWED` / `AGENT_NOT_ALLOWED` / `PERMISSION_DENIED` | Fehlende Berechtigung „Manage approval flows“ oder andere erforderliche Berechtigung, oder die kritische Aktion ist Menschen vorbehalten |
+| `KEY_EXISTS` | Freigabeschlüssel ist bereits vergeben; wählen Sie einen anderen Schlüssel |

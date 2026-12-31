@@ -15,12 +15,12 @@ metaDescription: 既存の NocoBase 3 アプリ内で @nocobase/create-plugin �
 
 ```bash
 # 生成計画を事前確認（書き込みなし）
-pnpm create @nocobase/plugin@beta announcements \
+pnpm create @nocobase/plugin announcements \
   --with client.routes --with client.locales --with server.routes \
   --dry-run --json
 
 # 作成して依存を同期
-pnpm create @nocobase/plugin@beta announcements \
+pnpm create @nocobase/plugin announcements \
   --with client.routes --with client.locales --with server.routes
 ```
 

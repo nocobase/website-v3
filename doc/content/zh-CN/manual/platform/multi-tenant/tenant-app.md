@@ -62,7 +62,7 @@ minimumEdition: enterprise
 1. **初始化或启用 `tenant` 能力**：
    ```bash
    # 新建项目
-   pnpm create @nocobase/app@beta my-tenant-app --template tenant --template-tag beta
+   PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app my-tenant-app --template tenant
    cd my-tenant-app && pnpm nocobase config init --dialect sqlite && pnpm nocobase config check
 
    # 已有企业版应用启用
@@ -76,7 +76,7 @@ minimumEdition: enterprise
    ```bash
    pnpm app:enable multi-portal && pnpm app:enable multi-portal --apply
    pnpm install
-   pnpm create @nocobase/portal@beta inventory \
+   PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/portal inventory \
      --title 'zh-CN=备件库存' --title 'en-US=Spare Parts' --icon Warehouse
    ```
 3. **构建归档与发版前检查**：

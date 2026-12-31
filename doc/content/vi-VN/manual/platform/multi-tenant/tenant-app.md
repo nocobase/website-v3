@@ -63,7 +63,7 @@ Khi làm việc không dùng coding agent hoặc khi tích hợp vào pipeline C
 1. **Tạo mới hoặc bật năng lực `tenant`**:
    ```bash
    # Dự án mới
-   pnpm create @nocobase/app@beta my-tenant-app --template tenant --template-tag beta
+   PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app my-tenant-app --template tenant
    cd my-tenant-app && pnpm nocobase config init --dialect sqlite && pnpm nocobase config check
 
    # Ứng dụng Enterprise hiện có
@@ -77,7 +77,7 @@ Khi làm việc không dùng coding agent hoặc khi tích hợp vào pipeline C
    ```bash
    pnpm app:enable multi-portal && pnpm app:enable multi-portal --apply
    pnpm install
-   pnpm create @nocobase/portal@beta inventory \
+   PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/portal inventory \
      --title 'en-US=Spare Parts' --title 'zh-CN=备件库存' --icon Warehouse
    ```
 3. **Build gói lưu trữ và chạy kiểm tra trước phát hành**:

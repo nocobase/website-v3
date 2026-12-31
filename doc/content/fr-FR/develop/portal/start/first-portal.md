@@ -15,7 +15,7 @@ Confirmez que votre projet cible est une application NocoBase 3 Enterprise insta
 
 ```bash
 # Prévisualiser le plan sans écrire sur le disque
-pnpm create @nocobase/portal@beta inventory \
+pnpm create @nocobase/portal inventory \
   --title 'en-US=Inventory' --title 'zh-CN=库存管理' \
   --description 'en-US=Manage materials and stock.' \
   --description 'zh-CN=管理物料与库存。' \
@@ -23,7 +23,7 @@ pnpm create @nocobase/portal@beta inventory \
   --dry-run --json
 
 # Créer les fichiers, installer les dépendances et enregistrer les points d'entrée Client/Serveur
-pnpm create @nocobase/portal@beta inventory \
+pnpm create @nocobase/portal inventory \
   --title 'en-US=Inventory' --title 'zh-CN=库存管理' \
   --description 'en-US=Manage materials and stock.' \
   --description 'zh-CN=管理物料与库存。' \

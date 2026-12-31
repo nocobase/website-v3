@@ -19,7 +19,7 @@ Non. Au moment de la soumission, la demande enregistre un instantané de l'enreg
 
 ### Pourquoi ne puis-je pas retirer une demande ?
 
-Soit le circuit n'autorise pas le retrait, soit une personne a déjà traité la demande (un transfert ou l'ajout d'un signataire compte également). Survolez le bouton pour en connaître la raison. Pour le détail des règles, consultez [Retirer ou annuler une demande](center.md#withdraw-or-cancel).
+Soit le circuit n'autorise pas le retrait, soit une personne a déjà traité la demande (un transfert ou l'ajout d'un signataire compte également). Survolez le bouton pour en connaître la raison. Pour le détail des règles, consultez [Retirer ou annuler une demande](center.md#retirer-ou-annuler-une-demande).
 
 ### Le bouton de relance (Remind) est indisponible
 
@@ -31,11 +31,11 @@ Une autre personne a déjà traité la tâche avant vous. Actualisez la page et 
 
 ### Pourquoi une autre personne a-t-elle traité une demande qui m'était assignée ?
 
-Vous avez peut-être mis en place une délégation, ou un administrateur a transféré cette étape ou effectué une passation de vos tâches en attente. Le journal d'activité de la demande indique l'action exacte.
+Vous avez peut-être mis en place une délégation, ou un administrateur a réaffecté cette étape ou effectué une passation de vos tâches en attente. Le journal d'activité de la demande indique l'action exacte.
 
 ### Un modèle d'impression de l'entreprise n'apparaît pas
 
-La demande n'est peut-être pas dans un statut autorisé par le modèle, ou vous ne faites pas partie des personnes autorisées à l'imprimer. Demandez à un administrateur de validation de vérifier les [paramètres d'impression](designer.md#basic-information) dans le concepteur.
+La demande n'est peut-être pas dans un statut autorisé par le modèle, ou vous ne faites pas partie des personnes autorisées à l'imprimer. Demandez à un administrateur de validation de vérifier les [paramètres d'impression](config.md#informations-générales) dans le concepteur.
 
 ## Administrateurs de validation
 
@@ -45,11 +45,11 @@ Votre rôle doit disposer à la fois de l'accès à la page **Approvals** et d'a
 
 ### Le bouton New approval est absent en édition Community
 
-En édition Community, un [Agent local](design-with-agent.md#local-orchestration-and-review) crée et modifie les validations dans le dépôt de l'application. Pour les concevoir directement dans l'interface, [installez Pro](quickstart.md#install-pro-optional).
+En édition Community, un [Agent local](agent.md#configurer-les-validations-avec-un-agent-local) crée et modifie les validations dans le dépôt de l'application. Pour les concevoir directement dans l'interface, [installez Pro](quickstart.md#installer-pro-facultatif).
 
 ### Les départements et supérieurs n'apparaissent pas lors du choix des intervenants
 
-Ces options sont fournies par l'édition Pro et nécessitent également le plugin départements. Voir [Règles d'affectation des intervenants](designer.md#handler-rules).
+Ces options sont fournies par l'édition Pro et nécessitent également le plugin départements. Voir [Règles d'affectation des intervenants](nodes.md#validation).
 
 ### Une table n'apparaît pas lors de l'importation de champs
 
@@ -57,7 +57,7 @@ Demandez à un développeur d'enregistrer la table et vérifiez que vous dispose
 
 ### Pourquoi ne puis-je pas modifier cette version ?
 
-Elle a déjà reçu au moins une demande : toute modification doit donc être apportée dans une nouvelle version. Voir [États d'une version](versions.md#version-states).
+Elle a déjà reçu au moins une demande : toute modification doit donc être apportée dans une nouvelle version. Voir [États d'une version](config.md#gestion-des-versions).
 
 ### J'ai déployé ou importé une nouvelle version. Pourquoi les nouvelles demandes suivent-elles toujours l'ancienne ?
 
@@ -67,7 +67,7 @@ Lorsqu'une nouvelle version arrive dans un environnement, un utilisateur humain 
 - **Use this version** : un administrateur bascule la version active ; les demandes soumises à partir de ce moment la suivent.
 - **Activer la validation (Enable)** : autorise les utilisateurs à initier des demandes, mais ne change pas de version.
 
-Vérifiez la version candidate puis cliquez sur **Use this version**. Voir [Basculer et revenir en arrière](versions.md#switch-and-roll-back).
+Vérifiez la version candidate puis cliquez sur **Use this version**. Voir [Basculer et revenir en arrière](config.md#gestion-des-versions).
 
 ### Comment vérifier quelles données métier une version lit ou écrit avant de l'activer ?
 
@@ -75,4 +75,34 @@ La boîte de confirmation Pro récapitule les accès aux données ajoutés ou su
 
 ### Après une passation de tâches, l'ancienne personne reçoit encore de nouvelles validations
 
-Une [passation de tâches](manage.md#task-handover) ne déplace que les tâches déjà créées. Mettez également à jour les rôles de la personne et, si un flux la nomme directement, [remplacez-la](designer.md#replace-a-person) dans le flux.
+Une [passation de tâches](manage.md#passation-de-tâches) ne déplace que les tâches déjà créées. Mettez également à jour les rôles de la personne et, si un flux la nomme directement, [remplacez-la](config.md#conception-du-flux) dans le flux.
+
+## Dépannage de configuration et de démarrage
+
+### `config check` indique que `approvals` n'est pas une section connue
+
+La section de configuration des validations n'est pas encore enregistrée (`config set` renvoie également `UNKNOWN_KEY`). Depuis la racine de l'application, relancez `pnpm nocobase plugin register approvals` (ou `pnpm nocobase plugin register approvals approvals-pro` pour Pro) afin d'enregistrer la section de configuration.
+
+### Les modifications d'`approvals` dans `config.yml` n'ont aucun effet
+
+Une variable d'environnement `APPROVALS_*` correspondante (telle que `APPROVALS_UI_PACKAGES` ou `APPROVALS_DIR`) est définie dans l'environnement et remplace entièrement la valeur de `config.yml`. Mettez à jour ou désactivez (unset) la variable d'environnement, puis redémarrez l'application.
+
+### Le démarrage échoue avec `APPROVALS_… is set but empty`
+
+La variable d'environnement est définie avec une chaîne vide. Les valeurs vides ne conservent ni `config.yml` ni les valeurs par défaut et empêchent l'application de démarrer. Désactivez (unset) la variable ou fournissez une valeur valide, puis redémarrez.
+
+## Codes d'erreur courants
+
+Le tableau ci-dessous recense les codes d'erreur d'exécution que vous pouvez rencontrer lors de l'utilisation quotidienne, de l'administration ou du déploiement. Pour les codes d'erreur liés à la rédaction des paquets de validation, aux types de hooks et à la compilation des pages de formulaire personnalisées, consultez [Développement › Codes d'erreur de développement et de compilation](../../../develop/app/approvals/cli.md#codes-derreur-de-développement-et-de-compilation).
+
+| Code d'erreur | Signification et action |
+| --- | --- |
+| `NOT_INITIATOR` / `NOT_PARTICIPANT` / `APPROVAL_DISABLED` | Hors du périmètre d'initiation, non participant ou non autorisé à consulter la demande, ou validation désactivée |
+| `ACTION_NOT_ALLOWED` / `WITHDRAW_NOT_ALLOWED` / `COMMENT_REQUIRED` / `FIELD_NOT_WRITABLE` | Action désactivée sur le nœud, règle de retrait interdisant le retrait, commentaire obligatoire manquant ou champ masqué/lecture seule soumis |
+| `URGE_TOO_FREQUENT` / `DOCUMENT_CHANGED` / `APPROVAL_BUSY` | Déjà relancé au cours de la dernière heure (Pro), demande modifiée par quelqu'un d'autre (actualisez et réessayez) ou importation/changement de version en cours |
+| `NO_ASSIGNEE` | Aucun intervenant trouvé alors que la politique en cas d'intervenant vacant échoue ; renseignez le rôle ou l'intervenant puis réessayez |
+| `ENV_MISSING` / `ENV_UNUSED` | Une étape manque d'intervenants dans cet environnement (affectez-les avant d'activer) ou le fichier d'intervenants contient encore des entrées inutilisées |
+| `VERSION_ACTIVE` / `VERSION_FROZEN` | La version active ne peut pas être modifiée directement par un Agent, et les versions déjà utilisées sont immuables ; dupliquez d'abord vers une nouvelle version |
+| `HOOK_REJECTED` / `HOOK_FAILED` | La validation d'un événement a bloqué l'action, ou un événement synchrone / une fonction externe a échoué et annulé la transaction |
+| `CODE_NOT_ALLOWED` / `AGENT_NOT_ALLOWED` / `PERMISSION_DENIED` | Permission « Manage approval flows » ou permission requise manquante, ou action à haut risque réservée aux humains |
+| `KEY_EXISTS` | La clé de validation est déjà prise ; choisissez une autre clé |

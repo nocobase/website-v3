@@ -105,8 +105,8 @@ Import only from package roots or public subpaths declared in `package.json`, ne
 | `@nocobase/db-testing` | Community | Portable isolated database fixtures for unit and integration tests |
 | `@nocobase/db-testkit` | Community | Shared integration-test contracts for `@nocobase/db` dialects |
 | `@nocobase/dev-config` | Community | Shared TypeScript, Oxlint, ESLint, Prettier, Vitest and Vite configurations |
-| `@nocobase/create-app` | Community | Application scaffolding (`pnpm create @nocobase/app@beta`) |
-| `@nocobase/create-plugin` | Community | Plugin scaffolding (`pnpm create @nocobase/plugin@beta`) |
+| `@nocobase/create-app` | Community | Application scaffolding (`pnpm create @nocobase/app`) |
+| `@nocobase/create-plugin` | Community | Plugin scaffolding (`pnpm create @nocobase/plugin`) |
 | `@nocobase/app-installer` | Community | Install, upgrade and roll back built application archives on servers |
 | `@nocobase/typescript7` | Community | Native TypeScript compiler tooling for application development |
 | `@nocobase/create-portal` | Enterprise | Scaffold a business portal inside a Multi-portal application |
@@ -188,7 +188,7 @@ The following plugins carry `nocobase.pluginPolicy: "deprecated"`. Existing appl
 ## Versioning and scaffolding
 
 - Packages are versioned independently; a package's major version alone does not indicate NocoBase 2 vs 3. Always reproduce installations from `pnpm-lock.yaml`, and check peer dependencies together during upgrades.
-- Create a new application with `pnpm create @nocobase/app@beta` (`@nocobase/create-app`) and a new plugin with `pnpm create @nocobase/plugin@beta` (`@nocobase/create-plugin`); Enterprise Multi-portal applications can also scaffold business portals with `@nocobase/create-portal`.
+- Create a new application with `pnpm create @nocobase/app` (`@nocobase/create-app`) and a new plugin with `pnpm create @nocobase/plugin` (`@nocobase/create-plugin`); Enterprise Multi-portal applications can also scaffold business portals with `@nocobase/create-portal`.
 - See [CLI reference](cli.md) for `plugin register`, `plugin unregister`, `plugin remove`, `plugin update`, `plugin inspect` and `plugin eject`, and [Cluster adaptation](../app/deployment.md) for combining Redis, RabbitMQ, Snowflake Worker and Cluster Readiness in multi-instance deployments.
 
 ## Related documentation

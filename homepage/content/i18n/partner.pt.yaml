@@ -5,7 +5,7 @@ notes: |-
   vibe coding = vibe coding；self-hosted = auto-hospedado；make the call = dar a palavra final / decidir；at a glance = à vista
   页面用语：partner = parceiro；consultant = consultor；channel distribution = distribuição；My issues 等产品界面名称照英文
 title: Programa de parceiros NocoBase — Entregue mais projetos de clientes com uma equipe de agentes
-description: "Seja parceiro da NocoBase: comissão de canal de 15% a 40%, acumulada de forma vitalícia, e 100% da sua receita de serviços. Sobre a base de código aberto do NocoBase, com Studio e apps open source, as equipes de agentes avançam vários projetos de clientes em paralelo."
+description: "Seja parceiro da NocoBase: comissão de canal de 10% a 35%, acumulada de forma vitalícia, e 100% da sua receita de serviços. Sobre a base de código aberto do NocoBase, com Studio e apps open source, as equipes de agentes avançam vários projetos de clientes em paralelo."
 strings:
   "000": Programa de parceiros
   "001": A IA reinventou a entrega de software. <span class="m">Transforme isso no seu negócio.</span>
@@ -52,7 +52,7 @@ strings:
   "042": Escolha uma ou combine.
   "043": Distribuição
   "044": Recomende e revenda licenças comerciais da NocoBase com comissão escalonada.
-  "045": Comissão de 15% a 40% conforme as vendas acumuladas
+  "045": Comissão de 10% a 35% conforme as vendas acumuladas
   "046": "Acumulação vitalícia: seu nível nunca zera nem cai"
   "047": Licença perpétua com pagamento único e usuários ilimitados facilita a aprovação do cliente
   "048": Com material de vendas, ambientes de demonstração e battlecards
@@ -109,7 +109,7 @@ strings:
   "100": Programa exclusivo de treinamento e certificação
   "101": Comissão
   "102": Ativada na sua primeira venda de licença
-  "103": Escalonada pelas vendas acumuladas, de 15% até 40%, sem nunca cair
+  "103": Escalonada pelas vendas acumuladas, de 10% até 35%, sem nunca cair
   "104": Certificado de parceiro
   "105": Presença no diretório
   "106": Suporte da comunidade
@@ -219,7 +219,7 @@ strings:
   "210": Quatro formas de parceria. Combine como quiser.
   "211": Distribuição
   "212": Revenda licenças comerciais do NocoBase e ganhe comissão progressiva sobre as vendas acumuladas.
-  "213": Comissão de 15% a 40%, nunca diminui
+  "213": Comissão de 10% a 35%, nunca diminui
   "214": "Pagamento único, uso perpétuo e usuários ilimitados: uma compra fácil"
   "215": Inclui materiais de vendas, ambientes de demonstração e comparativos com concorrentes
   "216": Serviços de implantação
@@ -242,7 +242,7 @@ strings:
   "233": Cadastre-se grátis e comece a revender. Com uma licença Professional, você pode se candidatar a Parceiro oficial.
   "234": Cadastro gratuito e assinatura do contrato de canal
   "235": Licença Professional e assinatura do contrato de parceria
-  "236": 15% a 40%, nunca diminui
+  "236": 10% a 35%, nunca diminui
   "237": Apoio a vendas
   "238": Apresentações de vendas, estudos de caso, análises da concorrência e ambientes de demonstração
   "239": Você pode solicitar nossa equipe em demos importantes

@@ -8,7 +8,7 @@ NocoBase 3 membagi penyimpanan file menjadi dua lapisan. Lapisan bawah, `@nocoba
 Templat bawaan sudah mendaftarkan `DriveProvider` di `server/app.ts`, mengonfigurasi disk lokal privat `local` (mengarah ke `paths.storage()`) di `server/config/drive.ts`, serta mendaftarkan `@nocobase/app-plugin-file/server` di `server/plugins.ts`. **Dalam pengembangan lokal, Anda dapat langsung membaca dan menulis objek atau memasang endpoint lampiran bisnis tanpa konfigurasi tambahan.**
 
 > [!TIP]
-> Bagi administrator yang memeriksa konfigurasi disk, melihat statistik penggunaan, dan menjalankan pengujian konektivitas di konsol, lihat [Penyimpanan file](../../../manual/foundation/file-storage.md) di panduan pengguna. Untuk memilih antara kolom biner kecil dan tabel file khusus, lihat [Koleksi dan bidang](../database/collections.md). Untuk persyaratan penyimpanan bersama multi-instans, lihat [Deployment](../deployment.md).
+> Untuk menambahkan, mengubah, dan memeriksa disk serta melihat statistik penggunaan di konsol, lihat [Penyimpanan file](../../../manual/foundation/file-storage.md) di panduan pengguna. Untuk memilih antara kolom biner kecil dan tabel file khusus, lihat [Koleksi dan bidang](../database/collections.md). Untuk persyaratan penyimpanan bersama multi-instans, lihat [Deployment](../deployment.md).
 
 ## Tanggung jawab dan pemilihan lapisan
 
@@ -45,7 +45,17 @@ export async function saveDailyReport(
 ```
 
 - **Kunci objek harus relatif terhadap root disk**: berikan jalur relatif seperti `reports/2026-09-10.csv`, jangan pernah memakai jalur absolut OS, URL lengkap, atau jalur yang sudah di-encode URL sebelumnya.
-- **Menggunakan ulang singleton dan melewati plugin file**: `drive.use(name)` membuat dan men-cache instans driver secara lazy. Penulisan langsung tidak membuat rekaman metadata file maupun menerapkan batas unggahan dari plugin file.
+- **Menggunakan ulang singleton dan melewati plugin file**: `drive.use(name)` membuat instans driver saat pertama kali digunakan dan men-cache-nya hingga pengaturan disk tersebut berubah. Penulisan langsung tidak membuat rekaman metadata file maupun menerapkan batas unggahan dari plugin file.
+- **Disk dapat berubah saat aplikasi berjalan**: Panggil `drive.use()` untuk setiap operasi, dan jangan menyimpan instans disk atau nama disk default di dalam field layanan. Catat nama disk bersama kunci objek saat menulis, lalu buka disk yang tercatat dengan `useRecorded()` saat membaca. Jika instans lain baru saja menambahkan disk tersebut, `useRecorded()` akan memuat ulang konfigurasi satu kali terlebih dahulu. Jangan memanggilnya di dalam transaksi basis data.
+
+```ts
+const name = app.config.get<AppDriveConfig>('drive')!.default;
+await drive.use(name).put(key, content);
+// Simpan { disk: name, key } bersama rekaman bisnis Anda
+
+const disk = await drive.useRecorded(record.disk);
+const stream = await disk.getStream(record.key);
+```
 
 ### Skenario 2: mengunggah dan mengunduh lampiran bisnis (`@nocobase/app-plugin-file`)
 
@@ -306,7 +316,7 @@ export async function attachOrderInvoice(
 Templat bawaan menggunakan `defineDriveConfig()` di `server/config/drive.ts` untuk mendeklarasikan disk `local` yang dilindungi (berlokasi di `paths.storage()`, dapat dialihkan melalui `APP_STORAGE_DIR`) serta menyensor bidang secret secara otomatis. Baik driver Amazon S3 (termasuk layanan kompatibel seperti MinIO, Cloudflare R2, dan Tencent Cloud COS) maupun driver asli Alibaba Cloud OSS sudah terpasang di `@nocobase/drive`, tanpa memerlukan plugin penyimpanan komersial.
 
 > [!IMPORTANT]
-> `drive.disks.*` **tidak memiliki pemetaan variabel lingkungan bawaan `DRIVE_*`, `S3_*`, atau `OSS_*`, dan `config.yml` di root aplikasi tidak mengekspansi `${VAR}` secara otomatis**. Semua perubahan konfigurasi disk memerlukan restart aplikasi agar berlaku. Di lingkungan produksi, utamakan IAM Role atau ECS RAM Role; simpan kredensial statis pada berkas konfigurasi deployment yang terlindungi atau penyimpanan konfigurasi terenkripsi, dan jangan pernah memasukkannya ke kontrol versi.
+> `drive.disks.*` **tidak memiliki pemetaan variabel lingkungan bawaan `DRIVE_*`, `S3_*`, atau `OSS_*`, dan `config.yml` di root aplikasi tidak mengekspansi `${VAR}` secara otomatis**. Perubahan pada `config.yml` atau `server/config/drive.ts` memerlukan restart; perubahan yang disimpan di **System settings › File storage** langsung berlaku. Di lingkungan produksi, utamakan IAM Role atau ECS RAM Role; simpan kredensial statis pada berkas konfigurasi deployment yang terlindungi atau penyimpanan konfigurasi terenkripsi, dan jangan pernah memasukkannya ke kontrol versi.
 
 ```yaml
 # config.yml (di direktori root aplikasi)
@@ -355,7 +365,7 @@ Opsi utama dan jebakan pada ketiga driver bawaan:
 
 | Driver | Bidang wajib | Pengaturan umum dan jebakan |
 | --- | --- | --- |
-| `fs` | `location`, `visibility` | `url` hanya menyusun tautan publik untuk `getUrl()`; opsi ini tidak memasang penyajian file statis dan tidak mendukung `getSignedUrl()`. Jalur disk `fs` yang ditambahkan lewat penyimpanan konfigurasi runtime dibatasi di dalam `storage/uploads`; konfigurasikan volume terpasang eksternal di `config.yml` atau konfigurasi kode. |
+| `fs` | `location`, `visibility` | `url` hanya menyusun tautan publik untuk `getUrl()`; opsi ini tidak memasang penyajian file statis dan tidak mendukung `getSignedUrl()`. Disk `fs` yang ditambahkan di halaman pengaturan selalu menggunakan `storage/uploads/<name>` dan tidak boleh tumpang tindih dengan direktori disk lain; konfigurasikan volume terpasang eksternal di `config.yml` atau konfigurasi kode. |
 | `s3` | `bucket`, `region`, `visibility` | Bucket dengan ACL objek nonaktif wajib mengatur `supportsACL: false` secara eksplisit. `cdnUrl` hanya memengaruhi URL publik dan tidak mengubah URL bertanda tangan. Mengabaikan `credentials` akan kembali ke rantai kredensial default AWS SDK / IAM Role. |
 | `oss` | `region`, `bucket`, `visibility`, `credentials` | `region` harus memakai format `oss-<region>`. `credentials` wajib diisi dan saling eksklusif antara `{ accessKeyId, accessKeySecret }` (perhatikan nama bidangnya) dan `{ provider: 'aliyun-ecs-ram-role', roleName? }`. `domain` kustom harus berupa origin `https://` tanpa jalur (mengungguli `internal`). |
 
@@ -378,8 +388,19 @@ if (this.app.container.has(serverFileRepositoryManagerToken)) {
 }
 ```
 
-- **Menonaktifkan atau melakukan eject rute manajemen**: halaman manajemen penyimpanan bawaan (`/settings/file-storage`) dan endpoint diagnostik otomatis terdaftar ketika plugin autentikasi dan otorisasi keduanya aktif (lihat [Penyimpanan file](../../../manual/foundation/file-storage.md) di panduan pengguna untuk detail izin dan inspeksi). Untuk menonaktifkan kedua endpoint manajemen bawaan, gunakan `createFileServerPlugin({ storageManagementRoutes: false })` di `server/plugins.ts`. Untuk mengustomisasi halaman atau endpoint, jalankan `pnpm nocobase plugin eject file`.
-- **Pabrik driver kustom**: untuk mengintegrasikan backend penyimpanan lain, berikan fungsi pabrik sinkron tanpa argumen yang mengembalikan `DriverContract` di bawah `disks` pada `server/config/drive.ts` (tidak dapat diserialisasi ke `config.yml`).
+Tabel file memerlukan bidang `disk` yang berisi nama disk dan bidang `size` dalam byte; jika tidak, file-filenya tidak dapat dihitung dan tidak ada disk yang ditambahkan di halaman pengaturan yang bisa dihapus. Setelah terdaftar, disk tidak dapat dihapus di halaman pengaturan selama fitur masih menulis ke sana atau masih ada file di dalamnya. Jika kunci objek tidak berada di bidang `key`, tentukan bidangnya dengan `objectKey: { field, prefix }`.
+
+Jika salah satu pengaturan plugin Anda menyimpan nama disk, deklarasikan referensinya agar disk yang disebut tersebut juga tidak dapat dihapus. Jalur di `fields` bersifat relatif terhadap bagian konfigurasi: tulis `disk` untuk bidang tingkat atas dan `'artifacts.disk'` untuk bidang bersarang, tanpa menyertakan nama bagiannya.
+
+```ts
+defineAppConfig({
+  fields: { disk: { type: 'string', references: 'drive.disks' } },
+  // ...
+});
+```
+
+- **Menonaktifkan atau melakukan eject rute manajemen**: halaman manajemen penyimpanan bawaan (`/settings/file-storage`) beserta endpoint untuk melihat, memeriksa, dan mengubah disk otomatis terdaftar ketika plugin autentikasi dan otorisasi keduanya aktif (lihat [Penyimpanan file](../../../manual/foundation/file-storage.md) di panduan pengguna untuk detail izin dan pengelolaan). Untuk menonaktifkan endpoint ini, gunakan `createFileServerPlugin({ storageManagementRoutes: false })` di `server/plugins.ts`. Untuk mengustomisasi halaman atau endpoint, jalankan `pnpm nocobase plugin eject file`.
+- **Penyimpanan kustom**: Untuk satu disk yang pengaturannya tetap berada di kode, berikan fungsi pabrik sinkron tanpa argumen yang mengembalikan `DriverContract` di bawah `disks` pada `server/config/drive.ts`; halaman pengaturan menampilkannya sebagai baca-saja. Agar administrator dapat menambahkan jenis penyimpanan ini di halaman, definisikan driver di dalam plugin: deklarasikan konfigurasinya dengan `defineDriveDriverVariant()` lalu masukkan ke `configVariants` milik plugin server, kemudian daftarkan driver di `boot()` menggunakan `driveDriversToken`, keduanya dari `@nocobase/app-server/drive`. Halaman akan menyusun formulir dari `fields` driver tersebut. Untuk memakai ikon atau formulir sendiri, daftarkan juga dengan `clientDriveDriversToken` dari `@nocobase/app-plugin-file/client`.
 
 ## Dokumentasi terkait
 

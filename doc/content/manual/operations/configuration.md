@@ -61,7 +61,7 @@ Single-node deployments work out of the box with defaults. Add the sections belo
 
 | Section | When to configure | Notes |
 | --- | --- | --- |
-| `drive` | Storing attachments on S3 or Alibaba Cloud OSS | Uses the local `storage/` disk by default; the [File storage](../foundation/file-storage.md) admin page provides read-only inspection and connectivity testing, while disk definitions are edited in `config.yml` |
+| `drive` | Storing attachments on S3 or Alibaba Cloud OSS | Uses the local `storage/` disk by default; add or change disks and choose the default on the [File storage](../foundation/file-storage.md) admin page, which applies at once, or configure them in `config.yml` and restart |
 | `logging` | Adjusting log file retention days, max file size, or console formatting | `logging.level` can be changed live via CLI; file rotation and output formats require editing `config.yml` and restarting |
 | `api` | Enforcing global request body limits, timeouts, or API rate limits | Controls `bodyLimit`, `timeout`, and `rateLimit` (env vars `API_BODY_LIMIT`, `API_TIMEOUT`) |
 | `audit.transports` | Enabling audit event collection | Disabled by default; configure local `.jsonl` files (`driver: file`) or the Enterprise database audit store (`driver: database`, see [Audit logs](../foundation/audit-logs.md)) |
@@ -191,7 +191,7 @@ I want to switch the production database to PostgreSQL and lock audit.retentionD
 ## Related documentation
 
 - Manage branding, appearance, and default language in the UI: [Appearance](../foundation/appearance.md)
-- Configure object storage and run UI connectivity checks: [File storage](../foundation/file-storage.md)
+- Manage and check storage disks in the UI: [File storage](../foundation/file-storage.md)
 - Production rollout and shared cluster backends: [Production deployment](deployment/overview.md), [Cluster deployment](cluster/overview.md)
 - Full 29 built-in sections, environment variables, and error code dictionary: [Configuration reference](../../develop/reference/configuration.md), [CLI reference](../../develop/reference/cli.md)
 - Deep dive into the 5-layer loading model and custom configuration development: [Configuration loading](../../develop/framework/configuration-loading.md), [Server configuration](../../develop/app/server/configuration.md)

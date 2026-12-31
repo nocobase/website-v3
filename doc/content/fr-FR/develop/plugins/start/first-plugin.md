@@ -15,12 +15,12 @@ Utilisez `@nocobase/create-plugin` pour générer le squelette du plugin avec de
 
 ```bash
 # Prévisualiser les fichiers générés et les modifications du workspace racine sans écrire
-pnpm create @nocobase/plugin@beta announcements \
+pnpm create @nocobase/plugin announcements \
   --with client.routes --with client.locales --with server.routes \
   --dry-run --json
 
 # Créer le plugin et synchroniser les dépendances
-pnpm create @nocobase/plugin@beta announcements \
+pnpm create @nocobase/plugin announcements \
   --with client.routes --with client.locales --with server.routes
 ```
 

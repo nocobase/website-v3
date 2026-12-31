@@ -26,7 +26,7 @@ Agent sẽ bật plugin Approvals, tạo quy trình phê duyệt, chạy kiểm 
 
 Cuối cùng, yêu cầu agent khởi động lại ứng dụng để quy trình phê duyệt mới xuất hiện trong phần quản lý phê duyệt.
 
-Nếu chỉ muốn bật riêng plugin, bạn có thể nhắn "Bật giúp tôi plugin Approvals".
+Nếu chỉ muốn bật riêng plugin, bạn có thể nhắn "Bật giúp tôi plugin Approvals". Nếu muốn tự chạy lệnh thủ công, xem [Cài đặt và đăng ký thủ công](../../../develop/app/approvals/cli.md#cài-đặt-và-đăng-ký-thủ-công).
 
 ## Bật quy trình phê duyệt
 
@@ -49,7 +49,7 @@ Phiên bản V1 của một quy trình mới đã tự động là phiên bản 
 4. Nếu số tiền trên 1.000 USD, đăng nhập tài khoản tài chính và phê duyệt thêm một bước nữa.
 5. Quay lại tài khoản nhân viên, mục **Started by me** sẽ hiển thị yêu cầu đã được phê duyệt. Kế toán công nợ có thể xem yêu cầu này trong **Copied to me**.
 
-Tiếp theo, bạn có thể [thiết kế luồng cùng agent](design-with-agent.md) cho các tình huống nghiệp vụ thực tế, hoặc tìm hiểu cách [bàn giao phê duyệt sang các môi trường khác bằng Git](versions.md#git-delivery).
+Tiếp theo, bạn có thể [thiết kế luồng cùng agent](agent.md) cho các tình huống nghiệp vụ thực tế, hoặc tìm hiểu cách [bàn giao phê duyệt sang các môi trường khác bằng Git](config.md#kiểm-soát-phiên-bản).
 
 <span id="install-pro-optional"></span>
 ## Cài đặt Pro (tùy chọn)
@@ -59,7 +59,7 @@ Tiếp theo, bạn có thể [thiết kế luồng cùng agent](design-with-agen
 Cài thêm Pro khi bạn cần trình thiết kế trực quan, agent trực tuyến, chuyển tiếp, ủy quyền hoặc in ấn. Hãy chuẩn bị:
 
 - giấy phép thương mại của NocoBase;
-- [cấu hình registry gói thương mại](../../operations/upgrade.md#chuyển-sang-bản-professional-hoặc-enterprise) trên máy nơi agent hoạt động. Quản trị viên nên tự cấu hình token trực tiếp và không bao giờ gửi token cho agent.
+- cấu hình registry gói thương mại trên máy nơi agent hoạt động (xem [Nâng cấp phiên bản](../../operations/upgrade.md)). Quản trị viên nên tự cấu hình token trực tiếp và không bao giờ gửi token cho agent.
 
 Sau đó, nhắn cho agent:
 
@@ -83,7 +83,7 @@ Tiếp tục với quy trình thanh toán chi phí vừa tạo để thử trìn
 
 ### Bổ sung tính năng Pro bằng agent trực tuyến
 
-Agent trực tuyến cần một model chat. Trước tiên, hãy [thêm dịch vụ và bật một model chat](../models.md#setup-and-operational-essentials) trong **System settings › AI › Model services**. Mặc định, một agent mới chưa có quyền quản lý phê duyệt, nên quản trị viên cần mở agent đó trong **System settings › AI › Agents**, chọn **Custom scope** ở mục **Action permissions**, rồi tick "View approval flows" và "Manage approval flows"; xem thêm [Quyền hạn và giới hạn của agent trực tuyến](design-with-agent.md#online-agent-permissions-and-limits). Sau đó, bạn có thể dùng agent trực tuyến ngay trên trình duyệt để bổ sung tính năng Pro cho quy trình hiện có:
+Agent trực tuyến cần một model chat. Trước tiên, hãy [thêm dịch vụ và bật một model chat](../models.md#setup-and-operational-essentials) trong **System settings › AI › Model services**. Mặc định, một agent mới chưa có quyền quản lý phê duyệt, nên quản trị viên cần mở agent đó trong **System settings › AI › Agents**, chọn **Custom scope** ở mục **Action permissions**, rồi tick "View approval flows" và "Manage approval flows"; xem thêm [Quyền hạn và giới hạn của agent trực tuyến](agent.md#cấu-hình-phê-duyệt-bằng-agent-trực-tuyến). Sau đó, bạn có thể dùng agent trực tuyến ngay trên trình duyệt để bổ sung tính năng Pro cho quy trình hiện có:
 
 1. Trong trình thiết kế quy trình thanh toán chi phí, nhấn **Ask Agent** và gửi:
 

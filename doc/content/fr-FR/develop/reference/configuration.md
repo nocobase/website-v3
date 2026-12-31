@@ -50,7 +50,7 @@ Le modèle par défaut enregistre 28 sections dans `server/config/index.ts` (29 
 | `spa` | Non | Aucun | `viteDevUrl` (URL de proxy dev Vite ; `false` ou `0` sert directement les actifs compilés) |
 | `logging` | Non | `level` (`live`) ; options console et fichier (`restart`) | Niveau de journalisation, formatage console et rotation fichier (`retentionDays`, `maxFileSizeMB`, `maxTotalSizeMB`) |
 | `audit` | Non | `retentionDays` (`live`) | Transports d'audit, masquage et durée de conservation de l'audit en base de données Enterprise |
-| `drive` | Non | `disks.*` (dynamique, `restart` ; `local` protégé) | Disques de stockage de fichiers (`fs`, `s3`, `oss`) et disque par défaut |
+| `drive` | Non | `default` (`live`) ; `disks.*` (dynamique, `live` ; `local` protégé, seul `maxFileSizeMb` est modifiable) | Disques de stockage de fichiers (`fs`, `s3`, `oss` et types fournis par des plugins) et disque par défaut |
 | `caching` | Non | Aucun | Fournisseur par défaut d'espace de noms de cache (en mémoire ou Redis Enterprise) |
 | `concurrency` | Non | `default` (`live`) | Backend de verrous de concurrence (`mutex` local ou Redis Enterprise) |
 | `queue` | Non | Aucun | Backend de file d'attente (`inMemory` ou Redis Enterprise) et options de canaux |

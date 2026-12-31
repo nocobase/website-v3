@@ -15,12 +15,12 @@ Sử dụng `@nocobase/create-plugin` để khởi tạo khung plugin với các
 
 ```bash
 # Xem trước các tệp sẽ được sinh và các chỉnh sửa ở workspace gốc mà chưa ghi ra đĩa
-pnpm create @nocobase/plugin@beta announcements \
+pnpm create @nocobase/plugin announcements \
   --with client.routes --with client.locales --with server.routes \
   --dry-run --json
 
 # Tạo plugin và đồng bộ các gói phụ thuộc
-pnpm create @nocobase/plugin@beta announcements \
+pnpm create @nocobase/plugin announcements \
   --with client.routes --with client.locales --with server.routes
 ```
 

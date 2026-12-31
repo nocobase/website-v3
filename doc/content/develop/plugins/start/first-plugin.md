@@ -15,12 +15,12 @@ Use `@nocobase/create-plugin` to scaffold the plugin with explicit `--with` capa
 
 ```bash
 # Preview generated files and root workspace edits without writing
-pnpm create @nocobase/plugin@beta announcements \
+pnpm create @nocobase/plugin announcements \
   --with client.routes --with client.locales --with server.routes \
   --dry-run --json
 
 # Create the plugin and sync dependencies
-pnpm create @nocobase/plugin@beta announcements \
+pnpm create @nocobase/plugin announcements \
   --with client.routes --with client.locales --with server.routes
 ```
 

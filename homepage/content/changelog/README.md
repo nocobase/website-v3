@@ -25,7 +25,7 @@ url: https://github.com/nocobase/nocobase/releases/tag/nocobase-v3-beta%2F2026-1
 - **[Server]** …
 ```
 
-- The front matter comes from the English file (translations carry the same values). `channel` is `beta` or `stable`; `date` is `YYYY-MM-DD`.
+- The front matter comes from the English file (translations carry the same values). `channel` is `beta` or `stable`, and only `beta` shows a badge on the page; `date` is `YYYY-MM-DD`.
 - The body is the release's section of `CHANGELOG.md` (`CHANGELOG.zh-CN.md`, `CHANGELOG.ja-JP.md` for the translations) and must not be empty in English. Raw HTML in it is shown as text, and pull request links (`([#1](…/pull/1))`) and a PR author credit at the end of a line (`by @user`) are not shown; the pipeline writes neither.
 - `product` is optional and defaults to `nocobase`; the only other value is `studio` (see below).
 - Order on the page: `date` (newest first); announcements of a day come first; then `publishedAt` (newest first); then, between NocoBase releases only, the `<n>` of `version`; then `<id>`.

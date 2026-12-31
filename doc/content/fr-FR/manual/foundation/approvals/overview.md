@@ -22,10 +22,13 @@ Si une seule personne se contente de marquer un enregistrement comme confirmé, 
 
 ## Comment fonctionnent les validations ?
 
+- **Un même moteur, deux modes de travail** : Community et Pro partagent le même moteur de validation et le même format de paquet de validation. Community utilise un Agent local dans le dépôt de l'application avec livraison via Git ; Pro ajoute le concepteur visuel dans le navigateur, l'Agent en ligne et les fonctions de collaboration d'entreprise sur ce même socle.
 - **Orchestration par Agent** : décrivez vos exigences métier en langage naturel ; un Agent local ou en ligne conçoit le formulaire, le flux, les intervenants et les permissions de champs, puis lance les contrôles et tests avant de vous soumettre le résultat pour validation.
 - **Immutabilité des versions utilisées** : dès qu'une version a reçu une demande, elle n'est plus modifiable et toute évolution passe par une nouvelle version. Les demandes déjà lancées vont jusqu'au bout selon leurs règles initiales.
-- **Liaison optionnelle avec les données métier** : les données d'une demande sont stockées séparément, sans qu'il soit nécessaire de créer d'abord une table métier. Au besoin, des hooks lisent ou écrivent dans vos données métier lors de la soumission, de l'approbation, de l'annulation ou d'autres événements. L'écriture de hooks et la synchronisation avec des systèmes externes nécessitent Pro ; l'édition Community exécute uniquement les hooks livrés avec le dépôt de code et opérant sur des tables métier locales.
+- **Événements et données métier** : les données des demandes sont stockées séparément, sans exiger de table métier préalable. Au besoin, des événements lisent ou écrivent des données métier lors de la soumission, de l'approbation ou de l'annulation. Community permet d'écrire et d'exécuter avec un Agent local des événements de base sur les tables locales et des fonctions synchrones ; Pro ajoute la vue Événements en ligne, la rédaction par l'Agent en ligne, la réécriture en base externe et la synchronisation externe asynchrone.
 - **Décisions humaines garanties** : un Agent peut créer, modifier et tester des validations, mais activer une validation, basculer vers une nouvelle version et approuver ou rejeter une demande restent toujours des actes humains.
+
+Pour la structure d'un paquet de validation, les garanties de données et de permissions ainsi que les limites de la CLI, consultez [Développement › Définition](../../../develop/app/approvals/definition.md).
 
 ## Community et Pro
 
@@ -39,7 +42,7 @@ Le modèle d'application par défaut inclut les validations Community. L'éditio
 | Plusieurs valideurs | N'importe lequel, tous, dans l'ordre | Par ratio ou par nombre, fusion des doublons |
 | Intervenant vacant | L'action échoue | Transmission à l'administrateur, approbation automatique |
 | Traitement | Approuver, rejeter, renvoyer, commenter | Transférer, ajouter un signataire, relancer, déléguer |
-| Données métier | Exécute les hooks livrés sur tables locales | Écriture de hooks, synchronisation avec systèmes externes |
+| Événements | Écrire et exécuter des événements de base via Agent local (tables locales et appels synchrones) | Vue Événements en ligne, Agent en ligne, réécriture en base externe, synchronisation asynchrone |
 | Restitution | Consultation en ligne | Impression, modèles Word, export CSV |
 | Versions | Historique, bascule, suppression | Duplication, comparaison, import, export |
 | Administration | Tout consulter, interrompre | Réaffecter, assigner, passation de tâches |
@@ -48,15 +51,16 @@ Le modèle d'application par défaut inclut les validations Community. L'éditio
 ## Pour démarrer
 
 1. **Décrivez votre besoin** : indiquez à l'Agent qui initie la demande, qui la valide et selon quelles conditions, puis laissez-le [créer la validation](quickstart.md).
-2. **Affinez le flux** : poursuivez les [ajustements avec l'Agent](design-with-agent.md), ou intervenez directement dans le [concepteur](designer.md) Pro.
-3. **Vérifiez et activez** : contrôlez le flux, les intervenants et les résultats des tests, puis [activez la validation](versions.md#enable-an-approval).
+2. **Affinez le flux** : poursuivez les [ajustements avec l'Agent](agent.md), ou intervenez directement dans le [concepteur](config.md) Pro.
+3. **Vérifiez et activez** : contrôlez le flux, les intervenants et les résultats des tests, puis [activez la validation](config.md#gestion-des-versions).
 4. **Initiez et traitez les demandes** : demandeurs et intervenants travaillent dans le [centre de validation](center.md).
 
 ## Parcours de lecture selon votre rôle
 
 | Rôle | Lectures recommandées |
 | --- | --- |
-| Découvrir les validations | [Démarrage rapide](quickstart.md) |
-| Demandeurs et intervenants | [Centre de validation](center.md), [FAQ](faq.md) |
-| Concepteurs de flux | [Concevoir avec un Agent](design-with-agent.md), [Concepteur de flux](designer.md), [Versions et mises en ligne](versions.md) |
+| Nouveau dans les validations | [Démarrage rapide](quickstart.md) |
+| Concepteurs de flux | [Utiliser les Agents](agent.md), [Configuration des validations](config.md), [Types de nœuds](nodes.md) |
+| Demandeurs et intervenants | [Centre de validation](center.md), [Délégation de validation](delegations.md) |
 | Administrateurs de validation | [Gestion des validations](manage.md), [FAQ](faq.md) |
+| Développeurs d'applications et de plugins | [Développement › Définition](../../../develop/app/approvals/definition.md), [Développement d'extensions](../../../develop/app/approvals/extensions.md) |

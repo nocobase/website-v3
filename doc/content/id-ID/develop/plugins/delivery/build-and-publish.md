@@ -70,7 +70,7 @@ Pertahankan direktori `packages/app-plugin-announcements/` dan pastikan manifest
 | Deklarasi Client / Server | Perbarui `packageName`, namespace terjemahan, pengujian, dan referensi nama paket di `skills/` |
 | Berkas aplikasi host | Jika Anda mengganti nama paket, perbarui `package.json` root (tetap gunakan `workspace:*`) serta jalur impor `plugins.ts` di setiap sisi runtime, lalu jalankan `pnpm install` |
 
-> Saat membuat plugin baru yang ditujukan untuk dibagikan, kirimkan nama paket lengkap secara langsung ke `pnpm create @nocobase/plugin@beta @my-company/app-plugin-announcements ...` agar tidak perlu mengganti nama di kemudian hari. Jika plugin bergantung pada paket workspace lain, publikasikan dependensi tersebut terlebih dahulu.
+> Saat membuat plugin baru yang ditujukan untuk dibagikan, kirimkan nama paket lengkap secara langsung ke `pnpm create @nocobase/plugin @my-company/app-plugin-announcements ...` agar tidak perlu mengganti nama di kemudian hari. Jika plugin bergantung pada paket workspace lain, publikasikan dependensi tersebut terlebih dahulu.
 
 ### 3. Periksa dan inspeksi tarball
 

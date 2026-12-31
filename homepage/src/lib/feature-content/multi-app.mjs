@@ -52,7 +52,7 @@ export default {
     ],
     lines: [
       ['skill', 'nocobase-app-plugin-multi-portal-development'],
-      ['run', 'pnpm create @nocobase/portal@beta spare-parts --title \'zh-CN=备件库存\' --title \'en-US=Spare Parts\' --icon Warehouse'],
+      ['run', 'pnpm create @nocobase/portal spare-parts --title \'zh-CN=备件库存\' --title \'en-US=Spare Parts\' --icon Warehouse'],
       ['edit', 'packages/app-portal-spare-parts/client/routes.ts  pageAccess(\'overview\' | \'parts\' | \'warehouses\')'],
       ['edit', 'packages/app-portal-spare-parts/server/routes.ts  definePortalApiRoutes · authz.guard(transfer)'],
       ['skill', 'nocobase-deploy-cli'],

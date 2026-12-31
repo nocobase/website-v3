@@ -63,7 +63,7 @@ Wenn Sie ohne Coding-Agent arbeiten oder CI-Pipelines einrichten:
 1. **Funktion `tenant` neu anlegen oder aktivieren**:
    ```bash
    # Neues Projekt
-   pnpm create @nocobase/app@beta my-tenant-app --template tenant --template-tag beta
+   PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app my-tenant-app --template tenant
    cd my-tenant-app && pnpm nocobase config init --dialect sqlite && pnpm nocobase config check
 
    # Bestehende Enterprise-App
@@ -77,7 +77,7 @@ Wenn Sie ohne Coding-Agent arbeiten oder CI-Pipelines einrichten:
    ```bash
    pnpm app:enable multi-portal && pnpm app:enable multi-portal --apply
    pnpm install
-   pnpm create @nocobase/portal@beta inventory \
+   PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/portal inventory \
      --title 'en-US=Spare Parts' --title 'zh-CN=备件库存' --icon Warehouse
    ```
 3. **Archiv bauen und Vorab-Prüfungen ausführen**:

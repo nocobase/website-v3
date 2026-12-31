@@ -11,18 +11,21 @@ Di **System settings › Approvals**, administrator persetujuan dapat melihat se
 
 Pada tab System settings di **System settings › Roles & permissions**, izinkan peran membuka halaman Approvals, lalu pilih izinnya. Minimal satu dari izin "View approval flows" atau "View all approvals" diperlukan untuk membuka manajemen persetujuan.
 
+![Mengatur akses halaman dan izin operasi Approvals pada tab System settings di Roles & permissions](https://static-docs.nocobase.com/v3/manual/foundation/approvals/admin-permissions-20261231.webp)
+
 | Hal yang ingin dilakukan | Izin yang diperlukan |
 | --- | --- |
 | Melihat persetujuan dan versi | View approval flows |
-| Mengubah alur, menggunakan versi, mengaktifkan persetujuan | View approval flows, Manage approval flows |
-| Memilih penangan untuk lingkungan ini | View approval flows, Configure approval participants |
+| Membuat/merancang alur, simulasi, pengujian, mengimpor kandidat tanpa kode | View approval flows, Manage approval flows |
+| Menulis atau mengimpor hook event dan kode halaman langkah kustom | View approval flows, Manage approval flows, Edit approval code |
+| Menggunakan atau beralih versi, mengaktifkan/menonaktifkan persetujuan, mengedit langsung versi aktif yang belum dibekukan | View approval flows, Publish approval flows |
+| Memilih atau mengganti penangan untuk lingkungan ini | View approval flows, Configure approval participants |
 | Menghapus versi atau persetujuan | View approval flows, Delete approval flows |
 | Melihat semua permohonan | View all approvals |
-| Menangani permohonan tersendat, menghentikan permohonan | View all approvals, Manage approvals |
+| Menangani permohonan tersendat (tugaskan ulang, tugaskan, masalah sub-alur, ulangi sinkronisasi eksternal), menghentikan permohonan | View all approvals, Manage approvals |
 | Melakukan serah terima tugas (Pro) | View all approvals, Hand over tasks |
 
-- Mengubah penangan pada versi yang sedang aktif juga memerlukan izin "Manage approval flows".
-- "Manage approval flows" setara dengan izin administrator sistem. Berikan izin ini hanya kepada administrator sistem.
+- **Edit approval code**, **Publish approval flows**, dan **Delete approval flows** adalah izin berisiko tinggi—berikan hanya kepada administrator sistem atau pihak penerbit tepercaya. Mengedit aturan alur atau penangan secara langsung pada versi aktif yang belum dibekukan juga memerlukan izin **Publish approval flows**.
 
 ## Manajemen dokumen
 
@@ -49,6 +52,18 @@ Kedua edisi berperilaku berbeda saat penangan kosong:
 - **Community**: pengajuan atau penanganan gagal dengan pesan kesalahan. Tambahkan penangan terlebih dahulu, lalu coba lagi.
 
 Setelah itu, tambahkan anggota ke peran terkait atau ubah penangan langkah agar kejadian serupa tidak terulang.
+
+### Menangani masalah sub-alur
+
+<span class="edition-badge professional" title="Tersedia di edisi Professional dan Enterprise">Professional+</span>
+
+Ketika langkah sub-alur gagal memulai, gagal menyimpan hasil, atau gagal melanjutkan—atau saat draf anak maupun permohonan anak yang dikembalikan dimiliki oleh pemohon yang dinonaktifkan—administrator akan menerima notifikasi dan langkah tersebut muncul di antrean **Subflow issues** pada manajemen persetujuan.
+
+Buka permohonan induk lalu tindak lanjuti langsung pada baris sub-alur di Activity (khusus manusia; Agen tidak dapat melakukan pemulihan):
+
+- **Retry**: coba lagi memulai, menyimpan hasil, atau melanjutkan setelah memperbaiki versi target, field, atau koneksi.
+- **Reassign applicant**: pilih pengguna aktif lain untuk memulai permohonan anak ketika inisiasi gagal atau anak masih berupa draf.
+- **Continue without saving**: lanjutkan permohonan induk ketika anak sudah disetujui namun penulisan balik hasilnya gagal (misalnya akibat lampiran hilang atau konflik field).
 
 ### Mengulang sinkronisasi eksternal
 

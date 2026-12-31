@@ -4,7 +4,7 @@ minimumEdition: professional
 metaDescription: "Trang biểu mẫu bước phê duyệt tùy chỉnh trên NocoBase 3 Pro: giới hạn và cơ chế dự phòng, thiết lập host, component @nocobase/approval-ui, mô-đun được phép và giới hạn biên dịch."
 ---
 
-Bản Pro cho phép tùy biến bố cục và điều khiển nhập liệu theo từng bước thông qua `steps/start.tsx` (khởi tạo và gửi lại) và `steps/<node key>.tsx` (các bước phê duyệt, xử lý hoặc gửi bản sao) bên trong gói phê duyệt.
+Bản Pro cho phép tùy biến bố cục và điều khiển nhập liệu theo từng bước thông qua `steps/start.tsx` (khởi tạo và gửi lại) và `steps/<node key>.tsx` (các bước phê duyệt, xử lý hoặc gửi bản sao) bên trong gói phê duyệt. Việc viết hoặc nhập mã trang biểu mẫu tùy chỉnh yêu cầu quyền rủi ro cao **Edit approval code** (`approvalFlows.flows/code`).
 
 ## Giới hạn năng lực và cơ chế dự phòng
 

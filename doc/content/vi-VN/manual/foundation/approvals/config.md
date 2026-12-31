@@ -19,20 +19,20 @@ Trên tab Flows của **System settings › Approvals**, nhấn vào một quy t
 
 - **Tên, biểu tượng và danh mục**: sửa trực tiếp ở đầu trang.
 - **Điểm khởi tạo**: viết mô tả khởi tạo và chọn đối tượng được phép gửi yêu cầu.
-- **Hiển thị yêu cầu**: thiết lập tiêu đề và các trường tóm tắt. Trường mà một bước không được xem sẽ không xuất hiện trong phần tóm tắt ở bước đó.
-- **In ấn**: thêm mẫu Word riêng của doanh nghiệp (`.docx`), chèn biến để tự động điền nội dung phê duyệt, đồng thời thiết lập thời điểm và đối tượng được in. Mẫu in được lưu cùng phiên bản; nếu không tải lên mẫu riêng, hệ thống dùng biểu mẫu chuẩn (Standard document) tích hợp sẵn.
+- **Hiển thị yêu cầu**: thiết lập mẫu tiêu đề, định dạng **Document number** (số chứng từ) và các trường tóm tắt. Số chứng từ có thể kết hợp tự do các thành phần ngày (`{{YYYY}}`, `{{YY}}`, `{{MM}}`, `{{DD}}` với bất kỳ ký tự phân cách nào) và một biến số thứ tự (chẳng hạn `{{0000}}`), tự động đặt lại theo đơn vị ngày nhỏ nhất và hiển thị bản xem trước trực tiếp; số được cấp khi gửi lần đầu và xuất hiện xuyên suốt danh sách, chi tiết, bản in, tệp xuất, thông báo và tìm kiếm (để trống nếu muốn hiển thị ID chứng từ). Trường mà một bước không được xem sẽ không xuất hiện trong phần tóm tắt ở bước đó.
+- **In ấn**: thêm mẫu Word riêng của doanh nghiệp (`.docx`), chèn biến để tự động điền nội dung phê duyệt, đồng thời thiết lập thời điểm và đối tượng được in. Mẫu in được lưu cùng phiên bản; nếu không tải lên mẫu riêng, hệ thống dùng biểu mẫu chuẩn (Standard document) tích hợp sẵn. Tính năng in biểu mẫu chuẩn vẫn hoạt động bình thường ngay cả khi chưa cài đặt hoặc đăng ký plugin Template print.
 
-![Tab Basic information với phần thiết lập điểm khởi tạo và hiển thị yêu cầu](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-basic-20261225.webp)
+![Tab Basic information hiển thị đối tượng được khởi tạo, mẫu tiêu đề, định dạng số chứng từ và bản xem trước danh sách tác vụ chờ duyệt](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-basic-20261231.webp)
 
 ### Khi nào có thể chỉnh sửa
 
 | Trạng thái phiên bản | Có sửa được không? |
 | --- | --- |
-| Chưa từng phát sinh yêu cầu | Có |
-| Đang dùng, nhưng chưa có yêu cầu nào | Có, áp dụng từ yêu cầu tiếp theo |
-| Đã từng có yêu cầu | Không, cần sao chép trước |
+| Phiên bản ứng viên chưa từng phát sinh yêu cầu | Có |
+| Đang dùng, nhưng chưa có yêu cầu nào | Sửa trực tiếp nếu có quyền "Publish approval flows"; nếu không cần sao chép trước |
+| Đã từng có yêu cầu | Không (kể cả người xử lý); nhấn **Copy as new version** trên thanh tiêu đề trước |
 
-Nhấn **Copy as new version** rồi chỉnh sửa trên bản sao. Các yêu cầu mới chỉ đi theo phiên bản này sau khi có người chọn [sử dụng phiên bản](config.md#kiểm-soát-phiên-bản).
+Nhấn **Copy as new version** sẽ mở bản sao ngay tại đúng bước đang xem để bạn tiếp tục chỉnh sửa. Các yêu cầu mới chỉ đi theo phiên bản này sau khi người có quyền phát hành chọn [sử dụng phiên bản](config.md#kiểm-soát-phiên-bản).
 
 <span id="basic-information"></span>
 
@@ -52,26 +52,24 @@ Với nội dung có nhiều dòng như danh sách vật tư mua sắm, hãy dù
 
 Trong sơ đồ luồng, nhấn **＋** giữa các bước để thêm nút mới, và nhấn vào một nút để mở bảng cấu hình của nút đó.
 
-![Sơ đồ trên tab Flow design gồm bước quản lý duyệt và bước tài chính duyệt theo số tiền, với thiết lập nút bắt đầu ở bên phải](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-flow-20261225.webp)
+![Sơ đồ trên tab Flow design: các góc nhìn Diagram, Node list và Events ở phía trên cùng bảng thiết lập nút ở bên phải](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-flow-20261231.webp)
 
-Chi tiết từng loại nút (khởi tạo, phê duyệt, xử lý, rẽ nhánh, CC, luồng con), quy tắc chọn người, phương thức duyệt, thao tác và quyền trường xem tại [Loại nút](nodes.md).
+Chi tiết từng loại nút (khởi tạo, phê duyệt, xử lý, rẽ nhánh, phê duyệt song song, CC và luồng con), quy tắc chọn người, phương thức duyệt, thao tác và quyền trường xem tại [Loại nút](nodes.md).
 
 ### Thay thế một người dùng
 
-Khi có nhân sự chuyển vị trí, nhấn **Replace a person** trong góc nhìn Node list để thay tài khoản đó bằng một người khác trên mọi nút có chỉ định trực tiếp tên họ.
+Khi có nhân sự chuyển vị trí, cả bản Community lẫn Pro đều cho phép nhấn **Replace a person** trong góc nhìn Node list để thay tài khoản đó bằng một người khác trên mọi nút có chỉ định trực tiếp tên họ.
 
-- Thay đổi chỉ áp dụng cho phiên bản đang mở; các phiên bản khác và quy trình khác không bị ảnh hưởng.
+- Thay đổi chỉ áp dụng cho phiên bản đang mở; các phiên bản khác và quy trình khác không bị ảnh hưởng; hãy sao chép phiên bản đã sử dụng trước khi sửa.
 - Chỉ những người được chỉ định trực tiếp mới bị thay thế; quy tắc theo vai trò và phòng ban giữ nguyên.
 - Các yêu cầu đang chạy vẫn ở chỗ người xử lý ban đầu; nếu cần chuyển giao, hãy dùng tính năng [bàn giao tác vụ](manage.md#bàn-giao-tác-vụ).
 
-### Góc nhìn Events và Code
+### Góc nhìn Events và View changes
 
-Phần thiết kế luồng có thêm hai góc nhìn để kiểm tra chi tiết quy trình. Chỉ trình thiết kế bản Pro mới có hai góc nhìn này; bản Community chỉ hiển thị sơ đồ và danh sách nút ở chế độ chỉ đọc.
+Phần thiết kế luồng cung cấp ba góc nhìn — **Diagram**, **Node list** và **Events** — trong đó bản Community cũng có sẵn góc nhìn **Events** chỉ đọc:
 
-Mã nguồn trong cả hai góc nhìn đều ở chế độ chỉ đọc, nên mọi chỉnh sửa với sự kiện và code logic hãy giao cho agent trực tuyến hoặc agent cục bộ. Riêng `flow.json` có thể điều chỉnh gián tiếp qua bảng thiết lập nút ở bên phải.
-
-- **Sự kiện**: liệt kê các hành động tự động theo từng mốc và những bảng được đọc hoặc ghi. Bật **Chỉ hiển thị mục đã định nghĩa** để ẩn các mốc chưa dùng. Nhấn **Nhờ Agent chỉnh sửa** khi cần thay đổi; xem [Phát triển › Sự kiện](../../../develop/app/approvals/hooks.md).
-- **Code**: hiển thị toàn bộ tệp của quy trình phê duyệt, hỗ trợ tìm kiếm và xem khác biệt so với phiên bản hiện tại; xem [Cấu trúc gói phê duyệt](../../../develop/app/approvals/definition.md) để biết vai trò của từng tệp. Khi mở `flow.json`, thiết lập của nút tương ứng sẽ hiện ở bên phải.
+- **Events**: liệt kê các hành động tự động theo từng mốc và những bảng được đọc hoặc ghi. Bật **Defined only** để ẩn các mốc chưa dùng. Trên Pro, nhấn **Ask the Agent to change it** để cập nhật mã sự kiện; xem [Phát triển › Sự kiện](../../../develop/app/approvals/hooks.md) để biết các mốc và điểm cần kiểm tra.
+- **View changes**: thay thế góc nhìn Code riêng lẻ trước đây bằng cách gom toàn bộ thay đổi giữa các phiên bản, diff mã nguồn và toàn bộ tệp gói vào một hộp thoại **View changes** duy nhất (mở từ **More actions** trên thanh tiêu đề, Version history, huy hiệu nút thay đổi trên sơ đồ hoặc hộp thoại kích hoạt). Hộp thoại gồm các tab **Changes**, **Code changes** và **All files** (hoặc **View source** mở thẳng All files khi chưa có phiên bản gốc để đối chiếu). Tệp nguồn ở chế độ chỉ đọc; hãy nhờ agent trực tuyến hoặc agent cục bộ chỉnh sửa. Xem [Cấu trúc gói phê duyệt](../../../develop/app/approvals/definition.md) để biết vai trò của từng tệp.
 
 ![Góc nhìn Events liệt kê các hành động tự động theo từng thời điểm, kèm sự kiện kích hoạt và các bảng dữ liệu được đọc hoặc ghi](https://static-docs.nocobase.com/v3/manual/foundation/approvals/approvals-events-20261225.webp)
 
@@ -111,10 +109,10 @@ Một quy trình phê duyệt có thể có nhiều phiên bản cùng lúc:
 | Ứng viên (Candidate) | Đã sẵn sàng nhưng chưa được kích hoạt làm phiên bản hiện hành |
 | Đã sử dụng (Used) | Đã từng phát sinh yêu cầu; không thể chỉnh sửa nhưng vẫn có thể chuyển về dùng lại |
 
-Một khi phiên bản đã có yêu cầu, phiên bản đó không thể chỉnh sửa nữa. Các yêu cầu đang chạy tiếp tục hoàn tất theo đúng quy tắc của nó, và quy tắc của các yêu cầu đã xong vẫn tra cứu lại được. Khi cần thay đổi:
+Một khi phiên bản đã có yêu cầu, phiên bản đó chuyển sang chỉ đọc, bao gồm cả người xử lý. Các yêu cầu đang chạy tiếp tục hoàn tất theo đúng quy tắc của nó, và quy tắc của các yêu cầu đã xong vẫn tra cứu lại được. Khi cần thay đổi:
 
-- **Pro**: nhấn **Copy as new version** rồi chỉnh sửa trên bản sao.
-- **Community**: yêu cầu agent cục bộ chỉnh sửa quy trình trong kho mã nguồn. Khi phát hành lại, hệ thống sẽ tạo một phiên bản ứng viên mới.
+- **Pro**: nhấn **Copy as new version** trên thanh tiêu đề rồi chỉnh sửa luồng hoặc người xử lý trên bản sao.
+- **Community**: yêu cầu agent cục bộ chỉnh sửa quy tắc luồng trong kho mã nguồn và phát hành lại; nếu chỉ cần thay đổi người xử lý cho môi trường hiện tại, nhấn **Copy as new version** trên trang phiên bản (hoặc chạy `approvals versions copy`) rồi cập nhật người xử lý trên bản sao.
 
 ![Lịch sử phiên bản: V2 là bản nháp đang chờ sử dụng với các thao tác so sánh, sao chép, xuất, sử dụng hoặc xóa, còn V1 là phiên bản đang hoạt động](https://static-docs.nocobase.com/v3/manual/foundation/approvals/version-history-20261225.webp)
 
@@ -138,9 +136,9 @@ Trước khi kích hoạt phiên bản mới, hãy xác nhận phiên bản đó
 
 1. **Mô phỏng**: nhập các bộ dữ liệu tiêu biểu để kiểm tra yêu cầu đi qua bước nào và ai xử lý. Thao tác này không tạo yêu cầu thật.
 2. **Chạy kiểm thử**: mở **More actions › Test results**, nhấn **Run tests** và đảm bảo không có ca nào lỗi.
-3. **So sánh**: trong **Version history**, nhấn **Compare with current** bên cạnh phiên bản mới để rà soát các thay đổi về luồng, người xử lý và phạm vi truy cập dữ liệu.
+3. **Xem thay đổi**: mở **View changes** từ **More actions** trên thanh tiêu đề hoặc **Version history** để rà soát **Changes**, **Code changes** và **All files** đối với quy tắc luồng, phân quyền trường, người xử lý, phạm vi truy cập dữ liệu và thông báo.
 
-![So sánh V2 với V1: liệt kê thay đổi theo nút, thiết lập, nội dung văn bản và tệp](https://static-docs.nocobase.com/v3/manual/foundation/approvals/compare-versions-20261225.webp)
+![Hộp thoại View changes: xem lại Changes, Code changes và All files giữa V2 và phiên bản hiện hành V1 tại một nơi](https://static-docs.nocobase.com/v3/manual/foundation/approvals/compare-versions-20261231.webp)
 
 Khi mọi thứ đều ổn, nhấn **Use this version**.
 
@@ -148,7 +146,7 @@ Khi mọi thứ đều ổn, nhấn **Use this version**.
 
 ### Chuyển đổi và rollback phiên bản
 
-Thao tác chuyển sang phiên bản mới hay rollback về phiên bản cũ đều giống nhau. Cả hai đều cần quyền "Manage approval flows" và agent không thể làm thay bạn:
+Thao tác chuyển sang phiên bản mới hay rollback về phiên bản cũ đều giống nhau. Cả hai đều cần quyền "Publish approval flows" và agent không thể làm thay bạn:
 
 1. Mở **Version history** của quy trình và tìm phiên bản ứng viên hoặc phiên bản cũ bạn muốn dùng.
 2. Kiểm tra lại các thay đổi, người xử lý và kết quả kiểm thử.
@@ -156,9 +154,9 @@ Thao tác chuyển sang phiên bản mới hay rollback về phiên bản cũ đ
 
 Các yêu cầu khởi tạo từ thời điểm đó trở đi sẽ chạy theo phiên bản này. Nếu biểu mẫu khởi tạo đang mở sẵn trên trình duyệt, người dùng cần tải lại trang để nhận phiên bản mới.
 
-Trước khi xác nhận, bản Pro liệt kê rõ những thay đổi so với phiên bản hiện hành, dữ liệu nghiệp vụ nào được đọc hoặc ghi cùng kết quả kiểm thử mới nhất:
+Trước khi xác nhận, bản Pro hiển thị hộp thoại gọn nhẹ liệt kê các rủi ro (bao gồm các quy trình cha đang khởi chạy quy trình này dưới dạng luồng con và các thao tác ghi dữ liệu mới thêm), kết quả kiểm thử mới nhất cùng tóm tắt ngắn gọn thay đổi, kèm nút **View all changes** để mở hộp thoại diff đầy đủ:
 
-![Hộp thoại xác nhận trên bản Pro sau khi nhấn Use this version, hiển thị kết quả kiểm thử và tóm tắt thay đổi so với phiên bản hiện hành](https://static-docs.nocobase.com/v3/manual/foundation/approvals/use-version-20261225.webp)
+![Hộp thoại xác nhận trên bản Pro sau khi nhấn Use this version, hiển thị cảnh báo tham chiếu luồng con, trạng thái kiểm thử, tóm tắt thay đổi và nút View all changes](https://static-docs.nocobase.com/v3/manual/foundation/approvals/use-version-20261231.webp)
 
 Trên Community, một phiên bản cũ có đọc hoặc ghi dữ liệu nghiệp vụ có thể báo cần build lại. Khi đó, hãy nhắn cho agent cục bộ:
 
@@ -216,7 +214,7 @@ Mở rộng mục **Git deliveries** trong **Version history** để xem thời 
 Luồng xử lý đi theo mã nguồn ứng dụng, còn người xử lý được chọn riêng ở từng môi trường. Ví dụ: môi trường kiểm thử dùng tài khoản thử nghiệm để duyệt, còn production dùng đúng quản lý thật.
 
 - **Ưu tiên dùng vai trò**: khi nhân sự gia nhập hoặc chuyển vị trí, bạn chỉ cần cập nhật thành viên của vai trò mà không phải đụng vào luồng.
-- **Khi bắt buộc chỉ định đích danh**: trên Pro, người có quyền "Configure approval participants" chọn trực tiếp trong trình thiết kế của môi trường đó. Trên Community (hoặc từ dòng lệnh), gán người xử lý trên các phiên bản chưa sử dụng thông qua [CLI ứng dụng](../cli-and-mcp.md).
+- **Ghi đè người xử lý theo môi trường ở bất kỳ bước nào**: mục **Specific users** và các phòng ban được chọn đích danh trong trình thiết kế đều lưu tách biệt theo từng môi trường và không đưa vào tệp xuất. Ở cả Community và Pro, người có quyền "Configure approval participants" có thể thay thế người xử lý mặc định của bất kỳ bước nào (khởi tạo, phê duyệt, xử lý hoặc CC) cho môi trường hiện tại; bước đó sẽ hiển thị nhãn **Modified in this environment** cùng tùy chọn **Restore default**. Bạn cũng có thể cập nhật các phiên bản chưa sử dụng từ dòng lệnh qua [CLI ứng dụng](../cli-and-mcp.md).
 - **Không đưa người thật vào kho mã nguồn**: chỉ lưu tài khoản kiểm thử trong `env.json` (dùng tên đăng nhập kiểm thử khác biệt rõ ràng với tài khoản thật trên production để không bao giờ khớp nhầm).
 
 Những người đã được chọn trực tuyến sẽ được giữ nguyên; bản phát hành mới chỉ điền vào các bước còn trống. Phiên bản bị thiếu người xử lý sẽ không thể kích hoạt. Trước khi kích hoạt một phiên bản đã bàn giao, hãy kiểm tra danh sách người xử lý của nó:
@@ -262,14 +260,14 @@ Khi luồng được chỉnh sửa ngay trong trình thiết kế của ứng d�
 Tôi đã sửa quy trình duyệt thanh toán chi phí trong trình thiết kế trên ứng dụng cục bộ. Hãy đồng bộ phiên bản hiện hành ngược về kho mã nguồn mà không làm mất các thay đổi đã có trong kho.
 ```
 
-Agent tự chạy `pull` ở chế độ nền để kéo phiên bản về kho mã nguồn và dùng `push` để ghi thay đổi từ kho mã nguồn ngược vào cơ sở dữ liệu phát triển cục bộ — bạn không cần tự chạy thủ công các lệnh này. Nếu cả hai bên đều có thay đổi, agent sẽ liệt kê xung đột để nhóm của bạn quyết định giữ phần nào. Về câu lệnh đồng bộ thủ công, xem [Phát triển › Đồng bộ tệp cục bộ với một phiên bản](../../../develop/app/approvals/cli.md#đồng-bộ-tệp-cục-bộ-với-một-phiên-bản).
+Agent tự chạy `sync pull` ở chế độ nền để kéo phiên bản về kho mã nguồn và dùng `sync push` để ghi thay đổi từ kho mã nguồn ngược vào cơ sở dữ liệu phát triển cục bộ — bạn không cần tự chạy thủ công các lệnh này. Nếu cả hai bên đều có thay đổi, agent sẽ liệt kê xung đột để nhóm của bạn quyết định giữ phần nào. Về câu lệnh đồng bộ thủ công, xem [Phát triển › Đồng bộ tệp cục bộ với một phiên bản](../../../develop/app/approvals/cli.md#đồng-bộ-tệp-cục-bộ-với-một-phiên-bản).
 
 ## Thông báo
 
-Cả Community và Pro đều dùng bộ thông báo mặc định của ứng dụng, được chỉnh sửa theo từng ngôn ngữ trong nhóm Approvals tại **System settings › Notifications › Notification templates**. Thay đổi có hiệu lực ngay với mọi lượt gửi tiếp theo, bao gồm cả các yêu cầu đang chạy; nhấn **Restore built-in text** để khôi phục nội dung gốc.
+Cả Community và Pro đều dùng bộ thông báo mặc định của ứng dụng, được chỉnh sửa theo từng ngôn ngữ trong nhóm Approvals tại **System settings › Notifications › Notification templates** (sử dụng mẫu mặc định dùng chung cho mọi kênh kèm tùy chọn ghi đè riêng theo từng kênh). Thay đổi có hiệu lực ngay với mọi lượt gửi tiếp theo, bao gồm cả các yêu cầu đang chạy; nhấn **Restore built-in text** để khôi phục nội dung gốc.
 
-- **Kênh gửi**: mặc định gồm thông báo trong ứng dụng, email và thông báo đẩy trên web; bản sao mặc định không gửi email.
-- **Ghi đè theo quy trình và theo nút (Pro)**: ghi đè mặc định [theo từng quy trình hoặc từng nút](config.md#thông-tin-cơ-bản) trong trình thiết kế, trong đó thiết lập ở cấp nút ưu tiên hơn cấp quy trình.
+- **Kênh gửi**: mặc định tự động áp dụng tất cả các kênh thông báo đang bật trong ứng dụng có thể gửi tới từng người dùng (không gồm các bot chỉ gửi vào nhóm), đồng nhất trên mọi sự kiện phê duyệt kể cả bản sao.
+- **Ghi đè theo quy trình và theo nút (Pro)**: quản lý cả ghi đè kênh gửi lẫn nội dung ở cấp quy trình và cấp nút tại tab **Notifications** của trình thiết kế, trong đó quy tắc ở cấp nút ưu tiên hơn cấp quy trình. Bản Community hiển thị các kênh mặc định của ứng dụng và các sự kiện đang hoạt động ở dạng chỉ đọc trên tab **Notifications** của phiên bản.
 
 ### Sự kiện thông báo tích hợp sẵn
 
@@ -291,7 +289,7 @@ Cả Community và Pro đều dùng bộ thông báo mặc định của ứng d
 
 Tiêu đề và nội dung thông báo hỗ trợ các biến giữ chỗ động:
 
-- **Siêu dữ liệu yêu cầu và bước**: `{{document.title}}`, `{{approval.name}}`, `{{node.name}}`, `{{action.comment}}`, `{{document.url}}` và `{{actor.nickname}}`.
+- **Siêu dữ liệu yêu cầu và bước**: `{{document.title}}`, `{{document.documentNo}}` (hiển thị `#<ID>` khi không cấu hình định dạng số chứng từ), `{{approval.name}}`, `{{node.name}}`, `{{action.comment}}`, `{{document.url}}` và `{{actor.nickname}}`.
 - **Trường biểu mẫu**: `{{values.<field>}}`, giới hạn trong các trường mà người nhận được phép xem ở bước đó; trường bị ẩn đối với người nhận sẽ không xuất hiện trong thông báo.
 - **Đa ngôn ngữ và khóa bản dịch**: mỗi người nhận nhận mẫu thông báo theo ngôn ngữ ưu tiên của họ (lưu tách biệt theo từng ngôn ngữ); hãy giữ nguyên các khóa bản dịch hiện có khi đổi tên hoặc di chuyển nút để bản ghi đè cấp nút vẫn gắn kết đúng chỗ.
 
@@ -299,11 +297,11 @@ Tiêu đề và nội dung thông báo hỗ trợ các biến giữ chỗ độn
 
 <span class="edition-badge professional" title="Có trên phiên bản Professional và Enterprise">Professional+</span>
 
-Nếu không thiết lập riêng, quy trình phê duyệt sẽ dùng [thông báo mặc định](config.md#thông-báo) của toàn ứng dụng. Để thay đổi người nhận, kênh gửi hoặc nội dung, bạn có thể ghi đè ở một trong hai nơi:
+Mọi bản ghi đè thông báo ở cấp quy trình và cấp nút đều được quản lý tại tab **Notifications** ở cấp trên cùng của trình thiết kế (bảng cấu hình nút không còn tab Notifications riêng; thay vào đó, cuối tab **Settings** của nút hiển thị phần tóm tắt **Notification settings** gọn nhẹ giúp mở thẳng ngăn kéo quy tắc tương ứng):
 
-- **Toàn quy trình**: tab Notifications của trình thiết kế.
-- **Một bước cụ thể**: tab Notifications của từng nút, có độ ưu tiên cao hơn thiết lập toàn quy trình.
+- **Kênh gửi thông báo**: thẻ chính sách ba lựa chọn cho phép **Use application defaults**, **Specify channels for this approval** hoặc **Turn off all notifications** (giữ nguyên các quy tắc đã lưu để bật lại sau). Bên dưới, các thẻ sự kiện đang hoạt động giúp xem trước nội dung mặc định toàn ứng dụng hoặc tạo quy tắc tùy chỉnh chỉ với một lần nhấn.
+- **Quy tắc tùy chỉnh**: một bảng gọn liệt kê tập trung mọi bản ghi đè ở cấp quy trình và cấp nút. Khi chỉnh sửa một quy tắc, ngăn kéo bên phải mở ra để cấu hình độc lập kênh gửi (theo quy trình / chỉ định kênh / không gửi) và nội dung thông báo — mặc định dùng nội dung **Shared (all channels)** kèm các tab tùy chỉnh theo từng kênh (như **Email**) và khung xem trước trực tiếp theo kênh bên dưới (email tự động nối thêm đường dẫn chứng từ khi kế thừa nội dung dùng chung mà chưa chèn `{{document.url}}`). Hãy lưu riêng từng ngôn ngữ.
 
-Dùng **Insert variable** để chèn tiêu đề yêu cầu, tên bước hoặc nhận xét. Khung xem trước bên dưới dùng dữ liệu mẫu. Hãy lưu riêng nội dung cho từng ngôn ngữ.
+![Tab Notifications: thẻ chính sách kênh gửi và các thẻ sự kiện đang hoạt động ở phía trên, bên dưới là bảng Custom rules hợp nhất cho ghi đè cấp quy trình và cấp nút](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-notifications-20261231.webp)
 
-![Tab Notifications liệt kê người nhận, kênh gửi và nguồn nội dung theo từng sự kiện](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-notifications-20261225.webp)
+![Ngăn kéo quy tắc thông báo tùy chỉnh: cấu hình kênh gửi, nội dung dùng chung hoặc theo từng kênh và khung xem trước trực tiếp theo kênh](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-notification-drawer-20261231.webp)

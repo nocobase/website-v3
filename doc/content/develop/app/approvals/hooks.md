@@ -6,7 +6,7 @@ metaDescription: "Approval event trigger moments, capability boundaries, authori
 By default, approvals read and write only their own requests. When you need pre-submission business validation, post-approval updates to business tables, or external system synchronization, define approval events (`hooks/<moment>.ts`) inside the approval package.
 
 > [!NOTE]
-> Community supports authoring and running basic events that read or write primary database tables or invoke synchronous server functions. Pro adds the online Events view, online Agent event authoring, external database write-back, and asynchronous external service calls.
+> Community supports authoring and running basic events that read or write primary database tables or invoke synchronous server functions, and displays a read-only Events view in Flow design. Pro adds online Agent event authoring, external database write-back, and asynchronous external service calls.
 
 ## Trigger moments and capability boundaries
 
@@ -24,9 +24,9 @@ Hooks attach to key points in an approval's lifecycle and fall into two types—
 
 Hooks operate within strict boundaries:
 
-- **Cannot change routing**: hooks cannot alter flow routing, assignees, or request status. Condition branch nodes have no hooks.
+- **Cannot change routing**: hooks cannot alter flow routing, assignees, or request status. Condition branch and subflow nodes have no hooks. A parallel approval node runs its own `node.<key>.afterEnter` (before branch `afterEnter`, including when no branch participates) and `node.<key>.afterLeave` (`ctx.outcome`: `approved`, `rejected`, `returned`, `skipped`, or `cancelled`), while rejecting `beforeAct` and `afterAct` (each branch approval node keeps all four step hooks).
 - **Transaction consistency**: primary-database hooks run inside the approval action's database transaction and share a 3-second timeout budget across all synchronous hooks in one action. Any failure or timeout rolls back the entire action.
-- **Security boundary**: hooks run in a server sandbox with no filesystem or arbitrary network access, but hold system-level database privileges on non-approval tables (bulk writes are capped at 200 rows). Grant "Manage approval flows" only to system administrators.
+- **Security boundary**: hooks run in a server sandbox with no filesystem or arbitrary network access, but hold system-level database privileges on non-approval tables (bulk writes are capped at 200 rows). Writing or importing hook code requires the high-risk **Edit approval code** (`approvalFlows.flows/code`) permission—grant it only to system administrators.
 
 ### How withdrawal and cancellation affect business data
 

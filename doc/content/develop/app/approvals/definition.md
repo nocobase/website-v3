@@ -7,11 +7,11 @@ Each approval is a set of text files under `approvals/<key>/` in the application
 
 ## Package layout and core files
 
-In the application repository, each approval lives under `approvals/<key>/`, where the directory name is its unique key. When reviewing pull requests or inspecting the read-only Code view in the Pro designer, use this map to see what a change affects:
+In the application repository, each approval lives under `approvals/<key>/`, where the directory name is its unique key. When reviewing pull requests or inspecting **View changes › All files** in the Pro designer, use this map to see what a change affects:
 
 | File or directory | Corresponding feature or designer tab | What to check during review |
 | --- | --- | --- |
-| `approval.json` | Basic information (name, icon, category, title template, summary fields, default form order) | Fields used in the title template must be visible at every step |
+| `approval.json` | Basic information (name, icon, category, title template, document number format, summary fields, default form order) | Fields used in the title template must be visible at every step; check the number format and reset period |
 | `model.json` | Form fields (field types, options, validation, relations, attachments) | New fields default to read-only in later steps; verify confidential fields |
 | `flow.json` | Flow canvas (nodes, branches, handler rules, approval methods, allowed actions) | Check branch boundaries, handler rules, and whether any node `key` changed |
 | `permissions.json` | Node Fields tab (hidden, read-only, editable, required per step) | Confirm confidential fields are hidden on restricted steps and copy nodes |
@@ -42,20 +42,20 @@ approvals/
 
 With `@nocobase/app-plugin-approvals-pro` registered, approval packages can additionally use `notifications.json`, `steps/`, and settings such as `mode: "vote"`, `settings.dedupe`, `onEmpty: "admin"`, `actions.transfer`, `actions.addSigner`, and node-level `notifications`. If the target application does not enable Pro, remove these files and keys entirely (including keys set to `false`) so validation and import succeed.
 
-- **`approval.json`**: declares `name` (required), `icon` (Lucide icon name), `category`, `title` (fields referenced with `{{field}}` must be visible in start, resubmit, and every approve, handle, and cc step; `{{applicant.nickname}}` is the only supported applicant placeholder), `summary` (at most three recommended), optional `refKey` (e.g., `"purchases:{{orderNo}}"`), and `startFormOrder`.
+- **`approval.json`**: declares `name` (required), `icon` (Lucide icon name), `category`, `title` (fields referenced with `{{field}}` must be visible in start, resubmit, and every approve, handle, and cc step; also supports `{{applicant.nickname}}` and `{{documentNo}}`), optional `numbering` (document number format, up to 64 characters, requiring exactly one sequence placeholder such as `{{0000}}` plus any combination of `YYYY`/`YY`, `MM`, `DD` and separators such as `CG-{{YYYY-MM}}-{{0000}}` or `CG/{{YYYY}}/{{MM}}/{{0000}}`, resetting by the smallest date unit in `approvals.timeZone`), `summary` (at most three recommended; more than six fails schema validation), optional `refKey` (e.g., `"purchases:{{orderNo}}"`), and `startFormOrder`.
 - **`model.json`**: declares an ordered `fields` array (`name`, `type`, plus optional `interface`, `ui`, and `validation`):
   - Defaults support `{{today}}`, `{{now}}`, and `{{actor.id}}` (for `belongsTo` targeting `users`).
   - Validation supports `minimum` / `maximum`, `minLength` / `maxLength` / `pattern`, `minItems` / `maxItems`, and `nullable: false` (required even when saving drafts).
   - Single select uses `type: "enum"`, multi-select uses `type: "json"` with `interface: "multiSelect"`; relations support `belongsTo` (snapshot), `hasOne`, and child tables; attachments use `belongsTo` / `hasMany` targeting `files`.
-- **`permissions.json`**: sets each top-level field per column (`start`, `resubmit`, and each `approve`, `handle`, and `cc` node key) to `hide` (default), `read`, `edit`, or `req` (`cc` accepts only `hide` / `read`). Update columns when adding or renaming nodes.
+- **`permissions.json`**: sets each top-level field per column (`start`, `resubmit`, and each `approve`, `handle`, and `cc` node key; a `parallel` node has no column of its own, while each approval node inside its branches has a column) to `hide` (default), `read`, `edit`, or `req` (`cc` accepts only `hide` / `read`). Update columns when adding or renaming nodes.
 - **`locales/<lang>.json`**: holds flat key-value translations per language, starting from the application's default locale (default `en-US`); missing default-locale keys referenced by `flow.json` fail with `LOCALE_KEY_MISSING`.
-- **`env.json`**: stores development/test usernames for `{ "type": "env" }` entries (`start.users` and `nodes.<key>.users`) and does not affect the definition hash; unmatched usernames on import are logged under `unknownUsers`.
+- **`env.json`**: holds environment-specific people and step overrides (excluded from the definition hash): `start.users` and `nodes.<key>.users` fill `{ "type": "env" }`; `start.initiators`, `nodes.<key>.assignee`, and `nodes.<key>.to` replace any step's default people in the current environment (`[]` or `null` restores defaults; pass `keep` when retaining overrides after flow defaults change). Unmatched usernames on import are logged under `unknownUsers`.
 
 ### Package-level notification file overrides
 
 <span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
 
-Inside an approval package, override application defaults at the approval level via `notifications.json` (`events`) or per node via `notifications` in `flow.json` (node overrides take precedence over approval overrides). Keep existing locale keys when renaming or moving nodes so overrides remain attached; requires `@nocobase/app-plugin-approvals-pro`.
+Inside an approval package, `notifications.json` supports an approval-level switch `enabled` (`false` silences all notifications while preserving saved rules), approval-level default channels `channels` (omitting it inherits all enabled user-reachable application channels), and per-event `events` overrides; `flow.json` nodes can also specify node-level `notifications` (taking precedence over approval overrides). Inside each event, `"default": { "title"?, "body"? }` sets copy shared across channels, with per-channel overrides added only where text or switches differ (`false` or `"enabled": false` turns off all channels for that event). Keep existing locale keys when renaming or moving nodes; requires `@nocobase/app-plugin-approvals-pro`.
 
 ## Data, permissions, and environment rules
 
@@ -79,7 +79,7 @@ Approval flow definitions travel across development, staging, and production thr
 
 - **Prefer roles**: when team members join or move, update role memberships without changing or releasing the flow.
 - **Keep real people out of Git**: `env.json` in the repository should contain only development and test accounts. Deliveries never overwrite handlers already chosen online; they only fill steps that are still empty.
-- **Department and superior assignment limit**: offline checks and repository builds do not load the departments plugin, and department IDs differ across environments. Maintain approvals that assign by department or superior in the target environment's Pro designer rather than building them with the repository.
+- **Environment isolation for department and superior rules**: offline `check`, `build`, and `verify` load people conditions declared by the application's registered server plugins (including the department plugin), so relative rules (`from: "subject"`, `department.subjectSuperiors`) validate and ship with the repository. Naming specific departments by ID (`departmentIds`) or users by ID (`type: "users"`) in `flow.json` warns with `PEOPLE_NOT_PORTABLE`; in the designer, both specific users and departments chosen by name are stored per environment and omitted from exports.
 
 ## Flow nodes, branch expressions, and department assignment
 
@@ -124,12 +124,14 @@ Approval flow definitions travel across development, staging, and production thr
 }
 ```
 
-- **Nodes and modes**: `key` must be unique across the tree, start with a lowercase letter, and remain stable. Built-in node types are `approve`, `handle`, `branch`, and `cc`; `approve` and `handle` support `mode: "any"` (default), `"all"` (add `sequential: true` for sequential sign-off), and Pro `"vote"` (`passCount` / `passPercentage`).
-- **Action settings**: node `actions` accepts `approveNeedsComment`, `reject`, `rejectNeedsComment`, `doneNeedsComment`, `return` (`applicant` / `previous` / visited nodes), Pro `transfer` and `addSigner` (`next` / `back`), and custom actions under `extensions`.
-- **Condition branches**: each branch has a `when` expression or `else: true` (exactly one `else`, placed last). Expressions support `values.<field>`, `applicant.<field>`, `steps.<key>.outcome`, comparisons, `and`/`or`/`not`, `in [...]`, and arithmetic with no function calls; evaluation errors resolve to `false`.
-- **Assignee formats**: `{ "type": "role", "params": { "roles": ["finance"] } }`, `{ "type": "env" }`, or `{ "type": "users", "params": { "userIds": ["12"] } }` (`cc` also accepts `{ "type": "applicant" }`; Pro adds `envScope` and form user fields).
+- **Nodes and modes**: `key` must be unique across the tree, start with a lowercase letter, and remain stable. Built-in node types are `approve`, `handle`, `branch`, and `cc`; Pro adds `parallel` (parallel approval) and `subflow`. `approve` and `handle` support `mode: "any"` (default), `"all"` (add `sequential: true` for sequential sign-off), and Pro `"vote"` (`passCount` / `passPercentage`).
+- **Parallel approval (`parallel`, Pro+)**: declares at least two approval branches under `config.branches: [{ when?, node }]` (each `node` must be a standalone `approve` node; no nested handle/CC/branch/subflow/parallel nodes) and `config.join: { mode: "all" | "any", shortCircuit?: boolean, onReject?: "reject" | "return" | "continue" }`. An unevaluable branch `when` expression includes that branch by default; downstream conditions and subflows can read `steps.<key>.outcome`, `steps.<key>.values.approvedCount` / `rejectedCount` / `totalCount`, and `steps.<branchKey>.outcome`.
+- **Subflow (`subflow`, Pro+)**: requires target approval key `config.flow`, with optional `initiator` (defaults to `[{"type":"applicant","params":{}}]`, must resolve to one active user; `type: "users"` is rejected—use `{"type":"env"}` for named people), `start` (`"auto"` / `"manual"`), `input` (`{ "<childField>": "<parentFieldOrResult>" }`), `output` (`{ "<childField>": "<parentFieldOrEmpty>" }`), `onRejected` (`"reject"` / `"return"` / `"continue"`), and `onCancelled` (`"cancel"` / `"return"`).
+- **Action settings**: node `actions` accepts `approveNeedsComment`, `reject`, `rejectNeedsComment`, `doneNeedsComment`, `return` (`applicant` / `previous` / visited nodes), Pro `transfer`, `delegate`, and `addSigner` (`next` / `back`), and custom actions under `extensions`.
+- **Condition branches**: each branch has a `when` expression or `else: true` (exactly one `else`, placed last). Expressions support `values.<field>`, `applicant.<field>`, `steps.<key>.outcome`, `steps.<key>.values.<field>`, comparisons, `and`/`or`/`not`, `in [...]`, multi-select set operators (`hasAny [...]`, `hasAll [...]`), and arithmetic with no function calls; evaluation errors resolve to `false`.
+- **Assignee formats**: `{ "type": "role", "params": { "roles": ["finance"] } }`, `{ "type": "env" }`, or `{ "type": "users", "params": { "userIds": ["12"] } }` (warns with `PEOPLE_NOT_PORTABLE`; `cc` also accepts `{ "type": "applicant" }`; Pro adds form `userField` and `nodeAssignee`). Legacy `envScope` and top-level `scopes` in `env.json` are retired and read only for backward compatibility.
 
-When the department plugin is enabled, running apps and `approvals check` without `--offline` support organization-based assignees (`check --offline`, `approvals test`, `approvals build`, and `pnpm build` do not load the department plugin, so packages using department assignees do not pass offline/build checks; documented below for reviewing exported definitions):
+When the department plugin is enabled, both running apps and offline `approvals check` / `build` / `verify` support organization-based assignees (`departmentIds` still triggers the `PEOPLE_NOT_PORTABLE` warning; prefer relative rules or per-environment overrides):
 
 | `type` | `params` | Resolves to |
 | --- | --- | --- |

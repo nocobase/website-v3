@@ -6,7 +6,7 @@ metaDescription: "Các mốc kích hoạt và giới hạn năng lực của s�
 Mặc định, phê duyệt chỉ đọc và ghi chứng từ của riêng mình. Khi cần kiểm tra quy tắc nghiệp vụ trước khi gửi, cập nhật bảng nghiệp vụ sau khi được duyệt hoặc đồng bộ hệ thống bên ngoài, hãy định nghĩa sự kiện (`hooks/<moment>.ts`) trong gói phê duyệt.
 
 > [!NOTE]
-> Bản Community hỗ trợ viết và chạy các sự kiện cơ bản đọc/ghi bảng trong cơ sở dữ liệu chính hoặc gọi hàm server đồng bộ. Bản Pro bổ sung chế độ xem Sự kiện trực tuyến, viết sự kiện bằng Agent trực tuyến, ghi ngược cơ sở dữ liệu ngoài và gọi dịch vụ ngoài bất đồng bộ.
+> Bản Community hỗ trợ viết và chạy các sự kiện cơ bản đọc/ghi bảng trong cơ sở dữ liệu chính hoặc gọi hàm server đồng bộ, đồng thời hiển thị góc nhìn Events chỉ đọc trong Flow design. Bản Pro bổ sung viết sự kiện bằng Agent trực tuyến, ghi ngược cơ sở dữ liệu ngoài và gọi dịch vụ ngoài bất đồng bộ.
 
 ## Các mốc kích hoạt và giới hạn năng lực
 
@@ -24,9 +24,9 @@ Hook gắn vào các thời điểm then chốt trong vòng đời yêu cầu ph
 
 Hook hoạt động trong các ranh giới nghiêm ngặt:
 
-- **Không thể đổi hướng luồng**: hook không thể thay đổi luồng định tuyến, người xử lý hay trạng thái yêu cầu. Nút nhánh điều kiện không có hook.
+- **Không thể đổi hướng luồng**: hook không thể thay đổi luồng định tuyến, người xử lý hay trạng thái yêu cầu. Nút nhánh điều kiện và nút luồng con không có hook. Nút phê duyệt song song chạy riêng `node.<key>.afterEnter` (trước `afterEnter` của các nhánh, kể cả khi không có nhánh nào tham gia) và `node.<key>.afterLeave` (`ctx.outcome`: `approved`, `rejected`, `returned`, `skipped` hoặc `cancelled`), đồng thời từ chối `beforeAct` và `afterAct` (mỗi nút phê duyệt trong nhánh giữ đầy đủ cả bốn hook bước).
 - **Nhất quán giao dịch**: hook thao tác trên cơ sở dữ liệu chính chạy bên trong giao dịch cơ sở dữ liệu của thao tác phê duyệt và dùng chung quỹ thời gian chờ 3 giây cho toàn bộ hook đồng bộ trong một thao tác. Mọi lỗi hoặc quá thời gian đều rollback toàn bộ thao tác đó.
-- **Ranh giới bảo mật**: hook chạy trong sandbox trên máy chủ, không có quyền truy cập hệ thống tệp hay gọi mạng tùy ý, nhưng mang quyền cơ sở dữ liệu cấp hệ thống trên các bảng ngoài hệ thống phê duyệt (thao tác ghi hàng loạt giới hạn tối đa 200 dòng). Chỉ cấp quyền "Manage approval flows" cho quản trị viên hệ thống.
+- **Ranh giới bảo mật**: hook chạy trong sandbox trên máy chủ, không có quyền truy cập hệ thống tệp hay gọi mạng tùy ý, nhưng mang quyền cơ sở dữ liệu cấp hệ thống trên các bảng ngoài hệ thống phê duyệt (thao tác ghi hàng loạt giới hạn tối đa 200 dòng). Việc viết hoặc nhập mã hook yêu cầu quyền rủi ro cao **Edit approval code** (`approvalFlows.flows/code`) — chỉ cấp cho quản trị viên hệ thống.
 
 ### Tác động của thu hồi và hủy yêu cầu lên dữ liệu nghiệp vụ
 

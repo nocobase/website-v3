@@ -57,7 +57,7 @@ Hãy nhờ lập trình viên đăng ký bảng đó, đồng thời xác nhận
 
 ### Vì sao tôi không sửa được phiên bản này?
 
-Phiên bản này đã từng phát sinh yêu cầu nên mọi chỉnh sửa phải thực hiện trên phiên bản mới. Xem [Trạng thái phiên bản](config.md#kiểm-soát-phiên-bản).
+Phiên bản này đã từng phát sinh yêu cầu nên bị đóng băng, bao gồm cả người xử lý. Nhấn **Copy as new version** trên thanh tiêu đề rồi chỉnh sửa trên bản sao (cả Community và Pro đều hỗ trợ sao chép phiên bản đã dùng để điều chỉnh người xử lý); xem [Trạng thái phiên bản](config.md#kiểm-soát-phiên-bản). Việc sửa trực tiếp một phiên bản đang chạy chưa bị đóng băng cũng yêu cầu quyền **Publish approval flows**.
 
 ### Tôi đã triển khai hoặc nhập phiên bản mới, vì sao yêu cầu mới vẫn chạy theo phiên bản cũ?
 
@@ -104,5 +104,7 @@ Bảng dưới đây liệt kê các mã lỗi lúc chạy mà bạn có thể g
 | `ENV_MISSING` / `ENV_UNUSED` | Một bước thiếu người xử lý trên môi trường này (cần gán trước khi kích hoạt), hoặc tệp nhân sự vẫn còn mục không dùng đến |
 | `VERSION_ACTIVE` / `VERSION_FROZEN` | Agent không thể sửa trực tiếp phiên bản đang hoạt động, còn phiên bản đã dùng là bất biến; sao chép thành phiên bản mới trước |
 | `HOOK_REJECTED` / `HOOK_FAILED` | Kiểm tra của sự kiện từ chối thao tác, hoặc sự kiện đồng bộ / hàm ngoài gặp lỗi và rollback |
-| `CODE_NOT_ALLOWED` / `AGENT_NOT_ALLOWED` / `PERMISSION_DENIED` | Thiếu quyền "Manage approval flows" hoặc quyền bắt buộc, hoặc thao tác rủi ro cao chỉ dành cho con người |
+| `CODE_NOT_ALLOWED` / `AGENT_NOT_ALLOWED` / `PERMISSION_DENIED` | Thiếu quyền "Edit approval code" hoặc quyền bắt buộc, hoặc thao tác rủi ro cao chỉ dành cho con người |
+| `PARALLEL_INVALID` / `SUBFLOW_INVALID` / `NUMBERING_INVALID` | Có ít hơn hai nhánh phê duyệt song song, quy trình đích hoặc ánh xạ trường của luồng con không hợp lệ, hoặc định dạng số chứng từ không hợp lệ |
+| `REFERENCE_NOT_FOUND` / `PEOPLE_NOT_PORTABLE` | Phòng ban hoặc vai trò được tham chiếu không tồn tại trên môi trường này (chặn kích hoạt), hoặc `flow.json` chỉ định đích danh ID người dùng/phòng ban theo môi trường (cảnh báo) |
 | `KEY_EXISTS` | Khóa phê duyệt đã được sử dụng; hãy chọn khóa khác |

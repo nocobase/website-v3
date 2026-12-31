@@ -79,13 +79,13 @@ Agen online tersedia dari tiga titik masuk di antarmuka admin:
 
 ![Meminta Agen online di manajemen persetujuan untuk membuat persetujuan pembelian peralatan; panel mencantumkan apa yang bisa dan tidak bisa dilakukannya](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-create-request-20261225.webp)
 
-Setelah menyelesaikan perubahan, Agen melaporkan bagian yang diperbarui, apakah pemeriksaan lulus, serta bagaimana data contoh yang umum mengalir di dalam alur:
+Setelah menyelesaikan perubahan, Agen melaporkan bagian yang diperbarui, apakah pemeriksaan lulus, serta bagaimana data contoh yang umum mengalir di dalam alur. Ketika satu giliran menyunting file paket persetujuan, kartu **Changes this turn** muncul di bawah balasan (mencantumkan file yang diubah beserta jumlah baris yang ditambah/dihapus, disimpan selama 30 hari); klik file mana pun untuk membuka dialog **View changes** terpadu khusus giliran tersebut, dilengkapi sakelar untuk beralih ke semua perubahan terhadap versi aktif:
 
 ![Balasan Agen yang memuat hasil pengujian, pengaturan bawaan yang dapat disesuaikan, dan langkah tindak lanjut oleh manusia](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-reply-20261225.webp)
 
 Selanjutnya, tinjau hasilnya di desainer dalam tiga langkah (menggunakan draf V2 klaim biaya sebagai contoh):
 
-1. **Periksa versi dan alur**: pastikan nomor versi sesuai dengan balasan Agen (①), kondisi dan nominal sesuai dengan kebutuhan (②), serta tinjau setiap langkah yang bertanda `Changed` (③).
+1. **Periksa versi dan alur**: pastikan nomor versi sesuai dengan balasan Agen (①), kondisi dan nominal sesuai dengan kebutuhan (②), serta tinjau setiap langkah yang bertanda `Changed` (③); klik lencana perubahan atau **More actions › View changes** di header untuk memeriksa perubahan terstruktur penuh, diff kode, dan semua file.
 
    ![Draf V2 di desainer, dengan penanda pada nomor versi, kondisi nominal, dan langkah persetujuan bersama keuangan](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-version-20261226.webp)
 
@@ -93,9 +93,9 @@ Selanjutnya, tinjau hasilnya di desainer dalam tiga langkah (menggunakan draf V2
 
    ![Dialog hasil pengujian, dengan penanda pada jumlah yang lulus dan daftar kasus uji](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-tests-20261226.webp)
 
-3. **Periksa ringkasan perubahan**: klik **Use this version** dan verifikasi hasil pengujian (①), perubahan dari versi saat ini (②), serta data bisnis yang dibaca atau ditulis (③) sebelum mengonfirmasi.
+3. **Periksa ringkasan perubahan dan aktifkan**: seseorang dengan izin "Publish approval flows" mengklik **Use this version** lalu memverifikasi risiko (termasuk referensi sub-alur dan akses data yang ditambahkan), status pengujian, serta ringkasan perubahan singkat sebelum mengonfirmasi—mengeklik **View all changes** kapan pun pemeriksaan file demi file diperlukan.
 
-   ![Dialog konfirmasi sebelum menggunakan V2, dengan penanda pada hasil pengujian, ringkasan perubahan, dan akses data](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-changes-20261226.webp)
+   ![Dialog konfirmasi sebelum menggunakan V2, menampilkan pemberitahuan referensi sub-alur, status pengujian, ringkasan perubahan, dan View all changes](https://static-docs.nocobase.com/v3/manual/foundation/approvals/use-version-20261231.webp)
 
 Konfirmasi untuk mengaktifkan jika semuanya sudah sesuai; jika belum, batalkan dan lanjutkan penyempurnaan bersama Agen.
 
@@ -110,24 +110,25 @@ Agen online bertindak atas nama Anda dan tidak pernah melampaui izin yang Anda m
 | Tindakan yang diinginkan | Izin yang perlu dipilih |
 | --- | --- |
 | Melihat persetujuan dan versi | View approval flows |
-| Membuat dan mengubah alur | View approval flows, Manage approval flows |
-| Hanya menyesuaikan penangan | View approval flows, Configure approval participants |
+| Membuat dan mengubah alur (tanpa kode) | View approval flows, Manage approval flows |
+| Menulis hook event dan kode halaman langkah kustom | View approval flows, Manage approval flows, Edit approval code |
+| Hanya menyesuaikan penangan di lingkungan ini | View approval flows, Configure approval participants |
 
 > [!NOTE]
-> Dengan opsi "Follow current user (business operations only)", Agen sama sekali tidak memiliki izin manajemen persetujuan dan bahkan tidak dapat melihat daftar persetujuan. Izin "Manage approval flows" setara dengan izin administrator sistem dan sebaiknya hanya diberikan kepada administrator sistem.
+> Dengan opsi "Follow current user (business operations only)", Agen sama sekali tidak memiliki izin manajemen persetujuan dan bahkan tidak dapat melihat daftar persetujuan. "Edit approval code" mengizinkan penulisan hook event dengan akses basis data tingkat sistem, dan "Publish approval flows" mengontrol aktivasi versi serta pengaktifan persetujuan—keduanya merupakan izin berisiko tinggi dan sebaiknya hanya diberikan kepada administrator sistem.
 
 Tindakan berisiko tinggi berikut hanya dapat dilakukan oleh manusia; Agen hanya akan memberikan tautan ke halaman terkait:
 
-- Menggunakan sebuah versi, atau mengaktifkan dan menonaktifkan persetujuan.
+- Menggunakan sebuah versi, atau mengaktifkan dan menonaktifkan persetujuan (sandbox online tidak pernah mengizinkan Agen mengonfirmasi publikasi meskipun memiliki "Publish approval flows").
 - Mengimpor persetujuan, atau menghapus persetujuan maupun versi.
-- Melihat atau menangani permohonan yang diajukan orang lain, atau menjalankan serah terima tugas.
+- Melihat atau menangani permohonan yang diajukan orang lain, memulihkan masalah sub-alur, atau menjalankan serah terima tugas.
 
 Pengeditan online juga memiliki batasan berikut:
 
-- Sebelum mengubah versi yang sedang digunakan, Agen akan menanyakan apakah ingin menyalinnya sebagai versi baru, beralih ke versi lain, atau menonaktifkan persetujuan terlebih dahulu.
+- Saat mengedit versi yang sedang aktif, Agen menyalinnya menjadi versi kandidat baru alih-alih mengubah versi aktif secara langsung.
 - Versi yang sudah pernah menerima permohonan tidak dapat diedit; salin versi tersebut lalu edit salinannya.
 - Gambar dan file biner sejenis tidak dapat dibaca atau dibuat.
-- Setiap operasi berjalan maksimal 10 detik; pecah perubahan besar menjadi beberapa permintaan.
+- Sesi baru secara bawaan memiliki batas 200 langkah model per giliran (dapat dikonfigurasi melalui `approvals.agentMaxSteps`), dan setiap perintah berjalan maksimal 10 detik; pecah perubahan besar menjadi beberapa permintaan.
 
 ## Membantu tugas tertunda dengan Agen
 

@@ -79,13 +79,13 @@ Der Online-Agent steht an drei Stellen in der Administrationsoberfläche zur Ver
 
 ![Anfrage an den Online-Agenten in der Freigabeverwaltung zum Erstellen einer Gerätebeschaffungs-Freigabe; das Panel listet auf, was der Agent tun darf und was nicht](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-create-request-20261225.webp)
 
-Nach der Umsetzung meldet der Agent, was aktualisiert wurde, ob alle Prüfungen bestanden wurden und welchen Pfad typische Beispieldaten nehmen:
+Nach der Umsetzung meldet der Agent, was aktualisiert wurde, ob alle Prüfungen bestanden wurden und welchen Pfad typische Beispieldaten nehmen. Wenn ein Durchgang Dateien des Freigabepakets bearbeitet hat, erscheint unter der Antwort eine Karte **Changes this turn** (mit den geänderten Dateien sowie hinzugefügten/entfernten Zeilen, 30 Tage lang aufbewahrt); klicken Sie auf eine Datei, um den einheitlichen Dialog **View changes** nur für diesen Durchgang zu öffnen, samt Umschalter auf alle Änderungen gegenüber der aktiven Version:
 
 ![Antwort des Agenten mit Testergebnissen, anpassbaren Standardwerten und Schritten zur Übergabe an Menschen](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-reply-20261225.webp)
 
 Prüfen Sie das Ergebnis anschließend in drei Schritten im Designer (am Beispiel des V2-Entwurfs der Spesenabrechnung):
 
-1. **Version und Ablauf prüfen**: Vergewissern Sie sich, dass die Versionsnummer zur Antwort des Agenten passt (①), Bedingung und Betrag Ihrer Vorgabe entsprechen (②) und prüfen Sie jeden mit `Changed` markierten Schritt (③).
+1. **Version und Ablauf prüfen**: Vergewissern Sie sich, dass die Versionsnummer zur Antwort des Agenten passt (①), Bedingung und Betrag Ihrer Vorgabe entsprechen (②) und prüfen Sie jeden mit `Changed` markierten Schritt (③); klicken Sie auf ein Änderungs-Badge oder im Kopf auf **More actions › View changes**, um vollständige strukturierte Änderungen, Code-Diffs und alle Dateien zu prüfen.
 
    ![Ein V2-Entwurf im Designer mit hervorgehobener Versionsnummer, Betragsbedingung und Finanz-Mitzeichnungsschritt](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-version-20261226.webp)
 
@@ -93,9 +93,9 @@ Prüfen Sie das Ergebnis anschließend in drei Schritten im Designer (am Beispie
 
    ![Der Dialog mit den Testergebnissen samt Anzahl bestandener Tests und hervorgehobener Testfallliste](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-tests-20261226.webp)
 
-3. **Änderungsübersicht prüfen**: Klicken Sie auf **Use this version** und kontrollieren Sie vor der Bestätigung die Testergebnisse (①), die Unterschiede zur aktuellen Version (②) sowie die gelesenen und geschriebenen Geschäftsdaten (③).
+3. **Änderungsübersicht prüfen und aktivieren**: Eine Person mit „Publish approval flows“ klickt auf **Use this version** und prüft vor der Bestätigung Risiken (einschließlich Unterablauf-Referenzen und hinzugefügter Datenzugriffe), Teststatus und die kompakte Änderungsübersicht – und klickt bei Bedarf für eine dateiweise Prüfung auf **View all changes**.
 
-   ![Der Bestätigungsdialog vor der Aktivierung von V2 mit hervorgehobenen Testergebnissen, Änderungsübersicht und Datenzugriffen](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-changes-20261226.webp)
+   ![Der Bestätigungsdialog vor der Aktivierung von V2 mit Hinweis auf Unterablauf-Referenzen, Teststatus, Änderungsübersicht und View all changes](https://static-docs.nocobase.com/v3/manual/foundation/approvals/use-version-20261231.webp)
 
 Bestätigen Sie die Aktivierung, wenn alles stimmt; andernfalls brechen Sie ab und verfeinern den Ablauf weiter mit dem Agenten.
 
@@ -110,24 +110,25 @@ Der Online-Agent handelt in Ihrem Auftrag und überschreitet niemals Ihre eigene
 | Geplante Aktion | Auszuwählende Berechtigungen |
 | --- | --- |
 | Freigaben und Versionen ansehen | View approval flows |
-| Abläufe erstellen und ändern | View approval flows, Manage approval flows |
-| Nur Bearbeiter anpassen | View approval flows, Configure approval participants |
+| Abläufe erstellen und ändern (ohne Code) | View approval flows, Manage approval flows |
+| Ereignis-Hooks und Code für eigene Schrittseiten schreiben | View approval flows, Manage approval flows, Edit approval code |
+| Nur Bearbeiter dieser Umgebung anpassen | View approval flows, Configure approval participants |
 
 > [!NOTE]
-> Mit „Follow current user (business operations only)“ besitzt der Agent keinerlei Freigabeverwaltungsrechte und kann Freigaben nicht einmal ansehen. „Manage approval flows“ entspricht Systemadministrator-Rechten und sollte ausschließlich Systemadministratoren gewährt werden.
+> Mit „Follow current user (business operations only)“ besitzt der Agent keinerlei Freigabeverwaltungsrechte und kann Freigaben nicht einmal ansehen. „Edit approval code“ erlaubt das Schreiben von Ereignis-Hooks mit Datenbankzugriff auf Systemebene, und „Publish approval flows“ steuert die Versionsaktivierung und Freigabe-Aktivierung – beides sind kritische Berechtigungen und sollten ausschließlich Systemadministratoren gewährt werden.
 
 Die folgenden kritischen Aktionen können nur von einem Menschen ausgeführt werden; der Agent stellt Links zur jeweiligen Seite bereit:
 
-- Eine Version aktivieren oder eine Freigabe aktivieren bzw. deaktivieren.
+- Eine Version aktivieren oder eine Freigabe aktivieren bzw. deaktivieren (die Online-Sandbox erlaubt es einem Agenten niemals, eine Veröffentlichung zu bestätigen, selbst wenn „Publish approval flows“ vergeben ist).
 - Eine Freigabe importieren oder eine Freigabe bzw. Version löschen.
-- Anträge anderer Benutzer einsehen oder bearbeiten sowie eine Aufgabenübergabe ausführen.
+- Anträge anderer Benutzer einsehen oder bearbeiten, Unterablauf-Probleme beheben sowie eine Aufgabenübergabe ausführen.
 
 Für die Online-Bearbeitung gelten außerdem folgende Grenzen:
 
-- Bevor der Agent die aktuell verwendete Version ändert, fragt er, ob sie als neue Version kopiert, auf eine andere Version gewechselt oder die Freigabe zuerst deaktiviert werden soll.
+- Beim Bearbeiten einer aktiven Version kopiert der Agent sie in eine neue Kandidatenversion, statt die laufende Version direkt zu verändern.
 - Eine Version, für die bereits ein Antrag eingereicht wurde, lässt sich nicht bearbeiten; kopieren Sie sie und bearbeiten Sie die Kopie.
 - Bilder und ähnliche Binärdateien können weder gelesen noch erzeugt werden.
-- Jeder einzelne Vorgang läuft maximal 10 Sekunden; teilen Sie umfangreiche Änderungen auf mehrere Anfragen auf.
+- Neue Sitzungen nutzen standardmäßig 200 Modellschritte pro Durchlauf (konfigurierbar über `approvals.agentMaxSteps`), und jeder einzelne Befehl läuft maximal 10 Sekunden; teilen Sie umfangreiche Änderungen auf mehrere Anfragen auf.
 
 ## Offene Aufgaben mit Agenten unterstützen
 

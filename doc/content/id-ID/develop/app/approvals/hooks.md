@@ -6,7 +6,7 @@ metaDescription: "Momen pemicu dan batas kemampuan event persetujuan, menulis ev
 Secara default, persetujuan hanya membaca dan menulis permohonannya sendiri. Saat Anda memerlukan validasi aturan bisnis sebelum pengajuan, pembaruan tabel bisnis setelah disetujui, atau sinkronisasi sistem eksternal, definisikan event (`hooks/<moment>.ts`) di dalam paket persetujuan.
 
 > [!NOTE]
-> Edisi Community mendukung penulisan dan eksekusi event dasar untuk membaca/menulis tabel basis data utama atau memanggil fungsi server sinkron. Pro menambahkan tampilan Event online, pembuatan event lewat Agen online, penulisan balik basis data eksternal, dan pemanggilan layanan eksternal asinkron.
+> Edisi Community mendukung penulisan dan eksekusi event dasar untuk membaca/menulis tabel basis data utama atau memanggil fungsi server sinkron, serta menampilkan tampilan Events hanya-baca di Desain alur. Pro menambahkan pembuatan event lewat Agen online, penulisan balik basis data eksternal, dan pemanggilan layanan eksternal asinkron.
 
 ## Momen pemicu dan batas kemampuan
 
@@ -24,9 +24,9 @@ Hook melekat pada titik-titik penting dalam siklus hidup persetujuan dan terbagi
 
 Hook beroperasi dalam batasan ketat berikut:
 
-- **Tidak dapat mengubah perutean**: hook tidak dapat mengubah rute alur, penangan, atau status permohonan. Node cabang kondisi tidak memiliki hook.
+- **Tidak dapat mengubah perutean**: hook tidak dapat mengubah rute alur, penangan, atau status permohonan. Node cabang kondisi dan sub-alur tidak memiliki hook. Node persetujuan paralel menjalankan `node.<key>.afterEnter` miliknya sendiri (sebelum `afterEnter` cabang, termasuk ketika tidak ada cabang yang berpartisipasi) dan `node.<key>.afterLeave` (`ctx.outcome`: `approved`, `rejected`, `returned`, `skipped`, atau `cancelled`), sambil menolak `beforeAct` dan `afterAct` (setiap node persetujuan cabang tetap memiliki keempat hook langkah).
 - **Konsistensi transaksi**: hook basis data utama berjalan di dalam transaksi basis data tindakan persetujuan dan berbagi anggaran batas waktu 3 detik untuk seluruh hook sinkron dalam satu tindakan. Kegagalan atau batas waktu habis akan melakukan rollback seluruh tindakan.
-- **Batasan keamanan**: hook berjalan di dalam sandbox server tanpa akses sistem file atau jaringan bebas, namun memegang hak istimewa basis data tingkat sistem pada tabel non-persetujuan (penulisan massal dibatasi maksimal 200 baris). Berikan izin "Manage approval flows" hanya kepada administrator sistem.
+- **Batasan keamanan**: hook berjalan di dalam sandbox server tanpa akses sistem file atau jaringan bebas, namun memegang hak istimewa basis data tingkat sistem pada tabel non-persetujuan (penulisan massal dibatasi maksimal 200 baris). Menulis atau mengimpor kode hook memerlukan izin berisiko tinggi **Edit approval code** (`approvalFlows.flows/code`)—berikan hanya kepada administrator sistem.
 
 ### Pengaruh penarikan kembali dan pembatalan terhadap data bisnis
 

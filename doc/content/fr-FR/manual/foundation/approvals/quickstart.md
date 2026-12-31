@@ -75,7 +75,7 @@ Reprenez la validation de note de frais créée plus haut pour tester le concept
 
 1. Ouvrez la validation de note de frais dans **System settings › Approvals** afin d'accéder au concepteur de flux et vérifier l'étape responsable ainsi que la branche finance conditionnée au montant.
 
-   ![Le diagramme de l'onglet Flow design : une revue responsable et une revue finance selon le montant, avec les paramètres du nœud de départ à droite](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-flow-20261225.webp)
+   ![Le diagramme de l'onglet Flow design : revue responsable, branche direction générale selon le montant et cosignature financière, avec le panneau de réglages du nœud à droite](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-flow-20261231.webp)
 
 2. Cliquez sur **Simulate** dans l'en-tête, sélectionnez le compte collaborateur comme demandeur et saisissez `1500` pour le montant. Vérifiez à droite que le parcours traverse à la fois la revue responsable et la revue finance. Passez ensuite le montant à `800` et confirmez que seule l'étape responsable s'applique. La simulation ne crée aucune demande réelle.
 
@@ -83,7 +83,7 @@ Reprenez la validation de note de frais créée plus haut pour tester le concept
 
 ### Ajouter des capacités Pro avec l'Agent en ligne
 
-L'Agent en ligne s'appuie sur un modèle de chat. Commencez par [ajouter un fournisseur et activer un modèle de chat](../models.md#setup-and-operational-essentials) dans **System settings › AI › Model services**. Un nouvel Agent n'a par défaut aucune permission de gestion des validations : un administrateur doit donc également l'ouvrir dans **System settings › AI › Agents**, choisir **Custom scope** sous **Action permissions** et cocher « View approval flows » ainsi que « Manage approval flows » ; voir [Permissions et limites de l'Agent en ligne](agent.md#configurer-les-validations-avec-lagent-en-ligne). Utilisez ensuite l'Agent en ligne directement depuis le navigateur pour enrichir votre validation avec des fonctions Pro :
+L'Agent en ligne s'appuie sur un modèle de chat. Commencez par [ajouter un fournisseur et activer un modèle de chat](../models.md#setup-and-operational-essentials) dans **System settings › AI › Model services**. Un nouvel Agent n'a par défaut aucune permission de gestion des validations : un administrateur doit donc également l'ouvrir dans **System settings › AI › Agents**, choisir **Custom scope** sous **Action permissions** et cocher « View approval flows » ainsi que « Manage approval flows » (cochez également « Edit approval code » pour rédiger des hooks ou des pages d'étape personnalisées) ; voir [Permissions et limites de l'Agent en ligne](agent.md#permissions-et-limites-de-lagent-en-ligne). Utilisez ensuite l'Agent en ligne directement depuis le navigateur pour enrichir votre validation avec des fonctions Pro :
 
 1. Dans le concepteur de la note de frais, cliquez sur **Ask Agent** et envoyez :
 
@@ -95,6 +95,6 @@ L'Agent en ligne s'appuie sur un modèle de chat. Commencez par [ajouter un four
 
    ![Un brouillon V2 dans le concepteur, avec le numéro de version, la condition de montant et la revue financière mis en évidence](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-version-20261226.webp)
 
-3. Consultez les résultats des tests, puis cliquez sur **Use this version** pour activer la V2. Lorsque la finance ouvre une tâche en attente dans le centre de validation, les actions Pro telles que **Transfer** et **Add signer** sont accessibles sous **More** sur la carte de tâche.
+3. Consultez les résultats des tests, puis cliquez sur **Use this version** (requiert la permission « Publish approval flows ») pour activer la V2. Lorsque la finance ouvre une tâche en attente dans le centre de validation, les actions Pro telles que **Transfer** et **Add signer** sont accessibles sous **More** sur la carte de tâche.
 
    ![La carte de tâche Pro dans le centre de validation à deux volets : le menu More propose Transfer, tandis que les actions personnalisées ou Add signer s'affichent lorsqu'elles sont activées sur l'étape](https://static-docs.nocobase.com/v3/manual/foundation/approvals/task-more-menu-20261225.webp)

@@ -74,7 +74,7 @@ Continue with the expense claim approval created above to try Pro's visual desig
 
 1. Open the expense claim approval in **System settings › Approvals** to enter the flow designer and review the manager step and amount-based finance branch.
 
-   ![The diagram on the Flow design tab: a manager review and a finance review by amount, with the start node's settings on the right](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-flow-20261225.webp)
+   ![The diagram on the Flow design tab: manager review, amount-based general manager branch and finance countersign, with the node settings panel on the right](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-flow-20261231.webp)
 
 2. Click **Simulate** in the header, select the employee account as the submitter and enter `1500` as the amount. Confirm that the path on the right goes through both manager and finance reviews. Change the amount to `800` and confirm it passes through the manager only. Simulating creates no real requests.
 
@@ -82,7 +82,7 @@ Continue with the expense claim approval created above to try Pro's visual desig
 
 ### Add Pro capabilities with the online Agent
 
-The online Agent needs a chat model. First [add a service and enable a chat model](../models.md#setup-and-operational-essentials) in **System settings › AI › Model services**. A new Agent has no approval management permission by default, so an administrator also needs to open it in **System settings › AI › Agents**, choose **Custom scope** under **Action permissions**, and select "View approval flows" and "Manage approval flows"; see [Online Agent permissions and limits](agent.md#configure-approvals-with-the-online-agent). Then use the online Agent directly in the browser to add Pro capabilities to the existing approval:
+The online Agent needs a chat model. First [add a service and enable a chat model](../models.md#setup-and-operational-essentials) in **System settings › AI › Model services**. A new Agent has no approval management permission by default, so an administrator also needs to open it in **System settings › AI › Agents**, choose **Custom scope** under **Action permissions**, and select "View approval flows" and "Manage approval flows" (also select "Edit approval code" when authoring hooks or custom step pages); see [Online Agent permissions and limits](agent.md#online-agent-permissions-and-limits). Then use the online Agent directly in the browser to add Pro capabilities to the existing approval:
 
 1. In the expense claim designer, click **Ask Agent** and send:
 
@@ -94,6 +94,6 @@ The online Agent needs a chat model. First [add a service and enable a chat mode
 
    ![A V2 draft in the designer, with the version number, amount condition and finance review marked](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-version-20261226.webp)
 
-3. Review the test results and click **Use this version** to activate V2. When finance opens a pending task in the approval center, Pro actions such as **Transfer** and **Add signer** are available under **More** on the task card.
+3. Review the test results and click **Use this version** (requires the "Publish approval flows" permission) to activate V2. When finance opens a pending task in the approval center, Pro actions such as **Transfer** and **Add signer** are available under **More** on the task card.
 
    ![The Pro task card in the two-pane approval center: the More menu provides Transfer, and custom actions or Add signer appear when enabled on the step](https://static-docs.nocobase.com/v3/manual/foundation/approvals/task-more-menu-20261225.webp)

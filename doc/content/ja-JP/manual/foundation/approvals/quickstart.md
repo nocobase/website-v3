@@ -74,7 +74,7 @@ description: コミュニティ版で経費精算の承認を作ります。要�
 
 1. **システム設定 › Approvals** で経費精算の承認を開き、フローデザイナーに入ってマネージャー承認と金額分岐による財務承認のフロー図を確認します。
 
-   ![「フローの設計」タブのフロー図。部門マネージャーの承認と金額分岐による役員承認・財務合議、右側は申請ノードの設定](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-flow-20261225-ja.webp)
+   ![「フローの設計」タブのフロー図。マネージャー承認、金額分岐による役員承認・財務合議、右側にノード設定パネルが表示されている](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-flow-20261231.webp)
 
 2. ヘッダーの **Simulate** をクリックし、送信者に従業員アカウントを選び、金額に `1500` を入力して、右側の経路にマネージャーと財務の両方が含まれることを確認します。金額を `800` に変えるとマネージャーのみを通過します。シミュレーションでは実際の承認申請は作成されません。
 
@@ -82,7 +82,7 @@ description: コミュニティ版で経費精算の承認を作ります。要�
 
 ### オンラインエージェントでプロフェッショナル版機能を追加する
 
-オンラインエージェントには対話モデルが必要です。先に **システム設定 › AI › Model services** で[サービスを追加して対話モデルを有効にします](../models.md#接続手順と運用のポイント)。新しいエージェントには承認管理の権限がないため、管理者が **システム設定 › AI › Agents** で対象のエージェントを開き、**Action permissions** で **Custom scope** を選んで「View approval flows」と「Manage approval flows」にチェックを入れます。詳しくは[オンラインエージェントの権限と制限](agent.md#オンライン-agent-で承認を設定する)を参照してください。その後、ブラウザー上のオンラインエージェントから既存の承認にプロフェッショナル版機能を追加できます。
+オンラインエージェントには対話モデルが必要です。先に **システム設定 › AI › Model services** で[サービスを追加して対話モデルを有効にします](../models.md#接続手順と運用のポイント)。新しいエージェントには承認管理の権限がないため、管理者が **システム設定 › AI › Agents** で対象のエージェントを開き、**Action permissions** で **Custom scope** を選んで「View approval flows」と「Manage approval flows」にチェックを入れます（イベントフックやカスタムステップページを作成する場合は「Edit approval code」も選択します）。詳しくは[オンラインエージェントの権限と制限](agent.md#オンラインエージェントの権限と制限)を参照してください。その後、ブラウザー上のオンラインエージェントから既存の承認にプロフェッショナル版機能を追加できます。
 
 1. 経費精算のデザイナーで **Ask Agent** をクリックし、次のように依頼します。
 
@@ -94,6 +94,6 @@ description: コミュニティ版で経費精算の承認を作ります。要�
 
    ![デザイナーの V2 の下書き。バージョン番号、金額の条件、財務合議ノードの 3 か所に印がある](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-version-20261226-ja.webp)
 
-3. テスト結果を確認して **Use this version** で V2 を有効にします。以降、財務アカウントが承認センターで ToDo を開くと、タスクカードの **More** メニューに **Transfer** や **Add signer** などのプロフェッショナル版操作が表示されます。
+3. テスト結果を確認して **Use this version**（「Publish approval flows」権限が必要）をクリックし、V2 を有効にします。以降、財務アカウントが承認センターで ToDo を開くと、タスクカードの **More** メニューに **Transfer** や **Add signer** などのプロフェッショナル版操作が表示されます。
 
    ![2 ペイン構成のプロフェッショナル版タスクカード。その他メニューに担当者の変更があり、ステップで有効にした追加署名やカスタム操作も表示される](https://static-docs.nocobase.com/v3/manual/foundation/approvals/task-more-menu-20261225-ja.webp)

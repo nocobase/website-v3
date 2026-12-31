@@ -1,6 +1,6 @@
 ---
 title: Types de nœuds
-description: "Types de nœuds de validation NocoBase 3 : démarrage, validation, traitement, branche conditionnelle, copie et sous-flux, incluant règles d'affectation, vote, actions et permissions."
+description: "Types de nœuds de validation NocoBase 3 : démarrage, validation, traitement, branche conditionnelle, validation parallèle, copie et sous-flux, incluant règles d'affectation, vote, actions et permissions."
 ---
 
 Un flux de validation assemble plusieurs types de nœuds. Dans le concepteur Pro, cliquez sur **+** entre deux étapes ou demandez à un Agent local ou en ligne de configurer `flow.json`.
@@ -12,7 +12,7 @@ Le nœud Démarrage définit qui peut soumettre une demande et les règles globa
 - **Initiateurs et brouillons** : autoriser tout le monde ou des rôles/utilisateurs précis, et activer l'enregistrement en brouillon.
 - **Règles de retrait** : autoriser ou non le retrait d'une demande en cours (par défaut uniquement avant toute action ; transfert et ajout de signataires comptent comme action).
 - **Déduplication (Pro+)** : fusionner les validations répétées par la même personne.
-- **Poste vacant et demandeur comme intervenant** : définir le comportement en l'absence d'intervenant (échec, réaffectation par administrateur ou approbation automatique) ou lorsque l'intervenant est le demandeur.
+- **Poste vacant et demandeur comme intervenant** : définir le comportement en l'absence d'intervenant (**When no handler is found** : échec, transmission à l'administrateur pour assignation ou approbation automatique) ou lorsque l'intervenant est le demandeur. Les validations créées dans le concepteur Pro écrivent `"onEmpty": "admin"` par défaut ; les versions plus anciennes qui omettent `onEmpty` continuent d'échouer avec `NO_ASSIGNEE` même après un passage à Pro, plutôt que de basculer implicitement.
 
 ## Validation
 
@@ -27,17 +27,18 @@ Sur un nœud d'approbation ou de traitement, cliquez sur **Add people**. Plusieu
 | Lié au demandeur | Department members | Membres du département du demandeur, ou N niveaux au-dessus |
 | Personnes précises | Users with a role | Toute personne détenant le rôle au moment de la demande |
 | Personnes précises | Specific users | Personnes nommément choisies, dans cet environnement uniquement |
-| Personnes précises | Leaders or members of specific departments | Responsables ou membres des départements choisis |
+| Personnes précises | Leaders or members of specific departments | Responsables ou membres des départements choisis, dans cet environnement uniquement |
 | Issu du formulaire | User field | La personne sélectionnée par le demandeur |
 
 - Lorsqu'un département n'a pas de responsable, le réglage **When nobody leads it** indique s'il faut remonter au niveau supérieur (**Look further up**) ou considérer le poste vacant (**Treat as vacant**). Si le demandeur est lui-même responsable de son département, le responsable du département supérieur prend le relais.
 - La sélection par département ou supérieur requiert le plugin départements ainsi qu'un département principal pour le demandeur. L'option **Direct superiors first** nécessite en plus la fonctionnalité de supérieurs directs de l'édition Enterprise.
+- **Intervenants par environnement** : les utilisateurs précis (**Specific users**) et les départements choisis par nom dans le concepteur sont enregistrés uniquement pour l'environnement actif et omis du fichier `flow.json` exporté. Une personne disposant de « Configure approval participants » peut remplacer les intervenants par défaut de n'importe quelle étape dans l'environnement actif ; l'étape affiche **Modified in this environment** et propose **Restore default**.
 - Cliquez sur **Preview users** et sélectionnez une personne dans **Preview as if started by** pour voir qui traiterait sa demande et selon quelle règle.
 
 ![Paramètres du nœud de revue responsable : menu Add people ouvert avec ses trois groupes d'options, à côté de Preview users](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-assignee-20261225.webp)
 
 > [!NOTE]
-> Gérez dans le concepteur de l'environnement cible les validations qui désignent les intervenants par département ou supérieur hiérarchique. Les contrôles hors ligne et les builds du dépôt ne chargent pas le plugin départements et les identifiants de département diffèrent selon les environnements, si bien que ces règles ne peuvent pas être compilées avec le dépôt de l'application ; voir [Isolation des flux et des intervenants par environnement](../../../develop/app/approvals/definition.md#isolation-des-flux-et-des-intervenants-par-environnement).
+> Lorsque le plugin départements est activé, les règles relatives au département ou au supérieur (telles que le responsable du département du demandeur ou son supérieur direct) passent les contrôles hors ligne et les builds du dépôt. En revanche, les départements choisis par identifiant spécifique diffèrent selon les environnements et doivent être configurés par environnement ; voir [Isolation des flux et des intervenants par environnement](../../../develop/app/approvals/definition.md#isolation-des-flux-et-des-intervenants-par-environnement).
 
 <span id="replace-a-person"></span>
 
@@ -80,8 +81,26 @@ Un nœud Traitement sert à compléter le formulaire ou exécuter une tâche mé
 
 Un nœud Branche conditionnelle évalue les conditions de gauche à droite et suit la première branche vérifiée :
 
-- Les expressions peuvent référencer les champs du formulaire (`values.<champ>`), les attributs du demandeur ou le résultat d'étapes précédentes.
+- Les expressions peuvent référencer les champs du formulaire (`values.<champ>`), les attributs du demandeur, ainsi que les issues et valeurs d'étapes précédentes (notamment les compteurs de branches d'une validation parallèle et les champs retournés par un sous-flux ; les champs à sélection multiple prennent en charge les opérateurs d'ensemble `contains any` / `contains all` / `contains none of`).
 - Conservez toujours une branche par défaut en dernière position afin que chaque demande suive un chemin défini.
+
+## Validation parallèle
+
+<span class="edition-badge professional" title="Disponible dans les éditions Professional et Enterprise">Professional+</span>
+
+Un nœud **Validation parallèle** (`parallel`) sollicite simultanément l'avis de plusieurs départements ou rôles sur une même demande puis fusionne leurs décisions en un résultat consolidé (par exemple, revues parallèles Juridique, Finance et Sécurité sur un contrat fournisseur). Lorsque plusieurs personnes répondent à une même étape de revue, utilisez plutôt un nœud Validation unique en mode `Everyone` ou par ratio/nombre ; pour un formulaire distinct doté de son propre flux, utilisez un [Sous-flux](#sous-flux).
+
+![Nœud de validation parallèle dans le concepteur de flux : branches Juridique, Finance et Sécurité conditionnelle sur le canevas, avec les règles de jonction à droite](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-parallel-20261231.webp)
+
+- **Branches** : exige au moins deux branches, chacune contenant un seul nœud Validation avec ses propres intervenants, mode de validation, actions autorisées, permissions de champs, événements et notifications. Il n'est pas permis d'imbriquer un nœud de traitement, de copie, de branche conditionnelle, de sous-flux ou une autre validation parallèle dans une branche.
+- **Conditions de participation** : chaque branche peut déclarer une condition `when` facultative évaluée une seule fois à l'entrée de l'étape. Contrairement à une branche conditionnelle, une condition impossible à évaluer (par exemple la comparaison d'un champ vide) **inclut** la branche et le consigne dans l'activité afin qu'une valeur manquante ne saute jamais silencieusement une revue. Si aucune branche ne participe, l'étape est ignorée et le flux poursuit sa route.
+- **Règle de jonction et court-circuit** :
+  - **All branches** (`all`, par défaut) : chaque branche participante doit approuver ; le premier rejet clôture l'étape comme non approuvée.
+  - **Any branch** (`any`) : la première branche approuvée fait réussir l'étape ; elle n'échoue que si toutes les branches participantes rejettent.
+  - **End once the result is certain** (`shortCircuit`, activé par défaut) : clôture les tâches des branches restantes dès que l'issue est tranchée ; désactivez cette option pour attendre la décision de chaque branche participante.
+- **Lorsque les branches n'approuvent pas** : choisissez de **rejeter** la demande, de la **renvoyer** au demandeur ou de **continuer** avec l'issue `rejected` afin que des branches en aval puissent réagir. Toutes les branches rejetées, leurs valideurs et leurs commentaires sont regroupés dans la progression, l'activité et les notifications.
+- **Renvois et tâches multibranches** : un renvoi depuis n'importe quelle branche renvoie immédiatement la demande au demandeur ou à une étape antérieure au nœud parallèle (jamais vers une autre branche). Si une même personne intervient dans plusieurs branches, chaque branche crée une tâche distincte qui n'est jamais dédupliquée.
+- **Résultats en aval** : les branches conditionnelles et sous-flux ultérieurs peuvent lire l'issue parallèle (`approved`, `skipped` ou `rejected`), les compteurs de branches approuvées/rejetées/totales ainsi que l'issue de chaque branche individuelle.
 
 ## Copie (CC)
 
@@ -95,4 +114,20 @@ Un nœud Copie (CC) informe les parties prenantes sans bloquer l'avancement du f
 
 <span class="edition-badge professional" title="Disponible dans les éditions Professional et Enterprise">Professional+</span>
 
-Lorsqu'une étape doit attendre une vérification de conformité externe, un sous-processus parallèle ou un flux imbriqué avant de poursuivre la validation principale, les plugins peuvent enregistrer un type de nœud personnalisé auprès du moteur et reprendre l'étape une fois le sous-processus terminé. Voir [Développement › Développement d'extensions](../../../develop/app/approvals/extensions.md#nœuds-de-flux-personnalisés).
+Un nœud **Sous-flux** (`subflow`) lance une autre validation au sein de la même application, attend sa fin, puis poursuit, renvoie ou clôture la demande parente (par exemple, lancer une demande d'avance de caisse au cours d'une validation de déplacement à l'étranger, ou lancer une demande de tampon officiel dans un circuit de contrat).
+
+![Nœud de sous-flux dans le concepteur de flux : configuration de la validation cible, du demandeur, du mode de démarrage et des correspondances de champs d'entrée](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-subflow-20261231.webp)
+
+- **Validation cible** : choisissez n'importe quelle validation de la même application disposant d'une version active utilisable ; une validation désactivée peut tout de même être démarrée par une étape de sous-flux. Les validations référencées ne peuvent pas être supprimées, et leur désactivation ou le changement de leur version avertit des validations parentes qui en dépendent.
+- **Demandeur et mode de démarrage** :
+  - **Demandeur** : reprend par défaut le demandeur de la validation parente, ou se résout depuis un champ utilisateur, un rôle, un département ou un utilisateur spécifique par environnement ; la résolution doit aboutir à un unique utilisateur actif, faute de quoi l'étape rejoint la file administrateur [Incidents de sous-flux](manage.md#gérer-les-incidents-de-sous-flux).
+  - **Submit automatically** (`auto`, par défaut) : soumet directement les champs mappés ; si les données échouent à la validation, un brouillon est créé à la place pour le demandeur du sous-flux.
+  - **The subflow's applicant completes and submits it** (`manual`) : notifie le demandeur du sous-flux et crée un brouillon portant l'étiquette **To submit** dans **Started by me › Drafts** (nécessaire lorsque la validation enfant comporte des champs obligatoires non mappables tels que des sous-tables).
+- **Correspondance des champs d'entrée et de sortie** : associez les champs entre la validation parente et la validation enfant (les sous-tables ne peuvent pas être mappées). Les champs de sortie sélectionnés peuvent réécrire des champs de la demande parente ou rester disponibles en tant que résultats d'étape pour les conditions et sous-flux suivants. Attention : **toute personne autorisée à consulter la demande parente voit les résultats d'étape retournés**, même sans accès à la demande enfant — évitez d'exposer des champs confidentiels.
+- **Cycle de vie et politiques d'échec** :
+  - Renvoyer la demande enfant pour révision maintient la demande parente en attente sur le même document enfant ; retirer ou clôturer la demande parente clôture également sa demande enfant ouverte.
+  - **En cas de rejet** (`onRejected`) : rejeter la demande parente, la renvoyer à son demandeur ou continuer avec l'issue `rejected`.
+  - **En cas d'annulation, d'interruption ou de suppression du brouillon** (`onCancelled`) : annuler la demande parente ou la renvoyer à son demandeur.
+- **Simulation** : lors de la simulation dans le concepteur d'un flux comportant un sous-flux, indiquez comment le sous-flux se termine et quels résultats il retourne afin de prévisualiser les branches en aval.
+
+Pour enregistrer des nœuds d'attente personnalisés vers des systèmes externes via un plugin d'extension, consultez [Développement › Développement d'extensions](../../../develop/app/approvals/extensions.md#nœuds-de-flux-personnalisés).

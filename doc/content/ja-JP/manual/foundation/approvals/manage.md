@@ -9,18 +9,21 @@ description: "承認管理の権限設定、すべての承認申請の閲覧と
 
 **システム設定 › Roles & permissions** の **System settings** タブで、ロールが「Approvals」ページを開けるようにし、権限を選びます。承認管理を開くには、「View approval flows」と「View all approvals」の少なくとも一方が必要です。
 
+![Roles & permissions の System settings タブで Approvals のページアクセスと操作権限を設定する画面](https://static-docs.nocobase.com/v3/manual/foundation/approvals/admin-permissions-20261231.webp)
+
 | したいこと | 必要な権限 |
 | --- | --- |
 | 承認とバージョンの閲覧 | View approval flows |
-| フローの変更、バージョンの使用、承認の有効化 | View approval flows、Manage approval flows |
-| この環境の処理者の選択 | View approval flows、Configure approval participants |
+| フローの作成・設計、シミュレーション、テスト、コードを含まない候補のインポート | View approval flows、Manage approval flows |
+| イベントフックやカスタムステップページのコード作成・インポート | View approval flows、Manage approval flows、Edit approval code |
+| バージョンの使用・切り替え、承認の有効化・無効化、使用中かつ未凍結バージョンの直接編集 | View approval flows、Publish approval flows |
+| この環境の処理者の選択・置き換え | View approval flows、Configure approval participants |
 | バージョンや承認の削除 | View approval flows、Delete approval flows |
 | すべての承認申請の閲覧 | View all approvals |
-| 止まっている申請への対応、終了 | View all approvals、Manage approvals |
+| 止まっている申請への対応（再割り当て、担当者指定、サブフロー障害対応、外部同期再試行）、終了 | View all approvals、Manage approvals |
 | ToDo の引き継ぎ（プロフェッショナル版） | View all approvals、Hand over tasks |
 
-- 現在のバージョンの処理者を変更するには、「Manage approval flows」も必要です。
-- 「Manage approval flows」はシステム管理者に相当する権限です。システム管理者だけに付与してください。
+- **Edit approval code**、**Publish approval flows**、**Delete approval flows** は高リスク権限のため、システム管理者または信頼できる公開担当者のみに付与してください。使用中かつ未凍結のバージョン上でフローのルールや処理者を直接編集する場合も、**Publish approval flows** が必要です。
 
 ## 申請管理
 
@@ -47,6 +50,18 @@ description: "承認管理の権限設定、すべての承認申請の閲覧と
 - **コミュニティ版**: 送信や処理のときに失敗したことが表示されます。処理者を補ってからもう一度試します。
 
 その後、再発しないように、該当するロールにメンバーを追加するか、このステップの処理者を変えます。
+
+### サブフローの問題に対応する
+
+<span class="edition-badge professional" title="プロフェッショナル版およびエンタープライズ版で利用可能">プロフェッショナル版+</span>
+
+サブフローのステップで起動、結果の保存、再開に失敗した場合、または子の下書きや差し戻された子申請の申請者が無効なアカウントになっている場合は、管理者へ通知が届き、承認管理の **Subflow issues** キューに表示されます。
+
+親申請を開き、アクティビティのサブフロー行から直接対応します（人のみ実行でき、エージェントは復旧を実行できません）。
+
+- **Retry**: 対象のバージョン、項目、または接続を修正した後に、起動・結果保存・再開をもう一度試します。
+- **Reassign applicant**: 起動に失敗した場合や子申請がまだ下書きのままの場合に、別の有効なユーザーを選んで子申請を開始します。
+- **Continue without saving**: 子申請は承認されたものの結果の書き戻しに失敗した場合（添付ファイルの欠落や項目の競合など）に、結果を保存せず親申請を次へ進めます。
 
 ### 外部との同期を再試行する
 

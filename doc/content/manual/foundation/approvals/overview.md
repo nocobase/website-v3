@@ -7,7 +7,7 @@ NocoBase 3 includes built-in enterprise approvals. Each approval has its own for
 
 Configuring multi-branch conditions, role permissions and data links node by node is slow and error-prone. NocoBase 3 pairs approvals with Agent orchestration: describe business rules in plain language, and an Agent generates the form, flow, field permissions and automated tests for an administrator to review and enable.
 
-![The approval designer, with the current version, a flow that branches by amount, and the settings for approvers and the approval method](https://static-docs.nocobase.com/v3/manual/foundation/approvals/approvals-designer-20261225.webp)
+![The approval designer, with the current version, a flow that branches by amount, and the settings for approvers and the approval method](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-flow-20261231.webp)
 
 ## When to use approvals
 
@@ -25,7 +25,7 @@ If one person only marks a record as confirmed, a status field on the business t
 - **One engine, two workflows**: Community and Pro share the same approval engine and approval package format. Community uses a local Agent in the application repository with Git delivery; Pro adds the browser flow designer, online Agent, and enterprise collaboration features on top of the same core.
 - **Agent orchestration**: describe business requirements in plain language, and a local or online Agent designs the form, flow, handlers and field permissions, then runs checks and tests before handing the result over for review.
 - **Versions do not change once used**: after a version has had a request, it can no longer be edited, and changes go into a new version. Requests already started finish under their original rules.
-- **Events and business data**: request data is stored separately, so no business table is needed first. When needed, events read or write business data on submission, approval, cancellation and at other moments. Community supports authoring and running basic events on local business tables and synchronous server functions via a local Agent; Pro adds the online Events view, online Agent authoring, external database write-back and asynchronous external sync.
+- **Events and business data**: request data is stored separately, so no business table is needed first. When needed, events read or write business data on submission, approval, cancellation and at other moments. Community supports authoring and running basic events on local business tables and synchronous server functions via a local Agent, and includes a read-only Events view in Flow design; Pro adds online Agent authoring, external database write-back and asynchronous external sync.
 - **People make the decisions**: an Agent can create, change and test approvals. Enabling an approval, using a new version, and approving or rejecting a request are always done by a person.
 
 For approval package structure, data and permission guarantees, and CLI boundaries, see [Develop › Definition](../../../develop/app/approvals/definition.md).
@@ -37,16 +37,17 @@ The default application template includes Community approvals. Pro builds on it 
 | Capability | Community | Added by Pro |
 | --- | --- | --- |
 | Building | Local Agent | Designer, online Agent |
+| Flow nodes | Start, approve, handle, branch, CC | Parallel approval, subflow |
 | Testing | Local checks and tests | Simulation, online test runs |
 | Handlers | Roles, people, applicant | Departments, superiors, form fields |
 | Several approvers | Any one, everyone, in order | By ratio or count, merged repeats |
 | Vacant handler | The action fails | Pass to administrator, auto-approve |
 | Handling | Approve, reject, return, comment | Transfer, add signer, remind, delegate |
-| Events | Author and run basic events (local tables and sync calls) | Online Events view, online Agent authoring, external DB write-back, async sync |
+| Events | Author and run basic events, read-only Events view | Online Agent authoring, external DB write-back, async sync |
 | Output | View online | Print, Word templates, CSV |
-| Versions | History, switch, delete | Copy, compare, import, export |
-| Administration | View all, terminate | Reassign, assign, hand over tasks |
-| Notifications | Application defaults | Overrides by flow and node |
+| Versions | History, copy (for people), switch, delete | Compare, import, export |
+| Administration | View all, terminate | Reassign, assign, subflow issue recovery, hand over tasks |
+| Notifications | Application defaults (follows enabled channels) | Overrides by flow and node |
 
 ## Getting started
 
@@ -61,6 +62,6 @@ The default application template includes Community approvals. Pro builds on it 
 | --- | --- |
 | New to approvals | [Quick start](quickstart.md) |
 | Flow designers | [Working with Agents](agent.md), [Approval configuration](config.md), [Node types](nodes.md) |
-| Approvers and applicants | [Approval center](center.md), [Approval delegations](delegations.md) |
+| Approvers and applicants | [Approval center](center.md) |
 | Approval administrators | [Approval management](manage.md), [FAQ](faq.md) |
 | Application and plugin developers | [Develop › Definition](../../../develop/app/approvals/definition.md), [Extension development](../../../develop/app/approvals/extensions.md) |

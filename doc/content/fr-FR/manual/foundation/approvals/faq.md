@@ -57,7 +57,7 @@ Demandez à un développeur d'enregistrer la table et vérifiez que vous dispose
 
 ### Pourquoi ne puis-je pas modifier cette version ?
 
-Elle a déjà reçu au moins une demande : toute modification doit donc être apportée dans une nouvelle version. Voir [États d'une version](config.md#gestion-des-versions).
+Elle a déjà reçu au moins une demande et est donc gelée, intervenants inclus. Cliquez sur **Copy as new version** dans l'en-tête et modifiez la copie (les éditions Community et Pro permettent toutes deux de dupliquer une version utilisée pour ajuster les intervenants) ; voir [États d'une version](config.md#gestion-des-versions). Modifier directement une version active non gelée requiert également la permission **Publish approval flows**.
 
 ### J'ai déployé ou importé une nouvelle version. Pourquoi les nouvelles demandes suivent-elles toujours l'ancienne ?
 
@@ -104,5 +104,7 @@ Le tableau ci-dessous recense les codes d'erreur d'exécution que vous pouvez re
 | `ENV_MISSING` / `ENV_UNUSED` | Une étape manque d'intervenants dans cet environnement (affectez-les avant d'activer) ou le fichier d'intervenants contient encore des entrées inutilisées |
 | `VERSION_ACTIVE` / `VERSION_FROZEN` | La version active ne peut pas être modifiée directement par un Agent, et les versions déjà utilisées sont immuables ; dupliquez d'abord vers une nouvelle version |
 | `HOOK_REJECTED` / `HOOK_FAILED` | La validation d'un événement a bloqué l'action, ou un événement synchrone / une fonction externe a échoué et annulé la transaction |
-| `CODE_NOT_ALLOWED` / `AGENT_NOT_ALLOWED` / `PERMISSION_DENIED` | Permission « Manage approval flows » ou permission requise manquante, ou action à haut risque réservée aux humains |
+| `CODE_NOT_ALLOWED` / `AGENT_NOT_ALLOWED` / `PERMISSION_DENIED` | Permission « Edit approval code » ou permission requise manquante, ou action à haut risque réservée aux humains |
+| `PARALLEL_INVALID` / `SUBFLOW_INVALID` / `NUMBERING_INVALID` | Moins de deux branches parallèles, cible de sous-flux ou correspondance de champs invalide, ou format de numéro de document invalide |
+| `REFERENCE_NOT_FOUND` / `PEOPLE_NOT_PORTABLE` | Département ou rôle référencé introuvable dans cet environnement (bloque l'activation), ou `flow.json` nomme des identifiants d'utilisateur ou de département propres à un environnement (avertissement) |
 | `KEY_EXISTS` | La clé de validation est déjà prise ; choisissez une autre clé |

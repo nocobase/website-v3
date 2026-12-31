@@ -11,18 +11,21 @@ Unter **System settings › Approvals** sehen Freigabe-Administratoren alle Frei
 
 Gewähren Sie der Rolle unter **System settings › Roles & permissions** im Tab **System settings** zunächst den Zugriff auf die Seite **Approvals** und wählen Sie anschließend die gewünschten Berechtigungen aus. Um die Freigabeverwaltung öffnen zu können, ist mindestens „View approval flows“ oder „View all approvals“ erforderlich.
 
+![Konfiguration von Seitenzugriff und Aktionsberechtigungen für Approvals im Tab System settings unter Roles & permissions](https://static-docs.nocobase.com/v3/manual/foundation/approvals/admin-permissions-20261231.webp)
+
 | Aufgabe | Erforderliche Berechtigung |
 | --- | --- |
 | Freigaben und Versionen ansehen | View approval flows |
-| Abläufe ändern, Versionen aktivieren, Freigaben aktivieren | View approval flows, Manage approval flows |
-| Bearbeiter für diese Umgebung festlegen | View approval flows, Configure approval participants |
+| Abläufe erstellen/gestalten, simulieren, testen, codefreie Kandidaten importieren | View approval flows, Manage approval flows |
+| Ereignis-Hooks und Code für eigene Schrittseiten schreiben oder importieren | View approval flows, Manage approval flows, Edit approval code |
+| Versionen aktivieren oder wechseln, Freigaben aktivieren/deaktivieren, eine aktivierte ungefrorene Version direkt bearbeiten | View approval flows, Publish approval flows |
+| Bearbeiter für diese Umgebung festlegen oder ersetzen | View approval flows, Configure approval participants |
 | Versionen oder Freigaben löschen | View approval flows, Delete approval flows |
 | Alle Anträge einsehen | View all approvals |
-| Blockierte Anträge lösen, abbrechen | View all approvals, Manage approvals |
+| Blockierte Anträge lösen (neu zuweisen, zuweisen, Unterablauf-Probleme, externe Synchronisierung wiederholen), abbrechen | View all approvals, Manage approvals |
 | Aufgaben übergeben (Pro) | View all approvals, Hand over tasks |
 
-- Für Änderungen an den Bearbeitern der aktuellen Version ist zusätzlich „Manage approval flows“ erforderlich.
-- „Manage approval flows“ entspricht Systemadministrator-Rechten und sollte ausschließlich Systemadministratoren zugewiesen werden.
+- **Edit approval code**, **Publish approval flows** und **Delete approval flows** sind kritische Berechtigungen – gewähren Sie sie ausschließlich Systemadministratoren oder vertrauenswürdigen Veröffentlichern. Das direkte Bearbeiten von Ablaufregeln oder Personen in einer aktiven, noch nicht eingefrorenen Version erfordert ebenfalls **Publish approval flows**.
 
 ## Dokumentverwaltung
 
@@ -49,6 +52,18 @@ Bei einem vakanten Bearbeiter verhalten sich die Editionen unterschiedlich:
 - **Community**: Das Einreichen oder Bearbeiten schlägt mit einer Meldung fehl. Hinterlegen Sie einen Bearbeiter und versuchen Sie es erneut.
 
 Ergänzen Sie anschließend fehlende Rollenmitglieder oder passen Sie den Bearbeiter des Schritts an, damit der Fall nicht erneut auftritt.
+
+### Unterablauf-Probleme beheben
+
+<span class="edition-badge professional" title="Verfügbar in der Professional- und Enterprise-Edition">Professional+</span>
+
+Wenn ein Unterablauf-Schritt nicht gestartet werden kann, Ergebnisse nicht gespeichert werden können oder das Fortsetzen fehlschlägt – oder wenn ein untergeordneter Entwurf bzw. ein zurückgewiesener untergeordneter Antrag einem deaktivierten Antragsteller gehört –, werden Administratoren benachrichtigt und der Schritt erscheint in der Freigabeverwaltung in der Warteschlange **Subflow issues**.
+
+Öffnen Sie den übergeordneten Antrag und handeln Sie direkt in der Unterablauf-Zeile unter **Activity** (nur durch Menschen; Agenten können keine Wiederherstellung ausführen):
+
+- **Retry**: Versucht das Starten, Speichern der Ergebnisse oder Fortsetzen erneut, nachdem Zielversion, Felder oder Verbindung korrigiert wurden.
+- **Reassign applicant**: Wählt einen anderen aktiven Benutzer zum Starten des untergeordneten Antrags, wenn der Start fehlgeschlagen ist oder der untergeordnete Antrag noch ein Entwurf ist.
+- **Continue without saving**: Führt den übergeordneten Antrag fort, wenn der untergeordnete Antrag genehmigt wurde, das Zurückschreiben der Ergebnisse jedoch fehlgeschlagen ist (z. B. wegen eines fehlenden Anhangs oder Feldkonflikts).
 
 ### Externe Synchronisierung wiederholen
 

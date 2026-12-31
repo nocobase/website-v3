@@ -13,8 +13,6 @@ Nhấn **Approvals** trên menu chính để mở trung tâm phê duyệt. Mọi
 | Copied to me | Các yêu cầu được gửi bản sao (CC) cho bạn |
 | Delegated by me (Pro) | Các yêu cầu do người nhận ủy quyền của bạn xử lý, chia theo các tab Needs assignee, Pending và Handled |
 
-Về quy tắc ủy quyền cá nhân khi nghỉ phép hoặc công tác, xem [Ủy quyền phê duyệt](delegations.md).
-
 ## Khởi tạo yêu cầu phê duyệt
 
 1. Nhấn **Start an approval** rồi tìm kiếm mẫu phê duyệt theo tên hoặc duyệt theo danh mục.
@@ -23,7 +21,7 @@ Về quy tắc ủy quyền cá nhân khi nghỉ phép hoặc công tác, xem [�
 
 ![Biểu mẫu khởi tạo yêu cầu với luồng phê duyệt dự kiến được đánh số hiển thị ở bên phải](https://static-docs.nocobase.com/v3/manual/foundation/approvals/start-form-20261225.webp)
 
-Chưa điền xong? Nhấn **Save draft** để lưu nháp, sau đó mở lại trong **Started by me** để làm tiếp hoặc xóa đi.
+Chưa điền xong? Nhấn **Save draft** để lưu nháp, sau đó mở lại trong **Started by me › Drafts** để làm tiếp hoặc xóa đi. Khi một luồng (chẳng hạn bước [Luồng con](nodes.md#luồng-con) chế độ thủ công) tạo bản nháp cần bạn hoàn thiện, bản nháp đó sẽ xuất hiện trong **Started by me › Drafts** với nhãn **To submit**, số đếm màu đỏ trên tab cùng liên kết tới yêu cầu cha.
 
 ## Theo dõi tiến độ
 
@@ -31,8 +29,11 @@ Mở yêu cầu trong **Started by me**. Thanh tiến độ cho biết phiếu �
 
 - **Nhắc người xử lý** (Pro): Nhấn **Remind**, tối đa một lần mỗi giờ cho từng yêu cầu.
 - **Chỉnh sửa yêu cầu bị trả lại**: Mở phiếu tại tab **Returned** trong **Started by me**, cập nhật thông tin rồi nhấn **Resubmit**. Luồng phê duyệt sẽ chạy lại từ đầu.
+- **Tiến độ phê duyệt song song và luồng con** (Pro): với [Phê duyệt song song](nodes.md#phê-duyệt-song-song), mục Progress và Activity nhóm từng nhánh kèm trạng thái, nhận xét và trạng thái đóng sớm; với [Luồng con](nodes.md#luồng-con), mục Activity hiển thị trạng thái quy trình phê duyệt con, kết quả trả về và đường dẫn mở trực tiếp nếu bạn có quyền truy cập. Khi hủy, chấm dứt hoặc bỏ bản nháp của một yêu cầu con gắn với luồng con, hệ thống sẽ giải thích trước tác động tới yêu cầu cha.
 
 Hệ thống sẽ gửi thông báo cho bạn khi yêu cầu được phê duyệt, bị từ chối hoặc bị trả lại.
+
+![Mục Activity của yêu cầu cha trong trung tâm phê duyệt hai cột: đang chờ bước luồng con Advance petty cash và hiển thị trạng thái của yêu cầu Petty cash được liên kết](https://static-docs.nocobase.com/v3/manual/foundation/approvals/center-subflow-activity-20261231.webp)
 
 ![Yêu cầu bị trả lại trong không gian làm việc hai cột: được chọn trong Started by me › Returned, hiển thị người trả lại và lý do ở phía trên](https://static-docs.nocobase.com/v3/manual/foundation/approvals/document-returned-20261225.webp)
 
@@ -59,6 +60,10 @@ Hệ thống sẽ gửi thông báo cho bạn khi yêu cầu được phê duy�
 3. Chọn hành động và xác nhận; danh sách sẽ tự động chuyển sang tác vụ kế tiếp, hoặc bạn có thể dùng phím `J` và `K` để chuyển qua lại.
 
 ![Yêu cầu được quản lý mở trong trung tâm phê duyệt hai cột: danh sách Waiting for me bên trái, khung nhập nhận xét cùng các nút Approve, Reject và Return bên phải](https://static-docs.nocobase.com/v3/manual/foundation/approvals/document-handler-20261225.webp)
+
+Khi bạn giữ tác vụ ở nhiều nhánh song song — hoặc giữ đồng thời cả vai trò của chính mình lẫn tác vụ được ủy quyền hay thêm người ký — các tab sẽ xuất hiện ở đầu thẻ tác vụ để bạn chuyển đổi qua lại và gửi quyết định độc lập cho từng tác vụ.
+
+![Tác vụ song song nhiều nhánh trong trung tâm phê duyệt hai cột: cùng một người duyệt giữ cả tác vụ Legal review và Finance review và chuyển đổi giữa chúng qua các tab trên thẻ tác vụ](https://static-docs.nocobase.com/v3/manual/foundation/approvals/center-parallel-tasks-20261231.webp)
 
 Các hành động khả dụng phụ thuộc vào loại bước và cấu hình luồng:
 
@@ -98,6 +103,36 @@ Khi mẫu phê duyệt hoặc bước đó có cấu hình phạm vi nhân sự,
 Các yêu cầu gửi bản sao chỉ nhằm thông tin, không yêu cầu thao tác phê duyệt. Chọn phiếu trong **Copied to me** để xem nội dung hoặc bình luận. Nhấn **Mark as read** sau khi đọc xong; chỉ mở xem phiếu sẽ không tự động đánh dấu là đã đọc.
 
 ![Danh sách Copied to me hai cột với các yêu cầu chia theo tab All, Unread và Read](https://static-docs.nocobase.com/v3/manual/foundation/approvals/center-cc-20261225.webp)
+
+## Ủy quyền phê duyệt
+
+<span class="edition-badge professional" title="Khả dụng trên phiên bản Professional và Enterprise">Professional+</span>
+
+Trước khi đi công tác hoặc nghỉ phép, bạn có thể ủy quyền cho người khác xử lý các yêu cầu phê duyệt gửi đến trong thời gian vắng mặt. Tính năng ủy quyền gồm hai lối vào trong trung tâm phê duyệt: **Delegation rules** ở cuối thanh bên để quản lý quy tắc, và **Delegated by me** liệt kê các phiếu đã ủy quyền kèm chi tiết từng phiếu ngay bên cạnh.
+
+### Quy tắc ủy quyền
+
+Mở **Delegation rules** ở cuối thanh bên, gồm hai tab:
+
+- **My delegations**: Nhấn **New delegation**, chọn người nhận ủy quyền cùng ngày bắt đầu và ngày kết thúc (tính gộp cả hai ngày), rồi lưu lại.
+  - Chỉ những yêu cầu gửi đến trong thời gian hiệu lực mới chuyển sang người nhận ủy quyền; các yêu cầu đã giao trước đó vẫn ở lại với người xử lý ban đầu.
+  - Những bước không cho phép ủy quyền vẫn yêu cầu người xử lý gốc thực hiện, và người nhận ủy quyền không bao giờ tự duyệt yêu cầu của chính mình.
+  - Ủy quyền chỉ áp dụng một cấp: yêu cầu do người khác ủy quyền cho bạn sẽ không tiếp tục chuyển sang người nhận ủy quyền của bạn.
+  - Bạn có thể sửa hoặc hủy quy tắc chưa bắt đầu hiệu lực. Với quy tắc đang chạy, hãy dùng **Change end date** hoặc **End now**.
+- **Delegated to me**: Liệt kê các ủy quyền mà người khác giao cho bạn. Các yêu cầu được ủy quyền xuất hiện thẳng trong **Waiting for me** kèm nhãn ghi rõ bạn đang xử lý thay ai, và nhật ký hoạt động cũng ghi nhận thao tác được thực hiện thay mặt ai.
+
+![Ngăn kéo New delegation: chọn người nhận ủy quyền, khoảng ngày và múi giờ cùng phần xem trước khung thời gian bên dưới](https://static-docs.nocobase.com/v3/manual/foundation/approvals/delegation-new-20261225.webp)
+
+### Phiếu đã ủy quyền và thu hồi
+
+Mở **Delegated by me** trên thanh bên trung tâm phê duyệt để theo dõi các yêu cầu đã ủy quyền cùng chi tiết phiếu qua các tab **All**, **Needs assignee**, **Pending** và **Handled**. Khi hết thời hạn ủy quyền, những phiếu mà người nhận ủy quyền chưa xử lý sẽ không tự động quay về:
+
+- **Bạn tự thu hồi**: Chọn yêu cầu trong **Delegated by me** rồi nhấn **Recall** trên thanh tiêu đề để tự xử lý.
+- **Người nhận ủy quyền trả lại**: Người nhận ủy quyền nhấn **Give back** trong menu **More** trên thẻ tác vụ.
+
+Nếu tài khoản người nhận ủy quyền bị vô hiệu hóa hoặc người đó chính là người gửi yêu cầu, quy tắc ủy quyền không có hiệu lực và yêu cầu sẽ nằm trong mục **Needs assignee** kèm huy hiệu đỏ. Hãy mở phiếu và nhấn **Choose an assignee** để giao lại cho chính bạn hoặc một người khác.
+
+![Danh sách Delegated by me hai cột với các tab All, Needs assignee, Pending, Handled và nút Choose an assignee ở bên phải](https://static-docs.nocobase.com/v3/manual/foundation/approvals/delegated-list-20261225.webp)
 
 ## In và xuất dữ liệu
 

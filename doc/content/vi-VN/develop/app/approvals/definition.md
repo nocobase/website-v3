@@ -7,11 +7,11 @@ Mỗi quy trình phê duyệt là một tập hợp tệp văn bản nằm dư�
 
 ## Cấu trúc gói và các tệp cốt lõi
 
-Trong kho mã nguồn ứng dụng, mỗi quy trình phê duyệt nằm dưới `approvals/<key>/`, trong đó tên thư mục chính là khóa duy nhất của quy trình. Khi rà soát pull request hoặc xem góc nhìn Code chỉ đọc trong trình thiết kế bản Pro, hãy dùng bảng đối chiếu này để biết thay đổi ảnh hưởng đến phần nào:
+Trong kho mã nguồn ứng dụng, mỗi quy trình phê duyệt nằm dưới `approvals/<key>/`, trong đó tên thư mục chính là khóa duy nhất của quy trình. Khi rà soát pull request hoặc xem **View changes › All files** trong trình thiết kế bản Pro, hãy dùng bảng đối chiếu này để biết thay đổi ảnh hưởng đến phần nào:
 
 | Tệp hoặc thư mục | Tính năng hoặc tab tương ứng trong trình thiết kế | Điểm cần kiểm tra khi rà soát |
 | --- | --- | --- |
-| `approval.json` | Thông tin cơ bản (tên, biểu tượng, danh mục, mẫu tiêu đề, trường tóm tắt, thứ tự biểu mẫu mặc định) | Các trường dùng trong mẫu tiêu đề phải hiển thị ở mọi bước |
+| `approval.json` | Thông tin cơ bản (tên, biểu tượng, danh mục, mẫu tiêu đề, định dạng số chứng từ, trường tóm tắt, thứ tự biểu mẫu mặc định) | Các trường dùng trong mẫu tiêu đề phải hiển thị ở mọi bước; kiểm tra định dạng số và chu kỳ đặt lại |
 | `model.json` | Trường biểu mẫu (kiểu trường, tùy chọn, kiểm tra hợp lệ, quan hệ, tệp đính kèm) | Trường mới mặc định là chỉ xem ở các bước sau; cần kiểm tra kỹ các trường bảo mật |
 | `flow.json` | Sơ đồ luồng (các nút, nhánh, quy tắc người xử lý, phương thức phê duyệt, thao tác được phép) | Kiểm tra biên điều kiện rẽ nhánh, quy tắc người xử lý và xem có khóa `key` nào của nút bị đổi không |
 | `permissions.json` | Tab Fields của nút (ẩn, chỉ xem, được sửa, bắt buộc ở từng bước) | Xác nhận các trường bảo mật đã được ẩn ở những bước bị giới hạn và nút gửi bản sao |
@@ -42,20 +42,20 @@ approvals/
 
 Khi đã đăng ký `@nocobase/app-plugin-approvals-pro`, gói phê duyệt có thể sử dụng thêm `notifications.json`, `steps/`, cùng các thiết lập như `mode: "vote"`, `settings.dedupe`, `onEmpty: "admin"`, `actions.transfer`, `actions.addSigner` và `notifications` ở cấp nút. Nếu ứng dụng đích không bật Pro, hãy xóa hoàn toàn các tệp và khóa này (kể cả khi giá trị là `false`) để kiểm tra và nhập gói thành công.
 
-- **`approval.json`**: khai báo `name` (bắt buộc), `icon` (tên biểu tượng Lucide), `category`, `title` (các trường tham chiếu bằng `{{field}}` phải hiển thị ở `start`, `resubmit` và mọi bước `approve`, `handle`, `cc`; `{{applicant.nickname}}` là biến giữ chỗ duy nhất được hỗ trợ cho người đề xuất), `summary` (khuyến nghị tối đa ba trường), `refKey` tùy chọn (ví dụ `"purchases:{{orderNo}}"`), và `startFormOrder`.
+- **`approval.json`**: khai báo `name` (bắt buộc), `icon` (tên biểu tượng Lucide), `category`, `title` (các trường tham chiếu bằng `{{field}}` phải hiển thị ở `start`, `resubmit` và mọi bước `approve`, `handle`, `cc`; cũng hỗ trợ `{{applicant.nickname}}` và `{{documentNo}}`), tùy chọn `numbering` (định dạng số chứng từ, tối đa 64 ký tự, yêu cầu đúng một biến số thứ tự như `{{0000}}` kèm tổ hợp bất kỳ của `YYYY`/`YY`, `MM`, `DD` và ký tự phân cách như `CG-{{YYYY-MM}}-{{0000}}` hoặc `CG/{{YYYY}}/{{MM}}/{{0000}}`, tự động đặt lại theo đơn vị ngày nhỏ nhất trong `approvals.timeZone`), `summary` (khuyến nghị tối đa ba trường; vượt quá sáu trường sẽ không đạt kiểm tra schema), `refKey` tùy chọn (ví dụ `"purchases:{{orderNo}}"`), và `startFormOrder`.
 - **`model.json`**: khai báo mảng `fields` có thứ tự (`name`, `type`, kèm các thuộc tính tùy chọn `interface`, `ui` và `validation`):
   - Giá trị mặc định hỗ trợ `{{today}}`, `{{now}}` và `{{actor.id}}` (cho `belongsTo` trỏ tới `users`).
   - Kiểm tra hợp lệ hỗ trợ `minimum` / `maximum`, `minLength` / `maxLength` / `pattern`, `minItems` / `maxItems` và `nullable: false` (bắt buộc ngay cả khi lưu nháp).
   - Chọn đơn dùng `type: "enum"`, chọn nhiều dùng `type: "json"` kết hợp `interface: "multiSelect"`; quan hệ hỗ trợ `belongsTo` (lưu ảnh chụp), `hasOne` và bảng con; tệp đính kèm dùng `belongsTo` / `hasMany` trỏ tới `files`.
-- **`permissions.json`**: đặt từng trường cấp cao nhất theo từng cột (`start`, `resubmit` và khóa của từng nút `approve`, `handle`, `cc`) thành `hide` (mặc định), `read`, `edit` hoặc `req` (`cc` chỉ chấp nhận `hide` / `read`). Nhớ cập nhật các cột khi thêm hoặc đổi tên nút.
+- **`permissions.json`**: đặt từng trường cấp cao nhất theo từng cột (`start`, `resubmit` và khóa của từng nút `approve`, `handle`, `cc`; nút `parallel` không có cột riêng, còn mỗi nút phê duyệt bên trong các nhánh của nó đều có cột riêng) thành `hide` (mặc định), `read`, `edit` hoặc `req` (`cc` chỉ chấp nhận `hide` / `read`). Nhớ cập nhật các cột khi thêm hoặc đổi tên nút.
 - **`locales/<lang>.json`**: lưu các cặp khóa-giá trị bản dịch phẳng theo từng ngôn ngữ, bắt đầu từ ngôn ngữ mặc định của ứng dụng (mặc định `en-US`); thiếu khóa ở ngôn ngữ mặc định được `flow.json` tham chiếu sẽ báo lỗi `LOCALE_KEY_MISSING`.
-- **`env.json`**: lưu tên đăng nhập phát triển/kiểm thử cho các mục `{ "type": "env" }` (`start.users` và `nodes.<key>.users`) và không ảnh hưởng tới mã băm định nghĩa; các tên đăng nhập không khớp khi nhập sẽ được ghi vào `unknownUsers`.
+- **`env.json`**: lưu nhân sự và bản ghi đè theo bước riêng cho từng môi trường (không tính vào mã băm định nghĩa): `start.users` và `nodes.<key>.users` điền cho `{ "type": "env" }`; `start.initiators`, `nodes.<key>.assignee` và `nodes.<key>.to` thay thế nhân sự mặc định của bất kỳ bước nào trong môi trường hiện tại (`[]` hoặc `null` khôi phục mặc định; truyền `keep` khi muốn giữ nguyên ghi đè sau khi mặc định luồng thay đổi). Các tên đăng nhập không khớp khi nhập sẽ được ghi vào `unknownUsers`.
 
 ### Ghi đè tệp thông báo ở cấp gói
 
 <span class="edition-badge professional" title="Có sẵn trên phiên bản Professional và Enterprise">Professional+</span>
 
-Bên trong gói phê duyệt, bạn có thể ghi đè mặc định của ứng dụng ở cấp quy trình qua `notifications.json` (`events`) hoặc theo từng nút qua `notifications` trong `flow.json` (ghi đè ở cấp nút ưu tiên hơn cấp quy trình). Giữ nguyên các khóa bản dịch hiện có khi đổi tên hoặc di chuyển nút để bản ghi đè vẫn gắn kết đúng chỗ; yêu cầu đăng ký `@nocobase/app-plugin-approvals-pro`.
+Bên trong gói phê duyệt, `notifications.json` hỗ trợ công tắc cấp quy trình `enabled` (`false` tắt toàn bộ thông báo mà vẫn giữ nguyên các quy tắc đã lưu), danh sách kênh mặc định cấp quy trình `channels` (bỏ qua sẽ kế thừa toàn bộ kênh thông báo đang bật của ứng dụng có thể gửi tới từng người dùng) và ghi đè theo từng sự kiện `events`; các nút trong `flow.json` cũng có thể khai báo `notifications` ở cấp nút (ưu tiên hơn ghi đè cấp quy trình). Trong mỗi sự kiện, `"default": { "title"?, "body"? }` đặt nội dung dùng chung giữa các kênh, và chỉ cần thêm ghi đè theo từng kênh ở những nơi nội dung hoặc công tắc khác biệt (`false` hoặc `"enabled": false` tắt mọi kênh cho sự kiện đó). Giữ nguyên các khóa bản dịch hiện có khi đổi tên hoặc di chuyển nút; yêu cầu đăng ký `@nocobase/app-plugin-approvals-pro`.
 
 ## Quy tắc dữ liệu, phân quyền và môi trường
 
@@ -79,7 +79,7 @@ Phạm vi trường mà mỗi bước được xem hoặc sửa được cưỡn
 
 - **Ưu tiên dùng vai trò**: khi nhân sự gia nhập hoặc chuyển vị trí, chỉ cần cập nhật thành viên của vai trò mà không cần sửa hay phát hành lại luồng.
 - **Không đưa người thật vào Git**: tệp `env.json` trong kho mã nguồn chỉ nên chứa tài khoản phát triển và kiểm thử. Các đợt bàn giao không bao giờ ghi đè người xử lý đã chọn trực tuyến mà chỉ điền vào các bước còn trống.
-- **Giới hạn của chọn người theo phòng ban và cấp trên**: kiểm tra ngoại tuyến và quá trình build kho mã nguồn không nạp plugin phòng ban, đồng thời ID phòng ban khác nhau giữa các môi trường. Hãy duy trì các quy trình chọn người theo phòng ban hoặc cấp trên trực tiếp trong trình thiết kế bản Pro của môi trường đích thay vì build cùng kho mã nguồn.
+- **Cô lập môi trường cho quy tắc phòng ban và cấp trên**: các lệnh ngoại tuyến `check`, `build` và `verify` nạp các điều kiện chọn người do các plugin server đã đăng ký của ứng dụng khai báo (bao gồm plugin phòng ban), nên các quy tắc tương đối (`from: "subject"`, `department.subjectSuperiors`) đều vượt qua kiểm tra và bàn giao cùng kho mã nguồn. Việc chỉ định phòng ban cụ thể theo ID (`departmentIds`) hoặc người dùng theo ID (`type: "users"`) trong `flow.json` sẽ cảnh báo `PEOPLE_NOT_PORTABLE`; trong trình thiết kế, cả người dùng cụ thể lẫn phòng ban chọn đích danh đều lưu riêng theo môi trường và không đưa vào tệp xuất.
 
 ## Các nút luồng, biểu thức nhánh và chọn người theo phòng ban
 
@@ -124,12 +124,14 @@ Phạm vi trường mà mỗi bước được xem hoặc sửa được cưỡn
 }
 ```
 
-- **Các nút và phương thức**: `key` phải duy nhất trên toàn bộ cây, bắt đầu bằng chữ cái thường và giữ ổn định. Các loại nút tích hợp sẵn là `approve`, `handle`, `branch` và `cc`; `approve` và `handle` hỗ trợ `mode: "any"` (mặc định), `"all"` (thêm `sequential: true` để duyệt tuần tự) và `"vote"` trên Pro (`passCount` / `passPercentage`).
-- **Thiết lập thao tác**: `actions` trên nút nhận `approveNeedsComment`, `reject`, `rejectNeedsComment`, `doneNeedsComment`, `return` (`applicant` / `previous` / các nút đã đi qua), `transfer` và `addSigner` (`next` / `back`) trên Pro, cùng thao tác tùy chỉnh dưới `extensions`.
-- **Nhánh điều kiện**: mỗi nhánh có biểu thức `when` hoặc `else: true` (đúng một nhánh `else`, đặt ở cuối). Biểu thức hỗ trợ `values.<field>`, `applicant.<field>`, `steps.<key>.outcome`, phép so sánh, `and`/`or`/`not`, `in [...]` và phép toán số học, không hỗ trợ gọi hàm; lỗi khi đánh giá trả về `false`.
-- **Định dạng người xử lý**: `{ "type": "role", "params": { "roles": ["finance"] } }`, `{ "type": "env" }` hoặc `{ "type": "users", "params": { "userIds": ["12"] } }` (`cc` chấp nhận thêm `{ "type": "applicant" }`; Pro bổ sung `envScope` và trường chọn người trên biểu mẫu).
+- **Các nút và phương thức**: `key` phải duy nhất trên toàn bộ cây, bắt đầu bằng chữ cái thường và giữ ổn định. Các loại nút tích hợp sẵn là `approve`, `handle`, `branch` và `cc`; bản Pro bổ sung `parallel` (phê duyệt song song) và `subflow` (luồng con). `approve` và `handle` hỗ trợ `mode: "any"` (mặc định), `"all"` (thêm `sequential: true` để duyệt tuần tự) và `"vote"` trên Pro (`passCount` / `passPercentage`).
+- **Phê duyệt song song (`parallel`, Pro+)**: khai báo ít nhất hai nhánh phê duyệt trong `config.branches: [{ when?, node }]` (mỗi `node` phải là một nút `approve` độc lập; không lồng nút xử lý/CC/rẽ nhánh/luồng con/song song) và `config.join: { mode: "all" | "any", shortCircuit?: boolean, onReject?: "reject" | "return" | "continue" }`. Biểu thức `when` của nhánh không đánh giá được sẽ mặc định đưa nhánh đó vào; các điều kiện và luồng con phía sau có thể đọc `steps.<key>.outcome`, `steps.<key>.values.approvedCount` / `rejectedCount` / `totalCount` và `steps.<branchKey>.outcome`.
+- **Luồng con (`subflow`, Pro+)**: yêu cầu khóa quy trình đích `config.flow`, với các trường tùy chọn `initiator` (mặc định `[{"type":"applicant","params":{}}]`, phải phân giải ra đúng một người dùng đang hoạt động; `type: "users"` bị từ chối — dùng `{"type":"env"}` cho người chỉ định đích danh), `start` (`"auto"` / `"manual"`), `input` (`{ "<childField>": "<parentFieldOrResult>" }`), `output` (`{ "<childField>": "<parentFieldOrEmpty>" }`), `onRejected` (`"reject"` / `"return"` / `"continue"`) và `onCancelled` (`"cancel"` / `"return"`).
+- **Thiết lập thao tác**: `actions` trên nút nhận `approveNeedsComment`, `reject`, `rejectNeedsComment`, `doneNeedsComment`, `return` (`applicant` / `previous` / các nút đã đi qua), `transfer`, `delegate` và `addSigner` (`next` / `back`) trên Pro, cùng thao tác tùy chỉnh dưới `extensions`.
+- **Nhánh điều kiện**: mỗi nhánh có biểu thức `when` hoặc `else: true` (đúng một nhánh `else`, đặt ở cuối). Biểu thức hỗ trợ `values.<field>`, `applicant.<field>`, `steps.<key>.outcome`, `steps.<key>.values.<field>`, phép so sánh, `and`/`or`/`not`, `in [...]`, toán tử tập hợp chọn nhiều (`hasAny [...]`, `hasAll [...]`) và phép toán số học, không hỗ trợ gọi hàm; lỗi khi đánh giá trả về `false`.
+- **Định dạng người xử lý**: `{ "type": "role", "params": { "roles": ["finance"] } }`, `{ "type": "env" }` hoặc `{ "type": "users", "params": { "userIds": ["12"] } }` (cảnh báo `PEOPLE_NOT_PORTABLE`; `cc` chấp nhận thêm `{ "type": "applicant" }`; Pro bổ sung `userField` trên biểu mẫu và `nodeAssignee`). `envScope` cũ và `scopes` cấp cao nhất trong `env.json` đã ngừng dùng và chỉ còn được đọc để tương thích ngược.
 
-Khi plugin phòng ban được bật, ứng dụng đang chạy và `approvals check` không có `--offline` hỗ trợ chọn người theo cơ cấu tổ chức (`check --offline`, `approvals test`, `approvals build` và `pnpm build` không nạp plugin phòng ban nên gói dùng cách chọn người theo phòng ban sẽ không vượt qua kiểm tra ngoại tuyến/build; bảng dưới đây phục vụ rà soát các định nghĩa đã xuất):
+Khi plugin phòng ban được bật, cả ứng dụng đang chạy lẫn các lệnh ngoại tuyến `approvals check` / `build` / `verify` đều hỗ trợ chọn người theo cơ cấu tổ chức (`departmentIds` vẫn phát sinh cảnh báo `PEOPLE_NOT_PORTABLE`; nên ưu tiên quy tắc tương đối hoặc ghi đè theo môi trường):
 
 | `type` | `params` | Phân giải thành |
 | --- | --- | --- |

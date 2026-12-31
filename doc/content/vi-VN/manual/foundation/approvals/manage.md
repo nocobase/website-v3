@@ -11,18 +11,21 @@ Trong **System settings › Approvals**, quản trị viên phê duyệt có th�
 
 Trên tab System settings của **System settings › Roles & permissions**, cấp quyền truy cập trang Approvals cho vai trò, sau đó chọn các quyền chi tiết tương ứng. Vai trò cần ít nhất một trong hai quyền "View approval flows" hoặc "View all approvals" để mở trang quản lý phê duyệt.
 
+![Cấu hình quyền truy cập trang và các quyền thao tác cho Approvals trên tab System settings trong Roles & permissions](https://static-docs.nocobase.com/v3/manual/foundation/approvals/admin-permissions-20261231.webp)
+
 | Nhu cầu thao tác | Quyền cần cấp |
 | --- | --- |
 | Xem quy trình phê duyệt và phiên bản | View approval flows |
-| Sửa luồng, kích hoạt phiên bản, bật quy trình | View approval flows, Manage approval flows |
-| Chỉ định người xử lý cho môi trường hiện tại | View approval flows, Configure approval participants |
+| Tạo/thiết kế luồng, mô phỏng, kiểm thử, nhập bản ứng viên không chứa mã | View approval flows, Manage approval flows |
+| Viết hoặc nhập hook sự kiện và mã trang bước tùy chỉnh | View approval flows, Manage approval flows, Edit approval code |
+| Kích hoạt hoặc chuyển đổi phiên bản, bật/tắt quy trình, sửa trực tiếp phiên bản đang bật chưa đóng băng | View approval flows, Publish approval flows |
+| Chỉ định hoặc thay thế người xử lý cho môi trường hiện tại | View approval flows, Configure approval participants |
 | Xóa phiên bản hoặc quy trình phê duyệt | View approval flows, Delete approval flows |
 | Xem tất cả yêu cầu | View all approvals |
-| Xử lý yêu cầu bị tắc, chấm dứt yêu cầu | View all approvals, Manage approvals |
+| Xử lý yêu cầu bị tắc (gán lại, chỉ định người xử lý, sự cố luồng con, thử đồng bộ ngoài lại), chấm dứt yêu cầu | View all approvals, Manage approvals |
 | Bàn giao tác vụ (Pro) | View all approvals, Hand over tasks |
 
-- Thay đổi người xử lý của phiên bản đang chạy cũng cần quyền "Manage approval flows".
-- Quyền "Manage approval flows" tương đương quyền quản trị viên hệ thống, chỉ nên cấp cho quản trị viên hệ thống.
+- **Edit approval code**, **Publish approval flows** và **Delete approval flows** là các quyền rủi ro cao — chỉ nên cấp cho quản trị viên hệ thống hoặc người phát hành đáng tin cậy. Việc sửa trực tiếp quy tắc luồng hoặc người xử lý trên phiên bản đang chạy chưa bị đóng băng cũng yêu cầu quyền **Publish approval flows**.
 
 ## Quản lý chứng từ
 
@@ -49,6 +52,18 @@ Hai phiên bản xử lý khác nhau khi một bước bị trống người x�
 - **Community**: thao tác gửi hoặc xử lý sẽ báo lỗi kèm thông báo. Cần bổ sung người xử lý rồi thử lại.
 
 Sau đó, hãy thêm thành viên vào vai trò hoặc điều chỉnh quy tắc người xử lý của bước để tình trạng này không lặp lại.
+
+### Xử lý sự cố luồng con
+
+<span class="edition-badge professional" title="Có sẵn trên phiên bản Professional và Enterprise">Professional+</span>
+
+Khi một bước luồng con không thể khởi chạy, không lưu được kết quả hay không tiếp tục được — hoặc khi bản nháp con hay chứng từ con bị trả lại thuộc về tài khoản người đề xuất đã bị vô hiệu hóa — quản trị viên sẽ nhận được thông báo và bước đó xuất hiện trong hàng đợi **Subflow issues** của phần quản lý phê duyệt.
+
+Mở yêu cầu cha và thao tác trực tiếp trên dòng luồng con trong mục Activity (chỉ con người thực hiện; Agent không thể khôi phục):
+
+- **Retry**: thử khởi chạy lại, lưu kết quả lại hoặc tiếp tục lại sau khi đã sửa phiên bản đích, trường dữ liệu hoặc kết nối.
+- **Reassign applicant**: chọn một người dùng đang hoạt động khác để khởi tạo luồng con khi quá trình khởi chạy thất bại hoặc chứng từ con vẫn ở trạng thái nháp.
+- **Continue without saving**: cho yêu cầu cha đi tiếp khi yêu cầu con đã được phê duyệt nhưng việc ghi ngược kết quả gặp lỗi (ví dụ thiếu tệp đính kèm hoặc xung đột trường).
 
 ### Thử đồng bộ ngoài lại
 

@@ -13,8 +13,6 @@ Cliquez sur **Approvals** dans le menu principal pour ouvrir le centre de valida
 | Copied to me | Demandes qui vous ont été transmises en copie |
 | Delegated by me (Pro) | Demandes traitées par vos délégataires, réparties dans les onglets **Needs assignee**, **Pending** et **Handled** |
 
-Pour les règles personnelles de délégation en cas d'absence, consultez [Délégation de validation](delegations.md).
-
 ## Initier une validation
 
 1. Cliquez sur **Start an approval**, puis recherchez le circuit de validation ou parcourez les catégories.
@@ -23,7 +21,7 @@ Pour les règles personnelles de délégation en cas d'absence, consultez [Dél�
 
 ![Le formulaire d'initiation, affichant à droite le circuit de validation attendu avec les étapes numérotées](https://static-docs.nocobase.com/v3/manual/foundation/approvals/start-form-20261225.webp)
 
-Vous n'avez pas terminé ? Cliquez sur **Save draft** pour reprendre ou supprimer votre brouillon plus tard dans **Started by me**.
+Vous n'avez pas terminé ? Cliquez sur **Save draft** pour reprendre ou supprimer votre brouillon plus tard dans **Started by me › Drafts**. Lorsqu'un flux (tel qu'une étape manuelle de [Sous-flux](nodes.md#sous-flux)) crée un brouillon que vous devez compléter, celui-ci apparaît dans **Started by me › Drafts** avec l'étiquette **To submit**, un compteur rouge sur l'onglet et un lien vers la demande parente.
 
 ## Suivre l'avancement
 
@@ -31,8 +29,11 @@ Ouvrez la demande dans **Started by me**. La barre de progression indique l'éta
 
 - **Relancer l'intervenant** (Pro) : cliquez sur **Remind**, au maximum une fois par heure par demande.
 - **Corriger une demande renvoyée** : ouvrez-la dans l'onglet **Returned** de **Started by me**, effectuez vos modifications puis cliquez sur **Resubmit**. Le circuit redémarre depuis le début.
+- **Avancement de la validation parallèle et des sous-flux** (Pro) : pour une [Validation parallèle](nodes.md#validation-parallèle), **Progress** et **Activity** regroupent chaque branche avec son statut, ses commentaires et son état de clôture anticipée ; pour un [Sous-flux](nodes.md#sous-flux), **Activity** affiche le statut de la validation enfant, les résultats retournés ainsi qu'un lien direct si vous disposez de l'accès pour l'ouvrir. Annuler, interrompre ou supprimer une demande enfant liée à un sous-flux explique d'abord les conséquences sur la demande parente.
 
 Vous recevez une notification lorsque votre demande est approuvée, rejetée ou renvoyée pour correction.
+
+![L'activité de la demande parente dans le centre de validation à deux volets : en attente sur l'étape de sous-flux Advance petty cash et affichant le statut de la demande Petty cash liée](https://static-docs.nocobase.com/v3/manual/foundation/approvals/center-subflow-activity-20261231.webp)
 
 ![Une demande renvoyée dans l'espace de travail à deux volets : sélectionnée sous Started by me › Returned, avec en haut l'auteur du renvoi et son commentaire](https://static-docs.nocobase.com/v3/manual/foundation/approvals/document-returned-20261225.webp)
 
@@ -59,6 +60,10 @@ Vous recevez une notification lorsque votre demande est approuvée, rejetée ou 
 3. Choisissez une action et confirmez ; la liste passe automatiquement à la tâche suivante, ou utilisez `J` et `K` pour naviguer entre les éléments.
 
 ![Une demande ouverte par le responsable dans le centre de validation à deux volets : liste Waiting for me à gauche, zone de commentaire et boutons Approve, Reject et Return à droite](https://static-docs.nocobase.com/v3/manual/foundation/approvals/document-handler-20261225.webp)
+
+Lorsque vous détenez des tâches dans plusieurs branches parallèles — ou à la fois votre propre rôle et une tâche déléguée ou d'ajout de signataire — des onglets apparaissent en haut de la carte de tâche afin que vous puissiez passer de l'une à l'autre et soumettre chaque décision indépendamment.
+
+![Tâches parallèles multibranches dans le centre de validation à deux volets : un même valideur détient les tâches Legal review et Finance review et bascule entre elles via les onglets de la carte de tâche](https://static-docs.nocobase.com/v3/manual/foundation/approvals/center-parallel-tasks-20261231.webp)
 
 Les actions disponibles dépendent du type de nœud et des réglages du circuit :
 
@@ -98,6 +103,36 @@ Lorsqu'un périmètre des personnes est configuré pour la validation ou l'étap
 Les demandes en copie sont purement informatives et n'appellent aucune décision de validation. Sélectionnez-les dans **Copied to me** pour les consulter ou les commenter. Cliquez sur **Mark as read** après lecture : la simple ouverture d'une demande ne la marque pas comme lue.
 
 ![La liste à deux volets Copied to me, répartissant les demandes dans les onglets All, Unread et Read](https://static-docs.nocobase.com/v3/manual/foundation/approvals/center-cc-20261225.webp)
+
+## Délégation de validation
+
+<span class="edition-badge professional" title="Disponible dans les éditions Professional et Enterprise">Professional+</span>
+
+Avant un déplacement ou un congé, vous pouvez confier à un collègue les validations qui arriveront pendant votre absence. La délégation repose sur deux entrées dans le centre de validation : **Delegation rules** en bas de la barre latérale permet de gérer vos règles, et **Delegated by me** liste les demandes déléguées à côté de chaque document.
+
+### Règles de délégation
+
+Ouvrez **Delegation rules** en bas de la barre latérale ; la vue comporte deux onglets :
+
+- **My delegations** : cliquez sur **New delegation**, choisissez le délégataire ainsi que les dates de début et de fin (les deux jours sont inclus), puis enregistrez.
+  - Seules les validations reçues pendant la période active sont redirigées vers le délégataire ; les tâches déjà assignées restent chez l'intervenant initial.
+  - Les étapes qui interdisent la délégation restent assignées à l'intervenant initial, et un délégataire ne statue jamais sur sa propre demande.
+  - La délégation ne s'applique que sur un seul niveau : les validations qu'un collègue vous a déléguées ne sont pas transférées à votre propre délégataire.
+  - Vous pouvez modifier ou annuler une délégation qui n'a pas encore débuté. Pour une délégation déjà en cours, utilisez **Change end date** ou **End now**.
+- **Delegated to me** : répertorie les délégations que d'autres utilisateurs vous ont attribuées. Les demandes déléguées apparaissent directement dans **Waiting for me**, accompagnées du nom de la personne pour laquelle vous intervenez, et le journal d'activité indique au nom de qui l'action a été effectuée.
+
+![Panneau Nouvelle délégation : choix du délégataire, des dates et du fuseau horaire, avec aperçu de la période ci-dessous](https://static-docs.nocobase.com/v3/manual/foundation/approvals/delegation-new-20261225.webp)
+
+### Déléguées par moi et rappel
+
+Ouvrez **Delegated by me** dans la barre latérale du centre de validation pour suivre les demandes déléguées à côté de chaque document, sous les onglets **All**, **Needs assignee**, **Pending** et **Handled**. À la fin d'une délégation, les demandes que le délégataire n'a pas encore traitées ne vous reviennent pas automatiquement :
+
+- **Vous les reprenez** : sélectionnez la demande dans **Delegated by me** et cliquez sur **Recall** dans l'en-tête pour la traiter vous-même.
+- **Le délégataire les restitue** : le délégataire clique sur **Give back** sous **More** sur la carte de tâche.
+
+Si le compte d'un délégataire est désactivé ou si le délégataire est lui-même le demandeur, la délégation ne s'applique pas et la demande apparaît dans **Needs assignee** avec un badge rouge. Ouvrez-la et cliquez sur **Choose an assignee** pour vous l'attribuer ou la confier à une autre personne.
+
+![La liste à deux volets Delegated by me, avec les onglets All, Needs assignee, Pending et Handled, ainsi que le bouton Choose an assignee à droite](https://static-docs.nocobase.com/v3/manual/foundation/approvals/delegated-list-20261225.webp)
 
 ## Impression et export
 

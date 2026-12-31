@@ -19,20 +19,20 @@ On the Flows tab of **System settings › Approvals**, click an approval to open
 
 - **Name, icon and category**: change them directly at the top of the page.
 - **Start entry**: write the start description and choose who can start.
-- **Request display**: set the title and summary fields. Fields a step cannot see do not appear in its summary.
-- **Print**: add your company's own Word templates (`.docx`), use variables to fill in the approval content, and set when and by whom they can be printed. Templates are saved with the version; without one, the built-in Standard document is used.
+- **Request display**: set the title template, **Document number** format, and summary fields. Document numbers freely combine date parts (`{{YYYY}}`, `{{YY}}`, `{{MM}}`, `{{DD}}` with any separators) and a sequence placeholder (such as `{{0000}}`), restart automatically by the smallest date unit, and preview live; assigned on first submission, numbers appear across lists, details, prints, exports, notifications, and search (leave blank to show document IDs). Fields a step cannot see do not appear in its summary.
+- **Print**: add your company's own Word templates (`.docx`), use variables to fill in the approval content, and set when and by whom they can be printed. Templates are saved with the version; without one, the built-in Standard document is used. Standard document printing continues to work even if the Template print plugin is not installed or registered.
 
-![The Basic information tab, with the start entry and request display](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-basic-20261225.webp)
+![The Basic information tab, showing who can start, title template, document number format, and to-do list preview](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-basic-20261231.webp)
 
 ### When you can make changes
 
 | State of the version | Can it be changed? |
 | --- | --- |
-| Never had a request | Yes |
-| In use, no request yet | Yes, from the next request |
-| Has had a request | No, copy it first |
+| Candidate that has never had a request | Yes |
+| In use, no request yet | Directly with "Publish approval flows"; otherwise copy it first |
+| Has had a request | No (including people); click **Copy as new version** in the header first |
 
-Click **Copy as new version** and change the copy. New requests follow it only after a person chooses to [use the version](config.md#version-control).
+Clicking **Copy as new version** opens the copy at the same step so you can continue editing. New requests follow it only after someone with publish permission chooses to [use the version](config.md#version-control).
 
 ## Form fields
 
@@ -50,26 +50,24 @@ For content with several rows, such as purchase items, use a subtable field. Fil
 
 In the flow diagram, click **＋** between steps to add a node, and click a node to open its settings.
 
-![The diagram on the Flow design tab: a manager review and a finance review by amount, with the start node's settings on the right](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-flow-20261225.webp)
+![The diagram on the Flow design tab: Diagram, Node list, and Events views at top, with the node settings panel on the right](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-flow-20261231.webp)
 
-For detailed rules of each node type (start, approve, handle, branch, CC, and subflow), handler resolution, voting modes, actions, and field permissions, see [Node types](nodes.md).
+For detailed rules of each node type (start, approve, handle, branch, parallel approval, CC, and subflow), handler resolution, voting modes, actions, and field permissions, see [Node types](nodes.md).
 
 ### Replace a person
 
-When someone changes jobs, click **Replace a person** in the Node list view to swap that user for another in every node that names them.
+When someone changes jobs, both Community and Pro let you click **Replace a person** in the Node list view to swap that user for another in every node that names them.
 
-- Only the version you have open changes. Other versions and other approvals are not affected.
+- Only the version you have open changes. Other versions and other approvals are not affected; copy a used version first.
 - Only people named directly are replaced. Roles and departments stay as they are.
 - Requests in progress stay with their original handlers; use a [task handover](manage.md#task-handover) if needed.
 
-### Events and code views
+### Events view and View changes
 
-Flow design has two more views for checking an approval. Only the Pro designer has them; Community has just a read-only diagram and node list.
+Flow design offers three views—**Diagram**, **Node list**, and **Events**—and Community also includes the read-only **Events** view:
 
-The source in both views is read-only, so leave changes to events and code logic to the online or a local Agent. Only `flow.json` can be adjusted, in the node panel on the right.
-
-- **Events**: lists what the approval does automatically at each moment and which tables it reads or writes. Turn on **Defined only** to hide the moments that are not used. To change something, click **Ask the Agent to change it**; see [Develop › Event](../../../develop/app/approvals/hooks.md) for moments and review checkpoints.
-- **Code**: shows every file of the approval, with search and the differences from the current version; see [Approval package layout](../../../develop/app/approvals/definition.md) for what each file does. When `flow.json` is open, the matching node's settings appear on the right.
+- **Events**: lists what the approval does automatically at each moment and which tables it reads or writes. Turn on **Defined only** to hide unused moments. In Pro, click **Ask the Agent to change it** to update event code; see [Develop › Event](../../../develop/app/approvals/hooks.md) for moments and review checkpoints.
+- **View changes**: replaces the standalone Code view by combining version differences, code diffs, and all package files into a single **View changes** dialog (opened from header **More actions**, Version history, changed-node badges on the diagram, or the activation dialog). It provides **Changes**, **Code changes**, and **All files** tabs (or **View source** opening All files directly when there is no comparison base). Source files are read-only; ask an online or local Agent to edit them. See [Approval package layout](../../../develop/app/approvals/definition.md) for what each file does.
 
 ![The Events view, listing automatic actions by moment, with their triggers and the tables they read or write](https://static-docs.nocobase.com/v3/manual/foundation/approvals/approvals-events-20261225.webp)
 
@@ -105,10 +103,10 @@ An approval can have several versions:
 | Candidate | Ready, not yet activated as the current version |
 | Used | Has had requests; cannot be edited, can still be reused |
 
-Once a version has had a request, it can no longer be changed. Requests in progress finish under their rules, and the rules of finished requests can still be looked up. When you need a change:
+Once a version has had a request, it becomes read-only, including its people. Requests in progress finish under their rules, and the rules of finished requests can still be looked up. When you need a change:
 
-- **Pro**: click **Copy as new version** and change the copy.
-- **Community**: have a local Agent change the approval in the repository. Releasing it again gives you a new candidate version.
+- **Pro**: click **Copy as new version** in the header and edit the flow or people on the copy.
+- **Community**: have a local Agent change flow rules in the repository and release again; if you only need to change this environment's people, click **Copy as new version** on the version page (or run `approvals versions copy`) and update people on the copy.
 
 ![Version history: V2 is a draft waiting to be used, with actions to compare, copy, export, use or delete it, and V1 is the active version](https://static-docs.nocobase.com/v3/manual/foundation/approvals/version-history-20261225.webp)
 
@@ -130,15 +128,15 @@ Before you use a new version, confirm that it does what you need:
 
 1. **Simulate**: enter typical data to see which steps it goes through and who handles them. No request is created.
 2. **Run the tests**: open **More actions › Test results**, click **Run tests** and confirm that nothing failed.
-3. **Compare**: in **Version history**, click **Compare with current** beside the new version to review changes to the flow, handlers and data access.
+3. **View changes**: open **View changes** from header **More actions** or **Version history** to review **Changes**, **Code changes**, and **All files** across flow rules, field permissions, people, data access, and notifications.
 
-![Comparing V2 with V1: changes listed by nodes, settings, texts and files](https://static-docs.nocobase.com/v3/manual/foundation/approvals/compare-versions-20261225.webp)
+![The View changes dialog: reviewing Changes, Code changes, and All files between V2 and current V1 in one place](https://static-docs.nocobase.com/v3/manual/foundation/approvals/compare-versions-20261231.webp)
 
 When everything is right, click **Use this version**.
 
 ### Switch and roll back
 
-Switching and rolling back work the same way. They need the "Manage approval flows" permission, and an Agent cannot do them for you:
+Switching and rolling back work the same way. They need the "Publish approval flows" permission, and an Agent cannot do them for you:
 
 1. Open the approval's **Version history** and find the candidate or earlier version you want.
 2. Review the changes, handlers and test results.
@@ -146,9 +144,9 @@ Switching and rolling back work the same way. They need the "Manage approval flo
 
 Requests started from then on follow this version. A start form that is already open uses it only after a refresh.
 
-Before you confirm, Pro lists what changed from the current version, which business data it reads or writes, and the latest test results:
+Before you confirm, Pro shows a streamlined dialog listing risks (including parent approvals that start this approval as a subflow and added data writes), the latest test result, and a compact summary of changes, with **View all changes** to open the full diff dialog:
 
-![The Pro confirmation dialog after clicking Use this version, with the test result and a summary of changes from the current version](https://static-docs.nocobase.com/v3/manual/foundation/approvals/use-version-20261225.webp)
+![The Pro confirmation dialog after clicking Use this version, showing subflow reference notice, test status, change summary, and View all changes](https://static-docs.nocobase.com/v3/manual/foundation/approvals/use-version-20261231.webp)
 
 In Community, an earlier version that reads or writes business data may say it needs to be rebuilt. Tell a local Agent:
 
@@ -203,7 +201,7 @@ Expand **Git deliveries** in **Version history** to see the time, commit and res
 The flow is released with the application, and handlers are chosen in each environment. For example, test accounts approve in the test environment, and the real manager approves in production.
 
 - **Prefer roles**: when someone joins or changes jobs, you only adjust the members of the role, not the flow.
-- **When it must be a specific person**: in Pro, someone with "Configure approval participants" chooses them in that environment's designer. In Community (or from a terminal), assign handlers on unused versions via the [Application CLI](../cli-and-mcp.md).
+- **Override people per environment on any step**: **Specific users** and departments chosen by name in the designer are stored per environment and omitted from exports. In both Community and Pro, someone with "Configure approval participants" can replace the default people of any step (start, approve, handle, or CC) for the current environment; the step shows **Modified in this environment** and offers **Restore default**. You can also update unused versions from a terminal via the [Application CLI](../cli-and-mcp.md).
 - **Keep real people out of the repository**: put only test accounts in `env.json` (use test usernames clearly distinct from real production accounts so they never match accidentally).
 
 People already chosen online are kept; a release only fills in steps that are still empty. A version that lacks a handler cannot be used. Before activating a delivered version, check its handlers:
@@ -249,14 +247,14 @@ When a flow has been edited in the local application's designer, tell a local Ag
 I changed the expense claim approval in the designer of my local application. Sync the current version back to the repository without losing the changes already there.
 ```
 
-The Agent uses `pull` under the hood to bring the version into the repository, and `push` to write repository changes back to the local development database—you do not need to run those commands manually. If both sides changed, the Agent lists the conflicts so your team can decide which to keep. For manual sync commands, see [Develop › Sync local files with a version](../../../develop/app/approvals/cli.md#sync-local-files-with-a-version).
+The Agent uses `sync pull` under the hood to bring the version into the repository, and `sync push` to write repository changes back to the local development database—you do not need to run those commands manually. If both sides changed, the Agent lists the conflicts so your team can decide which to keep. For manual sync commands, see [Develop › Sync local files with a version](../../../develop/app/approvals/cli.md#sync-local-files-with-a-version).
 
 ## Notifications
 
-Community and Pro both use the application's default notifications, which you edit per language under the Approvals group in **System settings › Notifications › Notification templates**. Changes take effect immediately for subsequent deliveries, including requests in progress; **Restore built-in text** resets to the default copy.
+Community and Pro both use the application's default notifications, which you edit per language under the Approvals group in **System settings › Notifications › Notification templates** (using a shared default template across channels with optional per-channel overrides). Changes take effect immediately for subsequent deliveries, including requests in progress; **Restore built-in text** resets to the default copy.
 
-- **Channels**: in-app messages, email, and web push by default; copies do not send email by default.
-- **Flow and node overrides (Pro)**: override defaults [per flow or per node](config.md#basic-information) in the designer, with node settings taking precedence over flow settings.
+- **Channels**: defaults automatically follow all enabled notification channels in the application that can reach individual users (excluding group-only robots), uniformly across all approval events including copies.
+- **Flow and node overrides (Pro)**: manage both approval-level and node-level channel and copy overrides in the designer's **Notifications** tab, with node rules taking precedence over approval rules. Community displays the application's default channels and active events as read-only information on the version's **Notifications** tab.
 
 ### Built-in notification events
 
@@ -278,7 +276,7 @@ Community and Pro both use the application's default notifications, which you ed
 
 Notification titles and bodies support dynamic placeholders:
 
-- **Request and step metadata**: `{{document.title}}`, `{{approval.name}}`, `{{node.name}}`, `{{action.comment}}`, `{{document.url}}`, and `{{actor.nickname}}`.
+- **Request and step metadata**: `{{document.title}}`, `{{document.documentNo}}` (falls back to `#<ID>` when no numbering format is set), `{{approval.name}}`, `{{node.name}}`, `{{action.comment}}`, `{{document.url}}`, and `{{actor.nickname}}`.
 - **Form fields**: `{{values.<field>}}`, restricted to fields visible to the recipient at that step; fields hidden from the recipient never appear in the notification.
 - **Localization and locale keys**: each recipient receives the template in their preferred language (saved separately per language); keep existing locale keys when renaming or moving nodes so node-level overrides stay attached.
 
@@ -286,11 +284,11 @@ Notification titles and bodies support dynamic placeholders:
 
 <span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
 
-Without settings of its own, an approval uses the application's [default notifications](config.md#notifications). To change the recipients, channels or texts, override them in one of two places:
+All approval-level and node-level notification overrides are managed in the designer's top-level **Notifications** tab (the node panel no longer has a separate Notifications tab; instead, the bottom of the node's **Settings** tab shows a compact **Notification settings** summary that jumps straight to the matching rule drawer):
 
-- **The whole approval**: the designer's Notifications tab.
-- **One step**: the node's Notifications tab, which takes priority over the whole approval.
+- **Delivery channels**: a three-way policy card lets you **Use application defaults**, **Specify channels for this approval**, or **Turn off all notifications** (preserving saved rules for later re-enabling). Below it, active event pills let you preview the global default copy or create a custom rule in one click.
+- **Custom rules**: a sparse table lists all approval-level and node-level overrides in one place. Editing a rule opens a right-hand drawer where channels (follow approval / specify channels / do not send) and message text are configured independently—defaulting to **Shared (all channels)** text with optional per-channel tabs (such as **Email**) and a live channel preview below (email automatically appends the document link when inheriting shared text without `{{document.url}}`). Save each language separately.
 
-Use **Insert variable** to insert the request title, step name or comment. The preview below uses sample data. Save each language separately.
+![The Notifications tab: delivery channel policy card and active event pills above, with a unified Custom rules table for approval- and node-level overrides below](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-notifications-20261231.webp)
 
-![The Notifications tab, listing recipients, channels and text source by event](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-notifications-20261225.webp)
+![Custom notification rule drawer: configuring delivery channels, shared or per-channel message text, and live channel preview](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-notification-drawer-20261231.webp)

@@ -6,7 +6,7 @@ metaDescription: "Moments de déclenchement et limites des événements de valid
 Par défaut, les validations ne lisent et n'écrivent que leurs propres demandes. Pour valider des règles métier avant soumission, mettre à jour des tables métier après approbation ou synchroniser des systèmes externes, définissez des événements (`hooks/<moment>.ts`) dans le paquet de validation.
 
 > [!NOTE]
-> L'édition Community prend en charge l'écriture et l'exécution d'événements de base accédant aux tables de la base principale ou appelant des fonctions serveur synchrones. Pro ajoute la vue Événements en ligne, la génération par l'Agent en ligne, la réécriture en base externe et les appels externes asynchrones.
+> L'édition Community prend en charge l'écriture et l'exécution d'événements de base accédant aux tables de la base principale ou appelant des fonctions serveur synchrones, et affiche une vue Événements en lecture seule dans Flow design. Pro ajoute la génération par l'Agent en ligne, la réécriture en base externe et les appels externes asynchrones.
 
 ## Moments de déclenchement et limites de capacité
 
@@ -24,9 +24,9 @@ Les hooks s'attachent à des moments clés du cycle de vie d'une validation et s
 
 Les hooks opèrent dans des limites strictes :
 
-- **Ne peuvent pas modifier le routage** : les hooks ne peuvent modifier ni le routage du flux, ni les intervenants, ni le statut de la demande. Les nœuds de branche conditionnelle n'ont pas de hooks.
+- **Ne peuvent pas modifier le routage** : les hooks ne peuvent modifier ni le routage du flux, ni les intervenants, ni le statut de la demande. Les nœuds de branche conditionnelle et de sous-flux n'ont pas de hooks. Un nœud de validation parallèle exécute ses propres `node.<key>.afterEnter` (avant le `afterEnter` des branches, y compris lorsqu'aucune branche ne participe) et `node.<key>.afterLeave` (`ctx.outcome` : `approved`, `rejected`, `returned`, `skipped` ou `cancelled`), tout en rejetant `beforeAct` et `afterAct` (chaque nœud d'approbation de branche conserve les quatre hooks d'étape).
 - **Cohérence transactionnelle** : les hooks sur la base principale s'exécutent dans la transaction base de données de l'action de validation et partagent un budget de délai de 3 secondes pour l'ensemble des hooks synchrones d'une même action. Tout échec ou expiration annule (rollback) l'intégralité de l'action.
-- **Frontière de sécurité** : les hooks s'exécutent dans un bac à sable serveur sans accès au système de fichiers ni accès réseau arbitraire, mais disposent de privilèges base de données de niveau système sur les tables hors validations (les écritures en masse sont plafonnées à 200 lignes). N'accordez « Manage approval flows » qu'aux administrateurs système.
+- **Frontière de sécurité** : les hooks s'exécutent dans un bac à sable serveur sans accès au système de fichiers ni accès réseau arbitraire, mais disposent de privilèges base de données de niveau système sur les tables hors validations (les écritures en masse sont plafonnées à 200 lignes). L'écriture ou l'importation de code de hook requiert la permission à haut risque **Edit approval code** (`approvalFlows.flows/code`) : réservez-la strictement aux administrateurs système.
 
 ### Effet du retrait et de l'annulation sur les données métier
 

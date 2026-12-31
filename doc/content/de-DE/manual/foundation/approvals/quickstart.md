@@ -75,7 +75,7 @@ Nutzen Sie die oben erstellte Spesenabrechnung weiter, um den visuellen Designer
 
 1. Öffnen Sie die Spesenabrechnung unter **System settings › Approvals**, um in den Ablauf-Designer zu wechseln und den Manager-Schritt sowie die betragsabhängige Finanzverzweigung zu prüfen.
 
-   ![Das Diagramm im Tab Flow design: eine Manager-Prüfung und eine betragsabhängige Finanzprüfung mit den Einstellungen des Startknotens rechts](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-flow-20261225.webp)
+   ![Das Diagramm im Tab Flow design: Manager-Prüfung, betragsabhängige Geschäftsführungsverzweigung und Finanz-Mitzeichnung mit dem Knoten-Einstellungspanel rechts](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-flow-20261231.webp)
 
 2. Klicken Sie im Kopf auf **Simulate**, wählen Sie das Mitarbeiterkonto als Antragsteller und geben Sie `1500` als Betrag ein. Prüfen Sie, ob der Pfad rechts sowohl die Manager- als auch die Finanzprüfung durchläuft. Ändern Sie den Betrag auf `800` und prüfen Sie, ob nur der Manager durchlaufen wird. Simulationen erzeugen keine echten Anträge.
 
@@ -83,7 +83,7 @@ Nutzen Sie die oben erstellte Spesenabrechnung weiter, um den visuellen Designer
 
 ### Pro-Funktionen mit dem Online-Agenten ergänzen
 
-Der Online-Agent benötigt ein Chat-Modell. [Fügen Sie zuerst unter **System settings › AI › Model services** einen Dienst hinzu und aktivieren Sie ein Chat-Modell](../models.md#setup-and-operational-essentials). Ein neuer Agent besitzt standardmäßig keine Freigabeverwaltungsrechte – ein Administrator muss ihn daher unter **System settings › AI › Agents** öffnen, unter **Action permissions** die Option **Custom scope** wählen und „View approval flows“ sowie „Manage approval flows“ anhaken; siehe [Berechtigungen und Grenzen des Online-Agenten](agent.md#freigaben-mit-dem-online-agenten-konfigurieren). Anschließend erweitern Sie die bestehende Freigabe direkt im Browser mit dem Online-Agenten um Pro-Funktionen:
+Der Online-Agent benötigt ein Chat-Modell. [Fügen Sie zuerst unter **System settings › AI › Model services** einen Dienst hinzu und aktivieren Sie ein Chat-Modell](../models.md#setup-and-operational-essentials). Ein neuer Agent besitzt standardmäßig keine Freigabeverwaltungsrechte – ein Administrator muss ihn daher unter **System settings › AI › Agents** öffnen, unter **Action permissions** die Option **Custom scope** wählen und „View approval flows“ sowie „Manage approval flows“ anhaken (zusätzlich „Edit approval code“, wenn Hooks oder eigene Schrittseiten erstellt werden sollen); siehe [Berechtigungen und Grenzen des Online-Agenten](agent.md#online-agent-permissions-and-limits). Anschließend erweitern Sie die bestehende Freigabe direkt im Browser mit dem Online-Agenten um Pro-Funktionen:
 
 1. Klicken Sie im Designer der Spesenabrechnung auf **Ask Agent** und senden Sie:
 
@@ -95,6 +95,6 @@ Der Online-Agent benötigt ein Chat-Modell. [Fügen Sie zuerst unter **System se
 
    ![Ein V2-Entwurf im Designer mit hervorgehobener Versionsnummer, Betragsbedingung und Finanzprüfung](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-version-20261226.webp)
 
-3. Prüfen Sie die Testergebnisse und klicken Sie auf **Use this version**, um V2 zu aktivieren. Öffnet die Finanzabteilung eine offene Aufgabe im Freigabecenter, stehen auf der Aufgabenkarte unter **More** nun Pro-Aktionen wie **Transfer** und **Add signer** bereit.
+3. Prüfen Sie die Testergebnisse und klicken Sie auf **Use this version** (erfordert die Berechtigung „Publish approval flows“), um V2 zu aktivieren. Öffnet die Finanzabteilung eine offene Aufgabe im Freigabecenter, stehen auf der Aufgabenkarte unter **More** nun Pro-Aktionen wie **Transfer** und **Add signer** bereit.
 
    ![Die Pro-Aufgabenkarte im zweispaltigen Freigabecenter: Das Menü More bietet Transfer, und benutzerdefinierte Aktionen oder Add signer erscheinen, sofern sie im Schritt aktiviert sind](https://static-docs.nocobase.com/v3/manual/foundation/approvals/task-more-menu-20261225.webp)

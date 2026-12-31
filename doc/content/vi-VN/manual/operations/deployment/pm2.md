@@ -102,7 +102,7 @@ npx --yes @nocobase/app-installer install /srv/nocobase/my-app \
 unset MY_APP_ADMIN_PASSWORD
 ```
 
-*(Trong giai đoạn thử nghiệm bản phát hành trước, hãy thêm `@beta` hoặc ghim phiên bản cụ thể vào sau `@nocobase/app-installer`. Luôn truyền bí mật bằng `--set-from-env`, tuyệt đối không truyền trực tiếp qua `--set`.)*
+*(Để cài một phiên bản cụ thể, hãy thêm phiên bản đó vào sau `@nocobase/app-installer`, tức là `@nocobase/app-installer@<phiên bản>`. Luôn truyền bí mật bằng `--set-from-env`, tuyệt đối không truyền trực tiếp qua `--set`.)*
 
 - **Cơ sở dữ liệu bên ngoài (ví dụ PostgreSQL)**: Đổi `--dialect` thành `postgres` và truyền thêm `--set database.connections.main.host=...`, `--set database.connections.main.username=...` cùng `--set-from-env database.connections.main.password=...`.
 - **Đứng sau reverse proxy HTTPS cục bộ**: Truyền `--origin https://apps.example.com --base-path /main --host 127.0.0.1 --port 13000` và làm theo [Cấu hình reverse proxy và HTTPS](reverse-proxy.md).

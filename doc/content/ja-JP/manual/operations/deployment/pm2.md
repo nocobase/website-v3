@@ -102,7 +102,7 @@ npx --yes @nocobase/app-installer install /srv/nocobase/my-app \
 unset MY_APP_ADMIN_PASSWORD
 ```
 
-*(プレリリース版を指定する場合は `@nocobase/app-installer@beta` や固定バージョンを付与してください。パスワード類は必ず `--set-from-env` 経由で渡し、`--set` に直書きしないでください。)*
+*(バージョンを固定する場合は `@nocobase/app-installer@<バージョン>` と指定してください。パスワード類は必ず `--set-from-env` 経由で渡し、`--set` に直書きしないでください。)*
 
 - **PostgreSQL などの外部 DB を使う場合**：`--dialect postgres` に変更し、`--set database.connections.main.host=...`、`--set database.connections.main.username=...`、`--set-from-env database.connections.main.password=...` を追加します。
 - **同一ホストの HTTPS リバースプロキシ背後で動かす場合**：`--origin https://apps.example.com --base-path /main --host 127.0.0.1 --port 13000` を指定し、[リバースプロキシと HTTPS の設定](reverse-proxy.md)へ進みます。

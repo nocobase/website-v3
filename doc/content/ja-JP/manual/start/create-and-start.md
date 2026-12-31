@@ -63,7 +63,7 @@ pnpm nocobase config check
 pnpm dev
 ```
 
-- beta 期間中は公開直後のバージョンを許可するため `PNPM_CONFIG_MINIMUM_RELEASE_AGE=0` を付けて実行します。商用テンプレートを使う場合は `--template pro` または `--template enterprise` を指定してください。
+- `PNPM_CONFIG_MINIMUM_RELEASE_AGE=0` はこのコマンドにだけ適用され、pnpm が `minimumReleaseAge` の待機期間を待たずに、公開されたばかりの最新バージョンをインストールできるようにします。商用テンプレートを使う場合は `--template pro` または `--template enterprise` を指定してください。
 - `config init` で `config.yml` と暗号化キーを生成し（Git 管理外）、`config check` で設定を検証したうえで `pnpm dev` で開発サーバーを起動します。
 
 ## 初回ログインと確認

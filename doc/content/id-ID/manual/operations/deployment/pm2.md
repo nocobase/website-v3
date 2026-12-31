@@ -102,7 +102,7 @@ npx --yes @nocobase/app-installer install /srv/nocobase/my-app \
 unset MY_APP_ADMIN_PASSWORD
 ```
 
-*(Selama pengujian pra-rilis, tambahkan `@beta` atau versi tertentu pada `@nocobase/app-installer`. Selalu kirim secret melalui `--set-from-env`, jangan langsung secara inline di `--set`.)*
+*(Untuk memasang versi tertentu, tambahkan versinya pada `@nocobase/app-installer`, yaitu `@nocobase/app-installer@<versi>`. Selalu kirim secret melalui `--set-from-env`, jangan langsung secara inline di `--set`.)*
 
 - **Basis data eksternal (mis. PostgreSQL)**: Ubah `--dialect` menjadi `postgres` dan berikan `--set database.connections.main.host=...`, `--set database.connections.main.username=...`, serta `--set-from-env database.connections.main.password=...`.
 - **Di belakang reverse proxy HTTPS lokal**: Berikan `--origin https://apps.example.com --base-path /main --host 127.0.0.1 --port 13000` lalu ikuti [Konfigurasi reverse proxy dan HTTPS](reverse-proxy.md).

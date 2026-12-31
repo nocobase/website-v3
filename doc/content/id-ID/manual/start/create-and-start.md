@@ -63,7 +63,7 @@ pnpm nocobase config check
 pnpm dev
 ```
 
-- Selama NocoBase 3 masih dalam tahap beta, `PNPM_CONFIG_MINIMUM_RELEASE_AGE=0` hanya berlaku untuk perintah ini agar pnpm dapat memasang rilis yang baru diterbitkan. Tambahkan `--template pro` atau `--template enterprise` untuk templat komersial.
+- `PNPM_CONFIG_MINIMUM_RELEASE_AGE=0` hanya berlaku untuk perintah ini, agar pnpm langsung memasang rilis terbaru tanpa menunggu masa tunggu `minimumReleaseAge`. Tambahkan `--template pro` atau `--template enterprise` untuk templat komersial.
 - `config init` membuat `config.yml` dan kunci enkripsi Anda (dikecualikan dari Git); `config check` memvalidasi konfigurasi; `pnpm dev` menjalankan server pengembangan dan mencetak URL lokal.
 
 ## Login pertama

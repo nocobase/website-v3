@@ -102,7 +102,7 @@ npx --yes @nocobase/app-installer install /srv/nocobase/my-app \
 unset MY_APP_ADMIN_PASSWORD
 ```
 
-*(During pre-release testing, append `@beta` or a pinned version to `@nocobase/app-installer`. Always pass secrets with `--set-from-env`, never inline in `--set`.)*
+*(To install a specific version, append it to `@nocobase/app-installer`, as in `@nocobase/app-installer@<version>`. Always pass secrets with `--set-from-env`, never inline in `--set`.)*
 
 - **External databases (e.g., PostgreSQL)**: Change `--dialect` to `postgres` and pass `--set database.connections.main.host=...`, `--set database.connections.main.username=...`, and `--set-from-env database.connections.main.password=...`.
 - **Behind a local HTTPS reverse proxy**: Pass `--origin https://apps.example.com --base-path /main --host 127.0.0.1 --port 13000` and follow [Configure reverse proxy and HTTPS](reverse-proxy.md).

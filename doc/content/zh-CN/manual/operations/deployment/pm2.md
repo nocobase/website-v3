@@ -102,7 +102,7 @@ npx --yes @nocobase/app-installer install /srv/nocobase/my-app \
 unset MY_APP_ADMIN_PASSWORD
 ```
 
-*(测试预览期如需指定预发布标签，可将 `@nocobase/app-installer` 写为 `@nocobase/app-installer@beta` 或固定版本号；密码一律走 `--set-from-env`，不要直接写进 `--set`。)*
+*(需要固定版本时，将 `@nocobase/app-installer` 写为 `@nocobase/app-installer@<版本号>`；密码一律走 `--set-from-env`，不要直接写进 `--set`。)*
 
 - **连接外部数据库（如 PostgreSQL）**：把 `--dialect` 改为 `postgres`，配合 `--set database.connections.main.host=...`、`--set database.connections.main.username=...` 和 `--set-from-env database.connections.main.password=...` 传入连接参数。
 - **配合同机反向代理与 HTTPS**：将安装参数中的地址改为 `--origin https://apps.example.com --base-path /main --host 127.0.0.1 --port 13000`，再按[配置反向代理与 HTTPS](reverse-proxy.md) 配置 Nginx。

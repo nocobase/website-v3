@@ -63,7 +63,7 @@ pnpm nocobase config check
 pnpm dev
 ```
 
-- Khi NocoBase 3 đang ở giai đoạn beta, biến `PNPM_CONFIG_MINIMUM_RELEASE_AGE=0` chỉ áp dụng cho riêng lệnh này để pnpm cài được các bản phát hành mới nhất. Truyền thêm `--template pro` hoặc `--template enterprise` nếu dùng mẫu thương mại.
+- Biến `PNPM_CONFIG_MINIMUM_RELEASE_AGE=0` chỉ áp dụng cho riêng lệnh này, để pnpm cài ngay bản phát hành mới nhất mà không phải chờ hết khoảng thời gian `minimumReleaseAge`. Truyền thêm `--template pro` hoặc `--template enterprise` nếu dùng mẫu thương mại.
 - `config init` tạo tệp `config.yml` và khóa mã hóa của bạn (được loại trừ khỏi Git); `config check` kiểm tra tính hợp lệ của cấu hình; `pnpm dev` khởi chạy máy chủ phát triển và in ra URL cục bộ.
 
 ## Đăng nhập lần đầu

@@ -63,7 +63,7 @@ pnpm nocobase config check
 pnpm dev
 ```
 
-- NocoBase 3 当前处于 beta 阶段，`PNPM_CONFIG_MINIMUM_RELEASE_AGE=0` 仅对本次命令生效，用于允许安装刚发布的版本；使用商业模板时追加 `--template pro` 或 `--template enterprise`。
+- `PNPM_CONFIG_MINIMUM_RELEASE_AGE=0` 仅对本次命令生效，让 pnpm 直接安装最新发布的版本，不必等过 `minimumReleaseAge` 规定的时间；使用商业模板时追加 `--template pro` 或 `--template enterprise`。
 - `config init` 会生成本地 `config.yml` 与加密主密钥（默认不提交到 Git）；`config check` 校验配置；`pnpm dev` 启动开发服务器并在终端输出访问地址。
 
 ## 首次登录与确认

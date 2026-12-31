@@ -63,7 +63,7 @@ pnpm nocobase config check
 pnpm dev
 ```
 
-- Solange sich NocoBase 3 in der Beta-Phase befindet, sorgt `PNPM_CONFIG_MINIMUM_RELEASE_AGE=0` nur für diesen Aufruf dafür, dass pnpm frisch veröffentlichte Pakete installieren kann. Übergeben Sie `--template pro` oder `--template enterprise` für kommerzielle Vorlagen.
+- `PNPM_CONFIG_MINIMUM_RELEASE_AGE=0` gilt nur für diesen Aufruf: pnpm installiert damit sofort die neueste Version, ohne die Wartezeit von `minimumReleaseAge` abzuwarten. Übergeben Sie `--template pro` oder `--template enterprise` für kommerzielle Vorlagen.
 - `config init` erstellt die Datei `config.yml` sowie Ihren Verschlüsselungsschlüssel (von Git ausgeschlossen); `config check` prüft die Einrichtung; `pnpm dev` startet den Entwicklungsserver und gibt die lokale URL aus.
 
 ## Erste Anmeldung

@@ -8,7 +8,7 @@ NocoBase 3 sépare le stockage de fichiers en deux couches. La couche inférieur
 Le modèle par défaut enregistre déjà `DriveProvider` dans `server/app.ts`, préconfigure un disque local privé `local` (pointant vers `paths.storage()`) dans `server/config/drive.ts` et enregistre `@nocobase/app-plugin-file/server` dans `server/plugins.ts`. **En développement local, vous pouvez lire et écrire des objets ou monter des endpoints de pièces jointes métier directement, sans aucune configuration supplémentaire.**
 
 > [!TIP]
-> Pour les administrateurs qui consultent la configuration des disques, les statistiques d'utilisation et les tests de connectivité dans la console, consultez [Stockage de fichiers](../../../manual/foundation/file-storage.md) dans le manuel utilisateur. Pour choisir entre de petites colonnes binaires et des tables de fichiers dédiées, consultez [Collections et champs](../database/collections.md). Pour les exigences de stockage partagé multi-instances, consultez [Déploiement](../deployment.md).
+> Pour ajouter, modifier et vérifier les disques ainsi que consulter les statistiques d'utilisation dans la console, consultez [Stockage de fichiers](../../../manual/foundation/file-storage.md) dans le manuel utilisateur. Pour choisir entre de petites colonnes binaires et des tables de fichiers dédiées, consultez [Collections et champs](../database/collections.md). Pour les exigences de stockage partagé multi-instances, consultez [Déploiement](../deployment.md).
 
 ## Responsabilités et choix de la couche
 
@@ -45,7 +45,17 @@ export async function saveDailyReport(
 ```
 
 - **Les clés d'objet doivent être relatives à la racine du disque** : passez des chemins relatifs comme `reports/2026-09-10.csv`, jamais de chemins absolus du système d'exploitation, d'URL complètes ni de chemins déjà encodés en URL.
-- **Réutilise des singletons et contourne le plugin de fichiers** : `drive.use(name)` crée et met en cache les instances de pilote à la demande. Les écritures directes ne créent pas d'enregistrements de métadonnées et n'appliquent pas les limites de téléversement du plugin de fichiers.
+- **Réutilise des singletons et contourne le plugin de fichiers** : `drive.use(name)` crée une instance de pilote à la première utilisation et la met en cache jusqu'à ce que les paramètres de ce disque changent. Les écritures directes ne créent pas d'enregistrements de métadonnées et n'appliquent pas les limites de téléversement du plugin de fichiers.
+- **Les disques peuvent changer pendant l'exécution de l'application** : appelez `drive.use()` pour chaque opération et ne conservez ni instance de disque ni nom du disque par défaut dans un champ de service. Enregistrez le nom du disque avec la clé d'objet et ouvrez le disque enregistré avec `useRecorded()` lors de la lecture. Si une autre instance vient tout juste d'ajouter ce disque, `useRecorded()` recharge d'abord la configuration une fois. Ne l'appelez pas à l'intérieur d'une transaction de base de données.
+
+```ts
+const name = app.config.get<AppDriveConfig>('drive')!.default;
+await drive.use(name).put(key, content);
+// Enregistrez { disk: name, key } avec votre enregistrement métier
+
+const disk = await drive.useRecorded(record.disk);
+const stream = await disk.getStream(record.key);
+```
 
 ### Scénario 2 : téléverser et télécharger des pièces jointes métier (`@nocobase/app-plugin-file`)
 
@@ -306,7 +316,7 @@ export async function attachOrderInvoice(
 Le modèle par défaut utilise `defineDriveConfig()` dans `server/config/drive.ts` pour déclarer le disque protégé `local` (situé dans `paths.storage()`, redirigeable via `APP_STORAGE_DIR`) et masquer automatiquement les champs secrets. Les pilotes Amazon S3 (incluant les services compatibles tels que MinIO, Cloudflare R2 et Tencent Cloud COS) ainsi que le pilote natif Alibaba Cloud OSS sont intégrés à `@nocobase/drive`, sans qu'aucun plugin commercial de stockage ne soit requis.
 
 > [!IMPORTANT]
-> `drive.disks.*` ne dispose **d'aucune correspondance intégrée de variables d'environnement `DRIVE_*`, `S3_*` ou `OSS_*`, et `config.yml` à la racine de l'application n'évalue pas automatiquement `${VAR}`**. Toute modification de la configuration des disques nécessite un redémarrage de l'application pour prendre effet. En production, privilégiez les rôles IAM ou ECS RAM ; placez les identifiants statiques dans des fichiers de configuration de déploiement protégés ou dans le magasin de configuration chiffré, et ne les validez jamais dans le contrôle de version.
+> `drive.disks.*` ne dispose **d'aucune correspondance intégrée de variables d'environnement `DRIVE_*`, `S3_*` ou `OSS_*`, et `config.yml` à la racine de l'application n'évalue pas automatiquement `${VAR}`**. Les modifications dans `config.yml` ou `server/config/drive.ts` nécessitent un redémarrage ; celles enregistrées dans **System settings › File storage** s'appliquent immédiatement. En production, privilégiez les rôles IAM ou ECS RAM ; placez les identifiants statiques dans des fichiers de configuration de déploiement protégés ou dans le magasin de configuration chiffré, et ne les validez jamais dans le contrôle de version.
 
 ```yaml
 # config.yml (à la racine de l'application)
@@ -355,7 +365,7 @@ Options clés et pièges des trois pilotes intégrés :
 
 | Pilote | Champs requis | Paramètres courants et pièges |
 | --- | --- | --- |
-| `fs` | `location`, `visibility` | `url` ne sert qu'à construire des liens publics pour `getUrl()` ; il ne monte aucun serveur de fichiers statiques et ne prend pas en charge `getSignedUrl()`. Les chemins des disques `fs` ajoutés via le magasin de configuration d'exécution sont confinés dans `storage/uploads` ; configurez les volumes externes montés dans `config.yml` ou en configuration code. |
+| `fs` | `location`, `visibility` | `url` ne sert qu'à construire des liens publics pour `getUrl()` ; il ne monte aucun serveur de fichiers statiques et ne prend pas en charge `getSignedUrl()`. Un disque `fs` ajouté depuis la page des paramètres utilise toujours `storage/uploads/<name>`, qui ne peut pas chevaucher le répertoire d'un autre disque ; configurez les volumes externes montés dans `config.yml` ou en configuration code. |
 | `s3` | `bucket`, `region`, `visibility` | Les buckets dont les ACL objet sont désactivées doivent explicitement définir `supportsACL: false`. `cdnUrl` n'affecte que les URL publiques et ne modifie pas les URL signées. Omettre `credentials` utilise la chaîne d'identifiants par défaut du SDK AWS / le rôle IAM. |
 | `oss` | `region`, `bucket`, `visibility`, `credentials` | `region` doit respecter le format `oss-<region>`. `credentials` est obligatoire et strictement exclusif entre `{ accessKeyId, accessKeySecret }` (attention au nom du champ) et `{ provider: 'aliyun-ecs-ram-role', roleName? }`. Un `domain` personnalisé doit être une origine `https://` sans chemin (prioritaire sur `internal`). |
 
@@ -378,8 +388,19 @@ if (this.app.container.has(serverFileRepositoryManagerToken)) {
 }
 ```
 
-- **Désactiver ou éjecter les routes d'administration** : la page intégrée de gestion du stockage (`/settings/file-storage`) et les endpoints de diagnostic sont enregistrés automatiquement lorsque les plugins d'authentification et d'autorisation sont tous deux activés (consultez [Stockage de fichiers](../../../manual/foundation/file-storage.md) dans le manuel utilisateur pour les permissions et les détails d'inspection). Pour désactiver les deux endpoints de gestion intégrés, utilisez `createFileServerPlugin({ storageManagementRoutes: false })` dans `server/plugins.ts`. Pour personnaliser la page ou les endpoints, exécutez `pnpm nocobase plugin eject file`.
-- **Fabriques de pilotes personnalisés** : pour intégrer un autre backend de stockage, fournissez sous `disks` dans `server/config/drive.ts` une fonction fabrique synchrone sans argument retournant un `DriverContract` (non sérialisable dans `config.yml`).
+La table de fichiers doit comporter un champ `disk` contenant le nom du disque et un champ `size` en octets, faute de quoi ses fichiers ne sont pas comptabilisés. Une fois enregistrée, la page des paramètres interdit de supprimer un disque tant que la fonctionnalité y écrit encore ou que des fichiers y restent stockés. Si les clés d'objet ne sont pas dans un champ `key`, indiquez le champ avec `objectKey: { field, prefix }`.
+
+Si un paramètre de votre plugin stocke un nom de disque, déclarez la référence afin que le disque nommé ne puisse pas non plus être supprimé. Les chemins dans `fields` sont relatifs à la section de configuration : écrivez `disk` pour un champ de premier niveau et `'artifacts.disk'` pour un champ imbriqué, sans le nom de la section.
+
+```ts
+defineAppConfig({
+  fields: { disk: { type: 'string', references: 'drive.disks' } },
+  // ...
+});
+```
+
+- **Désactiver ou éjecter les routes d'administration** : la page intégrée de gestion du stockage (`/settings/file-storage`) et ses endpoints permettant de consulter, vérifier et modifier les disques sont enregistrés automatiquement lorsque les plugins d'authentification et d'autorisation sont tous deux activés (consultez [Stockage de fichiers](../../../manual/foundation/file-storage.md) dans le manuel utilisateur pour les permissions et la gestion). Pour désactiver ces endpoints, utilisez `createFileServerPlugin({ storageManagementRoutes: false })` dans `server/plugins.ts`. Pour personnaliser la page ou les endpoints, exécutez `pnpm nocobase plugin eject file`.
+- **Stockage personnalisé** : pour un disque unique dont les paramètres restent dans le code, fournissez sous `disks` dans `server/config/drive.ts` une fonction fabrique synchrone sans argument retournant un `DriverContract` ; la page des paramètres l'affiche en lecture seule. Pour permettre aux administrateurs d'ajouter ce type de stockage depuis la page, définissez un pilote dans un plugin : déclarez sa configuration avec `defineDriveDriverVariant()` et enregistrez-le dans `boot()` via `driveDriversToken`, tous deux importés depuis `@nocobase/app-server/drive`. La page génère le formulaire à partir des `fields` du pilote. Pour fournir votre propre icône ou formulaire, enregistrez-le également avec `clientDriveDriversToken` depuis `@nocobase/app-plugin-file/client`.
 
 ## Documentation associée
 

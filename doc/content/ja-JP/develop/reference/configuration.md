@@ -50,7 +50,7 @@ metaDescription: NocoBase 3 既定テンプレートの組み込みサーバー�
 | `spa` | いいえ | 不可 | `viteDevUrl`（開発時 Vite プロキシ先、`false` または `0` でビルド済み資産を直接配信） |
 | `logging` | いいえ | `level`（`live`）、出力先・ファイル設定（`restart`） | ログレベル、コンソール整形、ファイルローテーション（`retentionDays`・`maxFileSizeMB`・`maxTotalSizeMB`） |
 | `audit` | いいえ | `retentionDays`（`live`） | 監査ログトランスポート、マスキング、Enterprise 版 DB 監査の保持日数 |
-| `drive` | いいえ | `disks.*`（動的、`restart`、`local` 保護） | ファイル保存ディスク（`fs`・`s3`・`oss`）および既定ディスク |
+| `drive` | いいえ | `default`（`live`）、`disks.*`（動的、`live`、`local` は保護され `maxFileSizeMb` のみ変更可） | ファイル保存ディスク（`fs`・`s3`・`oss` およびプラグイン提供の種別）と既定ディスク |
 | `caching` | いいえ | 不可 | キャッシュ名前空間の既定プロバイダー（メモリまたは Enterprise 版 Redis） |
 | `concurrency` | いいえ | `default`（`live`） | 排他ロックの既定バックエンド（ローカル `mutex` または Enterprise 版 Redis） |
 | `queue` | いいえ | 不可 | キューバックエンド（`inMemory` または Enterprise 版 Redis）とチャネル設定 |

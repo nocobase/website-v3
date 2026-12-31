@@ -61,7 +61,7 @@ users:
 
 | 配置分区 | 什么时候需要配 | 说明 |
 | --- | --- | --- |
-| `drive` | 需要把附件存到 S3 或阿里云 OSS 时 | 默认使用本地 `storage/` 磁盘；[文件存储](../foundation/file-storage.md)后台页仅提供只读巡检与连通性测试，磁盘增改在 `config.yml` 完成 |
+| `drive` | 需要把附件存到 S3 或阿里云 OSS 时 | 默认使用本地 `storage/` 磁盘；可在[文件存储](../foundation/file-storage.md)后台页添加、修改磁盘和切换默认磁盘，立即生效，也可在 `config.yml` 中配置后重启 |
 | `logging` | 调整日志文件保留天数、单文件上限或控制台格式时 | `logging.level` 可通过 CLI 在线调整，文件轮换与输出格式需在 `config.yml` 修改后重启 |
 | `api` | 需要限制全局请求体大小、超时或接口限流时 | 对应 `bodyLimit`、`timeout` 与 `rateLimit`（环境变量 `API_BODY_LIMIT`、`API_TIMEOUT`） |
 | `audit.transports` | 需要开启操作审计采集时 | 默认未开启采集；可配置本地 `.jsonl` 文件（`driver: file`）或企业版数据库审计台（`driver: database`，见[审计日志](../foundation/audit-logs.md)） |

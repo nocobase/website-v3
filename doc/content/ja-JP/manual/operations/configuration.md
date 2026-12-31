@@ -61,7 +61,7 @@ users:
 
 | 設定セクション | 設定が必要になる場面 | 説明 |
 | --- | --- | --- |
-| `drive` | 添付ファイルを S3 や Alibaba Cloud OSS に保存したいとき | 既定ではローカルの `storage/` ディスクを使用します。[ファイルストレージ](../foundation/file-storage.md)の管理画面は読み取り専用の点検と接続テストのみを提供し、ディスクの追加・変更は `config.yml` で行います |
+| `drive` | 添付ファイルを S3 や Alibaba Cloud OSS に保存したいとき | 既定ではローカルの `storage/` ディスクを使用します。[ファイルストレージ](../foundation/file-storage.md)の管理画面からディスクの追加・変更と既定ディスクの切り替えができ即座に反映されます。`config.yml` で設定して再起動することも可能です |
 | `logging` | ログファイルの保持日数、単一ファイル上限、コンソール出力形式を調整したいとき | `logging.level` は CLI からオンライン変更できますが、ファイルローテーションや出力形式は `config.yml` を変更して再起動します |
 | `api` | API 全体のリクエストボディ上限、タイムアウト、レート制限を設けるとき | `bodyLimit`、`timeout`、`rateLimit` を制御します（環境変数 `API_BODY_LIMIT`、`API_TIMEOUT`） |
 | `audit.transports` | 操作監査ログの収集を有効にしたいとき | 既定では無効です。ローカルの `.jsonl` ファイル（`driver: file`）またはエンタープライズ版のデータベース監査ストア（`driver: database`、[監査ログ](../foundation/audit-logs.md) を参照）を設定できます |

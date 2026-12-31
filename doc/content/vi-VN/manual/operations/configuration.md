@@ -61,7 +61,7 @@ Mô hình triển khai đơn node hoạt động ngay với các giá trị mặ
 
 | Mục cấu hình | Khi nào cần cấu hình | Ghi chú |
 | --- | --- | --- |
-| `drive` | Lưu tệp đính kèm trên S3 hoặc Alibaba Cloud OSS | Mặc định dùng ổ đĩa cục bộ `storage/`; trang quản trị [Lưu trữ tệp](../foundation/file-storage.md) hỗ trợ xem ở chế độ chỉ đọc và kiểm tra kết nối, còn định nghĩa ổ đĩa được chỉnh trong `config.yml` |
+| `drive` | Lưu tệp đính kèm trên S3 hoặc Alibaba Cloud OSS | Mặc định dùng ổ đĩa cục bộ `storage/`; có thể thêm, sửa ổ đĩa và chọn ổ mặc định trên trang quản trị [Lưu trữ tệp](../foundation/file-storage.md) với hiệu lực ngay lập tức, hoặc cấu hình trong `config.yml` rồi khởi động lại |
 | `logging` | Điều chỉnh số ngày lưu tệp log, dung lượng tệp tối đa hoặc định dạng console | `logging.level` có thể đổi trực tiếp qua CLI; xoay vòng tệp và định dạng đầu ra cần sửa `config.yml` rồi khởi động lại |
 | `api` | Áp đặt giới hạn dung lượng body yêu cầu toàn cục, timeout hoặc giới hạn tần suất (rate limit) API | Kiểm soát `bodyLimit`, `timeout` và `rateLimit` (biến môi trường `API_BODY_LIMIT`, `API_TIMEOUT`) |
 | `audit.transports` | Bật thu thập sự kiện kiểm toán | Mặc định tắt; cấu hình tệp `.jsonl` cục bộ (`driver: file`) hoặc kho kiểm toán cơ sở dữ liệu bản Enterprise (`driver: database`, xem [Nhật ký kiểm toán](../foundation/audit-logs.md)) |

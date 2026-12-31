@@ -50,7 +50,7 @@ Templat bawaan mendaftarkan 28 bagian di `server/config/index.ts` (total 29 term
 | `spa` | Tidak | Tidak ada | `viteDevUrl` (URL proxy Vite dev; `false` atau `0` menyajikan aset ter-build secara langsung) |
 | `logging` | Tidak | `level` (`live`); opsi konsol & file (`restart`) | Level log, format konsol, dan rotasi file (`retentionDays`, `maxFileSizeMB`, `maxTotalSizeMB`) |
 | `audit` | Tidak | `retentionDays` (`live`) | Transport audit, penyensoran, dan hari retensi audit basis data Enterprise |
-| `drive` | Tidak | `disks.*` (dinamis, `restart`; `local` dilindungi) | Disk penyimpanan file (`fs`, `s3`, `oss`) dan disk default |
+| `drive` | Tidak | `default` (`live`); `disks.*` (dinamis, `live`; `local` dilindungi, hanya `maxFileSizeMb` yang dapat diubah) | Disk penyimpanan file (`fs`, `s3`, `oss`, dan tipe dari plugin) serta disk default |
 | `caching` | Tidak | Tidak ada | Penyedia default namespace cache (dalam memori atau Redis Enterprise) |
 | `concurrency` | Tidak | `default` (`live`) | Backend kunci konkurensi (`mutex` lokal atau Redis Enterprise) |
 | `queue` | Tidak | Tidak ada | Backend antrean (`inMemory` atau Redis Enterprise) dan opsi kanal |

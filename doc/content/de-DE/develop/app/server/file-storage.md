@@ -8,7 +8,7 @@ NocoBase 3 unterteilt den Dateispeicher in zwei Schichten. Die untere Schicht, `
 Die Standardvorlage registriert `DriveProvider` bereits in `server/app.ts`, vorkonfiguriert in `server/config/drive.ts` den privaten lokalen Datenträger `local` (mit Verweis auf `paths.storage()`) und registriert `@nocobase/app-plugin-file/server` in `server/plugins.ts`. **In der lokalen Entwicklung können Sie ohne zusätzliche Konfiguration direkt Objekte lesen und schreiben oder geschäftliche Anhang-Endpoints einbinden.**
 
 > [!TIP]
-> Für Administratoren, die Datenträgerkonfigurationen prüfen, Nutzungsstatistiken einsehen und Verbindungsprüfungen in der Konsole ausführen, siehe [Dateispeicher](../../../manual/foundation/file-storage.md) im Benutzerhandbuch. Zur Entscheidung zwischen kleinen Binärspalten und dedizierten Dateitabellen siehe [Collections und Felder](../database/collections.md). Für Anforderungen an gemeinsamen Speicher bei mehreren Instanzen siehe [Deployment](../deployment.md).
+> Zum Hinzufügen, Ändern und Prüfen von Datenträgern sowie zum Einsehen von Nutzungsstatistiken in der Konsole siehe [Dateispeicher](../../../manual/foundation/file-storage.md) im Benutzerhandbuch. Zur Entscheidung zwischen kleinen Binärspalten und dedizierten Dateitabellen siehe [Collections und Felder](../database/collections.md). Für Anforderungen an gemeinsamen Speicher bei mehreren Instanzen siehe [Deployment](../deployment.md).
 
 ## Zuständigkeiten und Wahl der Schicht
 
@@ -45,7 +45,17 @@ export async function saveDailyReport(
 ```
 
 - **Objektschlüssel müssen relativ zum Datenträger-Stammverzeichnis sein**: Übergeben Sie relative Pfade wie `reports/2026-09-10.csv`, niemals absolute Betriebssystempfade, vollständige URLs oder vorab URL-kodierte Pfade.
-- **Wiederverwendung von Singletons und Umgehung des File-Plugins**: `drive.use(name)` erzeugt Treiberinstanzen verzögert und cached sie. Direkte Schreibvorgänge legen weder Datei-Metadatensätze an noch setzen sie die Upload-Limits des File-Plugins durch.
+- **Wiederverwendung von Singletons und Umgehung des File-Plugins**: `drive.use(name)` erzeugt bei der ersten Verwendung eine Treiberinstanz und cached sie, bis sich die Einstellungen dieses Datenträgers ändern. Direkte Schreibvorgänge legen weder Datei-Metadatensätze an noch setzen sie die Upload-Limits des File-Plugins durch.
+- **Datenträger können sich im laufenden Betrieb ändern**: Rufen Sie `drive.use()` bei jeder Operation neu auf und speichern Sie weder eine Datenträgerinstanz noch den Namen des Standarddatenträgers in einem Service-Feld. Speichern Sie den Namen des Datenträgers zusammen mit dem Objektschlüssel und öffnen Sie den aufgezeichneten Datenträger beim Lesen mit `useRecorded()`. Hat eine andere Instanz diesen Datenträger gerade erst hinzugefügt, lädt `useRecorded()` die Konfiguration zunächst einmal neu. Rufen Sie die Methode nicht innerhalb einer Datenbanktransaktion auf.
+
+```ts
+const name = app.config.get<AppDriveConfig>('drive')!.default;
+await drive.use(name).put(key, content);
+// Speichern Sie { disk: name, key } zusammen mit Ihrem Geschäftsdatensatz
+
+const disk = await drive.useRecorded(record.disk);
+const stream = await disk.getStream(record.key);
+```
 
 ### Szenario 2: Geschäftsanhänge hochladen und herunterladen (`@nocobase/app-plugin-file`)
 
@@ -306,7 +316,7 @@ export async function attachOrderInvoice(
 Die Standardvorlage nutzt `defineDriveConfig()` in `server/config/drive.ts`, um den geschützten Datenträger `local` (unter `paths.storage()`, umlenkbar über `APP_STORAGE_DIR`) zu deklarieren und sensible Felder automatisch zu schwärzen. Sowohl der Treiber für Amazon S3 (einschließlich kompatibler Dienste wie MinIO, Cloudflare R2 und Tencent Cloud COS) als auch der native Treiber für Alibaba Cloud OSS sind direkt in `@nocobase/drive` enthalten – es wird kein kommerzielles Speicher-Plugin benötigt.
 
 > [!IMPORTANT]
-> Für `drive.disks.*` existieren **keine integrierten Umgebungsvariablen-Zuordnungen wie `DRIVE_*`, `S3_*` oder `OSS_*`, und `config.yml` im Stammverzeichnis der Anwendung expandiert `${VAR}` nicht automatisch**. Alle Änderungen an der Datenträgerkonfiguration erfordern einen Neustart der Anwendung. Bevorzugen Sie in Produktion IAM-Rollen oder ECS-RAM-Rollen; legen Sie statische Zugangsdaten in geschützten Deployment-Konfigurationsdateien oder im verschlüsselten Konfigurationsspeicher ab und committen Sie sie niemals in die Versionskontrolle.
+> Für `drive.disks.*` existieren **keine integrierten Umgebungsvariablen-Zuordnungen wie `DRIVE_*`, `S3_*` oder `OSS_*`, und `config.yml` im Stammverzeichnis der Anwendung expandiert `${VAR}` nicht automatisch**. Änderungen in `config.yml` oder `server/config/drive.ts` erfordern einen Neustart; Änderungen, die unter **System settings › File storage** gespeichert werden, greifen sofort. Bevorzugen Sie in Produktion IAM-Rollen oder ECS-RAM-Rollen; legen Sie statische Zugangsdaten in geschützten Deployment-Konfigurationsdateien oder im verschlüsselten Konfigurationsspeicher ab und committen Sie sie niemals in die Versionskontrolle.
 
 ```yaml
 # config.yml (im Stammverzeichnis der Anwendung)
@@ -355,7 +365,7 @@ Wichtige Optionen und Fallstricke der drei integrierten Treiber:
 
 | Treiber | Pflichtfelder | Häufige Einstellungen und Fallstricke |
 | --- | --- | --- |
-| `fs` | `location`, `visibility` | `url` erzeugt lediglich öffentliche Links für `getUrl()`; es bindet keine Auslieferung statischer Dateien ein und unterstützt `getSignedUrl()` nicht. Pfade von `fs`-Datenträgern, die über den Laufzeit-Konfigurationsspeicher hinzugefügt werden, sind auf `storage/uploads` beschränkt; konfigurieren Sie extern gemountete Volumes in `config.yml` oder in der Code-Konfiguration. |
+| `fs` | `location`, `visibility` | `url` erzeugt lediglich öffentliche Links für `getUrl()`; es bindet keine Auslieferung statischer Dateien ein und unterstützt `getSignedUrl()` nicht. Ein auf der Einstellungsseite hinzugefügter `fs`-Datenträger verwendet immer `storage/uploads/<name>`, das sich nicht mit dem Verzeichnis eines anderen Datenträgers überschneiden darf; konfigurieren Sie extern gemountete Volumes in `config.yml` oder in der Code-Konfiguration. |
 | `s3` | `bucket`, `region`, `visibility` | Buckets mit deaktivierten Objekt-ACLs müssen explizit `supportsACL: false` setzen. `cdnUrl` wirkt sich nur auf öffentliche URLs aus und verändert signierte URLs nicht. Das Weglassen von `credentials` greift auf die Standard-Credential-Chain des AWS SDK bzw. die IAM-Rolle zurück. |
 | `oss` | `region`, `bucket`, `visibility`, `credentials` | `region` muss das Format `oss-<region>` verwenden. `credentials` ist erforderlich und schließt `{ accessKeyId, accessKeySecret }` (Feldname beachten) sowie `{ provider: 'aliyun-ecs-ram-role', roleName? }` strikt gegenseitig aus. Eine eigene `domain` muss eine pfadlose `https://`-Origin sein (hat Vorrang vor `internal`). |
 
@@ -378,8 +388,19 @@ if (this.app.container.has(serverFileRepositoryManagerToken)) {
 }
 ```
 
-- **Verwaltungsrouten deaktivieren oder per Eject übernehmen**: Die integrierte Speicherverwaltungsseite (`/settings/file-storage`) und die Diagnose-Endpoints werden automatisch registriert, wenn sowohl das Authentifizierungs- als auch das Autorisierungs-Plugin aktiviert sind (Details zu Berechtigungen und Prüfungen siehe [Dateispeicher](../../../manual/foundation/file-storage.md) im Benutzerhandbuch). Um beide integrierten Verwaltungs-Endpoints zu deaktivieren, verwenden Sie `createFileServerPlugin({ storageManagementRoutes: false })` in `server/plugins.ts`. Um Seite oder Endpoints anzupassen, führen Sie `pnpm nocobase plugin eject file` aus.
-- **Eigene Treiber-Factories**: Um ein weiteres Speicher-Backend anzubinden, übergeben Sie unter `disks` in `server/config/drive.ts` eine synchrone Factory-Funktion ohne Parameter, die ein `DriverContract` zurückgibt (nicht in `config.yml` serialisierbar).
+Die Dateitabelle benötigt ein Feld `disk` mit dem Namen des Datenträgers und ein Feld `size` in Bytes; andernfalls werden ihre Dateien nicht gezählt. Nach der Registrierung lässt sich ein Datenträger auf der Einstellungsseite nicht löschen, solange die Funktion noch darauf schreibt oder noch Dateien darauf liegen. Liegen Objektschlüssel nicht im Feld `key`, geben Sie das Feld über `objectKey: { field, prefix }` an.
+
+Wenn eine Einstellung Ihres Plugins einen Datenträgernamen speichert, deklarieren Sie die Referenz, damit der benannte Datenträger ebenfalls nicht gelöscht werden kann. Pfade in `fields` sind relativ zum Konfigurationsabschnitt: Schreiben Sie `disk` für ein Feld auf oberster Ebene und `'artifacts.disk'` für ein verschachteltes Feld, jeweils ohne den Namen des Abschnitts.
+
+```ts
+defineAppConfig({
+  fields: { disk: { type: 'string', references: 'drive.disks' } },
+  // ...
+});
+```
+
+- **Verwaltungsrouten deaktivieren oder per Eject übernehmen**: Die integrierte Speicherverwaltungsseite (`/settings/file-storage`) sowie ihre Endpoints zum Anzeigen, Prüfen und Ändern von Datenträgern werden automatisch registriert, wenn sowohl das Authentifizierungs- als auch das Autorisierungs-Plugin aktiviert sind (Details zu Berechtigungen und Verwaltung siehe [Dateispeicher](../../../manual/foundation/file-storage.md) im Benutzerhandbuch). Um diese Endpoints zu deaktivieren, verwenden Sie `createFileServerPlugin({ storageManagementRoutes: false })` in `server/plugins.ts`. Um Seite oder Endpoints anzupassen, führen Sie `pnpm nocobase plugin eject file` aus.
+- **Eigener Speicher**: Für einen einzelnen Datenträger, dessen Einstellungen im Code bleiben, übergeben Sie unter `disks` in `server/config/drive.ts` eine synchrone Factory-Funktion ohne Parameter, die ein `DriverContract` zurückgibt; die Einstellungsseite zeigt ihn schreibgeschützt an. Damit Administratoren diese Speicherart direkt auf der Seite hinzufügen können, definieren Sie einen Treiber in einem Plugin: Deklarieren Sie seine Konfiguration mit `defineDriveDriverVariant()` und registrieren Sie ihn in `boot()` über `driveDriversToken` – beides aus `@nocobase/app-server/drive`. Die Seite erzeugt das Formular aus den `fields` des Treibers. Für ein eigenes Symbol oder Formular registrieren Sie ihn zusätzlich über `clientDriveDriversToken` aus `@nocobase/app-plugin-file/client`.
 
 ## Weiterführende Dokumentation
 

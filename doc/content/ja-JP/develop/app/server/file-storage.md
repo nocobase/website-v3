@@ -8,7 +8,7 @@ NocoBase 3 ではファイルストレージを 2 層に分けて設計してい
 既定テンプレートでは `server/app.ts` に `DriveProvider` が登録され、`server/config/drive.ts` に非公開ローカルディスク `local`（ディレクトリは `paths.storage()`）が事前設定されており、`server/plugins.ts` には `@nocobase/app-plugin-file/server` も登録済みです。**ローカル開発では追加設定なしで、そのままオブジェクトの読み書きや業務添付ファイル API の組み込みを始められます**。
 
 > [!TIP]
-> 管理者が管理画面でディスク構成の確認、利用状況の参照、接続テストを行う手順は、ユーザーマニュアルの [ファイルストレージ](../../../manual/foundation/file-storage.md) を参照してください。小容量バイナリカラムとファイルテーブルの使い分けは [コレクションとフィールド](../database/collections.md)、マルチインスタンスの共有ストレージ要件は [デプロイ](../deployment.md) を参照してください。
+> 管理画面でディスクの追加・変更・チェックや利用状況の確認を行う手順は、ユーザーマニュアルの [ファイルストレージ](../../../manual/foundation/file-storage.md) を参照してください。小容量バイナリカラムとファイルテーブルの使い分けは [コレクションとフィールド](../database/collections.md)、マルチインスタンスの共有ストレージ要件は [デプロイ](../deployment.md) を参照してください。
 
 ## 2 層の役割分担と選び方
 
@@ -45,7 +45,17 @@ export async function saveDailyReport(
 ```
 
 - **オブジェクトキーはディスクルートからの相対パスにする**：`reports/2026-09-10.csv` のような相対パスを渡し、OS の絶対パス、完全な URL、事前に URL エンコードしたパスは渡さないでください。
-- **シングルトンを再利用しファイルプラグインを経由しない**：`drive.use(name)` はドライバーインスタンスを遅延生成してキャッシュします。直接書き込みではファイルメタデータレコードは作成されず、ファイルプラグインのアップロード上限も適用されません。
+- **シングルトンを再利用しファイルプラグインを経由しない**：`drive.use(name)` は初回利用時にドライバーインスタンスを生成し、そのディスクの設定が変更されるまでキャッシュします。直接書き込みではファイルメタデータレコードは作成されず、ファイルプラグインのアップロード上限も適用されません。
+- **ディスクは実行中に変更される可能性がある**：操作ごとに `drive.use()` を呼び出し、ディスクインスタンスや既定ディスク名をサービスのフィールドに保持しないでください。ファイル書き込み時はディスク名とオブジェクトキーを一緒に記録し、読み込み時は `useRecorded()` で記録されたディスクを開きます。別のインスタンスがそのディスクを追加した直後であれば、`useRecorded()` が先に設定を 1 回再読み込みします。データベースのトランザクション内では呼び出さないでください。
+
+```ts
+const name = app.config.get<AppDriveConfig>('drive')!.default;
+await drive.use(name).put(key, content);
+// { disk: name, key } を業務レコードに保存
+
+const disk = await drive.useRecorded(record.disk);
+const stream = await disk.getStream(record.key);
+```
 
 ### シナリオ 2：業務添付ファイルのアップロードとダウンロード（`@nocobase/app-plugin-file`）
 
@@ -306,7 +316,7 @@ export async function attachOrderInvoice(
 既定テンプレートは `server/config/drive.ts` の `defineDriveConfig()` で保護対象の `local` ディスク（ディレクトリは `paths.storage()`、環境変数 `APP_STORAGE_DIR` で変更可能）を宣言し、機密キーフィールドを自動でマスクします。Amazon S3（および MinIO、Cloudflare R2、Tencent Cloud COS などの互換サービス）とネイティブの Alibaba Cloud OSS ドライバーはどちらも `@nocobase/drive` に内蔵されており、商用ストレージプラグインの追加は不要です。
 
 > [!IMPORTANT]
-> `drive.disks.*` には **`DRIVE_*`、`S3_*`、`OSS_*` の環境変数マッピングは組み込まれておらず、アプリルートの `config.yml` も `${VAR}` を自動展開しません**。ディスク設定の変更はいずれもアプリの再起動で反映されます。本番環境では IAM Role または ECS RAM Role の利用を優先してください。静的キーを使用する場合は保護されたデプロイ設定ファイルまたは暗号化された設定ストアに保存し、コードリポジトリへコミットしないでください。
+> `drive.disks.*` には **`DRIVE_*`、`S3_*`、`OSS_*` の環境変数マッピングは組み込まれておらず、アプリルートの `config.yml` も `${VAR}` を自動展開しません**。`config.yml` または `server/config/drive.ts` の変更はアプリの再起動が必要ですが、**System settings › File storage** で保存した変更は即座に反映されます。本番環境では IAM Role または ECS RAM Role の利用を優先してください。静的キーを使用する場合は保護されたデプロイ設定ファイルまたは暗号化された設定ストアに保存し、コードリポジトリへコミットしないでください。
 
 ```yaml
 # config.yml（アプリルートに配置）
@@ -355,7 +365,7 @@ drive:
 
 | ドライバー | 必須フィールド | よく使う設定と注意点 |
 | --- | --- | --- |
-| `fs` | `location`、`visibility` | `url` は `getUrl()` の公開リンク生成にのみ使われ、静的配信のマウントや `getSignedUrl()` には非対応です。実行時設定ストアから追加した `fs` ディスクのパスは `storage/uploads` 配下に制限されるため、外部マウントボリュームは `config.yml` またはコード設定に記述してください |
+| `fs` | `location`、`visibility` | `url` は `getUrl()` の公開リンク生成にのみ使われ、静的配信のマウントや `getSignedUrl()` には非対応です。設定画面から追加した `fs` ディスクは常に `storage/uploads/<name>` を使用し、他ディスクのディレクトリと重複できません。外部マウントボリュームは `config.yml` またはコード設定に記述してください |
 | `s3` | `bucket`、`region`、`visibility` | オブジェクト ACL が無効なバケットでは `supportsACL: false` を明示してください。`cdnUrl` は公開リンクのみに影響し署名付き URL は変更しません。`credentials` を省略すると AWS SDK 既定認証チェーン / IAM Role にフォールバックします |
 | `oss` | `region`、`bucket`、`visibility`、`credentials` | `region` は `oss-<region>` 形式が必須です。`credentials` は必須で、`{ accessKeyId, accessKeySecret }`（フィールド名に注意）と `{ provider: 'aliyun-ecs-ram-role', roleName? }` の厳密な二者択一です。カスタム `domain` はパスなしの `https://` オリジンである必要があります（`internal` より優先） |
 
@@ -378,8 +388,19 @@ if (this.app.container.has(serverFileRepositoryManagerToken)) {
 }
 ```
 
-- **管理 API の無効化またはイジェクト**：組み込みのストレージ管理ページ（`/settings/file-storage`）と診断 API は、認証および認可プラグインがともに有効な場合に自動登録されます（権限詳細や点検手順はユーザーマニュアルの [ファイルストレージ](../../../manual/foundation/file-storage.md) を参照）。2 つの組み込み管理 API を無効化する場合は、`server/plugins.ts` で `createFileServerPlugin({ storageManagementRoutes: false })` を使用します。ページや API をカスタマイズしたい場合は `pnpm nocobase plugin eject file` を実行してください。
-- **カスタムドライバーファクトリー**：他のストレージバックエンドを接続したい場合は、`server/config/drive.ts` の `disks` に `DriverContract` を返す引数なしの同期ファクトリー関数を渡せます（`config.yml` へのシリアライズには非対応です）。
+ファイルテーブルにはディスク名を記録する `disk` フィールドとバイト単位の `size` フィールドが必要です。どちらかがないと集計対象になりません。登録後は、その機能が書き込み先として使っている間やファイルが残っている間、設定画面から該当ディスクを削除できなくなります。オブジェクトキーを `key` 以外のフィールドに保存している場合は `objectKey: { field, prefix }` で指定してください。
+
+プラグインの設定項目にディスク名を保存する場合は参照を宣言してください。これにより指定されたディスクも削除保護の対象になります。`fields` のパスは設定セクションからの相対指定とし、トップレベルなら `disk`、ネスト項目なら `'artifacts.disk'` のようにセクション名を付けずに記述します。
+
+```ts
+defineAppConfig({
+  fields: { disk: { type: 'string', references: 'drive.disks' } },
+  // ...
+});
+```
+
+- **管理 API の無効化またはイジェクト**：組み込みのストレージ管理ページ（`/settings/file-storage`）と、参照・チェック・変更用の各 API は、認証および認可プラグインがともに有効な場合に自動登録されます（権限詳細や管理手順はユーザーマニュアルの [ファイルストレージ](../../../manual/foundation/file-storage.md) を参照）。これらの組み込み管理 API を無効化する場合は、`server/plugins.ts` で `createFileServerPlugin({ storageManagementRoutes: false })` を使用します。ページや API をカスタマイズしたい場合は `pnpm nocobase plugin eject file` を実行してください。
+- **カスタムストレージ**：コードに固定した設定のディスクが 1 つだけ必要な場合は、`server/config/drive.ts` の `disks` に `DriverContract` を返す引数なしの同期ファクトリー関数を渡します（設定画面では読み取り専用表示になります）。管理者が設定画面からその種類のストレージを追加できるようにしたい場合は、プラグインでドライバーを定義します。`@nocobase/app-server/drive` の `defineDriveDriverVariant()` で設定を宣言し、`boot()` 内で同じく `driveDriversToken` を使って登録します。設定画面はドライバーの `fields` からフォームを自動生成します。独自アイコンや独自フォームを使う場合は、`@nocobase/app-plugin-file/client` の `clientDriveDriversToken` でも登録してください。
 
 ## 関連ドキュメント
 

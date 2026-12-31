@@ -61,7 +61,7 @@ Einzelinstanz-Deployments funktionieren sofort mit den Standardwerten. Ergänzen
 
 | Abschnitt | Wann konfigurieren | Hinweise |
 | --- | --- | --- |
-| `drive` | Speichern von Anhängen auf S3 oder Alibaba Cloud OSS | Verwendet standardmäßig das lokale Laufwerk `storage/`; die Admin-Seite [Dateispeicher](../foundation/file-storage.md) bietet schreibgeschützte Einsicht und Verbindungstests, während Laufwerksdefinitionen in `config.yml` bearbeitet werden |
+| `drive` | Speichern von Anhängen auf S3 oder Alibaba Cloud OSS | Verwendet standardmäßig das lokale Laufwerk `storage/`; Datenträger lassen sich auf der Admin-Seite [Dateispeicher](../foundation/file-storage.md) hinzufügen, ändern und als Standard festlegen (wirkt sofort) oder in `config.yml` konfigurieren und per Neustart übernehmen |
 | `logging` | Anpassen von Aufbewahrungsdauer, maximaler Dateigröße oder Konsolenformatierung der Logs | `logging.level` lässt sich im laufenden Betrieb per CLI ändern; Dateirotation und Ausgabeformate erfordern eine Änderung in `config.yml` samt Neustart |
 | `api` | Durchsetzen globaler Request-Body-Limits, Timeouts oder API-Rate-Limits | Steuert `bodyLimit`, `timeout` und `rateLimit` (Umgebungsvariablen `API_BODY_LIMIT`, `API_TIMEOUT`) |
 | `audit.transports` | Aktivieren der Erfassung von Audit-Ereignissen | Standardmäßig deaktiviert; konfigurieren Sie lokale `.jsonl`-Dateien (`driver: file`) oder den Enterprise-Datenbank-Audit-Speicher (`driver: database`, siehe [Audit-Logs](../foundation/audit-logs.md)) |

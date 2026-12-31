@@ -61,7 +61,7 @@ Les déploiements mono-instance fonctionnent immédiatement avec les valeurs par
 
 | Section | Quand la configurer | Remarques |
 | --- | --- | --- |
-| `drive` | Stocker des pièces jointes sur S3 ou Alibaba Cloud OSS | Utilise le disque local `storage/` par défaut ; la page d'administration [Stockage de fichiers](../foundation/file-storage.md) permet l'inspection en lecture seule et les tests de connectivité, tandis que les définitions de disques s'éditent dans `config.yml` |
+| `drive` | Stocker des pièces jointes sur S3 ou Alibaba Cloud OSS | Utilise le disque local `storage/` par défaut ; ajoutez ou modifiez des disques et choisissez le disque par défaut sur la page d'administration [Stockage de fichiers](../foundation/file-storage.md) avec effet immédiat, ou configurez-les dans `config.yml` puis redémarrez |
 | `logging` | Ajuster la durée de rétention des journaux, la taille maximale des fichiers ou le formatage console | `logging.level` peut être modifié à chaud via la CLI ; la rotation des fichiers et les formats de sortie nécessitent de modifier `config.yml` puis de redémarrer |
 | `api` | Appliquer des limites globales de corps de requête, des délais d'expiration ou une limitation de débit API | Contrôle `bodyLimit`, `timeout` et `rateLimit` (variables d'environnement `API_BODY_LIMIT`, `API_TIMEOUT`) |
 | `audit.transports` | Activer la collecte des événements d'audit | Désactivée par défaut ; configurez des fichiers `.jsonl` locaux (`driver: file`) ou le stockage d'audit en base de données Enterprise (`driver: database`, voir [Journaux d'audit](../foundation/audit-logs.md)) |

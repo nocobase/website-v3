@@ -8,7 +8,7 @@ NocoBase 3 chia lưu trữ tệp thành hai tầng. Tầng thấp hơn, `@nocoba
 Bản mẫu mặc định đã đăng ký sẵn `DriveProvider` trong `server/app.ts`, cấu hình sẵn ổ đĩa cục bộ riêng tư `local` (trỏ tới `paths.storage()`) trong `server/config/drive.ts` và đăng ký `@nocobase/app-plugin-file/server` trong `server/plugins.ts`. **Khi phát triển cục bộ, bạn có thể đọc ghi đối tượng hoặc gắn endpoint tệp đính kèm nghiệp vụ ngay mà không cần cấu hình thêm.**
 
 > [!TIP]
-> Đối với quản trị viên muốn kiểm tra cấu hình ổ đĩa, xem thống kê sử dụng và chạy kiểm tra kết nối trên giao diện quản trị, hãy xem [Lưu trữ tệp](../../../manual/foundation/file-storage.md) trong tài liệu hướng dẫn sử dụng. Để lựa chọn giữa cột nhị phân nhỏ và bảng tệp chuyên dụng, hãy xem [Collections và trường dữ liệu](../database/collections.md). Về yêu cầu lưu trữ dùng chung khi triển khai nhiều instance, hãy xem [Triển khai](../deployment.md).
+> Để thêm, chỉnh sửa và kiểm tra ổ đĩa cũng như xem thống kê sử dụng trên giao diện quản trị, hãy xem [Lưu trữ tệp](../../../manual/foundation/file-storage.md) trong tài liệu hướng dẫn sử dụng. Để lựa chọn giữa cột nhị phân nhỏ và bảng tệp chuyên dụng, hãy xem [Collections và trường dữ liệu](../database/collections.md). Về yêu cầu lưu trữ dùng chung khi triển khai nhiều instance, hãy xem [Triển khai](../deployment.md).
 
 ## Vai trò và cách chọn tầng phù hợp
 
@@ -45,7 +45,17 @@ export async function saveDailyReport(
 ```
 
 - **Khóa đối tượng phải là đường dẫn tương đối tính từ gốc ổ đĩa**: truyền đường dẫn tương đối như `reports/2026-09-10.csv`, tuyệt đối không dùng đường dẫn tuyệt đối của hệ điều hành, URL đầy đủ hay đường dẫn đã mã hóa URL trước.
-- **Tái sử dụng singleton và đi qua ngoài plugin tệp**: `drive.use(name)` khởi tạo trễ và lưu cache thực thể driver. Lượt ghi trực tiếp không tạo bản ghi siêu dữ liệu tệp và cũng không áp dụng giới hạn tải lên của plugin tệp.
+- **Tái sử dụng singleton và đi qua ngoài plugin tệp**: `drive.use(name)` tạo thực thể driver ở lần sử dụng đầu tiên và lưu cache cho đến khi cấu hình của ổ đĩa đó thay đổi. Lượt ghi trực tiếp không tạo bản ghi siêu dữ liệu tệp và cũng không áp dụng giới hạn tải lên của plugin tệp.
+- **Ổ đĩa có thể thay đổi trong khi ứng dụng đang chạy**: Hãy gọi `drive.use()` cho từng thao tác, không lưu giữ thực thể ổ đĩa hay tên ổ đĩa mặc định trong trường của service. Lưu tên ổ đĩa cùng khóa đối tượng khi ghi tệp, và dùng `useRecorded()` để mở đúng ổ đĩa đã ghi nhận khi đọc. Nếu một instance khác vừa thêm ổ đĩa đó, `useRecorded()` sẽ tải lại cấu hình một lần trước. Không gọi phương thức này bên trong giao dịch cơ sở dữ liệu.
+
+```ts
+const name = app.config.get<AppDriveConfig>('drive')!.default;
+await drive.use(name).put(key, content);
+// Lưu { disk: name, key } cùng bản ghi nghiệp vụ của bạn
+
+const disk = await drive.useRecorded(record.disk);
+const stream = await disk.getStream(record.key);
+```
 
 ### Kịch bản 2: tải lên và tải xuống tệp đính kèm nghiệp vụ (`@nocobase/app-plugin-file`)
 
@@ -306,7 +316,7 @@ export async function attachOrderInvoice(
 Bản mẫu mặc định sử dụng `defineDriveConfig()` trong `server/config/drive.ts` để khai báo ổ đĩa `local` được bảo vệ (đặt tại `paths.storage()`, có thể điều hướng qua `APP_STORAGE_DIR`) và tự động che ẩn các trường bí mật. Cả driver Amazon S3 (bao gồm các dịch vụ tương thích như MinIO, Cloudflare R2 và Tencent Cloud COS) lẫn driver gốc Alibaba Cloud OSS đều được tích hợp sẵn trong `@nocobase/drive`, không yêu cầu plugin lưu trữ thương mại.
 
 > [!IMPORTANT]
-> `drive.disks.*` **không có ánh xạ biến môi trường dựng sẵn dạng `DRIVE_*`, `S3_*` hay `OSS_*`, và `config.yml` tại thư mục gốc ứng dụng không tự động mở rộng `${VAR}`**. Mọi thay đổi cấu hình ổ đĩa đều cần khởi động lại ứng dụng để có hiệu lực. Trên production, hãy ưu tiên IAM Role hoặc ECS RAM Role; đặt khóa tĩnh trong tệp cấu hình triển khai được bảo vệ hoặc kho lưu trữ cấu hình mã hóa, tuyệt đối không commit vào hệ thống quản lý mã nguồn.
+> `drive.disks.*` **không có ánh xạ biến môi trường dựng sẵn dạng `DRIVE_*`, `S3_*` hay `OSS_*`, và `config.yml` tại thư mục gốc ứng dụng không tự động mở rộng `${VAR}`**. Các thay đổi trong `config.yml` hoặc `server/config/drive.ts` cần khởi động lại ứng dụng; các thay đổi lưu trong **System settings › File storage** có hiệu lực ngay lập tức. Trên production, hãy ưu tiên IAM Role hoặc ECS RAM Role; đặt khóa tĩnh trong tệp cấu hình triển khai được bảo vệ hoặc kho lưu trữ cấu hình mã hóa, tuyệt đối không commit vào hệ thống quản lý mã nguồn.
 
 ```yaml
 # config.yml (tại thư mục gốc của ứng dụng)
@@ -355,7 +365,7 @@ Các tùy chọn và lưu ý chính cho ba driver tích hợp sẵn:
 
 | Driver | Trường bắt buộc | Thiết lập phổ biến và lưu ý |
 | --- | --- | --- |
-| `fs` | `location`, `visibility` | `url` chỉ dùng để dựng liên kết công khai cho `getUrl()`; nó không gắn cơ chế phục vụ tệp tĩnh và không hỗ trợ `getSignedUrl()`. Đường dẫn của các ổ `fs` thêm qua kho cấu hình lúc chạy bị giới hạn bên trong `storage/uploads`; hãy cấu hình ổ đĩa gắn ngoài trong `config.yml` hoặc cấu hình mã nguồn. |
+| `fs` | `location`, `visibility` | `url` chỉ dùng để dựng liên kết công khai cho `getUrl()`; nó không gắn cơ chế phục vụ tệp tĩnh và không hỗ trợ `getSignedUrl()`. Ổ `fs` thêm trên trang cài đặt luôn dùng `storage/uploads/<name>` và không được chồng lấn thư mục của ổ đĩa khác; hãy cấu hình ổ đĩa gắn ngoài trong `config.yml` hoặc cấu hình mã nguồn. |
 | `s3` | `bucket`, `region`, `visibility` | Các bucket đã tắt ACL ở mức đối tượng bắt buộc khai báo tường minh `supportsACL: false`. `cdnUrl` chỉ ảnh hưởng URL công khai và không thay đổi URL có chữ ký. Bỏ qua `credentials` sẽ rơi về chuỗi xác thực mặc định của AWS SDK / IAM Role. |
 | `oss` | `region`, `bucket`, `visibility`, `credentials` | `region` phải theo định dạng `oss-<region>`. `credentials` là bắt buộc và loại trừ hoàn toàn giữa `{ accessKeyId, accessKeySecret }` (chú ý tên trường) và `{ provider: 'aliyun-ecs-ram-role', roleName? }`. `domain` tùy chỉnh phải là origin `https://` không có path (được ưu tiên cao hơn `internal`). |
 
@@ -378,8 +388,19 @@ if (this.app.container.has(serverFileRepositoryManagerToken)) {
 }
 ```
 
-- **Tắt hoặc eject các route quản trị**: trang quản lý lưu trữ tích hợp sẵn (`/settings/file-storage`) và các endpoint chẩn đoán được tự động đăng ký khi cả hai plugin xác thực và phân quyền đều đang bật (xem [Lưu trữ tệp](../../../manual/foundation/file-storage.md) trong tài liệu hướng dẫn sử dụng để biết chi tiết quyền và kiểm tra). Để tắt cả hai endpoint quản trị tích hợp sẵn, hãy dùng `createFileServerPlugin({ storageManagementRoutes: false })` trong `server/plugins.ts`. Để tùy biến trang hoặc endpoint, chạy `pnpm nocobase plugin eject file`.
-- **Hàm tạo driver tùy chỉnh**: để tích hợp backend lưu trữ khác, hãy truyền một hàm factory đồng bộ không tham số trả về `DriverContract` vào mục `disks` trong `server/config/drive.ts` (không thể tuần tự hóa vào `config.yml`).
+Bảng tệp cần có trường `disk` lưu tên ổ đĩa và trường `size` tính bằng byte, nếu không tệp của bảng đó sẽ không được tính vào thống kê. Sau khi đăng ký, trang cài đặt sẽ không cho xóa ổ đĩa khi tính năng đó vẫn đang ghi vào ổ đĩa hoặc trên đó vẫn còn tệp. Nếu khóa đối tượng không nằm trong trường `key`, hãy khai báo bằng `objectKey: { field, prefix }`.
+
+Nếu một cài đặt của plugin lưu tên ổ đĩa, hãy khai báo tham chiếu để ổ đĩa được chỉ định cũng không thể bị xóa. Đường dẫn trong `fields` là tương đối so với mục cấu hình: viết `disk` cho trường cấp cao nhất và `'artifacts.disk'` cho trường lồng nhau, không kèm tên mục cấu hình.
+
+```ts
+defineAppConfig({
+  fields: { disk: { type: 'string', references: 'drive.disks' } },
+  // ...
+});
+```
+
+- **Tắt hoặc eject các route quản trị**: trang quản lý lưu trữ tích hợp sẵn (`/settings/file-storage`) cùng các endpoint xem, kiểm tra và thay đổi ổ đĩa được tự động đăng ký khi cả hai plugin xác thực và phân quyền đều đang bật (xem [Lưu trữ tệp](../../../manual/foundation/file-storage.md) trong tài liệu hướng dẫn sử dụng để biết chi tiết quyền và cách quản lý). Để tắt các endpoint này, hãy dùng `createFileServerPlugin({ storageManagementRoutes: false })` trong `server/plugins.ts`. Để tùy biến trang hoặc endpoint, chạy `pnpm nocobase plugin eject file`.
+- **Lưu trữ tùy chỉnh**: Với một ổ đĩa duy nhất có cấu hình cố định trong mã nguồn, hãy truyền một hàm factory đồng bộ không tham số trả về `DriverContract` vào mục `disks` trong `server/config/drive.ts`; trang cài đặt sẽ hiển thị ổ đĩa này ở chế độ chỉ đọc. Để quản trị viên có thể thêm loại lưu trữ này ngay trên trang, hãy định nghĩa driver trong một plugin: khai báo cấu hình bằng `defineDriveDriverVariant()` và đăng ký trong `boot()` qua `driveDriversToken`, cả hai đều từ `@nocobase/app-server/drive`. Trang cài đặt sẽ tự dựng biểu mẫu từ `fields` của driver. Nếu cần biểu tượng hoặc biểu mẫu riêng, hãy đăng ký thêm qua `clientDriveDriversToken` từ `@nocobase/app-plugin-file/client`.
 
 ## Tài liệu liên quan
 

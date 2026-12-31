@@ -8,7 +8,7 @@ NocoBase 3 将文件存储划分为两层：底层 `@nocobase/drive`（配合 `@
 默认模板已在 `server/app.ts` 注册 `DriveProvider`、在 `server/config/drive.ts` 预置私有本地磁盘 `local`（目录为 `paths.storage()`），并在 `server/plugins.ts` 注册 `@nocobase/app-plugin-file/server`——**本地开发无需额外配置即可直接读写对象或挂载业务附件接口**。
 
 > [!TIP]
-> 管理员在后台巡检磁盘配置、查看使用方统计与发起连通性检查，见使用手册的 [文件存储](../../../manual/foundation/file-storage.md)；少量二进制字段与业务表字段取舍见 [数据表与字段](../database/collections.md)；多实例共享存储要求见 [部署](../deployment.md)。
+> 管理员在后台添加、修改和检查磁盘，以及查看使用方统计，见使用手册的 [文件存储](../../../manual/foundation/file-storage.md)；少量二进制字段与业务表字段取舍见 [数据表与字段](../database/collections.md)；多实例共享存储要求见 [部署](../deployment.md)。
 
 ## 两层分工与选型
 
@@ -45,7 +45,17 @@ export async function saveDailyReport(
 ```
 
 - **对象键必须相对于磁盘根路径**：传 `reports/2026-09-10.csv` 这类相对路径，不要传操作系统绝对路径、完整 URL 或预先 URL 编码的路径。
-- **复用单例且绕过文件插件**：`drive.use(name)` 惰性创建并缓存驱动实例，直接写入不会创建文件元数据记录，也不会触发文件插件的上传限制。
+- **复用单例且绕过文件插件**：`drive.use(name)` 惰性创建驱动实例，并缓存到该磁盘的配置改变为止。直接写入不会创建文件元数据记录，也不会触发文件插件的上传限制。
+- **磁盘可能在运行中改变**：每次操作都重新调用 `drive.use()`，不要把磁盘实例或默认磁盘的名称保存在服务字段里。写文件时把磁盘名称和对象键一起记录，读取时用 `useRecorded()` 打开记录中的磁盘；如果该磁盘是另一个实例刚添加的，它会先重新加载一次配置。不要在数据库事务中调用它。
+
+```ts
+const name = app.config.get<AppDriveConfig>('drive')!.default;
+await drive.use(name).put(key, content);
+// 把 { disk: name, key } 写入业务记录
+
+const disk = await drive.useRecorded(record.disk);
+const stream = await disk.getStream(record.key);
+```
 
 ### 场景二：业务附件上传与下载（`@nocobase/app-plugin-file`）
 
@@ -305,7 +315,7 @@ export async function attachOrderInvoice(
 默认模板在 `server/config/drive.ts` 通过 `defineDriveConfig()` 声明受保护的 `local` 磁盘（目录为 `paths.storage()`，可通过环境变量 `APP_STORAGE_DIR` 重定向）并自动脱敏密钥字段。Amazon S3（及 MinIO、Cloudflare R2、腾讯云 COS 等兼容服务）与原生阿里云 OSS 驱动均内置在 `@nocobase/drive` 中，无需安装商业存储插件。
 
 > [!IMPORTANT]
-> `drive.disks.*` **没有内置的 `DRIVE_*`、`S3_*` 或 `OSS_*` 环境变量映射，且应用根目录的 `config.yml` 不会自动展开 `${VAR}`**；所有磁盘配置修改均需重启应用生效。生产环境请优先使用 IAM Role 或 ECS RAM Role，密钥请写入受保护的部署配置文件或加密配置存储，切勿提交到代码仓库。
+> `drive.disks.*` **没有内置的 `DRIVE_*`、`S3_*` 或 `OSS_*` 环境变量映射，且应用根目录的 `config.yml` 不会自动展开 `${VAR}`**；在 `config.yml` 或 `server/config/drive.ts` 中的修改需重启应用；在 **系统设置 › 文件存储** 中保存的修改立即生效。生产环境请优先使用 IAM Role 或 ECS RAM Role，密钥请写入受保护的部署配置文件或加密配置存储，切勿提交到代码仓库。
 
 ```yaml
 # config.yml（位于应用根目录）
@@ -354,7 +364,7 @@ drive:
 
 | 驱动 | 必填字段 | 常见配置与避坑点 |
 | --- | --- | --- |
-| `fs` | `location`、`visibility` | `url` 仅用于拼接 `getUrl()` 公开链接，不会挂载静态服务也不支持 `getSignedUrl()`；通过运行时配置存储新增的 `fs` 磁盘路径受限于 `storage/uploads` 内，外部挂载卷请写在 `config.yml` 或代码配置中 |
+| `fs` | `location`、`visibility` | `url` 仅用于拼接 `getUrl()` 公开链接，不会挂载静态服务也不支持 `getSignedUrl()`；在设置页面新增的 `fs` 磁盘固定使用 `storage/uploads/<名称>`，且不能与其他磁盘的目录重叠；外部挂载卷请写在 `config.yml` 或代码配置中 |
 | `s3` | `bucket`、`region`、`visibility` | 禁用对象 ACL 的存储桶须显式设置 `supportsACL: false`；`cdnUrl` 仅影响公开链接不改变签名地址；省略 `credentials` 时回退 AWS SDK 默认凭据链 / IAM Role |
 | `oss` | `region`、`bucket`、`visibility`、`credentials` | `region` 须为 `oss-<region>` 格式；`credentials` 必填且在 `{ accessKeyId, accessKeySecret }`（注意字段名）与 `{ provider: 'aliyun-ecs-ram-role', roleName? }` 之间严格二选一；自定义 `domain` 须为无路径的 `https://` 源站（优先于 `internal`） |
 
@@ -377,12 +387,23 @@ if (this.app.container.has(serverFileRepositoryManagerToken)) {
 }
 ```
 
-- **关闭或弹出管理接口**：内置的存储管理页（`/settings/file-storage`）与诊断接口在同时启用认证与授权插件时自动注册（详细权限与巡检说明见使用手册 [文件存储](../../../manual/foundation/file-storage.md)）；如需关闭两个内置管理接口，可在 `server/plugins.ts` 改用 `createFileServerPlugin({ storageManagementRoutes: false })`；如需定制页面或接口，运行 `pnpm nocobase plugin eject file`。
-- **自定义驱动工厂**：如需接入其他存储后端，可在 `server/config/drive.ts` 的 `disks` 中传入无参同步工厂函数返回 `DriverContract`（不支持序列化进 `config.yml`）。
+文件表需要有记录磁盘名称的 `disk` 字段和以字节为单位的 `size` 字段，否则不会计入统计。登记之后，只要该功能仍会写入某个磁盘，或仍有文件留在上面，这个磁盘就不能在设置页面删除。对象键不在 `key` 字段时，用 `objectKey: { field, prefix }` 指明。
+
+如果插件的配置项保存的是磁盘名称，请声明引用，这样被指定的磁盘也不能删除。`fields` 中的路径相对于该配置段：顶层字段写 `disk`，嵌套字段写 `'artifacts.disk'`，不要带上配置段的名称。
+
+```ts
+defineAppConfig({
+  fields: { disk: { type: 'string', references: 'drive.disks' } },
+  // ...
+});
+```
+
+- **关闭或弹出管理接口**：内置的存储管理页（`/settings/file-storage`）及其查看、检查和修改接口在同时启用认证与授权插件时自动注册（详细权限与管理说明见使用手册 [文件存储](../../../manual/foundation/file-storage.md)）；如需关闭这些内置管理接口，可在 `server/plugins.ts` 改用 `createFileServerPlugin({ storageManagementRoutes: false })`；如需定制页面或接口，运行 `pnpm nocobase plugin eject file`。
+- **自定义存储**：只需要一个由代码固定配置的磁盘时，在 `server/config/drive.ts` 的 `disks` 中传入返回 `DriverContract` 的无参同步工厂函数；它在设置页面上只读。希望管理员能在页面上添加这种存储时，在插件中定义驱动：用 `defineDriveDriverVariant()` 声明配置，并在 `boot()` 中通过 `driveDriversToken` 注册，两者都来自 `@nocobase/app-server/drive`。页面会根据驱动的 `fields` 生成表单；需要自己的图标或表单时，再用 `@nocobase/app-plugin-file/client` 的 `clientDriveDriversToken` 注册。
 
 ## 相关文档
 
-- 管理员巡检磁盘配置、使用方统计与连通性检查的操作指南：[使用手册 › 文件存储](../../../manual/foundation/file-storage.md)
+- 管理员添加、修改和检查磁盘以及查看使用方统计的操作指南：[使用手册 › 文件存储](../../../manual/foundation/file-storage.md)
 - 为上传和私有下载路由挂载认证守卫与记录级数据策略：[路由](routes.md)、[授权](authorization.md)
 - 编写业务文件表迁移与事务回滚后的存储清理：[数据库迁移](../database/migrations.md)、[事务](../database/transactions.md)
 - 配置 `drive.disks.*`、凭据脱敏与多实例共享存储要求：[配置](configuration.md)、[部署](../deployment.md)

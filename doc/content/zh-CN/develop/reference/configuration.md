@@ -50,7 +50,7 @@ metaDescription: 查阅 NocoBase 3 默认模板全部内置配置分区、config
 | `spa` | 否 | 无 | `viteDevUrl`（开发期 Vite 代理地址，设为 `false` 或 `0` 直接提供构建产物） |
 | `logging` | 否 | `level`（`live`）；控制台与文件项（`restart`） | 日志级别、控制台格式化与文件轮换（`retentionDays`、`maxFileSizeMB`、`maxTotalSizeMB`） |
 | `audit` | 否 | `retentionDays`（`live`） | 审计日志传输驱动、脱敏策略与企业版数据库审计保留天数 |
-| `drive` | 否 | `disks.*`（动态条目，`restart`，`local` 受保护） | 文件存储磁盘（`fs`、`s3`、`oss`）与默认磁盘选择 |
+| `drive` | 否 | `default`（`live`）；`disks.*`（动态条目，`live`；`local` 受保护，仅 `maxFileSizeMb` 可改） | 文件存储磁盘（`fs`、`s3`、`oss` 及插件提供的类型）与默认磁盘选择 |
 | `caching` | 否 | 无 | 缓存命名空间默认提供者（内存或企业版 Redis） |
 | `concurrency` | 否 | `default`（`live`） | 并发锁默认后端（本地 `mutex` 或企业版 Redis） |
 | `queue` | 否 | 无 | 消息队列后端（`inMemory` 或企业版 Redis）与通道配置 |

@@ -61,7 +61,7 @@ Deployment satu node langsung berfungsi dengan nilai default. Tambahkan bagian b
 
 | Bagian | Kapan perlu dikonfigurasi | Catatan |
 | --- | --- | --- |
-| `drive` | Menyimpan lampiran di S3 atau Alibaba Cloud OSS | Menggunakan disk lokal `storage/` secara default; halaman admin [Penyimpanan berkas](../foundation/file-storage.md) menyediakan inspeksi baca-saja dan uji konektivitas, sedangkan definisi disk diedit di `config.yml` |
+| `drive` | Menyimpan lampiran di S3 atau Alibaba Cloud OSS | Menggunakan disk lokal `storage/` secara default; tambahkan atau ubah disk serta pilih disk default di halaman admin [Penyimpanan berkas](../foundation/file-storage.md) yang langsung berlaku, atau konfigurasikan di `config.yml` lalu restart |
 | `logging` | Menyesuaikan masa simpan berkas log, ukuran berkas maksimum, atau format konsol | `logging.level` dapat diubah secara langsung lewat CLI; rotasi berkas dan format keluaran memerlukan pengeditan `config.yml` serta restart |
 | `api` | Menerapkan batas ukuran body permintaan global, timeout, atau rate limit API | Mengatur `bodyLimit`, `timeout`, dan `rateLimit` (variabel lingkungan `API_BODY_LIMIT`, `API_TIMEOUT`) |
 | `audit.transports` | Mengaktifkan pengumpulan event audit | Nonaktif secara default; konfigurasikan berkas `.jsonl` lokal (`driver: file`) atau penyimpanan audit basis data Enterprise (`driver: database`, lihat [Log audit](../foundation/audit-logs.md)) |

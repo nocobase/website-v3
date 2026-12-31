@@ -61,7 +61,7 @@ Single-node deployments work out of the box with defaults. Add the sections belo
 
 | Section | When to configure | Notes |
 | --- | --- | --- |
-| `drive` | Storing attachments on S3 or Alibaba Cloud OSS | Uses the local `storage/` disk by default; the [File storage](../foundation/file-storage.md) admin page provides read-only inspection and connectivity testing, while disk definitions are edited in `config.yml` |
+| `drive` | Storing attachments on S3 or Alibaba Cloud OSS | Uses the local `storage/` disk by default; add or change disks and choose the default on the [File storage](../foundation/file-storage.md) admin page, which applies at once, or configure them in `config.yml` and restart |
 | `logging` | Adjusting log file retention days, max file size, or console formatting | `logging.level` can be changed live via CLI; file rotation and output formats require editing `config.yml` and restarting |
 | `api` | Enforcing global request body limits, timeouts, or API rate limits | Controls `bodyLimit`, `timeout`, and `rateLimit` (env vars `API_BODY_LIMIT`, `API_TIMEOUT`) |
 | `audit.transports` | Enabling audit event collection | Disabled by default; configure local `.jsonl` files (`driver: file`) or the Enterprise database audit store (`driver: database`, see [Audit logs](../foundation/audit-logs.md)) |

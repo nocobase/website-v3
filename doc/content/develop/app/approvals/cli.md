@@ -15,14 +15,13 @@ pnpm nocobase plugin register approvals
 
 This registers the plugin in `server/plugins.ts`, `client/plugins.ts`, and `cli/plugins.ts` (the CLI registration hooks `pnpm build` so build artifacts include approval definitions), creates and registers `server/config/approvals.ts` (using `defineApprovalsConfig()`), and syncs the approval skill.
 
-For Pro capabilities (designer, online Agent, custom form pages, external DB write-back), configure commercial registry access first (see [Upgrade and switch editions](../../../manual/operations/upgrade.md)), add the designer code-editor dependencies, and register both plugins together with Community first (switching config to `defineApprovalsProConfig()`):
+For Pro capabilities (designer, online Agent, custom form pages, external DB write-back), configure commercial registry access first (see [Upgrade and switch editions](../../../manual/operations/upgrade.md)), then register both plugins together with Community first (switching config to `defineApprovalsProConfig()`; the designer no longer requires `@codemirror/*` or `@lezer/highlight`, so apps that installed them only for the designer can remove them):
 
 ```bash
-pnpm add @codemirror/commands @codemirror/lang-javascript @codemirror/lang-json @codemirror/language @codemirror/merge @codemirror/search @codemirror/state @codemirror/view @lezer/highlight
 pnpm nocobase plugin register approvals approvals-pro
 ```
 
-Restart the application after registration. For the full list of public approval service tokens, see [Service tokens](../../reference/service-tokens.md#agents-approvals-and-knowledge).
+Restart the application after registration. `@nocobase/app-plugin-agents` and `@nocobase/app-plugin-template-print` are optional peer dependencies of Pro: omitting either leaves the rest of Pro (designer, parallel approvals, subflows, delegation, added signers, and standard document printing) working normally while hiding Agent entries or disabling Word print templates. For the full list of public approval service tokens, see [Service tokens](../../reference/service-tokens.md#agents-approvals-and-knowledge).
 
 > [!NOTE]
 > `@nocobase/app-plugin-approvals` shares no tables, routes, or global identifiers with the deprecated `@nocobase/app-plugin-approval` or `@nocobase/app-plugin-task-center` plugins and does not read or migrate their data.
@@ -31,9 +30,9 @@ Restart the application after registration. For the full list of public approval
 
 Operations administrators or authorized local Agents signed in to the [Application CLI](../cli/app-cli.md) can query and manage approvals on a running application via `nocobase-app approvals` (run `nocobase-app approvals --help` to see commands available to your account):
 
-- **Enforces role permissions**: every command runs as the signed-in user with the same permissions as the admin UI.
-- **High-risk actions are human-only**: importing approvals, enabling versions, enabling or disabling approvals, deleting approvals or versions, viewing or handling other users' requests, retrying external sync, and executing task handovers reject Agent calls. Authorized Agents can only look up people (`people list`), inspect version status, or preview handovers (`preview-handover`).
-- **Typical operational uses**: assigning handlers to candidate versions in Community target environments (see [Handlers in several environments](../../../manual/foundation/approvals/config.md#version-control)), inspecting `retryId` for failed external syncs, or checking versions and delivery history from a terminal.
+- **Enforces role permissions**: every command runs as the signed-in user with the same permissions as the admin UI (`flows/view`, `flows/manage`, `flows/code`, `flows/publish`, `flows/configure`, and `flows/delete`).
+- **High-risk actions are human-only**: importing approvals, activating versions (`versions enable` also opens submissions by default; pass `--enable-flow=false` to keep the current submission state), enabling or disabling approvals, deleting approvals or versions, viewing or handling other users' requests, subflow recovery (`subflows retry / reassign / continue`), retrying external sync, and executing task handovers reject online Agent calls. Authorized Agents can look up roles (`roles list`), functions (`functions list`), people (`people list`), selective version files (`versions get --names-only` / `--paths`), or preview handovers (`preview-handover`).
+- **Typical operational uses**: copying a used version and assigning handlers in Community target environments (`versions copy` + `versions env set`), checking personal pending tasks (`tasks list --box pending`), inspecting `retryId` for failed external syncs, and managing Pro subflows with `approvals subflows options / issues / source / sources / retry / reassign / continue`.
 
 ## Local engineering commands and build verification
 
@@ -41,13 +40,15 @@ Run `pnpm nocobase approvals <command>` from the application repository root to 
 
 | Command | Edition | Where it runs | Purpose |
 | --- | --- | --- | --- |
-| `check [dir]` | Community | Source directory, deployment | Validate one or all approval directories without importing (`--offline` checks files only; `--version <no>` checks against saved version people). Exits 1 on errors |
+| `check [dir]` | Community | Source directory, deployment | Validate one or all approval directories without importing (`--offline` loads registered extensions and department conditions; `--version <no>` checks against saved version people). Exits 1 on errors |
+| `list` / `versions list <key>` | Community | Source directory | List approvals and versions in the local development database without restarting |
+| `import <dir>` / `enable <key>` / `disable <key>` | Community | Source directory | Import a candidate (including Word templates) or toggle an approval in local development; supports `--dry-run` (development only, bypasses app permissions) |
 | `test [dir]` | Community | Source directory | Run `tests/` cases against a temporary SQLite database (`--only <id>`, `--tag <tag>`). Exits 1 on failures |
 | `build` | Community | Source directory | Validate all approvals, copy them to `dist/approvals/`, and generate `manifest.json` (runs automatically during `pnpm build`) |
 | `verify <dir>` | Community | Source directory | Verify an unpacked deployment bundle matches the current checkout and `manifest.json` |
-| `simulate <key> <no> --file <json>` | Pro | Source directory | Simulate path, assignees, and events without creating a request |
-| `diff <key> <no>` | Pro | Source directory | Diff against parent, another version (`--against <no>`), or a local directory (`--dir <path>`) |
-| `pull` / `status` / `push` | Pro | Source directory | Sync local files with versions in the local database |
+| `simulate <key> <no>` | Pro | Source directory | Simulate path, assignees, and events via `--file <json>` or inline `--applicant` / `--values` / `--action-steps` (`--path-only` skips hook transactions), without creating a request |
+| `diff <key> <no>` | Pro | Source directory | Diff against parent, another version (`--against <no>`), or a local directory (`--dir <path>`); `--summary-only` omits file contents |
+| `sync pull` / `sync status` / `sync push` | Pro | Source directory | Sync local files with bound versions in the local database |
 
 In CI or before releasing manually, run from the application root:
 
@@ -68,12 +69,12 @@ These commands operate only on local repository files and the local development 
 
 | Command | Purpose |
 | --- | --- |
-| `pnpm nocobase approvals pull <key> --version <no>` | Pull a version into `approvals/<key>/` and bind it (`--current` selects the current version, `--dir <path>` sets the directory) |
-| `pnpm nocobase approvals pull <key> --version <no> --bind` | Bind without overwriting existing local files |
-| `pnpm nocobase approvals status <key>` | Compare local changes against the bound version |
-| `pnpm nocobase approvals push <key>` | Write local files back to the bound version while keeping environment people; add `--as version` to deliver a new candidate |
+| `pnpm nocobase approvals sync pull <key> --version <no>` | Pull a version into `approvals/<key>/` and bind it (`--current` selects the current version, `--dir <path>` sets the directory) |
+| `pnpm nocobase approvals sync pull <key> --version <no> --bind` | Bind without overwriting existing local files |
+| `pnpm nocobase approvals sync status <key>` | Compare local changes against the bound version |
+| `pnpm nocobase approvals sync push <key>` | Write local files back to an unused bound candidate while keeping environment people |
 
-If both sides changed, back up local edits, pull the target version into a temporary directory to merge, and rebind with `pull --version <no> --bind`.
+If both sides changed, back up local edits, pull the target version into a temporary directory to merge, and rebind with `sync pull --version <no> --bind`. To deliver an independent new candidate version, run `pnpm nocobase approvals import <dir>`.
 
 ## Configuration and environment variables
 
@@ -82,8 +83,12 @@ Low-level runtime settings live under `approvals` in `config.yml` and take effec
 | Setting | Edition | Values | Default | Environment variable | Description |
 | --- | --- | --- | --- | --- | --- |
 | `dir` | Community | Path | `approvals/` (`dist/approvals/` when deployed) | `APPROVALS_DIR` | Approval directory path, resolved relative to the application root |
-| `agentMaxSteps` | Pro | Positive integer | — | `APPROVALS_AGENT_MAX_STEPS` | Maximum model steps per turn for the online Agent |
+| `timeZone` | Community | IANA time zone | Server time zone | `APPROVALS_TIME_ZONE` | Time zone used to compute date segments in document numbers across all approvals (e.g., `Asia/Shanghai`) |
+| `agentMaxSteps` | Pro | Positive integer | `200` | `APPROVALS_AGENT_MAX_STEPS` | Maximum model steps per turn for new online approval sessions |
+| `env.file` | Pro | Name | Unset (reads `env.json`) | `APPROVALS_ENV_FILE` | E.g. `prod` reads `env.prod.json` and does not fall back to `env.json` when missing |
 | `ui.packages` | Pro | List of npm package names | `[]` | `APPROVALS_UI_PACKAGES` (comma-separated) | Extra third-party packages allowed in custom form pages (must be installed in app `dependencies`) |
+
+`approvals.agent` is deprecated and ignored; online Agent editing access is governed entirely by approval flow permissions.
 
 ## Development and compilation error codes
 
@@ -96,4 +101,6 @@ The codes below occur during approval package authoring, hook type-checking, or 
 | `HOOKS_SHAPE`, `HOOKS_METADATA_REQUIRED`, `HOOKS_DUPLICATE_ID`, `HOOKS_WHEN_INVALID` | Invalid hook path, export, metadata (`id`/`title`/`description`/`kind`), or `when` filter |
 | `HOOKS_TYPE`, `HOOKS_UNKNOWN_FUNCTION`, `HOOKS_FUNCTION_NOT_READONLY`, `HOOKS_DATA_NOT_ALLOWED` | Hook type failure, function not registered in `register()`, write function called in an intercept hook, or disallowed approval-table access |
 | `UI_COMPILE`, `UI_IMPORT` | Custom form page compilation error or disallowed npm import |
+| `PARALLEL_INVALID` / `SUBFLOW_INVALID` / `NUMBERING_INVALID` | Fewer than two parallel branches, invalid subflow target/initiator/mapping, or invalid document number format |
+| `PEOPLE_NOT_PORTABLE` / `REFERENCE_NOT_FOUND` | Warning when `flow.json` names user/department IDs directly (prefer `env` or roles); or missing department/role in the target environment blocking activation |
 | `INVALID_PACKAGE` | Uploaded approval ZIP package has an invalid structure or format |

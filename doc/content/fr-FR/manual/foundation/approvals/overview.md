@@ -7,7 +7,7 @@ NocoBase 3 intègre un moteur de validations d'entreprise natif. Chaque validati
 
 Configurer des branches multicritères, des permissions par rôle et des liens avec les données nœud par nœud est long et source d'erreurs. NocoBase 3 associe donc les validations à l'orchestration par Agent : décrivez vos règles métier en langage naturel, et un Agent génère le formulaire, le flux, les permissions de champs et les tests automatisés qu'un administrateur n'a plus qu'à contrôler et activer.
 
-![Le concepteur de validation, affichant la version active, un flux conditionnel selon le montant, ainsi que les réglages des valideurs et du mode d'approbation](https://static-docs.nocobase.com/v3/manual/foundation/approvals/approvals-designer-20261225.webp)
+![Le concepteur de validation, affichant la version active, un flux conditionnel selon le montant, ainsi que les réglages des valideurs et du mode d'approbation](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-flow-20261231.webp)
 
 ## Quand utiliser les validations ?
 
@@ -25,7 +25,7 @@ Si une seule personne se contente de marquer un enregistrement comme confirmé, 
 - **Un même moteur, deux modes de travail** : Community et Pro partagent le même moteur de validation et le même format de paquet de validation. Community utilise un Agent local dans le dépôt de l'application avec livraison via Git ; Pro ajoute le concepteur visuel dans le navigateur, l'Agent en ligne et les fonctions de collaboration d'entreprise sur ce même socle.
 - **Orchestration par Agent** : décrivez vos exigences métier en langage naturel ; un Agent local ou en ligne conçoit le formulaire, le flux, les intervenants et les permissions de champs, puis lance les contrôles et tests avant de vous soumettre le résultat pour validation.
 - **Immutabilité des versions utilisées** : dès qu'une version a reçu une demande, elle n'est plus modifiable et toute évolution passe par une nouvelle version. Les demandes déjà lancées vont jusqu'au bout selon leurs règles initiales.
-- **Événements et données métier** : les données des demandes sont stockées séparément, sans exiger de table métier préalable. Au besoin, des événements lisent ou écrivent des données métier lors de la soumission, de l'approbation ou de l'annulation. Community permet d'écrire et d'exécuter avec un Agent local des événements de base sur les tables locales et des fonctions synchrones ; Pro ajoute la vue Événements en ligne, la rédaction par l'Agent en ligne, la réécriture en base externe et la synchronisation externe asynchrone.
+- **Événements et données métier** : les données des demandes sont stockées séparément, sans exiger de table métier préalable. Au besoin, des événements lisent ou écrivent des données métier lors de la soumission, de l'approbation ou de l'annulation. Community permet d'écrire et d'exécuter avec un Agent local des événements de base sur les tables locales et des fonctions synchrones, et inclut une vue Événements en lecture seule dans Flow design ; Pro ajoute la rédaction par l'Agent en ligne, la réécriture en base externe et la synchronisation externe asynchrone.
 - **Décisions humaines garanties** : un Agent peut créer, modifier et tester des validations, mais activer une validation, basculer vers une nouvelle version et approuver ou rejeter une demande restent toujours des actes humains.
 
 Pour la structure d'un paquet de validation, les garanties de données et de permissions ainsi que les limites de la CLI, consultez [Développement › Définition](../../../develop/app/approvals/definition.md).
@@ -37,16 +37,17 @@ Le modèle d'application par défaut inclut les validations Community. L'éditio
 | Capacité | Community | Apport de Pro |
 | --- | --- | --- |
 | Conception | Agent local | Concepteur visuel, Agent en ligne |
+| Nœuds de flux | Démarrage, validation, traitement, branche, copie (CC) | Validation parallèle, sous-flux |
 | Tests | Contrôles et tests en local | Simulation, exécution des tests en ligne |
 | Intervenants | Rôles, personnes, demandeur | Départements, supérieurs, champs du formulaire |
 | Plusieurs valideurs | N'importe lequel, tous, dans l'ordre | Par ratio ou par nombre, fusion des doublons |
 | Intervenant vacant | L'action échoue | Transmission à l'administrateur, approbation automatique |
 | Traitement | Approuver, rejeter, renvoyer, commenter | Transférer, ajouter un signataire, relancer, déléguer |
-| Événements | Écrire et exécuter des événements de base via Agent local (tables locales et appels synchrones) | Vue Événements en ligne, Agent en ligne, réécriture en base externe, synchronisation asynchrone |
+| Événements | Écrire et exécuter des événements de base, vue Événements en lecture seule | Agent en ligne, réécriture en base externe, synchronisation asynchrone |
 | Restitution | Consultation en ligne | Impression, modèles Word, export CSV |
-| Versions | Historique, bascule, suppression | Duplication, comparaison, import, export |
-| Administration | Tout consulter, interrompre | Réaffecter, assigner, passation de tâches |
-| Notifications | Modèles par défaut de l'application | Surcharges par flux et par nœud |
+| Versions | Historique, duplication (pour les intervenants), bascule, suppression | Comparaison, import, export |
+| Administration | Tout consulter, interrompre | Réaffecter, assigner, reprise d'incidents de sous-flux, passation de tâches |
+| Notifications | Modèles par défaut de l'application (suit les canaux activés) | Surcharges par flux et par nœud |
 
 ## Pour démarrer
 

@@ -7,11 +7,11 @@ metaDescription: "NocoBase 3 审批定义结构：目录组成与核心 JSON 文
 
 ## 审批包组成与核心文件
 
-在应用代码仓库中，每个审批存放在 `approvals/<key>/` 目录下，目录名就是该审批的唯一标识（key）。核对 PR 差异或在专业版设计器的只读“代码”视图中查看改动时，可按以下映射判断影响范围：
+在应用代码仓库中，每个审批存放在 `approvals/<key>/` 目录下，目录名就是该审批的唯一标识（key）。核对 PR 差异或在专业版设计器的 **查看变更 › 全部文件** 中查看改动时，可按以下映射判断影响范围：
 
 | 文件或目录 | 对应功能或设计器页签 | 改动审核重点 |
 | --- | --- | --- |
-| `approval.json` | 基本信息（名称、图标、分类、标题模板、摘要字段、默认表单顺序） | 标题模板引用的字段须在全流程可见 |
+| `approval.json` | 基本信息（名称、图标、分类、标题模板、单据编号格式、摘要字段、默认表单顺序） | 标题模板引用的字段须在全流程可见，核对编号格式与重置周期 |
 | `model.json` | 表单字段（字段类型、选项、校验、关联与附件） | 新增字段在后续步骤默认只读，保密字段需核对权限 |
 | `flow.json` | 流程画布（节点、条件分支、处理人规则、审批方式、允许的操作） | 核对分支边界、处理人规则与节点 `key` 是否变动 |
 | `permissions.json` | 节点“字段”页签（各环节的隐藏、只读、可编辑、必填权限） | 核对保密字段是否在对应步骤及抄送环节设为隐藏 |
@@ -42,20 +42,20 @@ approvals/
 
 注册专业版插件（`@nocobase/app-plugin-approvals-pro`）后，审批包可进一步使用 `notifications.json`、`steps/`，以及 `mode: "vote"`、`settings.dedupe`、`onEmpty: "admin"`、`actions.transfer`、`actions.addSigner`、节点 `notifications` 等扩展配置。如目标应用未启用专业版，请完整移除这些文件及对应键（包括值为 `false` 的键），以便校验通过并导入。
 
-- **`approval.json`**：声明 `name`（必填）、`icon`（lucide 图标名）、`category`、`title`（`{{字段}}` 引用的字段须在发起、退回修改及全部审批/办理/抄送环节均可见；`{{applicant.nickname}}` 是唯一支持的申请人占位符）、`summary`（建议不超过 3 个）、可选 `refKey`（如 `"purchases:{{orderNo}}"`）和 `startFormOrder`。
+- **`approval.json`**：声明 `name`（必填）、`icon`（lucide 图标名）、`category`、`title`（`{{字段}}` 引用的字段须在发起、退回修改及全部审批/办理/抄送环节均可见；另支持 `{{applicant.nickname}}` 与 `{{documentNo}}`）、可选 `numbering`（单据编号格式，最长 64 字符，必须且仅含一个流水号占位符如 `{{0000}}`，可自由组合 `YYYY`/`YY`、`MM`、`DD` 及任意分隔符，如 `CG-{{YYYY-MM}}-{{0000}}` 或 `CG/{{YYYY}}/{{MM}}/{{0000}}`，按最小日期单位周期重置，日期时区取 `approvals.timeZone`）、`summary`（建议不超过 3 个，超过 6 个校验失败）、可选 `refKey`（如 `"purchases:{{orderNo}}"`）和 `startFormOrder`。
 - **`model.json`**：通过有序数组 `fields` 声明字段（`name`、`type`、可选 `interface`、`ui`、`validation`）：
   - 默认值支持 `{{today}}`、`{{now}}`、`{{actor.id}}`（用于 `belongsTo` 到 `users`）；
   - 校验支持 `minimum` / `maximum`、`minLength` / `maxLength` / `pattern`、`minItems` / `maxItems` 与 `nullable: false`（存草稿也必填）；
   - 单选用 `type: "enum"`，多选用 `type: "json"` 加 `interface: "multiSelect"`；关联支持 `belongsTo`（快照）、`hasOne` 与子表；附件为 `belongsTo` / `hasMany` 指向 `files`。
-- **`permissions.json`**：按顶层字段与列（`start`、`resubmit` 及各审批/办理/抄送节点 key）声明 `hide`（默认）、`read`、`edit` 或 `req`（抄送列仅支持 `hide` / `read`）。新增或改名节点时需同步更新对应列。
+- **`permissions.json`**：按顶层字段与列（`start`、`resubmit` 及各审批/办理/抄送节点 key；并行审批节点本身不建列，为其内部每个分支审批节点建列）声明 `hide`（默认）、`read`、`edit` 或 `req`（抄送列仅支持 `hide` / `read`）。新增或改名节点时需同步更新对应列。
 - **`locales/<lang>.json`**：每种语言维护一份扁平 key-value 文案，从应用默认语言（默认 `en-US`）开始填写；`flow.json` 引用的 key 在默认语言中缺失时报 `LOCALE_KEY_MISSING`。
-- **`env.json`**：为 `{ "type": "env" }` 环节存放开发测试用户名（`start.users` 与 `nodes.<key>.users`），不计入定义 hash；导入时按用户名映射目标环境用户 ID，未匹配项记入 `unknownUsers`。
+- **`env.json`**：存放本环境的指定人员与环节覆盖（不计入定义 hash）：`start.users` 与 `nodes.<key>.users` 填充 `{ "type": "env" }`；`start.initiators`、`nodes.<key>.assignee` 与 `nodes.<key>.to` 可在当前环境整体替换任意环节的默认人员规则（设为空数组或 `null` 恢复默认，当流程默认规则变化时可通过 `keep` 确认保留）。导入时按用户名映射目标环境用户 ID，未匹配项记入 `unknownUsers`。
 
 ### 审批包通知文件覆盖
 
 <span class="edition-badge professional" title="适用于专业版和企业版">专业版+</span>
 
-在审批包中，可通过 `notifications.json` 的 `events` 字段覆盖整个审批的通知配置，或在 `flow.json` 对应节点的 `notifications` 中做节点级覆盖（节点级优先于审批级）。节点改名或移动时保留原有文案 key，以免覆盖文案失效；需注册 `@nocobase/app-plugin-approvals-pro` 后使用。
+在审批包中，可通过 `notifications.json` 配置审批级通知总开关 `enabled`（`false` 时静默关闭全部通知并保留配置）、审批级默认发送渠道 `channels`（省略时继承系统已启用且可触达个人的默认渠道），以及按事件保存的 `events` 覆盖配置；也可在 `flow.json` 对应节点的 `notifications` 中做节点级覆盖（节点级优先于审批级）。每个事件内可用 `"default": { "title"?, "body"? }` 定义跨渠道共享文案，仅在文案或开关不同时补充单渠道覆写（写 `false` 或 `"enabled": false` 关闭该事件的所有渠道）。节点改名或移动时保留原有文案 key，以免覆盖文案失效；需注册 `@nocobase/app-plugin-approvals-pro` 后使用。
 
 ## 数据、权限与多环境规则
 
@@ -79,7 +79,7 @@ approvals/
 
 - **优先按角色选人**：人员入职或调岗时只需维护角色成员，不需要修改和重新发布流程。
 - **真实人员不进代码仓库**：仓库里的 `env.json` 仅保留开发与测试账号；交付到目标环境后，不会覆盖线上已配置好的处理人，仅补齐仍为空缺的环节。
-- **按部门和上级选人的交付限制**：离线校验与随仓库构建打包时不加载部门插件，且不同环境的部门 ID 各不相同。因此按部门或上级选人的审批应在目标环境的专业版设计器中维护，不要直接随应用仓库构建交付。
+- **按部门和上级选人的环境隔离**：离线 `check`、`build` 与 `verify` 会加载应用已注册服务端插件（如部门插件）的人员条件，与申请人相对的部门/上级规则（`from: "subject"`、`department.subjectSuperiors`）可随仓库正常校验与交付；按具体部门 ID 指定部门（`departmentIds`）与固定用户 ID（`type: "users"`）因跨环境不可移植会触发 `PEOPLE_NOT_PORTABLE` 警告，在设计器中选择指定部门或指定用户时系统会自动按环境保存，不写入导出包。
 
 ## 流程节点、条件表达式与部门选人
 
@@ -124,12 +124,14 @@ approvals/
 }
 ```
 
-- **节点与方式**：`key` 整树唯一、小写字母开头并保持稳定。内置类型包括 `approve`、`handle`、`branch`、`cc`；`approve` 和 `handle` 支持 `mode: "any"`（默认）、`"all"`（加 `sequential: true` 为顺序会签）和专业版 `"vote"`（`passCount` / `passPercentage`）。
-- **操作配置**：节点 `actions` 可配置 `approveNeedsComment`、`reject`、`rejectNeedsComment`、`doneNeedsComment`、`return`（`applicant` / `previous` / 走过的节点）、专业版 `transfer` 与 `addSigner`（`next` / `back`），以及自定义操作 `extensions`。
-- **条件分支**：每个分支写 `when` 表达式或 `else: true`（唯一且放最后）。表达式支持 `values.<字段>`、`applicant.<字段>`、`steps.<节点 key>.outcome`、比较、逻辑（`and`/`or`/`not`）、`in [...]` 和算术，不能调用函数，求值出错按 `false` 处理。
-- **处理人格式**：通用格式为 `{ "type": "role", "params": { "roles": ["finance"] } }`、`{ "type": "env" }`、`{ "type": "users", "params": { "userIds": ["12"] } }`（抄送另支持 `{ "type": "applicant" }`，专业版增加 `envScope` 与表单人员字段）。
+- **节点与方式**：`key` 整树唯一、小写字母开头并保持稳定。内置类型包括 `approve`、`handle`、`branch`、`cc`；专业版增加 `parallel`（并行审批）与 `subflow`（子流程）。`approve` 和 `handle` 支持 `mode: "any"`（默认）、`"all"`（加 `sequential: true` 为顺序会签）和专业版 `"vote"`（`passCount` / `passPercentage`）。
+- **并行审批（`parallel`，专业版+）**：在 `config` 中声明至少 2 个审批分支 `branches: [{ when?, node }]`（每个 `node` 必须为独立 `approve` 节点，不支持嵌套其他节点类型）及汇聚配置 `join: { mode: "all" | "any", shortCircuit?: boolean, onReject?: "reject" | "return" | "continue" }`。分支 `when` 无法求值时默认计入参与；后续条件和子流程可读取 `steps.<key>.outcome`、`steps.<key>.values.approvedCount` / `rejectedCount` / `totalCount` 与 `steps.<branchKey>.outcome`。
+- **子流程（`subflow`，专业版+）**：在 `config` 中必填目标审批 key `flow`，可选配置 `initiator`（默认 `[{"type":"applicant","params":{}}]`，必须解析为唯一在用人员，禁止写 `type: "users"`，指定人员请用 `{"type":"env"}`）、`start`（`"auto"` / `"manual"`）、`input`（`{ "<子字段>": "<父字段或前置结果>" }`）、`output`（`{ "<子字段>": "<父字段或空串>" }`）、`onRejected`（`"reject"` / `"return"` / `"continue"`）和 `onCancelled`（`"cancel"` / `"return"`）。
+- **操作配置**：节点 `actions` 可配置 `approveNeedsComment`、`reject`、`rejectNeedsComment`、`doneNeedsComment`、`return`（`applicant` / `previous` / 走过的节点）、专业版 `transfer`、`delegate` 与 `addSigner`（`next` / `back`），以及自定义操作 `extensions`。
+- **条件分支**：每个分支写 `when` 表达式或 `else: true`（唯一且放最后）。表达式支持 `values.<字段>`、`applicant.<字段>`、`steps.<节点 key>.outcome`、`steps.<节点 key>.values.<字段>`、比较、逻辑（`and`/`or`/`not`）、`in [...]`、多选集合运算（`hasAny [...]`、`hasAll [...]`）和算术，不能调用函数，求值出错按 `false` 处理。
+- **处理人格式**：通用格式为 `{ "type": "role", "params": { "roles": ["finance"] } }`、`{ "type": "env" }`、`{ "type": "users", "params": { "userIds": ["12"] } }`（跨环境会报 `PEOPLE_NOT_PORTABLE` 警告；抄送另支持 `{ "type": "applicant" }`，专业版增加表单人员字段 `userField` 与 `nodeAssignee`）。旧版 `envScope` 与 `env.json` 顶层 `scopes` 已废弃，仅保留兼容读取。
 
-启用部门插件后，运行中的应用与不带 `--offline` 的 `approvals check` 支持按组织架构解析处理人（`check --offline`、`approvals test`、`approvals build` 和 `pnpm build` 不加载部门插件，包含部门选人的审批包无法通过离线与构建校验；以下格式供审阅导出包参考）：
+启用部门插件后，运行中的应用与离线 `approvals check` / `build` / `verify` 均支持按组织架构解析处理人（含 `departmentIds` 时仍报 `PEOPLE_NOT_PORTABLE` 警告，建议用相对规则或本环境覆盖）：
 
 | `type` | `params` | 解析目标 |
 | --- | --- | --- |

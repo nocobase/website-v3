@@ -19,20 +19,20 @@ Dans l'onglet **Flows** de **System settings › Approvals**, cliquez sur une va
 
 - **Nom, icône et catégorie** : modifiables directement en haut de la page.
 - **Point d'entrée d'initiation (Start entry)** : rédigez la description d'initiation et définissez qui peut soumettre la demande.
-- **Affichage de la demande (Request display)** : configurez le titre et les champs de résumé. Les champs masqués pour une étape n'apparaissent pas dans son résumé.
-- **Impression (Print)** : ajoutez les modèles Word (`.docx`) de votre entreprise, insérez des variables pour injecter le contenu de la validation et précisez quand et par qui ils peuvent être imprimés. Les modèles sont enregistrés avec la version ; sans modèle personnalisé, le document standard intégré est utilisé.
+- **Affichage de la demande (Request display)** : configurez le modèle de titre, le format du **numéro de document (Document number)** et les champs de résumé. Les numéros de document combinent librement des éléments de date (`{{YYYY}}`, `{{YY}}`, `{{MM}}`, `{{DD}}` avec les séparateurs de votre choix) et un compteur séquentiel (tel que `{{0000}}`), repartent automatiquement à zéro selon la plus petite unité de date et offrent un aperçu en direct ; attribués lors de la première soumission, ils apparaissent dans les listes, détails, impressions, exports, notifications et recherches (laissez vide pour afficher les ID de demande). Les champs masqués pour une étape n'apparaissent pas dans son résumé.
+- **Impression (Print)** : ajoutez les modèles Word (`.docx`) de votre entreprise, insérez des variables pour injecter le contenu de la validation et précisez quand et par qui ils peuvent être imprimés. Les modèles sont enregistrés avec la version ; sans modèle personnalisé, le document standard intégré est utilisé. L'impression du document standard reste opérationnelle même si le plugin Template print n'est ni installé ni enregistré.
 
-![L'onglet Basic information, présentant le point d'entrée d'initiation et l'affichage de la demande](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-basic-20261225.webp)
+![L'onglet Basic information, présentant qui peut initier la demande, le modèle de titre, le format du numéro de document et l'aperçu de la liste de tâches](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-basic-20261231.webp)
 
 ### Quand pouvez-vous modifier une version ?
 
 | État de la version | Modifiable ? |
 | --- | --- |
-| N'a jamais reçu de demande | Oui |
-| Active, aucune demande pour l'instant | Oui, à partir de la prochaine demande |
-| A déjà reçu une demande | Non, dupliquez-la d'abord |
+| Candidate n'ayant jamais reçu de demande | Oui |
+| Active, aucune demande pour l'instant | Directement avec « Publish approval flows » ; sinon dupliquez-la d'abord |
+| A déjà reçu une demande | Non (intervenants inclus) ; cliquez d'abord sur **Copy as new version** dans l'en-tête |
 
-Cliquez sur **Copy as new version** et modifiez la copie. Les nouvelles demandes ne la suivront qu'après qu'un administrateur aura choisi d'[utiliser cette version](config.md#gestion-des-versions).
+Cliquer sur **Copy as new version** ouvre la copie sur la même étape afin de poursuivre l'édition. Les nouvelles demandes ne la suivront qu'après qu'une personne disposant de la permission de publication aura choisi d'[utiliser cette version](config.md#gestion-des-versions).
 
 <span id="basic-information"></span>
 
@@ -52,26 +52,24 @@ Pour des informations multilignes, comme des lignes d'achat, utilisez un champ s
 
 Dans le diagramme du flux, cliquez sur **＋** entre deux étapes pour insérer un nœud, puis cliquez sur un nœud pour ouvrir ses réglages.
 
-![Le diagramme de l'onglet Flow design : une revue responsable et une revue finance selon le montant, avec les paramètres du nœud de départ à droite](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-flow-20261225.webp)
+![Le diagramme de l'onglet Flow design : vues Diagram, Node list et Events en haut, avec le panneau de réglages du nœud à droite](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-flow-20261231.webp)
 
-Pour le détail de chaque type de nœud (démarrage, validation, traitement, branche conditionnelle, copie, sous-flux), des règles d'affectation, modes de vote, actions et permissions de champs, consultez [Types de nœuds](nodes.md).
+Pour le détail de chaque type de nœud (démarrage, validation, traitement, branche conditionnelle, validation parallèle, copie, sous-flux), des règles d'affectation, modes de vote, actions et permissions de champs, consultez [Types de nœuds](nodes.md).
 
 ### Remplacer une personne
 
-Lorsqu'un collaborateur change de poste, cliquez sur **Replace a person** dans la vue **Node list** pour remplacer cet utilisateur par un autre dans tous les nœuds où il est nommément désigné.
+Lorsqu'un collaborateur change de poste, les éditions Community et Pro vous permettent toutes deux de cliquer sur **Replace a person** dans la vue **Node list** pour remplacer cet utilisateur par un autre dans tous les nœuds où il est nommément désigné.
 
-- Seule la version actuellement ouverte est modifiée. Les autres versions et les autres validations ne sont pas touchées.
+- Seule la version actuellement ouverte est modifiée. Les autres versions et les autres validations ne sont pas touchées ; dupliquez d'abord une version déjà utilisée.
 - Seules les personnes nommées directement sont remplacées ; les rôles et départements restent inchangés.
 - Les demandes en cours restent affectées à leurs intervenants d'origine ; utilisez la [passation de tâches](manage.md#passation-de-tâches) si nécessaire.
 
-### Vues Événements et Code
+### Vue Événements et View changes
 
-La conception de flux propose deux vues supplémentaires pour auditer un circuit. Elles sont réservées au concepteur Pro ; l'édition Community ne propose qu'un diagramme et une liste de nœuds en lecture seule.
+La conception de flux propose trois vues — **Diagram**, **Node list** et **Events** — et l'édition Community inclut également la vue **Events** en lecture seule :
 
-Le code affiché dans ces deux vues est en lecture seule : confiez toute modification des événements ou de la logique applicative à l'Agent en ligne ou à un Agent local. Seul `flow.json` est ajustable via le panneau latéral droit du nœud.
-
-- **Événements** : liste ce que la validation exécute automatiquement à chaque moment et quelles tables sont lues ou écrites. Activez **Définis uniquement** pour masquer les moments inutilisés. Pour modifier, cliquez sur **Demander à l'Agent de modifier** ; voir [Développement › Événements](../../../develop/app/approvals/hooks.md).
-- **Code** : présente l'ensemble des fichiers de la validation, avec recherche et comparaison par rapport à la version active ; voir [Structure d'un paquet de validation](../../../develop/app/approvals/definition.md) pour le rôle de chaque fichier. Lorsque `flow.json` est ouvert, les paramètres du nœud correspondant s'affichent à droite.
+- **Events** : liste ce que la validation exécute automatiquement à chaque moment et quelles tables sont lues ou écrites. Activez **Defined only** pour masquer les moments inutilisés. En édition Pro, cliquez sur **Ask the Agent to change it** pour modifier le code des événements ; voir [Développement › Événements](../../../develop/app/approvals/hooks.md) pour les moments et les points de contrôle.
+- **View changes** : remplace l'ancienne vue Code autonome en réunissant les différences entre versions, les diffs de code et tous les fichiers du paquet dans une unique boîte de dialogue **View changes** (accessible depuis **More actions** dans l'en-tête, **Version history**, les badges de nœud modifié sur le diagramme ou la boîte de confirmation d'activation). Elle propose les onglets **Changes**, **Code changes** et **All files** (ou **View source** ouvrant directement **All files** lorsqu'il n'y a pas de base de comparaison). Les fichiers sources sont en lecture seule ; demandez à un Agent en ligne ou local de les modifier. Voir [Structure d'un paquet de validation](../../../develop/app/approvals/definition.md) pour le rôle de chaque fichier.
 
 ![La vue Events, répertoriant les actions automatiques par événement avec leurs déclencheurs et les tables lues ou écrites](https://static-docs.nocobase.com/v3/manual/foundation/approvals/approvals-events-20261225.webp)
 
@@ -111,10 +109,10 @@ Une validation peut comporter plusieurs versions :
 | Candidate | Prête, pas encore activée comme version active |
 | Used (Utilisée) | A déjà reçu des demandes ; non modifiable, mais peut toujours être réactivée |
 
-Dès qu'une version a reçu une demande, elle ne peut plus être modifiée. Les demandes en cours s'achèvent selon ses règles, et celles des demandes terminées restent consultables à tout moment. Pour faire évoluer le flux :
+Dès qu'une version a reçu une demande, elle passe en lecture seule, intervenants inclus. Les demandes en cours s'achèvent selon ses règles, et celles des demandes terminées restent consultables à tout moment. Pour faire évoluer le flux :
 
-- **Pro** : cliquez sur **Copy as new version** et modifiez la copie.
-- **Community** : demandez à un Agent local de modifier la validation dans le dépôt. Un nouveau déploiement produira une nouvelle version candidate.
+- **Pro** : cliquez sur **Copy as new version** dans l'en-tête et modifiez le flux ou les intervenants sur la copie.
+- **Community** : demandez à un Agent local de modifier les règles de flux dans le dépôt puis livrez à nouveau ; si vous avez uniquement besoin de modifier les intervenants de cet environnement, cliquez sur **Copy as new version** sur la page de version (ou exécutez `approvals versions copy`) et mettez à jour les intervenants sur la copie.
 
 ![Historique des versions : la V2 est un brouillon en attente d'activation avec les actions comparer, dupliquer, exporter, utiliser ou supprimer, et la V1 est la version active](https://static-docs.nocobase.com/v3/manual/foundation/approvals/version-history-20261225.webp)
 
@@ -138,9 +136,9 @@ Avant d'activer une nouvelle version, assurez-vous qu'elle répond exactement à
 
 1. **Simuler** : saisissez des données types pour contrôler les étapes traversées et les intervenants résolus. Aucune demande n'est créée.
 2. **Exécuter les tests** : ouvrez **More actions › Test results**, cliquez sur **Run tests** et vérifiez qu'aucun test n'échoue.
-3. **Comparer** : dans **Version history**, cliquez sur **Compare with current** à côté de la nouvelle version pour examiner les changements sur le flux, les intervenants et les accès aux données.
+3. **Consulter les changements (View changes)** : ouvrez **View changes** depuis **More actions** dans l'en-tête ou depuis **Version history** pour examiner **Changes**, **Code changes** et **All files** sur les règles de flux, les permissions de champs, les intervenants, les accès aux données et les notifications.
 
-![Comparaison de la V2 avec la V1 : changements classés par nœuds, paramètres, textes et fichiers](https://static-docs.nocobase.com/v3/manual/foundation/approvals/compare-versions-20261225.webp)
+![La boîte de dialogue View changes : examen centralisé de Changes, Code changes et All files entre la V2 et la V1 active](https://static-docs.nocobase.com/v3/manual/foundation/approvals/compare-versions-20261231.webp)
 
 Une fois tout vérifié, cliquez sur **Use this version**.
 
@@ -148,7 +146,7 @@ Une fois tout vérifié, cliquez sur **Use this version**.
 
 ### Basculer et revenir en arrière
 
-Changer de version ou revenir à une version précédente suit exactement la même procédure. Cette opération exige la permission « Manage approval flows » et ne peut pas être exécutée par un Agent :
+Changer de version ou revenir à une version précédente suit exactement la même procédure. Cette opération exige la permission « Publish approval flows » et ne peut pas être exécutée par un Agent :
 
 1. Ouvrez l'**historique des versions (Version history)** de la validation et repérez la version candidate ou antérieure souhaitée.
 2. Vérifiez les modifications, les intervenants et les résultats des tests.
@@ -156,9 +154,9 @@ Changer de version ou revenir à une version précédente suit exactement la mê
 
 Les demandes initiées à partir de cet instant suivent cette version. Un formulaire d'initiation déjà ouvert n'en tient compte qu'après actualisation.
 
-Avant confirmation, l'édition Pro récapitule les différences par rapport à la version active, les données métier lues ou écrites et les derniers résultats de tests :
+Avant confirmation, l'édition Pro affiche une boîte de dialogue rationalisée récapitulant les risques (y compris les validations parentes qui lancent cette validation en tant que sous-flux ainsi que les écritures de données ajoutées), le dernier résultat des tests et un résumé compact des changements, avec **View all changes** pour ouvrir la boîte de comparaison complète :
 
-![La boîte de confirmation Pro après un clic sur Use this version, présentant le résultat des tests et un résumé des changements par rapport à la version active](https://static-docs.nocobase.com/v3/manual/foundation/approvals/use-version-20261225.webp)
+![La boîte de confirmation Pro après un clic sur Use this version, affichant l'avis de référence de sous-flux, l'état des tests, le résumé des changements et le lien View all changes](https://static-docs.nocobase.com/v3/manual/foundation/approvals/use-version-20261231.webp)
 
 En édition Community, une version antérieure qui lit ou écrit des données métier peut signaler qu'elle doit être recompilée. Indiquez alors à un Agent local :
 
@@ -216,7 +214,7 @@ Dépliez **Git deliveries** dans **Version history** pour consulter la date, le 
 Le flux est déployé avec l'application, mais les intervenants sont choisis dans chaque environnement : par exemple, des comptes de test valident en préproduction et le vrai responsable valide en production.
 
 - **Privilégiez les rôles** : lorsqu'une personne arrive ou change de poste, il suffit de mettre à jour les membres du rôle sans toucher au flux.
-- **Lorsqu'une personne précise est indispensable** : en Pro, un utilisateur disposant de la permission « Configure approval participants » la sélectionne dans le concepteur de l'environnement cible. En Community (ou depuis un terminal), affectez les intervenants sur les versions non utilisées via l'[App CLI](../cli-and-mcp.md).
+- **Surcharger les intervenants par environnement sur n'importe quelle étape** : les utilisateurs précis (**Specific users**) et les départements choisis par nom dans le concepteur sont enregistrés par environnement uniquement et omis des exports. En édition Community comme en Pro, une personne disposant de « Configure approval participants » peut remplacer les intervenants par défaut de n'importe quelle étape (démarrage, validation, traitement ou copie) pour l'environnement actif ; l'étape affiche alors **Modified in this environment** et propose **Restore default**. Vous pouvez également mettre à jour les versions non utilisées depuis un terminal via l'[App CLI](../cli-and-mcp.md).
 - **Ne placez pas de vrais utilisateurs dans le dépôt** : ne placez que des comptes de test dans `env.json` (utilisez des identifiants de test clairement distincts des vrais comptes de production afin qu'ils ne correspondent jamais par erreur).
 
 Les personnes déjà désignées en ligne sont conservées ; une nouvelle livraison ne renseigne que les étapes restées vides. Une version à laquelle il manque un intervenant ne peut pas être activée. Avant d'activer une version livrée, contrôlez ses intervenants :
@@ -262,14 +260,14 @@ Si un flux a été modifié dans le concepteur de votre application locale, dema
 J'ai modifié la validation de note de frais dans le concepteur de mon application locale. Synchronise la version active vers le dépôt sans perdre les changements déjà présents dans le dépôt.
 ```
 
-L'Agent utilise `pull` en arrière-plan pour rapatrier la version dans le dépôt et `push` pour réécrire les modifications du dépôt dans la base de développement locale — vous n'avez pas besoin d'exécuter ces commandes manuellement. Si les deux côtés ont évolué, l'Agent liste les conflits afin que votre équipe tranche ce qu'il faut conserver. Pour les commandes de synchronisation manuelles, consultez [Développement › Synchroniser les fichiers locaux avec une version](../../../develop/app/approvals/cli.md#synchroniser-les-fichiers-locaux-avec-une-version).
+L'Agent utilise `sync pull` en arrière-plan pour rapatrier la version dans le dépôt et `sync push` pour réécrire les modifications du dépôt dans la base de développement locale — vous n'avez pas besoin d'exécuter ces commandes manuellement. Si les deux côtés ont évolué, l'Agent liste les conflits afin que votre équipe tranche ce qu'il faut conserver. Pour les commandes de synchronisation manuelles, consultez [Développement › Synchroniser les fichiers locaux avec une version](../../../develop/app/approvals/cli.md#synchroniser-les-fichiers-locaux-avec-une-version).
 
 ## Notifications
 
-Les éditions Community et Pro utilisent toutes deux les notifications par défaut de l'application, modifiables par langue dans le groupe **Approvals** de **System settings › Notifications › Notification templates**. Les modifications prennent effet immédiatement pour tous les envois ultérieurs, y compris pour les demandes en cours ; le bouton **Restore built-in text** rétablit le texte d'origine.
+Les éditions Community et Pro utilisent toutes deux les notifications par défaut de l'application, modifiables par langue dans le groupe **Approvals** de **System settings › Notifications › Notification templates** (avec un modèle par défaut partagé entre canaux et des surcharges facultatives par canal). Les modifications prennent effet immédiatement pour tous les envois ultérieurs, y compris pour les demandes en cours ; le bouton **Restore built-in text** rétablit le texte d'origine.
 
-- **Canaux** : notifications dans l'application, e-mail et web push par défaut ; les copies n'envoient pas d'e-mail par défaut.
-- **Surcharges par flux et par nœud (Pro)** : surchargez les modèles par défaut [par flux ou par nœud](config.md#informations-générales) dans le concepteur, les réglages de nœud prévalant sur ceux du flux.
+- **Canaux** : les paramètres par défaut suivent automatiquement tous les canaux de notification activés dans l'application capables d'atteindre des utilisateurs individuels (à l'exclusion des robots limités aux groupes), de manière uniforme sur tous les événements de validation, copies incluses.
+- **Surcharges par flux et par nœud (Pro)** : gérez à la fois les surcharges de canaux et de textes au niveau de la validation et au niveau des nœuds dans l'onglet **Notifications** du concepteur, les règles de nœud prévalant sur celles de la validation. L'édition Community affiche en lecture seule les canaux par défaut de l'application et les événements actifs dans l'onglet **Notifications** de la version.
 
 ### Événements de notification intégrés
 
@@ -291,7 +289,7 @@ Les éditions Community et Pro utilisent toutes deux les notifications par défa
 
 Les titres et corps de notification acceptent des variables dynamiques :
 
-- **Métadonnées de la demande et de l'étape** : `{{document.title}}`, `{{approval.name}}`, `{{node.name}}`, `{{action.comment}}`, `{{document.url}}` et `{{actor.nickname}}`.
+- **Métadonnées de la demande et de l'étape** : `{{document.title}}`, `{{document.documentNo}}` (revient à `#<ID>` si aucun format de numérotation n'est défini), `{{approval.name}}`, `{{node.name}}`, `{{action.comment}}`, `{{document.url}}` et `{{actor.nickname}}`.
 - **Champs du formulaire** : `{{values.<field>}}`, restreints aux champs visibles par le destinataire à cette étape ; les champs masqués au destinataire n'apparaissent jamais dans la notification.
 - **Localisation et clés de traduction** : chaque destinataire reçoit le modèle dans sa langue préférée (enregistrée séparément pour chaque langue) ; conservez les clés de traduction existantes lors du renommage ou du déplacement de nœuds afin que les surcharges de nœud restent rattachées.
 
@@ -299,11 +297,11 @@ Les titres et corps de notification acceptent des variables dynamiques :
 
 <span class="edition-badge professional" title="Disponible dans les éditions Professional et Enterprise">Professional+</span>
 
-Sans réglage propre, une validation utilise les [notifications par défaut](config.md#notifications) de l'application. Pour modifier les destinataires, les canaux ou les textes, surchargez-les à l'un des deux niveaux suivants :
+Toutes les surcharges de notification au niveau de la validation et au niveau des nœuds sont gérées dans l'onglet principal **Notifications** du concepteur (le panneau latéral d'un nœud ne dispose plus d'un onglet Notifications distinct ; à la place, le bas de son onglet **Settings** affiche un résumé compact **Notification settings** qui ouvre directement le tiroir de la règle correspondante) :
 
-- **Toute la validation** : onglet **Notifications** du concepteur.
-- **Une étape précise** : onglet **Notifications** du nœud, qui prévaut sur le réglage global de la validation.
+- **Canaux d'envoi** : une carte de politique à trois choix permet de sélectionner **Use application defaults**, **Specify channels for this approval** ou **Turn off all notifications** (tout en conservant les règles enregistrées en vue d'une réactivation ultérieure). Juste en dessous, les pastilles des événements actifs permettent de prévisualiser le texte global par défaut ou de créer une règle personnalisée en un clic.
+- **Règles personnalisées (Custom rules)** : un tableau synthétique regroupe au même endroit toutes les surcharges de la validation et des nœuds. L'édition d'une règle ouvre un tiroir latéral droit dans lequel les canaux (suivre la validation / spécifier des canaux / ne pas envoyer) et le texte du message se configurent indépendamment — par défaut sur le texte **Shared (all channels)**, avec des onglets facultatifs par canal (tel que **Email**) et un aperçu en direct du canal en bas (l'e-mail ajoute automatiquement le lien de la demande lorsqu'il hérite d'un texte partagé ne contenant pas `{{document.url}}`). Enregistrez chaque langue séparément.
 
-Utilisez **Insert variable** pour insérer le titre de la demande, le nom de l'étape ou un commentaire. L'aperçu ci-dessous s'appuie sur des données d'exemple. Enregistrez chaque langue séparément.
+![L'onglet Notifications : carte de politique de canaux d'envoi et pastilles d'événements actifs en haut, avec le tableau unifié Custom rules pour les surcharges de la validation et des nœuds en dessous](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-notifications-20261231.webp)
 
-![L'onglet Notifications, listant par événement les destinataires, les canaux et la source du texte](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-notifications-20261225.webp)
+![Le tiroir de règle de notification personnalisée : configuration des canaux d'envoi, du texte partagé ou par canal et aperçu en direct du canal](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-notification-drawer-20261231.webp)

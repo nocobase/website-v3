@@ -4,7 +4,7 @@ minimumEdition: professional
 metaDescription: "Custom approval step form pages in NocoBase 3 Pro: capability boundaries and fallback, host setup, @nocobase/approval-ui components, allowed modules, and compilation limits."
 ---
 
-Pro allows customizing per-step layouts and controls via `steps/start.tsx` (start and resubmit) and `steps/<node key>.tsx` (approval, handling, or copy steps) inside the approval package.
+Pro allows customizing per-step layouts and controls via `steps/start.tsx` (start and resubmit) and `steps/<node key>.tsx` (approval, handling, or copy steps) inside the approval package. Authoring or importing custom form page code requires the high-risk **Edit approval code** (`approvalFlows.flows/code`) permission.
 
 ## Capability boundaries and fallback
 

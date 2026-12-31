@@ -7,7 +7,7 @@ NocoBase 3 bringt ein integriertes Enterprise-Freigabesystem mit. Jede Freigabe 
 
 Mehrstufige Bedingungsverzweigungen, Rollenberechtigungen und Datenverknüpfungen Knoten für Knoten zu konfigurieren, ist langwierig und fehleranfällig. NocoBase 3 verbindet Freigaben daher mit Agenten-Orchestrierung: Sie beschreiben Ihre Geschäftsregeln in natürlicher Sprache, und ein Agent erstellt Formular, Ablauf, Feldberechtigungen sowie automatisierte Tests, die anschließend von einem Administrator geprüft und aktiviert werden.
 
-![Der Freigabe-Designer mit aktueller Version, betragsabhängiger Verzweigung sowie Einstellungen für Freigebende und Freigabemethode](https://static-docs.nocobase.com/v3/manual/foundation/approvals/approvals-designer-20261225.webp)
+![Der Freigabe-Designer mit aktueller Version, betragsabhängiger Verzweigung sowie Einstellungen für Freigebende und Freigabemethode](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-flow-20261231.webp)
 
 ## Wann sich Freigaben eignen
 
@@ -25,7 +25,7 @@ Wenn lediglich eine einzelne Person einen Datensatz als bestätigt markiert, gen
 - **Eine Engine, zwei Arbeitsweisen**: Community und Pro nutzen dieselbe Freigabe-Engine und dasselbe Freigabepaket-Format. Community setzt auf einen lokalen Agenten im Anwendungs-Repository mit Git-Auslieferung; Pro ergänzt denselben Kern um den visuellen Ablauf-Designer im Browser, den Online-Agenten und Enterprise-Funktionen für die Zusammenarbeit.
 - **Agenten-Orchestrierung**: Beschreiben Sie Geschäftsanforderungen in natürlicher Sprache, und ein lokaler oder Online-Agent entwirft Formular, Ablauf, Bearbeiter und Feldberechtigungen, führt Prüfungen und Tests aus und übergibt das Ergebnis zur Abnahme.
 - **Einmal genutzte Versionen bleiben unverändert**: Sobald zu einer Version ein Antrag eingegangen ist, lässt sie sich nicht mehr ändern; Anpassungen landen in einer neuen Version. Bereits gestartete Anträge laufen nach ihren ursprünglichen Regeln zu Ende.
-- **Ereignisse und Geschäftsdaten**: Antragsdaten werden getrennt gespeichert, sodass zuvor keine Geschäftstabelle nötig ist. Bei Bedarf lesen oder schreiben Ereignisse Geschäftsdaten beim Einreichen, Freigeben oder Stornieren. Die Community-Edition unterstützt das Erstellen und Ausführen grundlegender Ereignisse auf lokalen Tabellen und synchronen Serverfunktionen über einen lokalen Agenten; Pro ergänzt die Online-Ereignisansicht, Erstellung mit dem Online-Agenten, externes DB-Zurückschreiben und asynchrone externe Synchronisierung.
+- **Ereignisse und Geschäftsdaten**: Antragsdaten werden getrennt gespeichert, sodass zuvor keine Geschäftstabelle nötig ist. Bei Bedarf lesen oder schreiben Ereignisse Geschäftsdaten beim Einreichen, Freigeben oder Stornieren. Die Community-Edition unterstützt das Erstellen und Ausführen grundlegender Ereignisse auf lokalen Tabellen und synchronen Serverfunktionen über einen lokalen Agenten und bietet in **Flow design** eine schreibgeschützte Ansicht **Events**; Pro ergänzt die Erstellung mit dem Online-Agenten, externes DB-Zurückschreiben und asynchrone externe Synchronisierung.
 - **Menschen treffen die Entscheidungen**: Ein Agent kann Freigaben erstellen, ändern und testen. Das Aktivieren einer Freigabe, das Einschalten einer neuen Version sowie das Freigeben oder Ablehnen eines Antrags bleiben stets Menschen vorbehalten.
 
 Details zum Aufbau von Freigabepaketen, zu Daten- und Berechtigungsgarantien sowie zu CLI-Grenzen finden Sie unter [Entwickeln › Definition](../../../develop/app/approvals/definition.md).
@@ -37,16 +37,17 @@ Die Standard-Anwendungsvorlage enthält Community-Freigaben. Pro erweitert sie u
 | Funktion | Community | Erweiterung durch Pro |
 | --- | --- | --- |
 | Erstellung | Lokaler Agent | Designer, Online-Agent |
+| Ablaufknoten | Start, Freigabe, Bearbeitung, Verzweigung, Kopie | Parallele Freigabe, Unterablauf |
 | Testen | Lokale Prüfungen und Tests | Simulation, Online-Testläufe |
 | Bearbeiter | Rollen, Personen, Antragsteller | Abteilungen, Führungskräfte, Formularfelder |
 | Mehrere Freigebende | Beliebige Person, alle, der Reihe nach | Nach Quote oder Anzahl, Zusammenfassen doppelter Schritte |
 | Vakanter Bearbeiter | Aktion schlägt fehl | Weiterleitung an Administrator, automatische Freigabe |
 | Bearbeitung | Freigeben, ablehnen, zurückweisen, kommentieren | Weiterleiten, Mitzeichner hinzufügen, erinnern, vertreten |
-| Ereignisse | Grundlegende Ereignisse mit lokalem Agenten erstellen und ausführen (lokale Tabellen & synchrone Aufrufe) | Online-Ereignisansicht, Online-Agent, externes DB-Zurückschreiben, asynchrone Synchronisierung |
+| Ereignisse | Grundlegende Ereignisse erstellen und ausführen, schreibgeschützte Ereignisansicht | Online-Agent, externes DB-Zurückschreiben, asynchrone Synchronisierung |
 | Ausgabe | Online ansehen | Drucken, Word-Vorlagen, CSV |
-| Versionen | Verlauf, wechseln, löschen | Kopieren, vergleichen, importieren, exportieren |
-| Administration | Alle ansehen, abbrechen | Neu zuweisen, zuweisen, Aufgaben übergeben |
-| Benachrichtigungen | Anwendungsstandards | Abweichungen je Ablauf und Knoten |
+| Versionen | Verlauf, kopieren (für Personen), wechseln, löschen | Vergleichen, importieren, exportieren |
+| Administration | Alle ansehen, abbrechen | Neu zuweisen, zuweisen, Unterablauf-Probleme beheben, Aufgaben übergeben |
+| Benachrichtigungen | Anwendungsstandards (folgen aktivierten Kanälen) | Abweichungen je Ablauf und Knoten |
 
 ## Erste Schritte
 

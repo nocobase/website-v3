@@ -4,7 +4,7 @@ minimumEdition: professional
 metaDescription: "NocoBase 3 プロフェッショナル版のカスタムフォームページ：機能境界とフォールバック、ホスト側の準備、@nocobase/approval-ui コンポーネント、許可モジュールとコンパイル制限。"
 ---
 
-プロフェッショナル版では、承認パッケージ内の `steps/start.tsx`（申請および再申請）や `steps/<node key>.tsx`（承認、処理、CC ステップ）を使って、ステップごとのレイアウトやコントロールをカスタマイズできます。
+プロフェッショナル版では、承認パッケージ内の `steps/start.tsx`（申請および再申請）や `steps/<node key>.tsx`（承認、処理、CC ステップ）を使って、ステップごとのレイアウトやコントロールをカスタマイズできます。カスタムフォームページのコードを作成またはインポートするには、高リスク権限の **Edit approval code**（`approvalFlows.flows/code`）が必要です。
 
 ## 機能境界とフォールバック
 

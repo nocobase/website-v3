@@ -4,7 +4,7 @@ minimumEdition: professional
 metaDescription: "NocoBase 3 专业版审批自定义表单页：能力边界与回退机制、应用侧准备、@nocobase/approval-ui 组件与 Hook、可用模块与编译限制。"
 ---
 
-专业版允许在审批包内通过 `steps/start.tsx`（发起与退回修改）和 `steps/<节点 key>.tsx`（审批、办理或抄送节点）定制表单布局与交互控件。
+专业版允许在审批包内通过 `steps/start.tsx`（发起与退回修改）和 `steps/<节点 key>.tsx`（审批、办理或抄送节点）定制表单布局与交互控件。编写或导入自定义表单页代码需要高风险的 **编辑审批代码**（`approvalFlows.flows/code`）权限。
 
 ## 能力边界与回退机制
 

@@ -12,15 +12,16 @@ On the System settings tab of **System settings › Roles & permissions**, let t
 | What you want to do | Permission needed |
 | --- | --- |
 | View approvals and versions | View approval flows |
-| Change flows, use versions, enable approvals | View approval flows, Manage approval flows |
-| Choose this environment's handlers | View approval flows, Configure approval participants |
+| Create/design flows, simulate, test, import code-free candidates | View approval flows, Manage approval flows |
+| Write or import event hooks and custom step page code | View approval flows, Manage approval flows, Edit approval code |
+| Use or switch versions, enable/disable approvals, directly edit an enabled unfrozen version | View approval flows, Publish approval flows |
+| Choose or replace this environment's handlers | View approval flows, Configure approval participants |
 | Delete versions or approvals | View approval flows, Delete approval flows |
 | View all requests | View all approvals |
-| Deal with stuck requests, terminate | View all approvals, Manage approvals |
+| Handle stuck requests (reassign, assign, subflow issues, retry external sync), terminate | View all approvals, Manage approvals |
 | Hand over tasks (Pro) | View all approvals, Hand over tasks |
 
-- Changing the handlers of the current version also needs "Manage approval flows".
-- "Manage approval flows" is equivalent to system administrator permission. Grant it only to system administrators.
+- **Edit approval code**, **Publish approval flows**, and **Delete approval flows** are high-risk permissions—grant them only to system administrators or trusted publishers. Editing flow rules or people directly on an active, unfrozen version also requires **Publish approval flows**.
 
 ## Document management
 
@@ -47,6 +48,18 @@ The two editions behave differently when a handler is vacant:
 - **Community**: submitting or handling fails with a message. Add a handler, then try again.
 
 Then add members to the role, or change the step's handler, so it does not happen again.
+
+### Handle subflow issues
+
+<span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
+
+When a subflow step fails to start, save results, or resume—or when a child draft or returned child belongs to a disabled applicant—administrators are notified and the step appears under the **Subflow issues** queue in approval management.
+
+Open the parent request and act directly on the subflow row in Activity (people only; Agents cannot perform recovery):
+
+- **Retry**: try starting, saving results, or resuming again after fixing the target version, fields, or connection.
+- **Reassign applicant**: pick another active user to start the child when startup failed or the child is still a draft.
+- **Continue without saving**: advance the parent when the child was approved but writing results back failed (for example, a missing attachment or field conflict).
 
 ### Retry an external sync
 

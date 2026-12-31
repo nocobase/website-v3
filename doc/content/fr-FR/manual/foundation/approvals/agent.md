@@ -79,13 +79,13 @@ L'Agent en ligne est accessible depuis trois points d'entrée de l'interface d'a
 
 ![Demande à l'Agent en ligne dans la gestion des validations pour créer une validation d'achat d'équipement ; le panneau liste ce qu'il peut et ne peut pas faire](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-create-request-20261225.webp)
 
-Une fois la modification terminée, l'Agent indique ce qui a été mis à jour, si les vérifications ont réussi et comment des jeux de données types traversent le flux :
+Une fois la modification terminée, l'Agent indique ce qui a été mis à jour, si les vérifications ont réussi et comment des jeux de données types traversent le flux. Lorsqu'un tour modifie des fichiers du paquet de validation, une carte **Changes this turn** apparaît sous la réponse (listant les fichiers modifiés et le nombre de lignes ajoutées/supprimées, conservée 30 jours) ; cliquez sur n'importe quel fichier pour ouvrir la boîte unifiée **View changes** pour ce tour uniquement, avec un commutateur permettant de basculer vers l'ensemble des changements par rapport à la version active :
 
 ![Réponse de l'Agent présentant les résultats des tests, les valeurs par défaut ajustables et les étapes de reprise par un humain](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-reply-20261225.webp)
 
 Vérifiez ensuite le résultat dans le concepteur en trois étapes (en prenant pour exemple le brouillon V2 de la note de frais) :
 
-1. **Vérifier la version et le flux** : assurez-vous que le numéro de version correspond à la réponse de l'Agent (①), que la condition et le montant respectent votre demande (②) et passez en revue chaque étape marquée `Changed` (③).
+1. **Vérifier la version et le flux** : assurez-vous que le numéro de version correspond à la réponse de l'Agent (①), que la condition et le montant respectent votre demande (②) et passez en revue chaque étape marquée `Changed` (③) ; cliquez sur un badge de modification ou sur **More actions › View changes** dans l'en-tête pour inspecter les changements structurés complets, les diffs de code et tous les fichiers.
 
    ![Un brouillon V2 dans le concepteur, avec le numéro de version, la condition de montant et l'étape de cosignature financière mis en évidence](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-version-20261226.webp)
 
@@ -93,9 +93,9 @@ Vérifiez ensuite le résultat dans le concepteur en trois étapes (en prenant p
 
    ![La boîte de dialogue des résultats de tests, indiquant le nombre de tests réussis et la liste des cas vérifiés](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-tests-20261226.webp)
 
-3. **Vérifier le résumé des changements** : cliquez sur **Use this version** et contrôlez les résultats des tests (①), les différences par rapport à la version active (②) ainsi que les données métier lues ou écrites (③) avant de confirmer.
+3. **Vérifier le résumé des changements et activer** : une personne disposant de « Publish approval flows » clique sur **Use this version** et vérifie les risques (y compris les références de sous-flux et les accès aux données ajoutés), l'état des tests et le résumé compact des changements avant de confirmer — en cliquant sur **View all changes** dès qu'un contrôle fichier par fichier est nécessaire.
 
-   ![La boîte de confirmation avant d'utiliser la V2, mettant en évidence les résultats de tests, le résumé des changements et les accès aux données](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-changes-20261226.webp)
+   ![La boîte de confirmation avant d'utiliser la V2, affichant l'avis de référence de sous-flux, l'état des tests, le résumé des changements et View all changes](https://static-docs.nocobase.com/v3/manual/foundation/approvals/use-version-20261231.webp)
 
 Confirmez pour activer la version si tout est exact ; sinon, annulez et poursuivez les ajustements avec l'Agent.
 
@@ -110,24 +110,25 @@ L'Agent en ligne agit en votre nom et ne dépasse jamais vos propres droits. En 
 | Action souhaitée | Permissions à sélectionner |
 | --- | --- |
 | Consulter les validations et versions | View approval flows |
-| Créer et modifier des flux | View approval flows, Manage approval flows |
-| Ajuster uniquement les intervenants | View approval flows, Configure approval participants |
+| Créer et modifier des flux (sans code) | View approval flows, Manage approval flows |
+| Écrire des événements et du code de pages d'étape personnalisées | View approval flows, Manage approval flows, Edit approval code |
+| Ajuster uniquement les intervenants de cet environnement | View approval flows, Configure approval participants |
 
 > [!NOTE]
-> Avec « Follow current user (business operations only) », l'Agent ne dispose d'aucune permission de gestion des validations et ne peut même pas consulter les flux. « Manage approval flows » équivaut à une permission d'administrateur système et ne doit être accordée qu'aux administrateurs système.
+> Avec « Follow current user (business operations only) », l'Agent ne dispose d'aucune permission de gestion des validations et ne peut même pas consulter les flux. « Edit approval code » permet d'écrire des événements dotés d'un accès base de données de niveau système, et « Publish approval flows » contrôle l'activation des versions et des validations — ces deux permissions présentent un risque élevé et ne doivent être accordées qu'aux administrateurs système.
 
 Les actions à haut risque suivantes restent strictement réservées à un utilisateur humain ; l'Agent fournit alors un lien vers la page appropriée :
 
-- Activer une version, ou activer et désactiver un circuit de validation.
+- Activer une version, ou activer et désactiver un circuit de validation (le bac à sable en ligne n'autorise jamais un Agent à confirmer une publication, même s'il détient « Publish approval flows »).
 - Importer une validation, ou supprimer une validation ou une version.
-- Consulter ou traiter les demandes soumises par d'autres personnes, ou exécuter une passation de tâches.
+- Consulter ou traiter les demandes soumises par d'autres personnes, reprendre des incidents de sous-flux ou exécuter une passation de tâches.
 
 L'édition en ligne comporte également les limites suivantes :
 
-- Avant de modifier la version en cours d'utilisation, l'Agent demande s'il faut la dupliquer dans une nouvelle version, basculer vers une autre version ou désactiver la validation au préalable.
+- Lors de la modification d'une version active, l'Agent la duplique dans une nouvelle version candidate au lieu de modifier la version en service sur place.
 - Une version ayant déjà reçu une demande n'est plus modifiable ; dupliquez-la pour travailler sur la copie.
 - Les images et autres fichiers binaires ne peuvent ni être lus ni être générés.
-- Chaque opération s'exécute au maximum 10 secondes ; découpez les changements volumineux en plusieurs demandes.
+- Les nouvelles sessions disposent par défaut de 200 étapes de modèle par tour (configurable via `approvals.agentMaxSteps`), et chaque commande s'exécute au maximum 10 secondes ; découpez les changements volumineux en plusieurs demandes.
 
 ## Assister les tâches en attente avec un Agent
 

@@ -6,7 +6,7 @@ metaDescription: "Auslösezeitpunkte und Funktionsgrenzen von Freigabeereignisse
 Standardmäßig lesen und schreiben Freigaben nur ihre eigenen Anträge. Für fachliche Prüfungen vor dem Einreichen, Aktualisierungen von Geschäftstabellen nach der Freigabe oder externe Synchronisierung definieren Sie Ereignisse (`hooks/<moment>.ts`) im Freigabepaket.
 
 > [!NOTE]
-> Die Community-Edition unterstützt das Schreiben und Ausführen grundlegender Ereignisse für Lese-/Schreibzugriffe auf die Hauptdatenbank sowie synchrone Serverfunktionen. Pro ergänzt die Online-Ereignisansicht, Erstellung durch den Online-Agenten, Zurückschreiben in externe Datenbanken sowie asynchrone externe Aufrufe.
+> Die Community-Edition unterstützt das Schreiben und Ausführen grundlegender Ereignisse für Lese-/Schreibzugriffe auf die Hauptdatenbank sowie synchrone Serverfunktionen und zeigt in **Flow design** eine schreibgeschützte Ansicht **Events**. Pro ergänzt die Erstellung durch den Online-Agenten, Zurückschreiben in externe Datenbanken sowie asynchrone externe Aufrufe.
 
 ## Auslösezeitpunkte und Funktionsgrenzen
 
@@ -24,9 +24,9 @@ Hooks hängen sich an zentrale Zeitpunkte im Lebenszyklus einer Freigabe und gli
 
 Hooks unterliegen klaren Grenzen:
 
-- **Kein Einfluss auf das Routing**: Hooks können weder Ablaufpfade noch Bearbeiter oder Antragsstatus verändern. Bedingungsverzweigungen besitzen keine Hooks.
+- **Kein Einfluss auf das Routing**: Hooks können weder Ablaufpfade noch Bearbeiter oder Antragsstatus verändern. Bedingungsverzweigungen und Unterablaufknoten besitzen keine Hooks. Ein Knoten für parallele Freigabe führt sein eigenes `node.<key>.afterEnter` (vor dem `afterEnter` der Zweige, auch wenn kein Zweig teilnimmt) und `node.<key>.afterLeave` (`ctx.outcome`: `approved`, `rejected`, `returned`, `skipped` oder `cancelled`) aus, lehnt aber `beforeAct` und `afterAct` ab (jeder Freigabeknoten innerhalb eines Zweigs behält alle vier Schritt-Hooks).
 - **Transaktionskonsistenz**: Hooks für die primäre Datenbank laufen innerhalb der Datenbanktransaktion der Freigabeaktion und teilen sich für alle synchronen Hooks einer Aktion ein Zeitbudget von 3 Sekunden. Jeder Fehler oder Timeout rollt die gesamte Aktion zurück.
-- **Sicherheitsgrenze**: Hooks laufen in einer Server-Sandbox ohne Dateisystem- oder beliebigen Netzwerkzugriff, besitzen aber Datenbankrechte auf Systemebene für Nicht-Freigabetabellen (Massenänderungen sind auf 200 Zeilen begrenzt). Gewähren Sie „Manage approval flows“ ausschließlich Systemadministratoren.
+- **Sicherheitsgrenze**: Hooks laufen in einer Server-Sandbox ohne Dateisystem- oder beliebigen Netzwerkzugriff, besitzen aber Datenbankrechte auf Systemebene für Nicht-Freigabetabellen (Massenänderungen sind auf 200 Zeilen begrenzt). Das Schreiben oder Importieren von Hook-Code erfordert die kritische Berechtigung **Edit approval code** (`approvalFlows.flows/code`) – gewähren Sie sie ausschließlich Systemadministratoren.
 
 ### Wie sich Zurückziehen und Stornieren auf Geschäftsdaten auswirken
 

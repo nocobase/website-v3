@@ -19,20 +19,20 @@ Pada tab Flows di **System settings › Approvals**, klik sebuah persetujuan unt
 
 - **Nama, ikon, dan kategori**: ubah langsung di bagian atas halaman.
 - **Entri mulai**: tulis deskripsi pengajuan dan pilih siapa saja yang dapat memulai persetujuan.
-- **Tampilan permohonan**: atur field judul dan ringkasan. Field yang tidak dapat dilihat oleh suatu langkah tidak akan muncul di ringkasannya.
-- **Cetak**: tambahkan templat Word milik perusahaan Anda (`.docx`), gunakan variabel untuk mengisi konten persetujuan, lalu atur kapan dan oleh siapa dokumen dapat dicetak. Templat disimpan bersama versi; jika tidak ada templat, dokumen Standard bawaan akan digunakan.
+- **Tampilan permohonan**: atur templat judul, format **Document number**, dan field ringkasan. Nomor dokumen dapat menggabungkan bagian tanggal secara bebas (`{{YYYY}}`, `{{YY}}`, `{{MM}}`, `{{DD}}` dengan pemisah apa pun) dan placeholder urutan (seperti `{{0000}}`), direset otomatis berdasarkan satuan tanggal terkecil, dan menampilkan pratinjau langsung; diberikan saat pengajuan pertama, nomor ini muncul di seluruh daftar, detail, cetak, ekspor, notifikasi, dan pencarian (biarkan kosong untuk menampilkan ID dokumen). Field yang tidak dapat dilihat oleh suatu langkah tidak akan muncul di ringkasannya.
+- **Cetak**: tambahkan templat Word milik perusahaan Anda (`.docx`), gunakan variabel untuk mengisi konten persetujuan, lalu atur kapan dan oleh siapa dokumen dapat dicetak. Templat disimpan bersama versi; jika tidak ada templat, dokumen Standard bawaan akan digunakan. Pencetakan dokumen Standard tetap berfungsi meskipun plugin Template print tidak dipasang atau tidak didaftarkan.
 
-![Tab Basic information, dengan entri mulai dan pengaturan tampilan permohonan](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-basic-20261225.webp)
+![Tab Basic information, menampilkan siapa yang dapat memulai, templat judul, format nomor dokumen, dan pratinjau daftar tugas](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-basic-20261231.webp)
 
 ### Kapan Anda dapat melakukan perubahan
 
 | Status versi | Dapat diubah? |
 | --- | --- |
-| Belum pernah menerima permohonan | Ya |
-| Sedang digunakan, belum ada permohonan | Ya, berlaku mulai permohonan berikutnya |
-| Sudah pernah menerima permohonan | Tidak, salin terlebih dahulu |
+| Kandidat yang belum pernah menerima permohonan | Ya |
+| Sedang digunakan, belum ada permohonan | Langsung dengan "Publish approval flows"; jika tidak, salin terlebih dahulu |
+| Sudah pernah menerima permohonan | Tidak (termasuk penangan); klik **Copy as new version** di header terlebih dahulu |
 
-Klik **Copy as new version** lalu ubah salinannya. Permohonan baru hanya akan mengikuti versi tersebut setelah manusia memilih untuk [menggunakan versi tersebut](config.md#kontrol-versi).
+Mengeklik **Copy as new version** membuka salinan pada langkah yang sama agar Anda dapat melanjutkan pengeditan. Permohonan baru hanya akan mengikuti versi tersebut setelah seseorang dengan izin publikasi memilih untuk [menggunakan versi tersebut](config.md#kontrol-versi).
 
 <span id="basic-information"></span>
 
@@ -52,26 +52,24 @@ Untuk konten yang terdiri atas beberapa baris, seperti daftar barang pembelian, 
 
 Di diagram alur, klik **＋** di antara langkah untuk menambahkan node, lalu klik sebuah node untuk membuka pengaturannya.
 
-![Diagram pada tab Flow design: tinjauan manajer dan tinjauan keuangan berdasarkan nominal, dengan pengaturan node mulai di sebelah kanan](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-flow-20261225.webp)
+![Diagram pada tab Flow design: tampilan Diagram, Node list, dan Events di bagian atas, dengan panel pengaturan node di sebelah kanan](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-flow-20261231.webp)
 
-Untuk detail tiap jenis node (mulai, persetujuan, penanganan, cabang, tembusan, sub-alur), aturan penangan, mode pemungutan suara, tindakan, dan izin field, lihat [Jenis node](nodes.md).
+Untuk detail tiap jenis node (mulai, persetujuan, penanganan, cabang, persetujuan paralel, tembusan, dan sub-alur), aturan penangan, mode pemungutan suara, tindakan, dan izin field, lihat [Jenis node](nodes.md).
 
 ### Mengganti seseorang
 
-Saat seseorang berganti jabatan, klik **Replace a person** pada tampilan Node list untuk menukar pengguna tersebut dengan orang lain di setiap node yang mencantumkannya secara langsung.
+Saat seseorang berganti jabatan, baik Community maupun Pro memungkinkan Anda mengeklik **Replace a person** pada tampilan Node list untuk menukar pengguna tersebut dengan orang lain di setiap node yang mencantumkannya secara langsung.
 
-- Hanya versi yang sedang dibuka yang berubah. Versi lain dan persetujuan lain tidak terpengaruh.
+- Hanya versi yang sedang dibuka yang berubah. Versi lain dan persetujuan lain tidak terpengaruh; salin terlebih dahulu versi yang sudah digunakan.
 - Hanya orang yang disebut secara langsung yang diganti. Peran dan departemen tetap seperti semula.
 - Permohonan yang sedang berjalan tetap berada pada penangan aslinya; gunakan [serah terima tugas](manage.md#task-handover) jika diperlukan.
 
-### Tampilan Events dan Code
+### Tampilan Events dan View changes
 
-Desain alur memiliki dua tampilan tambahan untuk memeriksa persetujuan. Keduanya hanya tersedia di desainer Pro; Community hanya menyediakan diagram hanya-baca dan daftar node.
+Desain alur menyediakan tiga tampilan—**Diagram**, **Node list**, dan **Events**—dan Community juga menyertakan tampilan **Events** hanya-baca:
 
-Sumber pada kedua tampilan ini bersifat hanya-baca, jadi serahkan perubahan event dan logika kode kepada Agen online atau lokal. Hanya `flow.json` yang dapat disesuaikan melalui panel node di sebelah kanan.
-
-- **Event**: menampilkan aksi otomatis pada setiap momen dan tabel yang dibaca atau ditulis. Aktifkan **Hanya yang terdefinisi** untuk menyembunyikan momen kosong. Klik **Minta Agen mengubah** untuk mengedit; lihat [Pengembangan › Event](../../../develop/app/approvals/hooks.md).
-- **Code**: menampilkan setiap file milik persetujuan, lengkap dengan pencarian dan perbandingan terhadap versi saat ini; lihat [Tata letak paket persetujuan](../../../develop/app/approvals/definition.md) untuk fungsi setiap file. Ketika `flow.json` dibuka, pengaturan node yang sesuai muncul di sebelah kanan.
+- **Events**: menampilkan tindakan otomatis yang dijalankan persetujuan pada setiap momen serta tabel yang dibaca atau ditulis. Aktifkan **Defined only** untuk menyembunyikan momen yang tidak digunakan. Di Pro, klik **Ask the Agent to change it** untuk memperbarui kode event; lihat [Pengembangan › Event](../../../develop/app/approvals/hooks.md) untuk daftar momen dan poin peninjauan.
+- **View changes**: menggantikan tampilan Code terpisah dengan menggabungkan perbedaan versi, diff kode, dan semua file paket ke dalam satu dialog **View changes** (dibuka dari **More actions** di header, Version history, lencana node yang berubah pada diagram, atau dialog aktivasi). Dialog ini menyediakan tab **Changes**, **Code changes**, dan **All files** (atau **View source** yang langsung membuka All files jika tidak ada pembanding). File sumber bersifat hanya-baca; minta Agen online atau lokal untuk menyuntingnya. Lihat [Tata letak paket persetujuan](../../../develop/app/approvals/definition.md) untuk fungsi setiap file.
 
 ![Tampilan Events, menampilkan tindakan otomatis berdasarkan momen, lengkap dengan pemicu dan tabel yang dibaca atau ditulis](https://static-docs.nocobase.com/v3/manual/foundation/approvals/approvals-events-20261225.webp)
 
@@ -111,10 +109,10 @@ Satu persetujuan dapat memiliki beberapa versi:
 | Candidate | Siap digunakan, belum diaktifkan sebagai versi saat ini |
 | Used | Pernah menerima permohonan; tidak dapat diedit, tetapi masih dapat digunakan kembali |
 
-Setelah sebuah versi menerima permohonan, versi tersebut tidak dapat diubah lagi. Permohonan yang sedang berjalan selesai mengikuti aturannya, dan aturan dari permohonan yang sudah selesai tetap dapat dilihat kembali. Saat Anda perlu melakukan perubahan:
+Setelah sebuah versi menerima permohonan, versi tersebut menjadi hanya-baca, termasuk penangannya. Permohonan yang sedang berjalan selesai mengikuti aturannya, dan aturan dari permohonan yang sudah selesai tetap dapat dilihat kembali. Saat Anda perlu melakukan perubahan:
 
-- **Pro**: klik **Copy as new version** lalu ubah salinannya.
-- **Community**: minta Agen lokal mengubah persetujuan di repositori. Merilisnya kembali akan menghasilkan versi kandidat baru.
+- **Pro**: klik **Copy as new version** di header lalu edit alur atau penangan pada salinannya.
+- **Community**: minta Agen lokal mengubah aturan alur di repositori lalu rilis ulang; jika Anda hanya perlu mengubah penangan di lingkungan ini, klik **Copy as new version** pada halaman versi (atau jalankan `approvals versions copy`) lalu perbarui penangan pada salinannya.
 
 ![Riwayat versi: V2 adalah draf yang menunggu digunakan, dengan tindakan untuk membandingkan, menyalin, mengekspor, menggunakan, atau menghapusnya, sedangkan V1 adalah versi aktif](https://static-docs.nocobase.com/v3/manual/foundation/approvals/version-history-20261225.webp)
 
@@ -138,9 +136,9 @@ Sebelum menggunakan versi baru, pastikan versi tersebut bekerja sesuai kebutuhan
 
 1. **Simulasikan**: masukkan data yang umum untuk melihat langkah mana saja yang dilalui dan siapa yang menanganinya. Simulasi tidak membuat permohonan nyata.
 2. **Jalankan pengujian**: buka **More actions › Test results**, klik **Run tests**, lalu pastikan tidak ada yang gagal.
-3. **Bandingkan**: di **Version history**, klik **Compare with current** di samping versi baru untuk meninjau perubahan pada alur, penangan, dan akses data.
+3. **Lihat perubahan**: buka **View changes** dari **More actions** di header atau **Version history** untuk meninjau **Changes**, **Code changes**, dan **All files** yang mencakup aturan alur, izin field, penangan, akses data, dan notifikasi.
 
-![Membandingkan V2 dengan V1: perubahan dikelompokkan menurut node, pengaturan, teks, dan file](https://static-docs.nocobase.com/v3/manual/foundation/approvals/compare-versions-20261225.webp)
+![Dialog View changes: meninjau Changes, Code changes, dan All files antara V2 dan V1 saat ini di satu tempat](https://static-docs.nocobase.com/v3/manual/foundation/approvals/compare-versions-20261231.webp)
 
 Jika semuanya sudah tepat, klik **Use this version**.
 
@@ -148,7 +146,7 @@ Jika semuanya sudah tepat, klik **Use this version**.
 
 ### Beralih dan rollback
 
-Beralih versi maupun rollback bekerja dengan cara yang sama. Keduanya memerlukan izin "Manage approval flows", dan Agen tidak dapat melakukannya untuk Anda:
+Beralih versi maupun rollback bekerja dengan cara yang sama. Keduanya memerlukan izin "Publish approval flows", dan Agen tidak dapat melakukannya untuk Anda:
 
 1. Buka **Version history** persetujuan lalu temukan versi kandidat atau versi sebelumnya yang diinginkan.
 2. Tinjau perubahan, penangan, dan hasil pengujian.
@@ -156,9 +154,9 @@ Beralih versi maupun rollback bekerja dengan cara yang sama. Keduanya memerlukan
 
 Permohonan yang dimulai sejak saat itu akan mengikuti versi tersebut. Formulir pengajuan yang sudah telanjur terbuka baru akan menggunakan versi baru setelah halaman dimuat ulang.
 
-Sebelum Anda mengonfirmasi, Pro menampilkan daftar perubahan dari versi saat ini, data bisnis apa saja yang dibaca atau ditulis, serta hasil pengujian terbaru:
+Sebelum Anda mengonfirmasi, Pro menampilkan dialog ringkas yang mencantumkan risiko (termasuk persetujuan induk yang memulai persetujuan ini sebagai sub-alur serta penulisan data yang ditambahkan), hasil pengujian terbaru, dan ringkasan perubahan singkat, dilengkapi tombol **View all changes** untuk membuka dialog diff penuh:
 
-![Dialog konfirmasi Pro setelah mengklik Use this version, memuat hasil pengujian dan ringkasan perubahan dari versi saat ini](https://static-docs.nocobase.com/v3/manual/foundation/approvals/use-version-20261225.webp)
+![Dialog konfirmasi Pro setelah mengeklik Use this version, menampilkan pemberitahuan referensi sub-alur, status pengujian, ringkasan perubahan, dan View all changes](https://static-docs.nocobase.com/v3/manual/foundation/approvals/use-version-20261231.webp)
 
 Di Community, versi sebelumnya yang membaca atau menulis data bisnis mungkin menampilkan keterangan bahwa versi perlu di-build ulang. Beri tahu Agen lokal:
 
@@ -216,7 +214,7 @@ Perluas **Git deliveries** di **Version history** untuk melihat waktu, commit, d
 Alur dirilis bersama aplikasi, sementara penangan dipilih di masing-masing lingkungan. Misalnya, akun uji menyetujui di lingkungan pengujian, sedangkan manajer sebenarnya menyetujui di lingkungan produksi.
 
 - **Utamakan peran**: saat seseorang bergabung atau berganti jabatan, Anda cukup menyesuaikan anggota perannya tanpa mengubah alur.
-- **Jika harus menunjuk orang tertentu**: di Pro, pengguna dengan izin "Configure approval participants" memilihnya di desainer lingkungan tersebut. Di Community (atau dari terminal), tetapkan penangan pada versi yang belum digunakan melalui [CLI Aplikasi](../cli-and-mcp.md).
+- **Timpa penangan per lingkungan pada langkah mana pun**: **Specific users** dan departemen yang dipilih berdasarkan nama di desainer disimpan per lingkungan dan tidak disertakan dalam ekspor. Baik di Community maupun Pro, pengguna dengan izin "Configure approval participants" dapat mengganti penangan bawaan langkah mana pun (mulai, persetujuan, penanganan, atau tembusan) untuk lingkungan saat ini; langkah tersebut menampilkan **Modified in this environment** dan menyediakan **Restore default**. Anda juga dapat memperbarui versi yang belum digunakan dari terminal melalui [CLI Aplikasi](../cli-and-mcp.md).
 - **Jangan simpan akun nyata di repositori**: cantumkan akun uji saja di `env.json` (gunakan nama pengguna uji yang jelas berbeda dari akun produksi nyata agar tidak pernah cocok secara tidak sengaja).
 
 Orang yang sudah dipilih secara online akan tetap dipertahankan; rilis hanya mengisi langkah yang masih kosong. Versi yang kekurangan penangan tidak dapat digunakan. Sebelum mengaktifkan versi kiriman, periksa penangannya:
@@ -262,14 +260,14 @@ Ketika alur diedit melalui desainer di aplikasi lokal, beri tahu Agen lokal:
 Saya mengubah persetujuan klaim biaya di desainer aplikasi lokal saya. Sinkronkan versi saat ini kembali ke repositori tanpa menghilangkan perubahan yang sudah ada di sana.
 ```
 
-Agen menggunakan `pull` di balik layar untuk membawa versi tersebut ke dalam repositori, dan `push` untuk menulis perubahan repositori kembali ke basis data pengembangan lokal—Anda tidak perlu menjalankan perintah tersebut secara manual. Jika kedua sisi sama-sama berubah, Agen akan mencantumkan konflik agar tim Anda dapat memutuskan bagian mana yang dipertahankan. Untuk perintah sinkronisasi manual, lihat [Pengembangan › Menyinkronkan file lokal dengan sebuah versi](../../../develop/app/approvals/cli.md#menyinkronkan-file-lokal-dengan-sebuah-versi).
+Agen menggunakan `sync pull` di balik layar untuk membawa versi tersebut ke dalam repositori, dan `sync push` untuk menulis perubahan repositori kembali ke basis data pengembangan lokal—Anda tidak perlu menjalankan perintah tersebut secara manual. Jika kedua sisi sama-sama berubah, Agen akan mencantumkan konflik agar tim Anda dapat memutuskan bagian mana yang dipertahankan. Untuk perintah sinkronisasi manual, lihat [Pengembangan › Menyinkronkan file lokal dengan sebuah versi](../../../develop/app/approvals/cli.md#menyinkronkan-file-lokal-dengan-sebuah-versi).
 
 ## Notifikasi
 
-Baik Community maupun Pro menggunakan notifikasi bawaan aplikasi yang dapat disunting per bahasa pada grup Approvals di **System settings › Notifications › Notification templates**. Perubahan langsung berlaku untuk pengiriman berikutnya, termasuk permohonan yang sedang berjalan; **Restore built-in text** mengembalikan teks ke bawaan aslinya.
+Baik Community maupun Pro menggunakan notifikasi bawaan aplikasi yang dapat disunting per bahasa pada grup Approvals di **System settings › Notifications › Notification templates** (menggunakan templat bawaan bersama di seluruh kanal dengan penimpaan opsional per kanal). Perubahan langsung berlaku untuk pengiriman berikutnya, termasuk permohonan yang sedang berjalan; **Restore built-in text** mengembalikan teks ke bawaan aslinya.
 
-- **Kanal**: pesan dalam aplikasi, email, dan web push secara bawaan; tembusan tidak mengirim email secara bawaan.
-- **Penimpaan alur dan node (Pro)**: timpa pengaturan bawaan [per alur atau per node](config.md#informasi-dasar) di desainer, dengan pengaturan node diprioritaskan di atas pengaturan alur.
+- **Kanal**: pengaturan bawaan secara otomatis mengikuti semua kanal notifikasi yang aktif di aplikasi yang dapat menjangkau pengguna individu (tidak termasuk robot khusus grup), seragam di semua event persetujuan termasuk tembusan.
+- **Penimpaan alur dan node (Pro)**: kelola penimpaan kanal dan teks baik tingkat persetujuan maupun tingkat node pada tab **Notifications** di desainer, dengan aturan node diprioritaskan di atas aturan persetujuan. Community menampilkan kanal bawaan aplikasi dan event yang aktif sebagai informasi hanya-baca pada tab **Notifications** versi.
 
 ### Event notifikasi bawaan
 
@@ -291,7 +289,7 @@ Baik Community maupun Pro menggunakan notifikasi bawaan aplikasi yang dapat disu
 
 Judul dan isi notifikasi mendukung placeholder dinamis:
 
-- **Metadata permohonan dan langkah**: `{{document.title}}`, `{{approval.name}}`, `{{node.name}}`, `{{action.comment}}`, `{{document.url}}`, dan `{{actor.nickname}}`.
+- **Metadata permohonan dan langkah**: `{{document.title}}`, `{{document.documentNo}}` (kembali ke `#<ID>` jika tidak ada format penomoran yang diatur), `{{approval.name}}`, `{{node.name}}`, `{{action.comment}}`, `{{document.url}}`, dan `{{actor.nickname}}`.
 - **Field formulir**: `{{values.<field>}}`, terbatas pada field yang boleh dilihat penerima pada langkah tersebut; field yang tersembunyi dari penerima tidak pernah muncul di dalam notifikasi.
 - **Lokalisasi dan key lokal**: setiap penerima menerima templat dalam bahasa pilihannya (disimpan terpisah per bahasa); pertahankan key lokalisasi yang ada saat mengganti nama atau memindahkan node agar penimpaan tingkat node tetap terhubung.
 
@@ -299,11 +297,11 @@ Judul dan isi notifikasi mendukung placeholder dinamis:
 
 <span class="edition-badge professional" title="Tersedia di edisi Professional dan Enterprise">Professional+</span>
 
-Tanpa pengaturan khusus, persetujuan menggunakan [notifikasi bawaan](config.md#notifikasi) aplikasi. Untuk mengubah penerima, kanal, atau teksnya, timpa pengaturan di salah satu dari dua tempat berikut:
+Semua penimpaan notifikasi tingkat persetujuan dan tingkat node dikelola pada tab tingkat atas **Notifications** di desainer (panel node tidak lagi memiliki tab Notifications terpisah; sebagai gantinya, bagian bawah tab **Settings** node menampilkan ringkasan **Notification settings** yang langsung membuka panel aturan terkait):
 
-- **Seluruh persetujuan**: tab Notifications di desainer.
-- **Satu langkah**: tab Notifications pada node, yang diprioritaskan di atas pengaturan seluruh persetujuan.
+- **Kanal pengiriman**: kartu kebijakan tiga pilihan memungkinkan Anda memilih **Use application defaults**, **Specify channels for this approval**, atau **Turn off all notifications** (mempertahankan aturan tersimpan agar dapat diaktifkan kembali nanti). Di bawahnya, label event yang aktif memungkinkan Anda mempratinjau teks bawaan global atau membuat aturan kustom dengan satu klik.
+- **Aturan kustom**: tabel ringkas mencantumkan semua penimpaan tingkat persetujuan dan tingkat node di satu tempat. Menyunting aturan membuka panel di sisi kanan tempat kanal (ikuti persetujuan / tentukan kanal / jangan kirim) dan teks pesan dikonfigurasi secara terpisah—secara bawaan menggunakan teks **Shared (all channels)** dengan tab opsional per kanal (seperti **Email**) serta pratinjau kanal langsung di bawahnya (email otomatis melampirkan tautan dokumen saat mewarisi teks bersama tanpa `{{document.url}}`). Simpan setiap bahasa secara terpisah.
 
-Gunakan **Insert variable** untuk menyisipkan judul permohonan, nama langkah, atau komentar. Pratinjau di bawahnya menggunakan data contoh. Simpan teks untuk setiap bahasa secara terpisah.
+![Tab Notifications: kartu kebijakan kanal pengiriman dan label event aktif di atas, dengan tabel Custom rules terpadu untuk penimpaan tingkat persetujuan dan tingkat node di bawah](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-notifications-20261231.webp)
 
-![Tab Notifications, menampilkan daftar penerima, kanal, dan sumber teks berdasarkan event](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-notifications-20261225.webp)
+![Panel aturan notifikasi kustom: mengonfigurasi kanal pengiriman, teks pesan bersama atau per kanal, serta pratinjau kanal secara langsung](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-notification-drawer-20261231.webp)

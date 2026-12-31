@@ -57,7 +57,7 @@ description: 申请人、处理人和审批管理员使用审批时的常见问�
 
 ### 为什么不能修改这个版本？
 
-它已经发起过审批单，需要在新版本里修改，见[版本状态](config.md#版本控制)。
+它已经发起过审批单，连同人员配置在内均已冻结，需先点击页头 **复制为新版本** 在副本中修改（社区版与专业版均支持复制版本调整人员），见[版本状态](config.md#版本控制)。另外，直接修改已启用但尚未发起单据的当前版本需要 **发布审批流程** 权限。
 
 ### 代码部署或导入了新版本，为什么新审批单还按旧版本走？
 
@@ -104,5 +104,7 @@ description: 申请人、处理人和审批管理员使用审批时的常见问�
 | `ENV_MISSING` / `ENV_UNUSED` | 环节缺少本环境指定人员（补齐后方可启用），或人员文件残留已不再引用的名单 |
 | `VERSION_ACTIVE` / `VERSION_FROZEN` | 当前生效版本不能由 Agent 直接修改，已发起过单据的版本不可再改；先复制为新版本 |
 | `HOOK_REJECTED` / `HOOK_FAILED` | 事件校验未通过而拦截操作，或同步事件/外部函数执行失败并回滚 |
-| `CODE_NOT_ALLOWED` / `AGENT_NOT_ALLOWED` / `PERMISSION_DENIED` | 缺少“管理审批流程”或对应审批权限，或该高风险操作仅允许人执行 |
+| `CODE_NOT_ALLOWED` / `AGENT_NOT_ALLOWED` / `PERMISSION_DENIED` | 缺少“编辑审批代码”或对应审批权限，或该高风险操作仅允许人执行 |
+| `PARALLEL_INVALID` / `SUBFLOW_INVALID` / `NUMBERING_INVALID` | 并行审批分支少于 2 个、子流程目标/字段映射不合法，或单据编号格式不合法 |
+| `REFERENCE_NOT_FOUND` / `PEOPLE_NOT_PORTABLE` | 流程或本环境人员引用了不存在的部门/角色（阻断启用），或 `flow.json` 写了环境绑定的固定用户/部门 ID（警告） |
 | `KEY_EXISTS` | 审批标识（key）已被占用，请更换其他标识 |

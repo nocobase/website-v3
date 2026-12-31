@@ -23,7 +23,7 @@ Pour les règles personnelles de délégation en cas d'absence, consultez [Dél�
 
 ![Le formulaire d'initiation, affichant à droite le circuit de validation attendu avec les étapes numérotées](https://static-docs.nocobase.com/v3/manual/foundation/approvals/start-form-20261225.webp)
 
-Vous n'avez pas terminé ? Cliquez sur **Save draft** pour reprendre ou supprimer votre brouillon plus tard dans **Started by me**.
+Vous n'avez pas terminé ? Cliquez sur **Save draft** pour reprendre ou supprimer votre brouillon plus tard dans **Started by me › Drafts**. Lorsqu'un flux (tel qu'une étape manuelle de [Sous-flux](nodes.md#sous-flux)) crée un brouillon que vous devez compléter, celui-ci apparaît dans **Started by me › Drafts** avec l'étiquette **To submit**, un compteur rouge sur l'onglet et un lien vers la demande parente.
 
 ## Suivre l'avancement
 
@@ -31,8 +31,11 @@ Ouvrez la demande dans **Started by me**. La barre de progression indique l'éta
 
 - **Relancer l'intervenant** (Pro) : cliquez sur **Remind**, au maximum une fois par heure par demande.
 - **Corriger une demande renvoyée** : ouvrez-la dans l'onglet **Returned** de **Started by me**, effectuez vos modifications puis cliquez sur **Resubmit**. Le circuit redémarre depuis le début.
+- **Avancement de la validation parallèle et des sous-flux** (Pro) : pour une [Validation parallèle](nodes.md#validation-parallèle), **Progress** et **Activity** regroupent chaque branche avec son statut, ses commentaires et son état de clôture anticipée ; pour un [Sous-flux](nodes.md#sous-flux), **Activity** affiche le statut de la validation enfant, les résultats retournés ainsi qu'un lien direct si vous disposez de l'accès pour l'ouvrir. Annuler, interrompre ou supprimer une demande enfant liée à un sous-flux explique d'abord les conséquences sur la demande parente.
 
 Vous recevez une notification lorsque votre demande est approuvée, rejetée ou renvoyée pour correction.
+
+![L'activité de la demande parente dans le centre de validation à deux volets : en attente sur l'étape de sous-flux Advance petty cash et affichant le statut de la demande Petty cash liée](https://static-docs.nocobase.com/v3/manual/foundation/approvals/center-subflow-activity-20261231.webp)
 
 ![Une demande renvoyée dans l'espace de travail à deux volets : sélectionnée sous Started by me › Returned, avec en haut l'auteur du renvoi et son commentaire](https://static-docs.nocobase.com/v3/manual/foundation/approvals/document-returned-20261225.webp)
 
@@ -59,6 +62,10 @@ Vous recevez une notification lorsque votre demande est approuvée, rejetée ou 
 3. Choisissez une action et confirmez ; la liste passe automatiquement à la tâche suivante, ou utilisez `J` et `K` pour naviguer entre les éléments.
 
 ![Une demande ouverte par le responsable dans le centre de validation à deux volets : liste Waiting for me à gauche, zone de commentaire et boutons Approve, Reject et Return à droite](https://static-docs.nocobase.com/v3/manual/foundation/approvals/document-handler-20261225.webp)
+
+Lorsque vous détenez des tâches dans plusieurs branches parallèles — ou à la fois votre propre rôle et une tâche déléguée ou d'ajout de signataire — des onglets apparaissent en haut de la carte de tâche afin que vous puissiez passer de l'une à l'autre et soumettre chaque décision indépendamment.
+
+![Tâches parallèles multibranches dans le centre de validation à deux volets : un même valideur détient les tâches Legal review et Finance review et bascule entre elles via les onglets de la carte de tâche](https://static-docs.nocobase.com/v3/manual/foundation/approvals/center-parallel-tasks-20261231.webp)
 
 Les actions disponibles dépendent du type de nœud et des réglages du circuit :
 

@@ -4,7 +4,7 @@ minimumEdition: professional
 metaDescription: "Pages de formulaire d'étape personnalisées dans NocoBase 3 Pro : limites et repli, configuration de l'hôte, composants @nocobase/approval-ui, modules autorisés et limites de compilation."
 ---
 
-Pro permet de personnaliser les mises en page et contrôles par étape via `steps/start.tsx` (initiation et resoumission) et `steps/<node key>.tsx` (étapes d'approbation, de traitement ou de copie) à l'intérieur du paquet de validation.
+Pro permet de personnaliser les mises en page et contrôles par étape via `steps/start.tsx` (initiation et resoumission) et `steps/<node key>.tsx` (étapes d'approbation, de traitement ou de copie) à l'intérieur du paquet de validation. La rédaction ou l'importation de code de page de formulaire personnalisée requiert la permission à haut risque **Edit approval code** (`approvalFlows.flows/code`).
 
 ## Limites de capacité et repli
 

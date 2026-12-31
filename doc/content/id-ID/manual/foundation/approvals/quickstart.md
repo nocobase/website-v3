@@ -75,7 +75,7 @@ Lanjutkan dengan persetujuan klaim biaya yang dibuat di atas untuk mencoba desai
 
 1. Buka persetujuan klaim biaya di **System settings › Approvals** untuk masuk ke desainer alur, lalu tinjau langkah manajer dan cabang keuangan berdasarkan nominal.
 
-   ![Diagram pada tab Flow design: tinjauan manajer dan tinjauan keuangan berdasarkan nominal, dengan pengaturan node mulai di sebelah kanan](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-flow-20261225.webp)
+   ![Diagram pada tab Flow design: tinjauan manajer, cabang general manager berdasarkan nominal, dan persetujuan bersama keuangan, dengan panel pengaturan node di sebelah kanan](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-flow-20261231.webp)
 
 2. Klik **Simulate** di bagian header, pilih akun karyawan sebagai pemohon, lalu masukkan `1500` sebagai nominal. Pastikan jalur di sebelah kanan melewati tinjauan manajer dan keuangan. Ubah nominal menjadi `800` dan pastikan jalur hanya melewati manajer. Simulasi tidak membuat permohonan nyata.
 
@@ -83,7 +83,7 @@ Lanjutkan dengan persetujuan klaim biaya yang dibuat di atas untuk mencoba desai
 
 ### Tambahkan kemampuan Pro dengan Agen online
 
-Agen online memerlukan model chat. Pertama, [tambahkan layanan dan aktifkan model chat](../models.md#setup-and-operational-essentials) di **System settings › AI › Model services**. Agen baru secara bawaan belum memiliki izin manajemen persetujuan, sehingga administrator juga perlu membukanya di **System settings › AI › Agents**, memilih **Custom scope** pada bagian **Action permissions**, lalu mencentang "View approval flows" dan "Manage approval flows"; lihat [Izin dan batasan Agen online](agent.md#konfigurasi-persetujuan-dengan-agen-online). Setelah itu, gunakan Agen online langsung di browser untuk menambahkan kemampuan Pro ke persetujuan yang ada:
+Agen online memerlukan model chat. Pertama, [tambahkan layanan dan aktifkan model chat](../models.md#setup-and-operational-essentials) di **System settings › AI › Model services**. Agen baru secara bawaan belum memiliki izin manajemen persetujuan, sehingga administrator juga perlu membukanya di **System settings › AI › Agents**, memilih **Custom scope** pada bagian **Action permissions**, lalu mencentang "View approval flows" dan "Manage approval flows" (centang juga "Edit approval code" saat menulis hook atau halaman langkah kustom); lihat [Izin dan batasan Agen online](agent.md#online-agent-permissions-and-limits). Setelah itu, gunakan Agen online langsung di browser untuk menambahkan kemampuan Pro ke persetujuan yang ada:
 
 1. Di desainer klaim biaya, klik **Ask Agent** lalu kirimkan:
 
@@ -95,6 +95,6 @@ Agen online memerlukan model chat. Pertama, [tambahkan layanan dan aktifkan mode
 
    ![Draf V2 di desainer, dengan penanda pada nomor versi, kondisi nominal, dan tinjauan keuangan](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-version-20261226.webp)
 
-3. Tinjau hasil pengujian lalu klik **Use this version** untuk mengaktifkan V2. Ketika keuangan membuka tugas tertunda di pusat persetujuan, tindakan Pro seperti **Transfer** dan **Add signer** tersedia di bawah menu **More** pada kartu tugas.
+3. Tinjau hasil pengujian lalu klik **Use this version** (memerlukan izin "Publish approval flows") untuk mengaktifkan V2. Ketika keuangan membuka tugas tertunda di pusat persetujuan, tindakan Pro seperti **Transfer** dan **Add signer** tersedia di bawah menu **More** pada kartu tugas.
 
    ![Kartu tugas Pro di pusat persetujuan dua panel: menu More menyediakan Transfer, dan tindakan kustom atau Add signer muncul saat diaktifkan pada langkah tersebut](https://static-docs.nocobase.com/v3/manual/foundation/approvals/task-more-menu-20261225.webp)

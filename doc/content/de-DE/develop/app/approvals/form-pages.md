@@ -4,7 +4,7 @@ minimumEdition: professional
 metaDescription: "Eigene Freigabe-Formularseiten in NocoBase 3 Pro: Funktionsgrenzen und Fallback, Host-Einrichtung, @nocobase/approval-ui-Komponenten, zulässige Module und Kompilierungsgrenzen."
 ---
 
-Pro erlaubt die Anpassung von Layouts und Steuerelementen je Schritt über `steps/start.tsx` (Start und erneutes Einreichen) sowie `steps/<node key>.tsx` (Freigabe-, Bearbeitungs- oder Kopieschritte) im Freigabepaket.
+Pro erlaubt die Anpassung von Layouts und Steuerelementen je Schritt über `steps/start.tsx` (Start und erneutes Einreichen) sowie `steps/<node key>.tsx` (Freigabe-, Bearbeitungs- oder Kopieschritte) im Freigabepaket. Das Schreiben oder Importieren von Code für eigene Formularseiten erfordert die kritische Berechtigung **Edit approval code** (`approvalFlows.flows/code`).
 
 ## Funktionsgrenzen und Fallback
 

@@ -4,7 +4,7 @@ minimumEdition: professional
 metaDescription: "Halaman formulir langkah persetujuan kustom di NocoBase 3 Pro: batas kemampuan dan fallback, penyiapan host, komponen @nocobase/approval-ui, modul yang diizinkan, dan batas kompilasi."
 ---
 
-Pro memungkinkan kustomisasi tata letak dan kontrol per langkah melalui `steps/start.tsx` (mulai dan pengajuan ulang) serta `steps/<node key>.tsx` (langkah persetujuan, penanganan, atau tembusan) di dalam paket persetujuan.
+Pro memungkinkan kustomisasi tata letak dan kontrol per langkah melalui `steps/start.tsx` (mulai dan pengajuan ulang) serta `steps/<node key>.tsx` (langkah persetujuan, penanganan, atau tembusan) di dalam paket persetujuan. Menulis atau mengimpor kode halaman formulir kustom memerlukan izin berisiko tinggi **Edit approval code** (`approvalFlows.flows/code`).
 
 ## Batas kemampuan dan mekanisme fallback
 

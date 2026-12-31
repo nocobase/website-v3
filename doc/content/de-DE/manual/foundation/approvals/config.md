@@ -19,20 +19,20 @@ Der Ablauf-Designer ist Bestandteil von Pro; siehe [Pro installieren](quickstart
 
 - **Name, Symbol und Kategorie**: direkt im oberen Seitenbereich anpassbar.
 - **Starteinstieg**: Startbeschreibung formulieren und festlegen, wer Anträge starten darf.
-- **Antragsanzeige**: Titel- und Zusammenfassungsfelder konfigurieren. Felder, die für einen Schritt verborgen sind, erscheinen dort nicht in der Zusammenfassung.
-- **Druck**: Hinterlegen Sie eigene Word-Vorlagen (`.docx`) Ihres Unternehmens, befüllen Sie sie per Variablen mit den Freigabeinhalten und bestimmen Sie, wann und von wem sie gedruckt werden dürfen. Vorlagen werden zusammen mit der Version gespeichert; ohne Vorlage wird das integrierte Standarddokument verwendet.
+- **Antragsanzeige**: Legen Sie Titelvorlage, das Format für **Document number** und Zusammenfassungsfelder fest. Dokumentnummern kombinieren Datumsbestandteile (`{{YYYY}}`, `{{YY}}`, `{{MM}}`, `{{DD}}` mit beliebigen Trennzeichen) frei mit einem Laufnummern-Platzhalter (z. B. `{{0000}}`), setzen sich automatisch nach der kleinsten Datumseinheit zurück und werden live in der Vorschau angezeigt; beim ersten Einreichen vergeben, erscheinen sie in Listen, Details, Druckansichten, Exporten, Benachrichtigungen und der Suche (leer lassen, um Dokument-IDs anzuzeigen). Felder, die für einen Schritt verborgen sind, erscheinen dort nicht in der Zusammenfassung.
+- **Druck**: Hinterlegen Sie eigene Word-Vorlagen (`.docx`) Ihres Unternehmens, befüllen Sie sie per Variablen mit den Freigabeinhalten und bestimmen Sie, wann und von wem sie gedruckt werden dürfen. Vorlagen werden zusammen mit der Version gespeichert; ohne Vorlage wird das integrierte Standarddokument verwendet. Das Drucken des Standarddokuments funktioniert auch dann weiter, wenn das Template-Print-Plugin nicht installiert oder registriert ist.
 
-![Der Tab Basic information mit Starteinstieg und Antragsanzeige](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-basic-20261225.webp)
+![Der Tab Basic information mit Starterkreis, Titelvorlage, Dokumentnummernformat und Vorschau der Aufgabenliste](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-basic-20261231.webp)
 
 ### Wann Änderungen möglich sind
 
 | Status der Version | Bearbeitbar? |
 | --- | --- |
-| Noch nie ein Antrag eingegangen | Ja |
-| Aktiv verwendet, noch kein Antrag | Ja, wirksam ab dem nächsten Antrag |
-| Mindestens ein Antrag eingegangen | Nein, zuerst kopieren |
+| Kandidat ohne bisherigen Antrag | Ja |
+| Aktiv verwendet, noch kein Antrag | Direkt mit „Publish approval flows“; andernfalls zuerst kopieren |
+| Mindestens ein Antrag eingegangen | Nein (einschließlich Personen); zuerst im Kopf auf **Copy as new version** klicken |
 
-Klicken Sie auf **Copy as new version** und bearbeiten Sie die Kopie. Neue Anträge folgen ihr erst, nachdem ein Mensch sich entscheidet, [die Version zu verwenden](config.md#versionskontrolle).
+Ein Klick auf **Copy as new version** öffnet die Kopie direkt an demselben Schritt, sodass Sie nahtlos weiterarbeiten können. Neue Anträge folgen ihr erst, nachdem eine Person mit Veröffentlichungsberechtigung sich entscheidet, [die Version zu verwenden](config.md#versionskontrolle).
 
 <span id="basic-information"></span>
 
@@ -52,26 +52,24 @@ Für mehrzeilige Angaben – etwa Bestellpositionen – nutzen Sie ein Untertabe
 
 Klicken Sie im Ablaufdiagramm zwischen zwei Schritten auf **＋**, um einen Knoten einzufügen, und klicken Sie auf einen Knoten, um dessen Einstellungen zu öffnen.
 
-![Das Diagramm im Tab Flow design: eine Manager-Prüfung und eine betragsabhängige Finanzprüfung mit den Einstellungen des Startknotens rechts](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-flow-20261225.webp)
+![Das Diagramm im Tab Flow design: oben die Ansichten Diagram, Node list und Events, rechts das Knoten-Einstellungspanel](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-flow-20261231.webp)
 
-Details zu den einzelnen Knotentypen (Start, Freigabe, Bearbeitung, Verzweigung, Kopie, Unterablauf), Bearbeiterregeln, Abstimmungsverfahren, Aktionen und Feldberechtigungen finden Sie unter [Knotentypen](nodes.md).
+Details zu den einzelnen Knotentypen (Start, Freigabe, Bearbeitung, Verzweigung, parallele Freigabe, Kopie und Unterablauf), Bearbeiterregeln, Abstimmungsverfahren, Aktionen und Feldberechtigungen finden Sie unter [Knotentypen](nodes.md).
 
 ### Eine Person ersetzen
 
-Bei einem Positionswechsel klicken Sie in der Ansicht **Node list** auf **Replace a person**, um die betreffende Person in allen Knoten zu ersetzen, in denen sie direkt benannt ist.
+Bei einem Positionswechsel können Sie sowohl in Community als auch in Pro in der Ansicht **Node list** auf **Replace a person** klicken, um die betreffende Person in allen Knoten zu ersetzen, in denen sie direkt benannt ist.
 
-- Geändert wird ausschließlich die aktuell geöffnete Version. Andere Versionen und andere Freigaben bleiben unberührt.
+- Geändert wird ausschließlich die aktuell geöffnete Version. Andere Versionen und andere Freigaben bleiben unberührt; kopieren Sie eine genutzte Version zuerst.
 - Ersetzt werden nur direkt eingetragene Personen. Rollen und Abteilungen bleiben unverändert.
 - Laufende Anträge bleiben bei ihren bisherigen Bearbeitern; nutzen Sie bei Bedarf eine [Aufgabenübergabe](manage.md#task-handover).
 
-### Ereignis- und Code-Ansichten
+### Ereignisansicht und View changes
 
-Im Bereich **Flow design** stehen zwei zusätzliche Ansichten zur Prüfung einer Freigabe bereit. Sie sind exklusiv im Pro-Designer verfügbar; Community bietet lediglich ein schreibgeschütztes Diagramm und die Knotenliste.
+**Flow design** bietet drei Ansichten – **Diagram**, **Node list** und **Events** –, wobei Community ebenfalls die schreibgeschützte Ansicht **Events** enthält:
 
-Der Quelltext in beiden Ansichten ist schreibgeschützt – Änderungen an Ereignisse und Code-Logik überlassen Sie dem Online- oder einem lokalen Agenten. Lediglich `flow.json` lässt sich im rechten Knotenpanel direkt anpassen.
-
-- **Ereignisse**: listet auf, was die Freigabe zu welchem Zeitpunkt automatisch ausführt und welche Tabellen sie liest oder schreibt. Aktivieren Sie **Nur definierte anzeigen**, um ungenutzte Zeitpunkte auszublenden. Klicken Sie für Änderungen auf **Agent um Änderung bitten**; siehe [Entwickeln › Ereignisse](../../../develop/app/approvals/hooks.md).
-- **Code**: Zeigt alle Dateien der Freigabe samt Suche und Unterschieden zur aktuellen Version; was jede Datei bewirkt, finden Sie unter [Aufbau eines Freigabepakets](../../../develop/app/approvals/definition.md). Ist `flow.json` geöffnet, erscheinen rechts die Einstellungen des passenden Knotens.
+- **Events**: Listet auf, was die Freigabe zu welchem Zeitpunkt automatisch ausführt und welche Tabellen sie liest oder schreibt. Aktivieren Sie **Defined only**, um ungenutzte Zeitpunkte auszublenden. Klicken Sie in Pro auf **Ask the Agent to change it**, um Ereigniscode anzupassen; siehe [Entwickeln › Ereignisse](../../../develop/app/approvals/hooks.md) für Auslösezeitpunkte und Prüfpunkte.
+- **View changes**: Ersetzt die eigenständige Code-Ansicht und fasst Versionsunterschiede, Code-Diffs und alle Paketdateien in einem einzigen Dialog **View changes** zusammen (erreichbar über **More actions** im Kopf, den Versionsverlauf, Änderungs-Badges im Diagramm oder den Aktivierungsdialog). Er bietet die Tabs **Changes**, **Code changes** und **All files** (oder **View source**, das direkt **All files** öffnet, wenn keine Vergleichsbasis vorliegt). Quelldateien sind schreibgeschützt; lassen Sie Anpassungen von einem Online- oder lokalen Agenten vornehmen. Was jede Datei bewirkt, finden Sie unter [Aufbau eines Freigabepakets](../../../develop/app/approvals/definition.md).
 
 ![Die Ansicht Events mit allen automatischen Aktionen nach Zeitpunkt samt Auslösern und den gelesenen oder beschriebenen Tabellen](https://static-docs.nocobase.com/v3/manual/foundation/approvals/approvals-events-20261225.webp)
 
@@ -111,10 +109,10 @@ Eine Freigabe kann mehrere Versionen umfassen:
 | Candidate | Einsatzbereit, noch nicht als aktuelle Version aktiviert |
 | Used | Hat bereits Anträge erhalten; nicht mehr bearbeitbar, aber wiederverwendbar |
 
-Sobald zu einer Version ein Antrag eingegangen ist, lässt sie sich nicht mehr bearbeiten. Laufende Anträge folgen ihren Regeln bis zum Abschluss, und die Regeln abgeschlossener Anträge bleiben nachvollziehbar. Wenn Änderungen nötig sind:
+Sobald zu einer Version ein Antrag eingegangen ist, wird sie einschließlich ihrer Personen schreibgeschützt. Laufende Anträge folgen ihren Regeln bis zum Abschluss, und die Regeln abgeschlossener Anträge bleiben nachvollziehbar. Wenn Änderungen nötig sind:
 
-- **Pro**: Klicken Sie auf **Copy as new version** und bearbeiten Sie die Kopie.
-- **Community**: Lassen Sie einen lokalen Agenten die Freigabe im Repository ändern. Ein erneutes Release erzeugt eine neue Kandidatenversion.
+- **Pro**: Klicken Sie im Kopf auf **Copy as new version** und bearbeiten Sie Ablauf oder Personen in der Kopie.
+- **Community**: Lassen Sie einen lokalen Agenten die Ablaufregeln im Repository ändern und erneut ausliefern; wenn Sie lediglich die Personen dieser Umgebung anpassen möchten, klicken Sie auf der Versionsseite auf **Copy as new version** (oder führen Sie `approvals versions copy` aus) und aktualisieren Sie die Personen in der Kopie.
 
 ![Versionsverlauf: V2 ist ein Entwurf, der auf seine Aktivierung wartet – mit Aktionen zum Vergleichen, Kopieren, Exportieren, Verwenden oder Löschen – und V1 ist die aktive Version](https://static-docs.nocobase.com/v3/manual/foundation/approvals/version-history-20261225.webp)
 
@@ -138,9 +136,9 @@ Vergewissern Sie sich vor dem Einschalten einer neuen Version, dass sie wie gew�
 
 1. **Simulieren**: Geben Sie typische Beispieldaten ein, um die durchlaufenen Schritte und Bearbeiter zu prüfen. Es wird kein echter Antrag angelegt.
 2. **Tests ausführen**: Öffnen Sie **More actions › Test results**, klicken Sie auf **Run tests** und stellen Sie sicher, dass alle Tests bestehen.
-3. **Vergleichen**: Klicken Sie in **Version history** neben der neuen Version auf **Compare with current**, um Änderungen an Ablauf, Bearbeitern und Datenzugriffen zu prüfen.
+3. **Änderungen prüfen**: Öffnen Sie **View changes** über **More actions** im Kopf oder **Version history**, um **Changes**, **Code changes** und **All files** für Ablaufregeln, Feldberechtigungen, Personen, Datenzugriffe und Benachrichtigungen zu prüfen.
 
-![Vergleich von V2 mit V1: Änderungen aufgeschlüsselt nach Knoten, Einstellungen, Texten und Dateien](https://static-docs.nocobase.com/v3/manual/foundation/approvals/compare-versions-20261225.webp)
+![Der Dialog View changes: Changes, Code changes und All files zwischen V2 und der aktuellen V1 an einer Stelle prüfen](https://static-docs.nocobase.com/v3/manual/foundation/approvals/compare-versions-20261231.webp)
 
 Wenn alles stimmt, klicken Sie auf **Use this version**.
 
@@ -148,7 +146,7 @@ Wenn alles stimmt, klicken Sie auf **Use this version**.
 
 ### Wechseln und zurücksetzen
 
-Wechseln und Zurücksetzen funktionieren identisch. Beide erfordern die Berechtigung „Manage approval flows“ und können nicht von einem Agenten ausgeführt werden:
+Wechseln und Zurücksetzen funktionieren identisch. Beide erfordern die Berechtigung „Publish approval flows“ und können nicht von einem Agenten ausgeführt werden:
 
 1. Öffnen Sie **Version history** der Freigabe und suchen Sie die gewünschte Kandidaten- oder Vorgängerversion.
 2. Prüfen Sie Änderungen, Bearbeiter und Testergebnisse.
@@ -156,9 +154,9 @@ Wechseln und Zurücksetzen funktionieren identisch. Beide erfordern die Berechti
 
 Ab sofort gestartete Anträge folgen dieser Version. Ein bereits geöffnetes Startformular übernimmt sie erst nach dem Neuladen.
 
-Vor Ihrer Bestätigung zeigt Pro an, was sich gegenüber der aktuellen Version geändert hat, welche Geschäftsdaten gelesen oder geschrieben werden und wie die letzten Tests ausgefallen sind:
+Vor Ihrer Bestätigung zeigt Pro einen kompakten Dialog mit Risiken (einschließlich übergeordneter Freigaben, die diese Freigabe als Unterablauf starten, sowie hinzugefügter Datenschreibvorgänge), dem jüngsten Testergebnis und einer kompakten Änderungsübersicht; über **View all changes** öffnen Sie den vollständigen Vergleichsdialog:
 
-![Der Pro-Bestätigungsdialog nach Klick auf Use this version mit Testergebnis und Übersicht der Änderungen gegenüber der aktuellen Version](https://static-docs.nocobase.com/v3/manual/foundation/approvals/use-version-20261225.webp)
+![Der Pro-Bestätigungsdialog nach Klick auf Use this version mit Hinweis auf Unterablauf-Referenzen, Teststatus, Änderungsübersicht und View all changes](https://static-docs.nocobase.com/v3/manual/foundation/approvals/use-version-20261231.webp)
 
 In Community kann bei einer früheren Version mit Geschäftsdaten-Zugriff der Hinweis erscheinen, dass sie neu gebaut werden muss. Weisen Sie einen lokalen Agenten an:
 
@@ -216,7 +214,7 @@ Klappen Sie in **Version history** den Bereich **Git deliveries** auf, um Zeitpu
 Der Ablauf wird mit der Anwendung ausgeliefert, die konkreten Bearbeiter hingegen je Umgebung hinterlegt – etwa Testkonten in der Testumgebung und die echte Führungskraft in Produktion.
 
 - **Rollen bevorzugen**: Bei Ein- oder Austritten passen Sie lediglich die Rollenmitgliedschaften an, nicht den Ablauf.
-- **Wenn es eine konkrete Person sein muss**: In Pro wählt eine Person mit der Berechtigung „Configure approval participants“ sie im Designer der jeweiligen Umgebung aus. In Community (oder über das Terminal) weisen Sie Bearbeiter für unbenutzte Versionen über die [App-CLI](../cli-and-mcp.md) zu.
+- **Personen pro Umgebung an jedem Schritt überschreiben**: **Specific users** und im Designer namentlich gewählte Abteilungen werden ausschließlich für die aktuelle Umgebung gespeichert und beim Export ausgelassen. Sowohl in Community als auch in Pro kann eine Person mit „Configure approval participants“ die Standardpersonen jedes Schritts (Start, Freigabe, Bearbeitung oder Kopie) für die aktuelle Umgebung ersetzen; der Schritt zeigt dann **Modified in this environment** an und bietet **Restore default**. Unbenutzte Versionen lassen sich auch über das Terminal mit der [App-CLI](../cli-and-mcp.md) aktualisieren.
 - **Keine echten Personen ins Repository**: Hinterlegen Sie in `env.json` ausschließlich Testkonten (verwenden Sie Test-Benutzernamen, die sich klar von echten Produktivkonten unterscheiden, damit es nie zu versehentlichen Übereinstimmungen kommt).
 
 Online bereits ausgewählte Personen bleiben erhalten; ein Release befüllt ausschließlich noch leere Schritte. Eine Version ohne vollständige Bearbeiter lässt sich nicht aktivieren. Prüfen Sie die Bearbeiter, bevor Sie eine ausgelieferte Version aktivieren:
@@ -262,14 +260,14 @@ Wenn ein Ablauf im Designer der lokalen Anwendung bearbeitet wurde, weisen Sie e
 Ich habe die Spesenabrechnungs-Freigabe im Designer meiner lokalen Anwendung geändert. Synchronisiere die aktuelle Version zurück ins Repository, ohne bereits dort vorhandene Änderungen zu verlieren.
 ```
 
-Der Agent verwendet im Hintergrund `pull`, um die Version ins Repository zu übernehmen, und `push`, um Änderungen aus dem Repository in die lokale Entwicklungsdatenbank zurückzuschreiben – Sie müssen diese Befehle nicht manuell ausführen. Wurden beide Seiten verändert, listet der Agent die Konflikte auf, damit Ihr Team entscheiden kann, welche Version Vorrang hat. Manuelle Synchronisierungsbefehle finden Sie unter [Entwickeln › Lokale Dateien mit einer Version synchronisieren](../../../develop/app/approvals/cli.md#lokale-dateien-mit-einer-version-synchronisieren).
+Der Agent verwendet im Hintergrund `sync pull`, um die Version ins Repository zu übernehmen, und `sync push`, um Änderungen aus dem Repository in die lokale Entwicklungsdatenbank zurückzuschreiben – Sie müssen diese Befehle nicht manuell ausführen. Wurden beide Seiten verändert, listet der Agent die Konflikte auf, damit Ihr Team entscheiden kann, welche Version Vorrang hat. Manuelle Synchronisierungsbefehle finden Sie unter [Entwickeln › Lokale Dateien mit einer Version synchronisieren](../../../develop/app/approvals/cli.md#lokale-dateien-mit-einer-version-synchronisieren).
 
 ## Benachrichtigungen
 
-Community und Pro nutzen beide die Standardbenachrichtigungen der Anwendung, die Sie pro Sprache in der Gruppe Approvals unter **System settings › Notifications › Notification templates** bearbeiten. Änderungen wirken sofort für alle folgenden Zustellungen, einschließlich laufender Anträge; mit **Restore built-in text** stellen Sie den Standardtext wieder her.
+Community und Pro nutzen beide die Standardbenachrichtigungen der Anwendung, die Sie pro Sprache in der Gruppe Approvals unter **System settings › Notifications › Notification templates** bearbeiten (mit einer gemeinsamen Standardvorlage für alle Kanäle sowie optionalen kanalspezifischen Überschreibungen). Änderungen wirken sofort für alle folgenden Zustellungen, einschließlich laufender Anträge; mit **Restore built-in text** stellen Sie den Standardtext wieder her.
 
-- **Kanäle**: Standardmäßig In-App-Nachrichten, E-Mail und Web-Push; Kopien versenden standardmäßig keine E-Mail.
-- **Überschreibungen je Ablauf und Knoten (Pro)**: Überschreiben Sie die Standards im Designer [je Ablauf oder je Knoten](config.md#basisinformationen), wobei Knoteneinstellungen Vorrang vor Ablaufeinstellungen haben.
+- **Kanäle**: Standardmäßig folgen sie automatisch allen aktivierten Benachrichtigungskanälen der Anwendung, die einzelne Benutzer erreichen können (ausgenommen reine Gruppen-Bots), einheitlich für alle Freigabeereignisse einschließlich Kopien.
+- **Überschreibungen je Ablauf und Knoten (Pro)**: Verwalten Sie Kanal- und Textüberschreibungen auf Freigabe- und Knotenebene gemeinsam im Tab **Notifications** des Designers, wobei Knotenregeln Vorrang vor Ablaufregeln haben. Community zeigt die Standardkanäle der Anwendung und aktiven Ereignisse im Tab **Notifications** der Version schreibgeschützt an.
 
 ### Integrierte Benachrichtigungsereignisse
 
@@ -291,7 +289,7 @@ Community und Pro nutzen beide die Standardbenachrichtigungen der Anwendung, die
 
 Benachrichtigungstitel und -texte unterstützen dynamische Platzhalter:
 
-- **Antrags- und Schrittmetadaten**: `{{document.title}}`, `{{approval.name}}`, `{{node.name}}`, `{{action.comment}}`, `{{document.url}}` und `{{actor.nickname}}`.
+- **Antrags- und Schrittmetadaten**: `{{document.title}}`, `{{document.documentNo}}` (fällt auf `#<ID>` zurück, wenn kein Nummernformat festgelegt ist), `{{approval.name}}`, `{{node.name}}`, `{{action.comment}}`, `{{document.url}}` und `{{actor.nickname}}`.
 - **Formularfelder**: `{{values.<field>}}`, beschränkt auf die für den Empfänger in diesem Schritt sichtbaren Felder; für den Empfänger verborgene Felder erscheinen niemals in der Benachrichtigung.
 - **Lokalisierung und Sprachschlüssel**: Jeder Empfänger erhält die Vorlage in seiner bevorzugten Sprache (pro Sprache getrennt gespeichert); behalten Sie beim Umbenennen oder Verschieben von Knoten bestehende Sprachschlüssel bei, damit Überschreibungen auf Knotenebene zugeordnet bleiben.
 
@@ -299,11 +297,11 @@ Benachrichtigungstitel und -texte unterstützen dynamische Platzhalter:
 
 <span class="edition-badge professional" title="Verfügbar in der Professional- und Enterprise-Edition">Professional+</span>
 
-Ohne eigene Einstellungen verwendet eine Freigabe die [Standardbenachrichtigungen](config.md#benachrichtigungen) der Anwendung. Um Empfänger, Kanäle oder Texte anzupassen, überschreiben Sie diese an einer von zwei Stellen:
+Alle Benachrichtigungsüberschreibungen auf Freigabe- und Knotenebene werden zentral im obersten Tab **Notifications** des Designers verwaltet (das Knotenpanel besitzt keinen eigenen Notifications-Tab mehr; stattdessen zeigt der untere Bereich des Knoten-Tabs **Settings** eine kompakte Übersicht **Notification settings**, die direkt zur passenden Regel-Seitenleiste springt):
 
-- **Für die gesamte Freigabe**: im Tab **Notifications** des Designers.
-- **Für einen einzelnen Schritt**: im Tab **Notifications** des jeweiligen Knotens – diese Einstellung hat Vorrang vor der gesamten Freigabe.
+- **Zustellkanäle**: Über eine dreistufige Richtlinienkarte wählen Sie **Use application defaults**, **Specify channels for this approval** oder **Turn off all notifications** (gespeicherte Regeln bleiben für ein späteres Wiedereinschalten erhalten). Darunter lassen sich über aktive Ereignis-Badges die globalen Standardtexte vorschauen oder mit einem Klick eigene Regeln anlegen.
+- **Benutzerdefinierte Regeln**: Eine kompakte Tabelle listet alle Überschreibungen auf Freigabe- und Knotenebene an einer Stelle auf. Beim Bearbeiten einer Regel öffnet sich rechts eine Seitenleiste, in der Kanäle (der Freigabe folgen / Kanäle festlegen / nicht senden) und Nachrichtentext getrennt konfiguriert werden – standardmäßig als **Shared (all channels)**-Text mit optionalen kanalbezogenen Tabs (z. B. **Email**) und einer Live-Kanalvorschau darunter (E-Mails hängen den Dokumentlink automatisch an, wenn sie gemeinsamen Text ohne `{{document.url}}` übernehmen). Speichern Sie jede Sprache separat.
 
-Mit **Insert variable** fügen Sie Antragstitel, Schrittnamen oder Kommentare ein. Die Vorschau darunter verwendet Beispieldaten. Speichern Sie jede Sprache separat.
+![Der Tab Notifications: oben die Richtlinienkarte für Zustellkanäle und aktive Ereignis-Badges, darunter eine einheitliche Tabelle Custom rules für Überschreibungen auf Freigabe- und Knotenebene](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-notifications-20261231.webp)
 
-![Der Tab Notifications mit Übersicht über Empfänger, Kanäle und Textquelle je Ereignis](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-notifications-20261225.webp)
+![Seitenleiste für benutzerdefinierte Benachrichtigungsregeln: Konfiguration von Zustellkanälen, gemeinsamem oder kanalspezifischem Text und Live-Kanalvorschau](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-notification-drawer-20261231.webp)

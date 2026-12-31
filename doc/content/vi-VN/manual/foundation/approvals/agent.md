@@ -79,13 +79,13 @@ Agent trực tuyến có ba điểm truy cập trong giao diện quản trị:
 
 ![Yêu cầu agent trực tuyến trong trang quản lý phê duyệt tạo quy trình mua sắm thiết bị; khung trao đổi liệt kê rõ những gì agent làm được và không làm được](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-create-request-20261225.webp)
 
-Sau khi hoàn thành thay đổi, agent sẽ báo cáo những mục đã cập nhật, kết quả kiểm tra và cách các bộ dữ liệu mẫu tiêu biểu đi qua luồng:
+Sau khi hoàn thành thay đổi, agent sẽ báo cáo những mục đã cập nhật, kết quả kiểm tra và cách các bộ dữ liệu mẫu tiêu biểu đi qua luồng. Khi một lượt chỉnh sửa các tệp trong gói phê duyệt, thẻ **Changes this turn** sẽ xuất hiện ngay bên dưới phản hồi (liệt kê tệp đã sửa kèm số dòng thêm/xóa, lưu trong 30 ngày); nhấn vào bất kỳ tệp nào để mở hộp thoại **View changes** hợp nhất riêng cho lượt đó, kèm công tắc chuyển sang xem toàn bộ thay đổi so với phiên bản đang chạy:
 
 ![Phản hồi của agent gồm kết quả kiểm thử, các thiết lập mặc định có thể điều chỉnh và những bước cần con người tiếp nhận](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-reply-20261225.webp)
 
 Tiếp theo, rà soát kết quả trong trình thiết kế qua ba bước (lấy ví dụ bản nháp V2 của quy trình thanh toán chi phí):
 
-1. **Kiểm tra phiên bản và luồng**: xác nhận số phiên bản khớp với phản hồi của agent (①), điều kiện và mốc số tiền đúng yêu cầu (②), đồng thời xem lại từng bước được đánh dấu `Changed` (③).
+1. **Kiểm tra phiên bản và luồng**: xác nhận số phiên bản khớp với phản hồi của agent (①), điều kiện và mốc số tiền đúng yêu cầu (②), đồng thời xem lại từng bước được đánh dấu `Changed` (③); nhấn vào huy hiệu thay đổi hoặc **More actions › View changes** trên thanh tiêu đề để kiểm tra đầy đủ các thay đổi có cấu trúc, diff mã nguồn và toàn bộ tệp.
 
    ![Bản nháp V2 trong trình thiết kế với các vị trí số phiên bản, điều kiện số tiền và bước tài chính đồng duyệt được đánh dấu](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-version-20261226.webp)
 
@@ -93,9 +93,9 @@ Tiếp theo, rà soát kết quả trong trình thiết kế qua ba bước (l�
 
    ![Hộp thoại kết quả kiểm thử đánh dấu số ca đạt và danh sách các ca kiểm thử](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-tests-20261226.webp)
 
-3. **Kiểm tra tóm tắt thay đổi**: nhấn **Use this version** rồi rà soát kết quả kiểm thử (①), điểm khác biệt so với phiên bản hiện tại (②) và phạm vi đọc ghi dữ liệu nghiệp vụ (③) trước khi xác nhận.
+3. **Kiểm tra tóm tắt thay đổi và kích hoạt**: người có quyền "Publish approval flows" nhấn **Use this version** rồi rà soát các rủi ro (bao gồm tham chiếu luồng con và phạm vi truy cập dữ liệu mới thêm), trạng thái kiểm thử cùng tóm tắt thay đổi ngắn gọn trước khi xác nhận — nhấn **View all changes** bất cứ khi nào cần kiểm tra từng tệp.
 
-   ![Hộp thoại xác nhận trước khi dùng V2 với các mục kết quả kiểm thử, tóm tắt thay đổi và quyền truy cập dữ liệu được đánh dấu](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-changes-20261226.webp)
+   ![Hộp thoại xác nhận trước khi dùng V2, hiển thị cảnh báo tham chiếu luồng con, trạng thái kiểm thử, tóm tắt thay đổi và nút View all changes](https://static-docs.nocobase.com/v3/manual/foundation/approvals/use-version-20261231.webp)
 
 Nếu mọi thứ đều chính xác, xác nhận để kích hoạt; nếu chưa ổn, hủy bỏ và tiếp tục yêu cầu agent tinh chỉnh.
 
@@ -110,24 +110,25 @@ Agent trực tuyến hành động thay bạn và không bao giờ vượt quá 
 | Thao tác mong muốn | Quyền cần chọn |
 | --- | --- |
 | Xem quy trình phê duyệt và phiên bản | View approval flows |
-| Tạo và chỉnh sửa luồng | View approval flows, Manage approval flows |
-| Chỉ điều chỉnh người xử lý | View approval flows, Configure approval participants |
+| Tạo và chỉnh sửa luồng (không chứa mã) | View approval flows, Manage approval flows |
+| Viết hook sự kiện và mã trang bước tùy chỉnh | View approval flows, Manage approval flows, Edit approval code |
+| Chỉ điều chỉnh người xử lý cho môi trường hiện tại | View approval flows, Configure approval participants |
 
 > [!NOTE]
-> Với tùy chọn "Follow current user (business operations only)", agent hoàn toàn không có quyền quản lý phê duyệt và thậm chí không xem được các quy trình. Quyền "Manage approval flows" tương đương quyền quản trị viên hệ thống và chỉ nên cấp cho quản trị viên hệ thống.
+> Với tùy chọn "Follow current user (business operations only)", agent hoàn toàn không có quyền quản lý phê duyệt và thậm chí không xem được các quy trình. Quyền "Edit approval code" cho phép viết hook sự kiện có quyền truy cập cơ sở dữ liệu cấp hệ thống, còn "Publish approval flows" kiểm soát việc kích hoạt phiên bản và bật quy trình — cả hai đều là quyền rủi ro cao và chỉ nên cấp cho quản trị viên hệ thống.
 
 Những thao tác rủi ro cao sau đây chỉ có con người mới được thực hiện; agent sẽ đưa đường dẫn tới trang tương ứng để bạn tự thao tác:
 
-- Chuyển sang dùng một phiên bản, hoặc bật và tắt quy trình phê duyệt.
+- Chuyển sang dùng một phiên bản, hoặc bật và tắt quy trình phê duyệt (sandbox trực tuyến không bao giờ cho phép agent xác nhận phát hành ngay cả khi có quyền "Publish approval flows").
 - Nhập quy trình phê duyệt, hoặc xóa quy trình hay phiên bản.
-- Xem hoặc xử lý yêu cầu do người khác gửi, hoặc thực hiện bàn giao tác vụ.
+- Xem hoặc xử lý yêu cầu do người khác gửi, khắc phục sự cố luồng con, hoặc thực hiện bàn giao tác vụ.
 
 Việc chỉnh sửa trực tuyến còn có các giới hạn sau:
 
-- Trước khi sửa phiên bản đang dùng, agent sẽ hỏi bạn muốn sao chép thành phiên bản mới, chuyển sang phiên bản khác hay tắt quy trình trước.
+- Khi chỉnh sửa phiên bản đang chạy, agent sẽ sao chép thành một phiên bản ứng viên mới thay vì sửa trực tiếp phiên bản đang hoạt động.
 - Phiên bản đã từng phát sinh yêu cầu không thể chỉnh sửa; hãy sao chép rồi sửa trên bản sao.
 - Không đọc hoặc tạo được hình ảnh và các tệp nhị phân tương tự.
-- Mỗi thao tác chạy tối đa 10 giây; hãy tách các thay đổi lớn thành nhiều lượt yêu cầu nhỏ.
+- Các phiên mới mặc định tối đa 200 bước model cho mỗi lượt (cấu hình qua `approvals.agentMaxSteps`), và mỗi lệnh chạy tối đa 10 giây; hãy tách các thay đổi lớn thành nhiều lượt yêu cầu nhỏ.
 
 ## Hỗ trợ xử lý việc chờ duyệt bằng Agent
 

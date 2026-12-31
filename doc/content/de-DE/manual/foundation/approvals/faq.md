@@ -57,7 +57,7 @@ Bitten Sie eine Entwicklerin oder einen Entwickler, die Tabelle zu registrieren,
 
 ### Warum kann ich diese Version nicht bearbeiten?
 
-Für diese Version wurde bereits mindestens ein Antrag eingereicht, daher müssen Änderungen in einer neuen Version erfolgen. Siehe [Versionsstatus](config.md#versionskontrolle).
+Für diese Version wurde bereits mindestens ein Antrag eingereicht, daher ist sie einschließlich ihrer Personen eingefroren. Klicken Sie im Kopf auf **Copy as new version** und bearbeiten Sie die Kopie (sowohl Community als auch Pro unterstützen das Kopieren einer genutzten Version zum Anpassen von Personen); siehe [Versionsstatus](config.md#versionskontrolle). Das direkte Bearbeiten einer aktiven, nicht eingefrorenen Version erfordert außerdem die Berechtigung **Publish approval flows**.
 
 ### Ich habe eine neue Version ausgerollt oder importiert – warum folgen neue Anträge noch der alten?
 
@@ -104,5 +104,7 @@ Die folgende Tabelle listet Laufzeitfehlercodes auf, die im täglichen Betrieb, 
 | `ENV_MISSING` / `ENV_UNUSED` | Einem Schritt fehlen Bearbeiter in dieser Umgebung (vor der Aktivierung zuweisen) oder die Personendatei enthält noch ungenutzte Einträge |
 | `VERSION_ACTIVE` / `VERSION_FROZEN` | Die aktive Version kann nicht direkt von einem Agenten bearbeitet werden, und genutzte Versionen sind unveränderlich; zuerst als neue Version kopieren |
 | `HOOK_REJECTED` / `HOOK_FAILED` | Eine Ereignisprüfung hat die Aktion abgelehnt, oder ein synchrones Ereignis bzw. eine externe Funktion ist fehlgeschlagen und wurde zurückgerollt |
-| `CODE_NOT_ALLOWED` / `AGENT_NOT_ALLOWED` / `PERMISSION_DENIED` | Fehlende Berechtigung „Manage approval flows“ oder andere erforderliche Berechtigung, oder die kritische Aktion ist Menschen vorbehalten |
+| `CODE_NOT_ALLOWED` / `AGENT_NOT_ALLOWED` / `PERMISSION_DENIED` | Fehlende Berechtigung „Edit approval code“ oder andere erforderliche Berechtigung, oder die kritische Aktion ist Menschen vorbehalten |
+| `PARALLEL_INVALID` / `SUBFLOW_INVALID` / `NUMBERING_INVALID` | Weniger als zwei parallele Zweige, ungültige Zielfreigabe oder Feldzuordnung beim Unterablauf bzw. ungültiges Dokumentnummernformat |
+| `REFERENCE_NOT_FOUND` / `PEOPLE_NOT_PORTABLE` | Referenzierte Abteilung oder Rolle fehlt in dieser Umgebung (blockiert die Aktivierung) oder `flow.json` nennt umgebungsspezifische Benutzer-/Abteilungs-IDs (Warnung) |
 | `KEY_EXISTS` | Freigabeschlüssel ist bereits vergeben; wählen Sie einen anderen Schlüssel |

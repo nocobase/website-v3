@@ -57,7 +57,7 @@ Ask a developer to register the table, and confirm that you have read permission
 
 ### Why can't I change this version?
 
-It has had a request, so the change has to go into a new version. See [Version states](config.md#version-control).
+It has had a request, so it is frozen including its people. Click **Copy as new version** in the header and edit the copy (both Community and Pro support copying a used version to adjust people); see [Version states](config.md#version-control). Editing an active, unfrozen version directly also requires the **Publish approval flows** permission.
 
 ### I deployed or imported a new version. Why do new requests still follow the old one?
 
@@ -104,5 +104,7 @@ The table below lists runtime error codes you may encounter during daily use, ad
 | `ENV_MISSING` / `ENV_UNUSED` | A step lacks assignees in this environment (assign before activating), or the people file still contains unused entries |
 | `VERSION_ACTIVE` / `VERSION_FROZEN` | Active version cannot be edited directly by an Agent, and used versions are immutable; copy to a new version first |
 | `HOOK_REJECTED` / `HOOK_FAILED` | An approval event validation rejected the action, or a synchronous event/external function failed and rolled back |
-| `CODE_NOT_ALLOWED` / `AGENT_NOT_ALLOWED` / `PERMISSION_DENIED` | Missing "Manage approval flows" or required permission, or the high-risk action is human-only |
+| `CODE_NOT_ALLOWED` / `AGENT_NOT_ALLOWED` / `PERMISSION_DENIED` | Missing "Edit approval code" or required permission, or the high-risk action is human-only |
+| `PARALLEL_INVALID` / `SUBFLOW_INVALID` / `NUMBERING_INVALID` | Fewer than two parallel branches, invalid subflow target or field mapping, or invalid document number format |
+| `REFERENCE_NOT_FOUND` / `PEOPLE_NOT_PORTABLE` | Referenced department or role is missing in this environment (blocks activation), or `flow.json` names environment-specific user/department IDs (warning) |
 | `KEY_EXISTS` | Approval key is already taken; choose another key |

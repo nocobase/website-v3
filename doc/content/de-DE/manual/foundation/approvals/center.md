@@ -23,7 +23,7 @@ Persönliche Delegierungsregeln während Abwesenheiten finden Sie unter [Freigab
 
 ![Das Startformular mit dem nummerierten voraussichtlichen Freigabeablauf auf der rechten Seite](https://static-docs.nocobase.com/v3/manual/foundation/approvals/start-form-20261225.webp)
 
-Noch nicht fertig? Klicken Sie auf **Save draft**, um den Entwurf später unter **Started by me** fortzusetzen oder zu löschen.
+Noch nicht fertig? Klicken Sie auf **Save draft**, um den Entwurf später unter **Started by me › Drafts** fortzusetzen oder zu löschen. Wenn ein Ablauf (etwa ein manueller [Unterablauf](nodes.md#unterablauf)-Schritt) einen Entwurf für Sie anlegt, erscheint er unter **Started by me › Drafts** mit der Kennzeichnung **To submit**, einem roten Zähler am Tab und einem Link zum übergeordneten Antrag.
 
 ## Fortschritt verfolgen
 
@@ -31,8 +31,11 @@ Noch nicht fertig? Klicken Sie auf **Save draft**, um den Entwurf später unter 
 
 - **Bearbeiter erinnern** (Pro): Klicken Sie auf **Remind** (höchstens einmal pro Stunde je Antrag).
 - **Zurückgewiesenen Antrag überarbeiten**: Öffnen Sie ihn im Tab **Returned** unter **Started by me**, nehmen Sie Ihre Änderungen vor und klicken Sie auf **Resubmit**. Der Ablauf beginnt von vorn.
+- **Fortschritt bei parallelen Freigaben und Unterabläufen** (Pro): Bei einer [parallelen Freigabe](nodes.md#parallele-freigabe) gruppieren Fortschritt und **Activity** jeden Zweig samt Status, Kommentaren und vorzeitig abgeschlossenem Zustand; bei einem [Unterablauf](nodes.md#unterablauf) zeigt **Activity** den Status der untergeordneten Freigabe, die zurückgegebenen Ergebnisse sowie bei entsprechender Berechtigung einen direkten Link zum Öffnen. Beim Stornieren, Abbrechen oder Verwerfen eines mit einem Unterablauf verknüpften untergeordneten Antrags wird vorab erläutert, welche Auswirkungen dies auf den übergeordneten Antrag hat.
 
 Sie werden benachrichtigt, sobald Ihr Antrag freigegeben, abgelehnt oder zurückgewiesen wurde.
+
+![Activity des übergeordneten Antrags im zweispaltigen Freigabecenter: wartet auf den Unterablauf-Schritt Advance petty cash und zeigt den Status des verknüpften Petty-cash-Antrags](https://static-docs.nocobase.com/v3/manual/foundation/approvals/center-subflow-activity-20261231.webp)
 
 ![Ein zurückgewiesener Antrag im zweispaltigen Arbeitsbereich: ausgewählt unter Started by me › Returned, mit Angabe der zurückweisenden Person und ihrem Kommentar im oberen Bereich](https://static-docs.nocobase.com/v3/manual/foundation/approvals/document-returned-20261225.webp)
 
@@ -59,6 +62,10 @@ Mit **Withdraw** holen Sie einen Antrag zur Überarbeitung zurück. Mit **Cancel
 3. Wählen Sie eine Aktion und bestätigen Sie; die Liste springt automatisch zur nächsten Aufgabe weiter, oder wechseln Sie mit `J` und `K` zwischen den Einträgen.
 
 ![Ein vom Manager geöffneter Antrag im zweispaltigen Freigabecenter: links die Liste Waiting for me, rechts das Kommentarfeld sowie die Schaltflächen Approve, Reject und Return](https://static-docs.nocobase.com/v3/manual/foundation/approvals/document-handler-20261225.webp)
+
+Wenn Sie Aufgaben in mehreren parallelen Zweigen halten – oder sowohl Ihre eigene Aufgabe als auch eine delegierte oder Mitzeichner-Aufgabe –, erscheinen oben auf der Aufgabenkarte Tabs, über die Sie dazwischen wechseln und jede Entscheidung unabhängig abgeben können.
+
+![Parallele Aufgaben über mehrere Zweige im zweispaltigen Freigabecenter: Dieselbe prüfende Person hält Aufgaben für Legal review und Finance review und wechselt über Tabs auf der Aufgabenkarte zwischen ihnen](https://static-docs.nocobase.com/v3/manual/foundation/approvals/center-parallel-tasks-20261231.webp)
 
 Die verfügbaren Aktionen richten sich nach dem Knotentyp und den Ablauf-Einstellungen:
 

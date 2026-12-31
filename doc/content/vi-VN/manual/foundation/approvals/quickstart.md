@@ -75,7 +75,7 @@ Tiếp tục với quy trình thanh toán chi phí vừa tạo để thử trìn
 
 1. Mở quy trình thanh toán chi phí trong **System settings › Approvals** để vào trình thiết kế luồng, kiểm tra bước quản lý duyệt và nhánh tài chính theo số tiền.
 
-   ![Sơ đồ trên tab Flow design: bước quản lý duyệt và bước tài chính duyệt theo số tiền, kèm thiết lập nút bắt đầu ở bên phải](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-flow-20261225.webp)
+   ![Sơ đồ trên tab Flow design: bước quản lý duyệt, nhánh tổng giám đốc theo số tiền và bước tài chính đồng duyệt, kèm bảng thiết lập nút ở bên phải](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-flow-20261231.webp)
 
 2. Nhấn **Simulate** trên thanh tiêu đề, chọn tài khoản nhân viên làm người gửi và nhập số tiền `1500`. Xác nhận đường đi bên phải đi qua cả bước quản lý lẫn tài chính. Đổi số tiền thành `800` và xác nhận yêu cầu chỉ đi qua quản lý. Chạy mô phỏng không tạo ra yêu cầu thật.
 
@@ -83,7 +83,7 @@ Tiếp tục với quy trình thanh toán chi phí vừa tạo để thử trìn
 
 ### Bổ sung tính năng Pro bằng agent trực tuyến
 
-Agent trực tuyến cần một model chat. Trước tiên, hãy [thêm dịch vụ và bật một model chat](../models.md#setup-and-operational-essentials) trong **System settings › AI › Model services**. Mặc định, một agent mới chưa có quyền quản lý phê duyệt, nên quản trị viên cần mở agent đó trong **System settings › AI › Agents**, chọn **Custom scope** ở mục **Action permissions**, rồi tick "View approval flows" và "Manage approval flows"; xem thêm [Quyền hạn và giới hạn của agent trực tuyến](agent.md#cấu-hình-phê-duyệt-bằng-agent-trực-tuyến). Sau đó, bạn có thể dùng agent trực tuyến ngay trên trình duyệt để bổ sung tính năng Pro cho quy trình hiện có:
+Agent trực tuyến cần một model chat. Trước tiên, hãy [thêm dịch vụ và bật một model chat](../models.md#setup-and-operational-essentials) trong **System settings › AI › Model services**. Mặc định, một agent mới chưa có quyền quản lý phê duyệt, nên quản trị viên cần mở agent đó trong **System settings › AI › Agents**, chọn **Custom scope** ở mục **Action permissions**, rồi tick "View approval flows" và "Manage approval flows" (chọn thêm "Edit approval code" khi cần viết hook hoặc trang bước tùy chỉnh); xem thêm [Quyền hạn và giới hạn của agent trực tuyến](agent.md#quyền-hạn-và-giới-hạn-của-agent-trực-tuyến). Sau đó, bạn có thể dùng agent trực tuyến ngay trên trình duyệt để bổ sung tính năng Pro cho quy trình hiện có:
 
 1. Trong trình thiết kế quy trình thanh toán chi phí, nhấn **Ask Agent** và gửi:
 
@@ -95,6 +95,6 @@ Agent trực tuyến cần một model chat. Trước tiên, hãy [thêm dịch 
 
    ![Bản nháp V2 trong trình thiết kế với số phiên bản, điều kiện số tiền và bước tài chính duyệt được đánh dấu](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-version-20261226.webp)
 
-3. Xem kết quả kiểm thử và nhấn **Use this version** để kích hoạt V2. Khi bộ phận tài chính mở một tác vụ chờ xử lý trong trung tâm phê duyệt, các thao tác của Pro như **Transfer** và **Add signer** sẽ có sẵn trong menu **More** trên thẻ tác vụ.
+3. Xem kết quả kiểm thử và nhấn **Use this version** (cần quyền "Publish approval flows") để kích hoạt V2. Khi bộ phận tài chính mở một tác vụ chờ xử lý trong trung tâm phê duyệt, các thao tác của Pro như **Transfer** và **Add signer** sẽ có sẵn trong menu **More** trên thẻ tác vụ.
 
    ![Thẻ tác vụ bản Pro trong trung tâm phê duyệt hai khung: menu More cung cấp Transfer, còn thao tác tùy chỉnh hoặc Add signer sẽ hiển thị khi được bật cho bước đó](https://static-docs.nocobase.com/v3/manual/foundation/approvals/task-more-menu-20261225.webp)

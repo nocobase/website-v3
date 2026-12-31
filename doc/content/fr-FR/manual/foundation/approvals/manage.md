@@ -14,15 +14,16 @@ Dans l'onglet **System settings** de **System settings › Roles & permissions**
 | Action souhaitée | Permissions requises |
 | --- | --- |
 | Consulter les validations et versions | View approval flows |
-| Modifier les flux, activer des versions et des validations | View approval flows, Manage approval flows |
-| Choisir les intervenants de cet environnement | View approval flows, Configure approval participants |
+| Créer/concevoir des flux, simuler, tester, importer des candidates sans code | View approval flows, Manage approval flows |
+| Écrire ou importer du code d'événements et de pages d'étape personnalisées | View approval flows, Manage approval flows, Edit approval code |
+| Activer ou basculer des versions, activer/désactiver des validations, modifier directement une version active non gelée | View approval flows, Publish approval flows |
+| Choisir ou remplacer les intervenants de cet environnement | View approval flows, Configure approval participants |
 | Supprimer des versions ou des validations | View approval flows, Delete approval flows |
 | Consulter toutes les demandes | View all approvals |
-| Débloquer des demandes, interrompre une demande | View all approvals, Manage approvals |
+| Débloquer des demandes (réaffecter, assigner, incidents de sous-flux, relancer une synchronisation externe), interrompre | View all approvals, Manage approvals |
 | Effectuer une passation de tâches (Pro) | View all approvals, Hand over tasks |
 
-- La modification des intervenants de la version active requiert également « Manage approval flows ».
-- « Manage approval flows » équivaut à un droit d'administrateur système : réservez-la strictement aux administrateurs système.
+- **Edit approval code**, **Publish approval flows** et **Delete approval flows** sont des permissions à haut risque : réservez-les strictement aux administrateurs système ou aux responsables de publication de confiance. Modifier directement les règles de flux ou les intervenants d'une version active non gelée requiert également **Publish approval flows**.
 
 ## Gestion des demandes
 
@@ -49,6 +50,18 @@ Les deux éditions réagissent différemment lorsqu'un poste d'intervenant est v
 - **Community** : la soumission ou le traitement échoue avec un message d'erreur. Ajoutez un intervenant, puis réessayez.
 
 Ajoutez ensuite des membres au rôle concerné ou ajustez l'intervenant de l'étape afin d'éviter que le blocage ne se reproduise.
+
+### Gérer les incidents de sous-flux
+
+<span class="edition-badge professional" title="Disponible dans les éditions Professional et Enterprise">Professional+</span>
+
+Lorsqu'une étape de sous-flux ne parvient pas à démarrer, à enregistrer ses résultats ou à reprendre — ou lorsqu'un brouillon enfant ou une demande enfant renvoyée appartient à un demandeur désactivé — les administrateurs sont notifiés et l'étape apparaît dans la file **Subflow issues** de la gestion des validations.
+
+Ouvrez la demande parente et agissez directement sur la ligne du sous-flux dans **Activity** (opération réservée aux humains ; les Agents ne peuvent pas effectuer la reprise) :
+
+- **Retry** : retenter le démarrage, l'enregistrement des résultats ou la reprise après avoir corrigé la version cible, les champs ou la connexion.
+- **Reassign applicant** : choisir un autre utilisateur actif pour initier la demande enfant lorsque le démarrage a échoué ou que la demande enfant est encore en brouillon.
+- **Continue without saving** : faire avancer la demande parente lorsque la demande enfant a été approuvée mais que la réécriture des résultats a échoué (par exemple en raison d'une pièce jointe manquante ou d'un conflit de champ).
 
 ### Relancer une synchronisation externe
 

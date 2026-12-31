@@ -57,7 +57,7 @@ Minta developer mendaftarkan tabel tersebut, dan pastikan Anda memiliki izin bac
 
 ### Mengapa saya tidak dapat mengubah versi ini?
 
-Versi tersebut sudah pernah menerima permohonan, sehingga perubahan harus dibuat di versi baru. Lihat [Status versi](config.md#kontrol-versi).
+Versi tersebut sudah pernah menerima permohonan, sehingga bersifat beku termasuk penangannya. Klik **Copy as new version** di header lalu edit salinannya (baik Community maupun Pro mendukung penyalinan versi yang sudah digunakan untuk menyesuaikan penangan); lihat [Status versi](config.md#kontrol-versi). Mengedit versi aktif yang belum dibekukan secara langsung juga memerlukan izin **Publish approval flows**.
 
 ### Saya sudah men-deploy atau mengimpor versi baru. Mengapa permohonan baru masih mengikuti versi lama?
 
@@ -104,5 +104,7 @@ Tabel berikut mencantumkan kode kesalahan runtime yang mungkin Anda temui selama
 | `ENV_MISSING` / `ENV_UNUSED` | Ada langkah yang belum memiliki penangan di lingkungan ini (tetapkan sebelum mengaktifkan), atau file pengguna masih berisi entri yang tidak terpakai |
 | `VERSION_ACTIVE` / `VERSION_FROZEN` | Versi aktif tidak dapat diedit langsung oleh Agen, dan versi yang sudah digunakan bersifat tetap; salin ke versi baru terlebih dahulu |
 | `HOOK_REJECTED` / `HOOK_FAILED` | Validasi event menolak tindakan, atau event sinkron / fungsi eksternal gagal dan di-rollback |
-| `CODE_NOT_ALLOWED` / `AGENT_NOT_ALLOWED` / `PERMISSION_DENIED` | Kurang izin "Manage approval flows" atau izin yang diperlukan, atau tindakan berisiko tinggi tersebut khusus manusia |
+| `CODE_NOT_ALLOWED` / `AGENT_NOT_ALLOWED` / `PERMISSION_DENIED` | Kurang izin "Edit approval code" atau izin yang diperlukan, atau tindakan berisiko tinggi tersebut khusus manusia |
+| `PARALLEL_INVALID` / `SUBFLOW_INVALID` / `NUMBERING_INVALID` | Kurang dari dua cabang paralel, target sub-alur atau pemetaan field tidak valid, atau format nomor dokumen tidak valid |
+| `REFERENCE_NOT_FOUND` / `PEOPLE_NOT_PORTABLE` | Departemen atau peran yang direferensikan tidak ditemukan di lingkungan ini (memblokir aktivasi), atau `flow.json` menyebut ID pengguna/departemen khusus lingkungan (peringatan) |
 | `KEY_EXISTS` | Key persetujuan sudah digunakan; pilih key lain |

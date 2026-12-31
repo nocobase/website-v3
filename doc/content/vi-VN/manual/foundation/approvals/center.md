@@ -23,7 +23,7 @@ Về quy tắc ủy quyền cá nhân khi nghỉ phép hoặc công tác, xem [�
 
 ![Biểu mẫu khởi tạo yêu cầu với luồng phê duyệt dự kiến được đánh số hiển thị ở bên phải](https://static-docs.nocobase.com/v3/manual/foundation/approvals/start-form-20261225.webp)
 
-Chưa điền xong? Nhấn **Save draft** để lưu nháp, sau đó mở lại trong **Started by me** để làm tiếp hoặc xóa đi.
+Chưa điền xong? Nhấn **Save draft** để lưu nháp, sau đó mở lại trong **Started by me › Drafts** để làm tiếp hoặc xóa đi. Khi một luồng (chẳng hạn bước [Luồng con](nodes.md#luồng-con) chế độ thủ công) tạo bản nháp cần bạn hoàn thiện, bản nháp đó sẽ xuất hiện trong **Started by me › Drafts** với nhãn **To submit**, số đếm màu đỏ trên tab cùng liên kết tới yêu cầu cha.
 
 ## Theo dõi tiến độ
 
@@ -31,8 +31,11 @@ Mở yêu cầu trong **Started by me**. Thanh tiến độ cho biết phiếu �
 
 - **Nhắc người xử lý** (Pro): Nhấn **Remind**, tối đa một lần mỗi giờ cho từng yêu cầu.
 - **Chỉnh sửa yêu cầu bị trả lại**: Mở phiếu tại tab **Returned** trong **Started by me**, cập nhật thông tin rồi nhấn **Resubmit**. Luồng phê duyệt sẽ chạy lại từ đầu.
+- **Tiến độ phê duyệt song song và luồng con** (Pro): với [Phê duyệt song song](nodes.md#phê-duyệt-song-song), mục Progress và Activity nhóm từng nhánh kèm trạng thái, nhận xét và trạng thái đóng sớm; với [Luồng con](nodes.md#luồng-con), mục Activity hiển thị trạng thái quy trình phê duyệt con, kết quả trả về và đường dẫn mở trực tiếp nếu bạn có quyền truy cập. Khi hủy, chấm dứt hoặc bỏ bản nháp của một yêu cầu con gắn với luồng con, hệ thống sẽ giải thích trước tác động tới yêu cầu cha.
 
 Hệ thống sẽ gửi thông báo cho bạn khi yêu cầu được phê duyệt, bị từ chối hoặc bị trả lại.
+
+![Mục Activity của yêu cầu cha trong trung tâm phê duyệt hai cột: đang chờ bước luồng con Advance petty cash và hiển thị trạng thái của yêu cầu Petty cash được liên kết](https://static-docs.nocobase.com/v3/manual/foundation/approvals/center-subflow-activity-20261231.webp)
 
 ![Yêu cầu bị trả lại trong không gian làm việc hai cột: được chọn trong Started by me › Returned, hiển thị người trả lại và lý do ở phía trên](https://static-docs.nocobase.com/v3/manual/foundation/approvals/document-returned-20261225.webp)
 
@@ -59,6 +62,10 @@ Hệ thống sẽ gửi thông báo cho bạn khi yêu cầu được phê duy�
 3. Chọn hành động và xác nhận; danh sách sẽ tự động chuyển sang tác vụ kế tiếp, hoặc bạn có thể dùng phím `J` và `K` để chuyển qua lại.
 
 ![Yêu cầu được quản lý mở trong trung tâm phê duyệt hai cột: danh sách Waiting for me bên trái, khung nhập nhận xét cùng các nút Approve, Reject và Return bên phải](https://static-docs.nocobase.com/v3/manual/foundation/approvals/document-handler-20261225.webp)
+
+Khi bạn giữ tác vụ ở nhiều nhánh song song — hoặc giữ đồng thời cả vai trò của chính mình lẫn tác vụ được ủy quyền hay thêm người ký — các tab sẽ xuất hiện ở đầu thẻ tác vụ để bạn chuyển đổi qua lại và gửi quyết định độc lập cho từng tác vụ.
+
+![Tác vụ song song nhiều nhánh trong trung tâm phê duyệt hai cột: cùng một người duyệt giữ cả tác vụ Legal review và Finance review và chuyển đổi giữa chúng qua các tab trên thẻ tác vụ](https://static-docs.nocobase.com/v3/manual/foundation/approvals/center-parallel-tasks-20261231.webp)
 
 Các hành động khả dụng phụ thuộc vào loại bước và cấu hình luồng:
 

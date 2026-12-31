@@ -23,7 +23,7 @@ For personal delegation rules while away, see [Approval delegations](delegations
 
 ![The start form, with the numbered expected approval flow shown on the right](https://static-docs.nocobase.com/v3/manual/foundation/approvals/start-form-20261225.webp)
 
-Not finished yet? Click **Save draft**, then continue or delete it later in Started by me.
+Not finished yet? Click **Save draft**, then continue or delete it later under **Started by me › Drafts**. When a flow (such as a manual [Subflow](nodes.md#subflow) step) creates a draft for you to complete, it appears in **Started by me › Drafts** labeled **To submit** with a red count on the tab and a link to the parent request.
 
 ## Follow progress
 
@@ -31,8 +31,11 @@ Open the request in Started by me. The progress bar shows which step it is at an
 
 - **Remind the handler** (Pro): click **Remind**, at most once an hour for each request.
 - **Revise a returned request**: open it under the Returned tab in **Started by me**, make your changes and click **Resubmit**. The flow starts over.
+- **Parallel approval and subflow progress** (Pro): for a [Parallel approval](nodes.md#parallel-approval), Progress and Activity group each branch with its status, comments, and early-closed state; for a [Subflow](nodes.md#subflow), Activity shows the child approval's status, returned results, and a direct link when you have access to open it. Canceling, terminating, or discarding a subflow-linked child request first explains what will happen to the parent.
 
 You are notified when your request is approved, rejected or returned.
+
+![Parent request Activity in the two-pane approval center: waiting on the Advance petty cash subflow step and showing the linked Petty cash request status](https://static-docs.nocobase.com/v3/manual/foundation/approvals/center-subflow-activity-20261231.webp)
 
 ![A returned request in the two-pane workspace: selected under Started by me › Returned, with who returned it and their comment at the top](https://static-docs.nocobase.com/v3/manual/foundation/approvals/document-returned-20261225.webp)
 
@@ -58,6 +61,10 @@ You are notified when your request is approved, rejected or returned.
 3. Choose an action and confirm; the list moves on to the next task automatically, or use `J` and `K` to switch items.
 
 ![A request opened by the manager in the two-pane approval center: Waiting for me list on the left, comment box and Approve, Reject and Return buttons on the right](https://static-docs.nocobase.com/v3/manual/foundation/approvals/document-handler-20261225.webp)
+
+When you hold tasks in multiple parallel branches—or hold both your own seat and a delegated or added-signer task—tabs appear at the top of the task card so you can switch between them and submit each decision independently.
+
+![Multi-branch parallel tasks in the two-pane approval center: the same reviewer holds Legal review and Finance review tasks and switches between them via tabs on the task card](https://static-docs.nocobase.com/v3/manual/foundation/approvals/center-parallel-tasks-20261231.webp)
 
 Available actions depend on the node type and flow settings:
 

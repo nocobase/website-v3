@@ -7,7 +7,7 @@ NocoBase 3 menyediakan fitur persetujuan tingkat enterprise secara bawaan. Setia
 
 Mengonfigurasi kondisi multi-cabang, izin peran, dan tautan data node demi node memakan waktu lama dan rawan kesalahan. NocoBase 3 memadukan persetujuan dengan orkestrasi Agen: jelaskan aturan bisnis dalam bahasa sehari-hari, lalu Agen menghasilkan formulir, alur, izin field, dan pengujian otomatis untuk ditinjau dan diaktifkan oleh administrator.
 
-![Desainer persetujuan, menampilkan versi saat ini, alur yang bercabang berdasarkan nominal, serta pengaturan penyetuju dan metode persetujuan](https://static-docs.nocobase.com/v3/manual/foundation/approvals/approvals-designer-20261225.webp)
+![Desainer persetujuan, menampilkan versi saat ini, alur yang bercabang berdasarkan nominal, serta pengaturan penyetuju dan metode persetujuan](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-flow-20261231.webp)
 
 ## Kapan menggunakan persetujuan
 
@@ -25,7 +25,7 @@ Jika hanya satu orang yang menandai sebuah data sebagai terkonfirmasi, cukup gun
 - **Satu mesin, dua alur kerja**: Community dan Pro berbagi mesin persetujuan serta format paket persetujuan yang sama. Community menggunakan Agen lokal di dalam repositori aplikasi dengan pengiriman Git; Pro menambahkan desainer alur di browser, Agen online, dan fitur kolaborasi enterprise di atas inti yang sama.
 - **Orkestrasi Agen**: jelaskan kebutuhan bisnis dalam bahasa sehari-hari, lalu Agen lokal atau online merancang formulir, alur, penangan, dan izin field, kemudian menjalankan pemeriksaan dan pengujian sebelum menyerahkan hasilnya untuk ditinjau.
 - **Versi tidak berubah setelah digunakan**: begitu sebuah versi pernah menerima permohonan, versi tersebut tidak dapat diedit lagi dan perubahan masuk ke versi baru. Permohonan yang sudah berjalan tetap selesai mengikuti aturan aslinya.
-- **Event dan data bisnis**: data permohonan disimpan terpisah sehingga tidak memerlukan tabel bisnis terlebih dahulu. Bila diperlukan, event membaca atau menulis data bisnis saat pengajuan, persetujuan, atau pembatalan. Community mendukung penulisan dan eksekusi event dasar pada tabel lokal dan fungsi server sinkron lewat Agen lokal; Pro menambahkan tampilan Event online, penulisan oleh Agen online, penulisan balik basis data eksternal, dan sinkronisasi eksternal asinkron.
+- **Event dan data bisnis**: data permohonan disimpan terpisah sehingga tidak memerlukan tabel bisnis terlebih dahulu. Bila diperlukan, event membaca atau menulis data bisnis saat pengajuan, persetujuan, atau pembatalan. Community mendukung penulisan dan eksekusi event dasar pada tabel lokal dan fungsi server sinkron lewat Agen lokal, serta menyertakan tampilan Events hanya-baca di Desain alur; Pro menambahkan penulisan oleh Agen online, penulisan balik basis data eksternal, dan sinkronisasi eksternal asinkron.
 - **Manusia yang mengambil keputusan**: Agen dapat membuat, mengubah, dan menguji persetujuan. Mengaktifkan persetujuan, menggunakan versi baru, serta menyetujui atau menolak permohonan selalu dilakukan oleh manusia.
 
 Untuk struktur paket persetujuan, jaminan data dan izin, serta batasan CLI, lihat [Pengembangan › Definisi](../../../develop/app/approvals/definition.md).
@@ -37,16 +37,17 @@ Templat aplikasi bawaan sudah menyertakan persetujuan edisi Community. Edisi Pro
 | Kemampuan | Community | Tambahan di Pro |
 | --- | --- | --- |
 | Pembangunan alur | Agen lokal | Desainer, Agen online |
+| Node alur | Mulai, persetujuan, penanganan, cabang, tembusan | Persetujuan paralel, sub-alur |
 | Pengujian | Pemeriksaan dan pengujian lokal | Simulasi, eksekusi pengujian online |
 | Penangan | Peran, orang tertentu, pemohon | Departemen, atasan, field formulir |
 | Beberapa penyetuju | Salah satu, semua orang, berurutan | Berdasarkan rasio atau jumlah, penggabungan berulang |
 | Penangan kosong | Tindakan gagal | Alihkan ke administrator, setujui otomatis |
 | Penanganan | Setujui, tolak, kembalikan, komentar | Alihkan, tambah penandatangan, ingatkan, delegasikan |
-| Event | Menulis dan menjalankan event dasar lewat Agen lokal (tabel lokal & panggilan sinkron) | Tampilan Event online, Agen online, penulisan balik DB eksternal, sinkronisasi asinkron |
+| Event | Menulis dan menjalankan event dasar, tampilan Events hanya-baca | Penulisan oleh Agen online, penulisan balik DB eksternal, sinkronisasi asinkron |
 | Output | Lihat online | Cetak, templat Word, CSV |
-| Versi | Riwayat, beralih, hapus | Salin, bandingkan, impor, ekspor |
-| Administrasi | Lihat semua, hentikan | Tugaskan ulang, tugaskan, serah terima tugas |
-| Notifikasi | Bawaan aplikasi | Penimpaan per alur dan node |
+| Versi | Riwayat, salin (untuk penangan), beralih, hapus | Bandingkan, impor, ekspor |
+| Administrasi | Lihat semua, hentikan | Tugaskan ulang, tugaskan, pemulihan masalah sub-alur, serah terima tugas |
+| Notifikasi | Bawaan aplikasi (mengikuti kanal yang aktif) | Penimpaan per alur dan node |
 
 ## Langkah memulai
 

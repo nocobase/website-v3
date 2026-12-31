@@ -79,13 +79,13 @@ The online Agent is available from three entry points in the admin interface:
 
 ![Asking the online Agent in approval management to create an equipment purchase approval; the panel lists what it can and cannot do](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-create-request-20261225.webp)
 
-After completing the change, the Agent reports what was updated, whether checks passed and how typical sample data routes through the flow:
+After completing the change, the Agent reports what was updated, whether checks passed and how typical sample data routes through the flow. When a turn edits approval package files, a **Changes this turn** card appears below the reply (listing modified files and added/removed line counts, retained for 30 days); click any file to open the unified **View changes** dialog for that turn alone, with a toggle to switch to all changes against the active version:
 
 ![The Agent's reply with the test results, adjustable defaults and human handoff steps](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-reply-20261225.webp)
 
 Then review the result in the designer in three steps (using the expense claim V2 draft as an example):
 
-1. **Check the version and flow**: confirm the version number matches the Agent's reply (①), the condition and amount match the requirement (②) and review each step marked `Changed` (③).
+1. **Check the version and flow**: confirm the version number matches the Agent's reply (①), the condition and amount match the requirement (②) and review each step marked `Changed` (③); click a change badge or header **More actions › View changes** to inspect full structured changes, code diffs, and all files.
 
    ![A V2 draft in the designer, with the version number, amount condition and finance countersign step marked](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-version-20261226.webp)
 
@@ -93,9 +93,9 @@ Then review the result in the designer in three steps (using the expense claim V
 
    ![The test results dialog, with the number passed and the list of cases marked](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-tests-20261226.webp)
 
-3. **Check the change summary**: click **Use this version** and verify the test results (①), changes from the current version (②) and business data read or written (③) before confirming.
+3. **Check the change summary and activate**: a person with "Publish approval flows" clicks **Use this version** and verifies risks (including subflow references and added data access), test status, and the compact change summary before confirming—clicking **View all changes** whenever a file-by-file check is needed.
 
-   ![The confirmation dialog before using V2, with the test results, change summary and data access marked](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-changes-20261226.webp)
+   ![The confirmation dialog before using V2, showing subflow reference notice, test status, change summary, and View all changes](https://static-docs.nocobase.com/v3/manual/foundation/approvals/use-version-20261231.webp)
 
 Confirm to activate if everything is accurate; otherwise cancel and continue refining with the Agent.
 
@@ -108,24 +108,25 @@ The online Agent acts on your behalf and never exceeds your permissions. In addi
 | Intended action | Permissions to select |
 | --- | --- |
 | View approvals and versions | View approval flows |
-| Create and modify flows | View approval flows, Manage approval flows |
-| Adjust handlers only | View approval flows, Configure approval participants |
+| Create and modify flows (without code) | View approval flows, Manage approval flows |
+| Write event hooks and custom step page code | View approval flows, Manage approval flows, Edit approval code |
+| Adjust this environment's handlers only | View approval flows, Configure approval participants |
 
 > [!NOTE]
-> With "Follow current user (business operations only)", the Agent has no approval management permission at all and cannot even view approvals. "Manage approval flows" is equivalent to system administrator permission and should be granted only to system administrators.
+> With "Follow current user (business operations only)", the Agent has no approval management permission at all and cannot even view approvals. "Edit approval code" allows writing event hooks with system-level database access, and "Publish approval flows" controls version activation and enabling—both are high-risk permissions and should be granted only to system administrators.
 
 The following high-risk actions can only be performed by a person; the Agent provides links to the relevant page:
 
-- Using a version, or enabling and disabling an approval.
+- Using a version, or enabling and disabling an approval (the online sandbox never allows an Agent to confirm publication even if "Publish approval flows" is held).
 - Importing an approval, or deleting an approval or version.
-- Viewing or handling requests submitted by others, or executing a task handover.
+- Viewing or handling requests submitted by others, recovering subflow issues, or executing a task handover.
 
 Online editing also has the following limits:
 
-- Before changing the version currently in use, the Agent asks whether to copy it as a new version, switch to another version or disable the approval first.
+- When editing an active version, the Agent copies it into a new candidate version rather than modifying the live version in place.
 - A version that has already received a request cannot be edited; copy it and edit the copy.
 - Images and similar binary files cannot be read or generated.
-- Each operation runs for at most 10 seconds; split large changes into multiple requests.
+- New sessions default to 200 model steps per turn (configurable via `approvals.agentMaxSteps`), and each command runs for at most 10 seconds; split large changes into multiple requests.
 
 ## Assist with pending tasks using Agents
 

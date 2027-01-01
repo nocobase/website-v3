@@ -62,7 +62,7 @@ Các ví dụ dưới đây xoay quanh quy trình duyệt mua sắm thiết bị
 | --- | --- | --- |
 | Tạo mới quy trình phê duyệt | Tạo quy trình duyệt mua sắm thiết bị. Người đề xuất điền tên thiết bị, số lượng, tổng tiền, ngày cần hàng, lý do và có thể đính kèm báo giá. Vai trò trưởng phòng duyệt trước, sau đó đến vai trò tài chính. Khi được duyệt xong, gửi bản sao cho bộ phận mua hàng. | Tạo trọn bộ quy trình gồm biểu mẫu, hai bước duyệt tuần tự, một bước gửi bản sao và bộ kiểm thử cơ sở. |
 | Thêm bước cho khoản tiền lớn | Với đơn mua sắm có tổng tiền trên 50.000, thêm bước tổng giám đốc phê duyệt sau bước tài chính. Từ 50.000 trở xuống giữ nguyên như hiện tại. | Bổ sung nhánh điều kiện theo số tiền và bước tổng giám đốc duyệt, kèm ca kiểm thử biên dưới, bằng và trên 50.000. |
-| Duyệt theo trưởng phòng (Pro) | Đổi bước đầu tiên để trưởng phòng của người đề xuất phê duyệt. Nếu phòng đó chưa có trưởng phòng, tìm tiếp lên phòng cấp trên. | Xác định trưởng phòng từ phòng ban chính của người đề xuất và dò ngược lên trên nếu còn trống. Hiện cấu hình trong ứng dụng qua agent trực tuyến; cần plugin phòng ban. |
+| Duyệt theo trưởng phòng | Đổi bước đầu tiên để trưởng phòng của người đề xuất phê duyệt. Nếu phòng đó chưa có trưởng phòng, tìm tiếp lên phòng cấp trên. | Xác định trưởng phòng từ phòng ban chính của người đề xuất và dò ngược lên trên nếu còn trống. Cần plugin phòng ban. |
 | Thiết lập quyền trên trường | Cho phép tài chính sửa tổng tiền và thêm tệp đính kèm khi duyệt. Trưởng phòng và tổng giám đốc chỉ được xem. Không hiển thị lý do cho bộ phận mua hàng khi gửi bản sao. | Thiết lập ẩn, chỉ xem và cho phép sửa theo từng bước. Mọi người trong cùng một bước có góc nhìn giống hệt nhau; agent sẽ đề xuất tách bước nếu cần hiển thị khác nhau. |
 | Cập nhật dữ liệu nghiệp vụ sau khi duyệt | Khi yêu cầu mua sắm được duyệt, trừ ngân sách của phòng ban đề xuất; không thay đổi ngân sách nếu bị từ chối hoặc hủy. | Tạo sự kiện phê duyệt để tự động trừ ngân sách khi được duyệt, hoặc liệt kê yêu cầu chuẩn bị nếu thiếu bảng ngân sách. Xem [Phát triển › Sự kiện](../../../develop/app/approvals/hooks.md). |
 | Chẩn đoán lý do chưa dùng được phiên bản | Vì sao phiên bản này của quy trình mua sắm thiết bị chưa dùng được? Liệt kê các mục còn thiếu và nơi cần điền từng mục. | Agent trực tuyến kiểm tra phiên bản trên môi trường hiện tại; agent cục bộ kiểm tra tệp trong kho mã nguồn. Nếu thiếu người xử lý, xem [Người xử lý trên nhiều môi trường](config.md#kiểm-soát-phiên-bản). |
@@ -110,6 +110,7 @@ Agent trực tuyến hành động thay bạn và không bao giờ vượt quá 
 | Thao tác mong muốn | Quyền cần chọn |
 | --- | --- |
 | Xem quy trình phê duyệt và phiên bản | View approval flows |
+| Xem yêu cầu của người khác | View all approvals |
 | Tạo và chỉnh sửa luồng (không chứa mã) | View approval flows, Manage approval flows |
 | Viết hook sự kiện và mã trang bước tùy chỉnh | View approval flows, Manage approval flows, Edit approval code |
 | Chỉ điều chỉnh người xử lý cho môi trường hiện tại | View approval flows, Configure approval participants |
@@ -117,11 +118,11 @@ Agent trực tuyến hành động thay bạn và không bao giờ vượt quá 
 > [!NOTE]
 > Với tùy chọn "Follow current user (business operations only)", agent hoàn toàn không có quyền quản lý phê duyệt và thậm chí không xem được các quy trình. Quyền "Edit approval code" cho phép viết hook sự kiện có quyền truy cập cơ sở dữ liệu cấp hệ thống, còn "Publish approval flows" kiểm soát việc kích hoạt phiên bản và bật quy trình — cả hai đều là quyền rủi ro cao và chỉ nên cấp cho quản trị viên hệ thống.
 
-Những thao tác rủi ro cao sau đây chỉ có con người mới được thực hiện; agent sẽ đưa đường dẫn tới trang tương ứng để bạn tự thao tác:
+Agent được kiểm tra quyền giống như người dùng. Chẳng hạn, khi có "View all approvals", agent xem được yêu cầu do người khác gửi. Các lệnh cần xác nhận phải do con người hoàn tất; agent trực tuyến không chạy được dù có quyền, mà chỉ hướng dẫn tới trang tương ứng:
 
-- Chuyển sang dùng một phiên bản, hoặc bật và tắt quy trình phê duyệt (sandbox trực tuyến không bao giờ cho phép agent xác nhận phát hành ngay cả khi có quyền "Publish approval flows").
+- Sử dụng một phiên bản, hoặc bật và tắt quy trình phê duyệt (kể cả khi đã có quyền "Publish approval flows").
 - Nhập quy trình phê duyệt, hoặc xóa quy trình hay phiên bản.
-- Xem hoặc xử lý yêu cầu do người khác gửi, khắc phục sự cố luồng con, hoặc thực hiện bàn giao tác vụ.
+- Chấm dứt yêu cầu, thực hiện bàn giao tác vụ, khắc phục sự cố luồng con hoặc thử lại đồng bộ ngoài.
 
 Việc chỉnh sửa trực tuyến còn có các giới hạn sau:
 
@@ -137,5 +138,5 @@ Việc chỉnh sửa trực tuyến còn có các giới hạn sau:
 Business Agent có thể hỗ trợ người duyệt và quản trị viên trong công việc chờ xử lý, trong khi quyết định cuối cùng luôn do con người thực hiện:
 
 - **Rà soát trước và soạn nháp nhận xét**: trong ứng dụng nghiệp vụ có cấu hình Agent hỗ trợ phê duyệt, Agent đối chiếu yêu cầu với tiêu chí chính sách, chỉ ra rủi ro và soạn nháp ý kiến đề xuất cho người duyệt.
-- **Kiểm tra chỉ đọc và xem trước bàn giao**: Agent được cấp quyền có thể tra cứu nhân sự, kiểm tra trạng thái phiên bản ứng viên và xem trước phạm vi bàn giao công việc.
+- **Kiểm tra chỉ đọc và xem trước bàn giao**: Agent được cấp quyền có thể xem yêu cầu, tra cứu nhân sự, kiểm tra trạng thái phiên bản ứng viên và xem trước phạm vi bàn giao công việc.
 - **Quyết định cuối cùng chỉ dành cho con người**: phê duyệt, từ chối, trả về, kích hoạt phiên bản, nhập/xóa quy trình và thực thi bàn giao công việc luôn yêu cầu con người xác nhận.

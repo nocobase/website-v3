@@ -39,7 +39,7 @@ Templat aplikasi bawaan sudah menyertakan persetujuan edisi Community. Edisi Pro
 | Pembangunan alur | Agen lokal | Desainer, Agen online |
 | Node alur | Mulai, persetujuan, penanganan, cabang, tembusan | Persetujuan paralel, sub-alur |
 | Pengujian | Pemeriksaan dan pengujian lokal | Simulasi, eksekusi pengujian online |
-| Penangan | Peran, orang tertentu, pemohon | Departemen, atasan, field formulir |
+| Penangan | Peran, orang tertentu, pemohon; departemen dan atasan dengan plugin departemen (atasan langsung memerlukan edisi Enterprise) | Orang dari field formulir, pemilihan penangan secara visual |
 | Beberapa penyetuju | Salah satu, semua orang, berurutan | Berdasarkan rasio atau jumlah, penggabungan berulang |
 | Penangan kosong | Tindakan gagal | Alihkan ke administrator, setujui otomatis |
 | Penanganan | Setujui, tolak, kembalikan, komentar | Alihkan, tambah penandatangan, ingatkan, delegasikan |

@@ -30,9 +30,75 @@ pnpm nocobase plugin register approvals approvals-pro
 
 已登录[应用 CLI](../cli/app-cli.md) 的运维管理员或授权的本机 Agent，可通过 `nocobase-app approvals` 对运行中的应用执行查询与运维操作（运行 `nocobase-app approvals --help` 查看当前账号可用命令）：
 
-- **严格遵循角色权限**：命令以当前登录账号身份运行，权限边界与浏览器管理界面一致（流程权限细分为 `flows/view`、`flows/manage`、`flows/code`、`flows/publish`、`flows/configure`、`flows/delete`）。
-- **高风险操作仅限真人执行**：导入审批、启用或切换版本（`versions enable` 默认同时开启发起，加 `--enable-flow=false` 保持原状态）、启停审批、删除审批或版本、查看与处理他人审批单、子流程恢复（`subflows retry / reassign / continue`）、重试外部同步、执行待办交接均拒绝在线 Agent 调用；Agent 获授权后可用于查询角色（`roles list`）、函数（`functions list`）、人员（`people list`）、版本文件（`versions get --names-only` / `--paths`）或预览交接范围（`preview-handover`）。
+- **按登录账号的权限判断**：命令以当前登录账号身份运行，权限与管理界面一致。Agent 也按同样的权限判断，例如获得 `documents/view` 后可以查看他人提交的审批单。
+- **需要确认的命令**：下表“需确认”一列标有 ✓ 的命令，在本机运行时会先询问，非交互运行要加 `--yes`。在线 Agent 不能执行这些命令，会收到 `CONFIRMATION_REQUIRED`，加 `--yes` 也无效，需由人完成。
 - **典型运维场景**：社区版在目标环境复制已用版本并补配处理人（`versions copy` + `versions env set`）、查询个人待办（`tasks list --box pending`）、排查外部同步失败的 `retryId`，以及专业版使用 `approvals subflows options / issues / source / sources / retry / reassign / continue` 运维子流程。
+
+### 远程命令
+
+CLI 访问默认关闭，先由管理员[开启](../../../manual/foundation/cli-and-mcp.md)。下表命令都以 `nocobase-app approvals` 开头，只列必填参数；完整参数见 `nocobase-app approvals <命令> --help`。
+
+权限列省略了 `approvalFlows.` 前缀，`/` 分隔的权限有其一即可。`versions copy` 以及需要管理、配置、发布、删除或交接权限的命令，还需要同组的查看权限（`flows/view` 或 `documents/view`）。
+
+| 命令 | 版本 | 权限 | 需确认 | 作用 |
+| --- | --- | --- | --- | --- |
+| `list` | 社区版 | `flows/view` | | 列出审批 |
+| `get <key>` | 社区版 | `flows/view` | | 查看审批概况，含 `settingsRevision` 和当前版本 |
+| `functions list` | 社区版 | `flows/view` | | 列出可在钩子中调用的已注册函数 |
+| `roles list` | 社区版 | `flows/view` | | 列出可选为发起人或处理人的角色 |
+| `people list` | 社区版 | `flows/configure` / `documents/manage` / `documents/handover` | | 查找人员及其用户 ID |
+| `deliveries list <key>` | 社区版 | `flows/view` | | 查看审批的导入和交付记录 |
+| `settings update <key> --revision --enabled` | 社区版 | `flows/publish` | ✓ | 开启或停用发起 |
+| `delete <key>` | 社区版 | `flows/delete` | ✓ | 删除没有审批单的审批 |
+| `versions list <key>` | 社区版 | `flows/view` | | 列出版本 |
+| `versions get <key> <no>` | 社区版 | `flows/view` | | 查看版本的人员、缺失项和文件 |
+| `versions copy <key> <no>` | 社区版 | `flows/configure` / `flows/manage` | | 复制为新的候选版本，连同人员 |
+| `versions env set <key> <no>` | 社区版 | `flows/configure` | | 设置本环境的处理人 |
+| `versions enable <key> <no> --revision` | 社区版 | `flows/publish` | ✓ | 使用某个版本 |
+| `versions delete <key> <no>` | 社区版 | `flows/delete` | ✓ | 删除未使用的版本 |
+| `tasks list` | 社区版 | — | | 列出自己的待办、已办和抄送 |
+| `documents list` | 社区版 | `documents/view` | | 列出全部审批单 |
+| `documents get <id>` | 社区版 | `documents/view` | | 查看审批单详情 |
+| `documents events list <id>` | 社区版 | `documents/view` | | 查看审批单的动态 |
+| `documents terminate <id> --request-id --reason` | 社区版 | `documents/manage` | ✓ | 终止审批单 |
+| `options` | 专业版 | `flows/view` | | 列出设计时可选的节点、操作、角色和数据表 |
+| `data options` | 专业版 | `flows/view` | | 列出钩子可访问的连接、表和字段 |
+| `create` | 专业版 | `flows/manage` | | 新建审批 |
+| `import` | 专业版 | `flows/manage` | ✓ | 导入审批包为候选版本 |
+| `export <key> --version` | 专业版 | `flows/view` | | 将指定版本导出为 ZIP |
+| `versions create <key>` | 专业版 | `flows/manage` | | 新建可编辑的候选版本 |
+| `versions editor <key> <no>` | 专业版 | `flows/view` | | 查看版本的文件、诊断和修改人 |
+| `versions edit <key> <no>` | 专业版 | `flows/manage` | | 修改版本的多个文件 |
+| `versions file get <key> <no> <path>` | 专业版 | `flows/view` | | 读取单个文件 |
+| `versions file put <key> <no> <path>` | 专业版 | `flows/manage` | | 写入单个文件 |
+| `versions file delete <key> <no> <path> --revision` | 专业版 | `flows/manage` | | 删除单个文件 |
+| `check <key> <no>` | 专业版 | `flows/view` | | 检查指定版本 |
+| `diff <key> <no>` | 专业版 | `flows/view` | | 比较两个版本 |
+| `simulate <key> <no>` | 专业版 | `flows/view` | | 按一组数据模拟流转路径 |
+| `test run <key>` | 专业版 | `flows/manage` | | 运行测试用例 |
+| `test get <runId>` | 专业版 | `flows/view` | | 查看测试结果 |
+| `test cancel <runId>` | 专业版 | `flows/manage` | | 取消测试 |
+| `preview-handover` | 专业版 | `documents/handover` | | 预览待办交接范围 |
+| `handover` | 专业版 | `documents/handover` | ✓ | 执行待办交接 |
+| `documents retry-external-sync <id> <effectId>` | 专业版 | `documents/manage` | ✓ | 重试失败的外部同步 |
+| `subflows options` | 专业版 | `flows/view` | | 列出可作为子流程的审批及其字段 |
+| `subflows issues` | 专业版 | `documents/view` | | 列出待处理的子流程异常 |
+| `subflows source <id>` | 专业版 | `documents/view` | | 查看子流程审批单的来源 |
+| `subflows sources --document-ids` | 专业版 | `documents/view` | | 批量查看待本人提交的子流程审批单的来源 |
+| `subflows retry <nodeRunId> --attempt` | 专业版 | `documents/manage` | ✓ | 重试失败的子流程步骤 |
+| `subflows reassign <nodeRunId> --attempt --initiator-id` | 专业版 | `documents/manage` | ✓ | 更换子流程发起人 |
+| `subflows continue <nodeRunId> --attempt` | 专业版 | `documents/manage` | ✓ | 跳过结果写回并继续 |
+
+使用时注意：
+
+- **`settings update`**：用 `--enabled=true` 或 `--enabled=false` 开启或停用发起；`--revision` 填 `approvals get <key>` 返回的 `settingsRevision`。设置已被他人修改时返回 `SETTINGS_CHANGED`，重新读取后再试。
+- **`versions enable`**：默认同时开启发起，加 `--enable-flow=false` 保持原状态。
+- **`test run`**：默认立即返回，测试在后台继续。加 `--wait-ms <毫秒>`（最大 6000）可等待结果；到时仍未完成，用 `test get <runId>` 查看。
+- **`diff`**：加 `--summary-only` 时，每个文件只返回路径和改动类型，不返回内容。
+- **`versions get`**：加 `--names-only` 只列文件路径，用 `--paths` 指定要读取的文件。
+- **`check`**：返回 `valid`、`errors`（错误数）、`warnings`（警告数）和 `problems`（问题明细）。检查出错误时命令仍算执行成功，脚本中应判断 `valid`。
+- **代码文件**：导入或修改钩子、自定义表单页等代码还需要 `flows/code`；修改正在使用的版本还需要 `flows/publish`。
+- **使用范围**：`tasks list` 只支持个人登录或个人 API 密钥；`export` 需要下载文件，在线 Agent 不能使用。
 
 ## 本地工程命令与构建验证
 

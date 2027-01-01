@@ -49,7 +49,7 @@ In Community, a [local Agent](agent.md#configure-approvals-with-a-local-agent) c
 
 ### Departments and superiors are missing when I choose handlers
 
-These options come with Pro and also need the departments plugin. See [Handler rules](nodes.md#approve).
+These options appear once the departments plugin is enabled, and the applicant needs a primary department. Direct superiors also need the departments plugin of the Enterprise edition. In Community, a local Agent sets these rules in the approval package; with Pro you can also pick them in the designer. See [Handler rules](nodes.md#approve).
 
 ### A table is missing when importing fields
 
@@ -104,7 +104,7 @@ The table below lists runtime error codes you may encounter during daily use, ad
 | `ENV_MISSING` / `ENV_UNUSED` | A step lacks assignees in this environment (assign before activating), or the people file still contains unused entries |
 | `VERSION_ACTIVE` / `VERSION_FROZEN` | Active version cannot be edited directly by an Agent, and used versions are immutable; copy to a new version first |
 | `HOOK_REJECTED` / `HOOK_FAILED` | An approval event validation rejected the action, or a synchronous event/external function failed and rolled back |
-| `CODE_NOT_ALLOWED` / `AGENT_NOT_ALLOWED` / `PERMISSION_DENIED` | Missing "Edit approval code" or required permission, or the high-risk action is human-only |
+| `CODE_NOT_ALLOWED` / `CONFIRMATION_REQUIRED` / `PERMISSION_DENIED` | Missing "Edit approval code" or another required permission, or an online Agent ran a command that needs confirmation |
 | `PARALLEL_INVALID` / `SUBFLOW_INVALID` / `NUMBERING_INVALID` | Fewer than two parallel branches, invalid subflow target or field mapping, or invalid document number format |
 | `REFERENCE_NOT_FOUND` / `PEOPLE_NOT_PORTABLE` | Referenced department or role is missing in this environment (blocks activation), or `flow.json` names environment-specific user/department IDs (warning) |
 | `KEY_EXISTS` | Approval key is already taken; choose another key |

@@ -31,7 +31,7 @@ Klicken Sie in einem Freigabe- oder Bearbeitungsknoten auf **Add people**. Mehre
 | Aus dem Formular | User field | Die vom Antragsteller ausgewählte Person |
 
 - Hat eine Abteilung keine Leitung, bestimmt **When nobody leads it**, ob weiter oben gesucht (**Look further up**) oder der Schritt als unbesetzt behandelt wird (**Treat as vacant**). Leitet der Antragsteller selbst die Abteilung, übernimmt die Leitung der übergeordneten Abteilung.
-- Die Auswahl nach Abteilung oder Führungskraft setzt das Abteilungs-Plugin sowie eine Primärabteilung beim Antragsteller voraus. **Direct superiors first** benötigt zusätzlich die Funktion für direkte Führungskräfte der Enterprise-Edition.
+- Die Auswahl nach Abteilung oder Führungskraft setzt das Abteilungs-Plugin sowie eine Primärabteilung beim Antragsteller voraus. **Direct superiors first** benötigt zusätzlich die Funktion für direkte Führungskräfte der Enterprise-Edition. In der Community-Edition legt ein [lokaler Agent](agent.md#freigaben-mit-einem-lokalen-agenten-konfigurieren) diese Regeln im Freigabepaket fest, mit Pro lassen sie sich auch im Designer auswählen.
 - **Umgebungsspezifische Personen**: **Specific users** und im Designer namentlich gewählte Abteilungen werden ausschließlich für die aktuelle Umgebung gespeichert und beim Export aus `flow.json` ausgelassen. Eine Person mit „Configure approval participants“ kann die Standardpersonen jedes Schritts in der aktuellen Umgebung ersetzen; der Schritt zeigt **Modified in this environment** an und bietet **Restore default**.
 - Klicken Sie auf **Preview users** und wählen Sie unter **Preview as if started by** eine Person aus, um zu prüfen, wer deren Antrag bearbeiten würde und wie diese Person ermittelt wurde.
 
@@ -106,7 +106,7 @@ Ein Knoten vom Typ **Parallele Freigabe** (`parallel`) fordert mehrere Abteilung
 
 Ein Kopie-Knoten (CC) informiert Beteiligte, ohne den Ablauf anzuhalten:
 
-- Empfänger können Rollen, bestimmte Benutzer, der Antragsteller oder Abteilungsmitglieder/-leiter sein (Pro+ mit Abteilungs-Plugin).
+- Empfänger können Rollen, bestimmte Benutzer oder der Antragsteller sein. Mit dem Abteilungs-Plugin kommen Abteilungsmitglieder, Abteilungsleiter und Führungskräfte hinzu.
 - CC-Schritte unterstützen nur **versteckt** und **schreibgeschützt**; versteckte Felder erscheinen weder auf der Seite noch in Benachrichtigungen.
 - Empfänger lesen Anträge unter **In Kopie** und klicken auf **Als gelesen markieren**.
 

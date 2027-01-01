@@ -21,8 +21,10 @@ Im Anwendungs-Repository liegt jede Freigabe unter `approvals/<key>/`, wobei der
 | `tests/` | Automatisierte Testfälle und Fixtures | Prüfen, ob zentrale Geschäftsregeln und Berechtigungsgrenzen abgedeckt sind |
 | `notifications.json` | Pro-Tab **Notifications** (Abweichungen auf Freigabeebene) | Nur Pro; Empfänger, Kanäle und Feldsichtbarkeit prüfen |
 | `steps/` | Pro-Knoten-Tab **Interface** (eigene Formularseiten) | Nur Pro; prüfen, ob keine Pflichtfelder ausgelassen wurden |
+| `prints.json`, `prints/` | Pro-Einstellungen **Print** (Druckvorlagen und Word-Dateien) | Nur Pro; prüfen, wer in welchem Status drucken darf, sowie die Variablen der Word-Vorlagen |
+| `connections/` | Kein Designer-Tab (Notizen und Typdateien zu externen Verbindungen) | Nur Pro; sicherstellen, dass keine Zugangsdaten enthalten sind |
 
-Die Community-Edition deckt die zentralen Freigabedefinitionsdateien und grundlegende Ereignisse (Hauptdatenbank und synchrone Serveraufrufe) ab. Mit dem Professional-Plugin (`@nocobase/app-plugin-approvals-pro`) stehen zusätzlich freigabeweite Benachrichtigungsüberschreibungen (`notifications.json`), eigene Formularseiten (`steps/`), externes DB-Zurückschreiben und asynchrone Ereignisse sowie erweiterte Ablaufoptionen wie Abstimmungen, Weiterleiten, Mitzeichner hinzufügen, Deduplizierung und Zuweisung an Administratoren bei unbesetzter Rolle zur Verfügung. Pakete mit diesen Pro-Erweiterungen benötigen das registrierte Pro-Plugin für Prüfung und Import.
+Die Community-Edition deckt die zentralen Freigabedefinitionsdateien und grundlegende Ereignisse (Hauptdatenbank und synchrone Serveraufrufe) ab. Mit dem Professional-Plugin (`@nocobase/app-plugin-approvals-pro`) stehen zusätzlich freigabeweite Benachrichtigungsüberschreibungen (`notifications.json`), eigene Formularseiten (`steps/`), Druckvorlagen (`prints.json`), Begleitdateien zu externen Verbindungen (`connections/`), externes DB-Zurückschreiben und asynchrone Ereignisse sowie erweiterte Ablaufoptionen wie Abstimmungen, Weiterleiten, Mitzeichner hinzufügen, Deduplizierung und Zuweisung an Administratoren bei unbesetzter Rolle zur Verfügung. Pakete mit diesen Pro-Erweiterungen benötigen das registrierte Pro-Plugin für Prüfung und Import.
 
 ```text
 approvals/
@@ -38,9 +40,12 @@ approvals/
     tests/               Optional: automatisierte Testfälle und Fixtures
     notifications.json   Optional, Pro: abweichende Benachrichtigungen auf Freigabeebene
     steps/<node>.tsx     Optional, Pro: eigene Formularseiten
+    prints.json          Optional, Pro: Einstellungen der Druckvorlagen
+    prints/*.docx        Optional, Pro: Word-Vorlagendateien
+    connections/<name>/  Optional, Pro: Begleitdateien zu externen Verbindungen
 ```
 
-Mit registriertem `@nocobase/app-plugin-approvals-pro` können Freigabepakete zusätzlich `notifications.json`, `steps/` sowie Einstellungen wie `mode: "vote"`, `settings.dedupe`, `onEmpty: "admin"`, `actions.transfer`, `actions.addSigner` und knotenbezogene `notifications` nutzen. Wenn Pro in der Zielanwendung nicht aktiviert ist, entfernen Sie diese Dateien und Schlüssel vollständig (auch bei Wert `false`), damit Prüfung und Import erfolgreich sind.
+Mit registriertem `@nocobase/app-plugin-approvals-pro` können Freigabepakete zusätzlich `notifications.json`, `steps/`, `prints.json`, `prints/`, `connections/` sowie Einstellungen wie `mode: "vote"`, `settings.dedupe`, `onEmpty: "admin"`, `actions.transfer`, `actions.addSigner` und knotenbezogene `notifications` nutzen. Wenn Pro in der Zielanwendung nicht aktiviert ist, entfernen Sie diese Dateien und Schlüssel vollständig (auch bei Wert `false`), damit Prüfung und Import erfolgreich sind.
 
 - **`approval.json`**: deklariert `name` (erforderlich), `icon` (Name eines Lucide-Symbols), `category`, `title` (mit `{{field}}` referenzierte Felder müssen beim Starten, erneuten Einreichen sowie in jedem `approve`-, `handle`- und `cc`-Schritt sichtbar sein; unterstützt außerdem `{{applicant.nickname}}` und `{{documentNo}}`), optional `numbering` (Dokumentnummernformat bis 64 Zeichen mit genau einem Laufnummern-Platzhalter wie `{{0000}}` sowie beliebiger Kombination aus `YYYY`/`YY`, `MM`, `DD` und Trennzeichen wie `CG-{{YYYY-MM}}-{{0000}}` oder `CG/{{YYYY}}/{{MM}}/{{0000}}`, das sich nach der kleinsten Datumseinheit in `approvals.timeZone` zurücksetzt), `summary` (höchstens drei empfohlen; mehr als sechs schlagen bei der Schemaprüfung fehl), optional `refKey` (z. B. `"purchases:{{orderNo}}"`) sowie `startFormOrder`.
 - **`model.json`**: deklariert ein geordnetes `fields`-Array (`name`, `type` sowie optional `interface`, `ui` und `validation`):
@@ -56,6 +61,63 @@ Mit registriertem `@nocobase/app-plugin-approvals-pro` können Freigabepakete zu
 <span class="edition-badge professional" title="Verfügbar in der Professional- und Enterprise-Edition">Professional+</span>
 
 Innerhalb eines Freigabepakets unterstützt `notifications.json` einen freigabeweiten Schalter `enabled` (`false` schaltet alle Benachrichtigungen stumm und bewahrt gespeicherte Regeln), freigabeweite Standardkanäle `channels` (Weglassen erbt alle aktivierten, benutzererreichbaren Kanäle der Anwendung) sowie ereignisspezifische Überschreibungen `events`; Knoten in `flow.json` können zusätzlich knotenbezogene `notifications` angeben (mit Vorrang vor Freigabeüberschreibungen). Innerhalb jedes Ereignisses legt `"default": { "title"?, "body"? }` den kanalübergreifenden gemeinsamen Text fest, während kanalspezifische Überschreibungen nur dort ergänzt werden, wo Text oder Schalter abweichen (`false` oder `"enabled": false` deaktiviert alle Kanäle für dieses Ereignis). Behalten Sie bestehende Übersetzungsschlüssel beim Umbenennen oder Verschieben von Knoten bei; erfordert `@nocobase/app-plugin-approvals-pro`.
+
+### Druckvorlagen
+
+<span class="edition-badge professional" title="Verfügbar in der Professional- und Enterprise-Edition">Professional+</span>
+
+`prints.json` enthält die Druckvorlagen einer Freigabe und entspricht den Einstellungen unter **Print** im Designer. Word-Vorlagendateien liegen in `prints/`. Ohne diese Datei steht nur das integrierte Standarddokument zur Verfügung.
+
+```json
+{
+  "default": "expense-form",
+  "templates": [
+    {
+      "key": "standard",
+      "type": "standard",
+      "sections": ["form", "attachments", "approval"]
+    },
+    {
+      "key": "expense-form",
+      "type": "word",
+      "name": "Expense form",
+      "statuses": ["approved"],
+      "printers": [
+        { "type": "initiator" },
+        { "type": "roles", "roles": ["finance"] }
+      ],
+      "file": { "sha256": "<sha256>", "filename": "expense-form.docx" }
+    }
+  ]
+}
+```
+
+- **`templates`** (erforderlich, höchstens 50): `key` beginnt mit einem Kleinbuchstaben und darf Kleinbuchstaben, Ziffern, `_` und `-` enthalten; `type` ist `standard` oder `word`. `name` und `enabled` sind optional.
+- **`default`**: `key` der Vorlage, die die Schaltfläche **Print** verwendet; ohne Angabe das Standarddokument.
+- **`record`**: Legt fest, ob Drucken und Herunterladen im Verlauf des Antrags festgehalten werden; Standard ist `true`.
+- **`statuses`**: Druckbare Status: `running`, `returned`, `approved`, `rejected`, `withdrawn`, `terminated`. Ohne Angabe sind alle eingereichten Status druckbar.
+- **`printers`**: Wer drucken darf; ein zutreffender Eintrag genügt. Mögliche Werte für `type`: `viewers`, `initiator`, `handlers`, `cc`, `admins`, `roles`; bei `roles` geben Sie zusätzlich die Rollennamen an. Ohne Angabe darf jeder drucken, der den Antrag sehen kann.
+- **Standarddokument** (`standard`): `heading` legt den Titel fest; `sections` wählt aus `form`, `attachments`, `approval` und `comments` (Standard: die ersten drei); `approvalDetail` ist `result` (Ergebnis je Schritt, Standard) oder `full` (gesamter Verlauf); `orientation` ist `portrait` (Standard) oder `landscape`.
+- **Word-Vorlage** (`word`): `file` nennt Dateiname und SHA-256 einer `.docx`-Datei in `prints/` mit höchstens 10 MB. Erforderlich ist das Plugin [Vorlagendruck](../../../manual/foundation/template-print.md).
+
+Aktualisieren Sie `sha256`, wenn Sie eine Word-Datei ersetzen; andernfalls schlägt der Import mit `INVALID_PACKAGE` fehl. In der Vorlage liefert `{d.form.<Feld>}` Formularwerte, Variablen wie `{d.nodes.<Knoten-key>.signer}` liefern Schrittergebnisse. Verweist eine Variable auf ein nicht vorhandenes Feld oder einen nicht vorhandenen Schritt, meldet die Prüfung `FIELD_UNKNOWN` oder `STEP_UNKNOWN`.
+
+### Dateien zu externen Verbindungen
+
+<span class="edition-badge professional" title="Verfügbar in der Professional- und Enterprise-Edition">Professional+</span>
+
+Wenn Hooks eine externe Datenbank verwenden, können Sie Begleitdateien wie Notizen und Typdefinitionen in `connections/<Name>/` ablegen. Sie werden dann mit dem Freigabepaket gespeichert und ausgeliefert:
+
+```text
+connections/
+  erp/
+    README.md
+    types.ts
+```
+
+- Das Verzeichnis hat keine feste Struktur; übernommen werden nur `.json`-, `.ts`-, `.tsx`-, `.css`- und `.md`-Dateien.
+- Diese Dateien werden weder kompiliert noch geprüft oder ausgeführt und legen keine Verbindung an. Hooks können nichts daraus importieren; gemeinsamer Code gehört in `lib/`.
+- Speichern Sie hier keine Zugangsdaten. Die eigentliche Verbindung deklarieren Sie in der `config.yml` der Anwendung, siehe [Benannte Verbindungen hinzufügen](../database/external-databases.md#benannte-verbindungen-hinzufügen); Hooks verwenden sie über `ctx.db.connection('<Name>')`.
 
 ## Regeln zu Daten, Berechtigungen und Umgebungen
 

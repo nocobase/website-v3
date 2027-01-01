@@ -49,7 +49,7 @@ Di Community, [Agen lokal](agent.md#konfigurasi-persetujuan-dengan-agen-lokal) y
 
 ### Opsi departemen dan atasan tidak muncul saat memilih penangan
 
-Opsi tersebut tersedia di edisi Pro dan juga memerlukan plugin departemen. Lihat [Aturan penangan](nodes.md#persetujuan).
+Opsi ini muncul setelah plugin departemen diaktifkan, dan pemohon harus memiliki departemen utama. Atasan langsung memerlukan plugin departemen edisi Enterprise. Di Community, Agen lokal mengatur aturan ini dalam paket persetujuan; dengan Pro, Anda juga dapat memilihnya di desainer. Lihat [Aturan penangan](nodes.md#persetujuan).
 
 ### Sebuah tabel tidak muncul saat mengimpor field
 
@@ -104,7 +104,7 @@ Tabel berikut mencantumkan kode kesalahan runtime yang mungkin Anda temui selama
 | `ENV_MISSING` / `ENV_UNUSED` | Ada langkah yang belum memiliki penangan di lingkungan ini (tetapkan sebelum mengaktifkan), atau file pengguna masih berisi entri yang tidak terpakai |
 | `VERSION_ACTIVE` / `VERSION_FROZEN` | Versi aktif tidak dapat diedit langsung oleh Agen, dan versi yang sudah digunakan bersifat tetap; salin ke versi baru terlebih dahulu |
 | `HOOK_REJECTED` / `HOOK_FAILED` | Validasi event menolak tindakan, atau event sinkron / fungsi eksternal gagal dan di-rollback |
-| `CODE_NOT_ALLOWED` / `AGENT_NOT_ALLOWED` / `PERMISSION_DENIED` | Kurang izin "Edit approval code" atau izin yang diperlukan, atau tindakan berisiko tinggi tersebut khusus manusia |
+| `CODE_NOT_ALLOWED` / `CONFIRMATION_REQUIRED` / `PERMISSION_DENIED` | Kurang izin "Edit approval code" atau izin lain yang diperlukan, atau Agen online menjalankan perintah yang memerlukan konfirmasi |
 | `PARALLEL_INVALID` / `SUBFLOW_INVALID` / `NUMBERING_INVALID` | Kurang dari dua cabang paralel, target sub-alur atau pemetaan field tidak valid, atau format nomor dokumen tidak valid |
 | `REFERENCE_NOT_FOUND` / `PEOPLE_NOT_PORTABLE` | Departemen atau peran yang direferensikan tidak ditemukan di lingkungan ini (memblokir aktivasi), atau `flow.json` menyebut ID pengguna/departemen khusus lingkungan (peringatan) |
 | `KEY_EXISTS` | Key persetujuan sudah digunakan; pilih key lain |

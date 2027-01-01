@@ -84,7 +84,7 @@ export default defineHook<Values, 'afterEnd'>({
 
 启用包含业务联动的新版本前，务必在专业版确认弹窗（或本地 Agent 的差异报告）中核对增减的连接、数据表与操作类型；若数据访问中出现 `*`（动态表名），需由开发者人工复核对应钩子代码，实际写入记录以[审计日志](../server/audit-logs.md)为准。
 
-- **跨库写回（专业版）**：后置型钩子可通过 `ctx.db.connection(...).outbox(...)` 在审批事务提交后写入外部数据源。启用前需确认：① 目标库已预建并注册回执表 `approvalHookReceipts`（字符串主键 `id` 至少 64 字符，整数字段 `affectedRows`）；② 应用数据库账号对回执表有增删改查权限、对业务表仅保留最小权限，且回执与业务写入在同一事务提交；③ 已启用并发服务（多实例共享锁）且后台作业与审计传输正常。每次外部写入最多自动尝试 3 次（1 秒、2 秒退避），确认回执满 30 天由后台每轮清理最多 100 条。
+- **跨库写回（专业版）**：后置型钩子可通过 `ctx.db.connection(...).outbox(...)` 在审批事务提交后写入外部数据源。启用前需确认：① 目标库已预建并注册回执表 `approvalHookReceipts`（字符串主键 `id` 至少 64 字符，整数字段 `affectedRows`）；② 应用数据库账号对回执表有增删改查权限、对业务表仅保留最小权限，且回执与业务写入在同一事务提交；③ 已启用并发服务（多实例共享锁）且后台作业与审计传输正常。每次外部写入最多自动尝试 3 次（1 秒、2 秒退避），确认回执满 30 天由后台每轮清理最多 100 条。连接的声明方式和配套文件见[外部连接目录](definition.md#外部连接目录)。
 - **在钩子中调用已注册函数**：同步调用用 `ctx.fn(...)`（社区版/专业版，失败或超时以 `HOOK_FAILED` 回滚，`try/catch` 无法抑制）；异步投递用 `ctx.enqueue(...)`（专业版，仅限后置型钩子且参数须为纯 JSON、不含密钥，失败自动重试 3 次，用尽后可由管理员点击 **重试外部同步** 或运行 `nocobase-app approvals documents retry-external-sync <审批单 ID> <retryId>`；加 `{ optional: true }` 仅尝试一次且不提供重试）。拦截型钩子只能调用 `readOnly: true` 的函数。
 - **超时与测试桩**：单次审批操作内全部同步钩子（含 `ctx.fn`）共用 **3 秒**，读取外部库每次限 1 秒（专业版）；`ctx.enqueue` 不占用这 3 秒。`pnpm nocobase approvals test` 通过 `tests/fixtures/functions.json` 提供函数桩（如 `{ "finance.reserveBudget": { "result": null } }` 或 `{ "error": "Unavailable" }`），并用 `calls` 和 `writes` 断言验证。
 

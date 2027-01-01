@@ -39,7 +39,7 @@ The default application template includes Community approvals. Pro builds on it 
 | Building | Local Agent | Designer, online Agent |
 | Flow nodes | Start, approve, handle, branch, CC | Parallel approval, subflow |
 | Testing | Local checks and tests | Simulation, online test runs |
-| Handlers | Roles, people, applicant | Departments, superiors, form fields |
+| Handlers | Roles, people, applicant; departments and superiors with the departments plugin (direct superiors need the Enterprise edition) | People from form fields, visual handler picker |
 | Several approvers | Any one, everyone, in order | By ratio or count, merged repeats |
 | Vacant handler | The action fails | Pass to administrator, auto-approve |
 | Handling | Approve, reject, return, comment | Transfer, add signer, remind, delegate |

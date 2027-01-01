@@ -31,7 +31,7 @@ Pada node persetujuan atau penanganan, klik **Add people**. Anda dapat menggabun
 | Dari formulir | User field | Siapa pun yang dipilih pemohon di formulir |
 
 - Ketika sebuah departemen tidak memiliki kepala, **When nobody leads it** menentukan apakah sistem akan **Look further up** atau **Treat as vacant**. Jika pemohon adalah kepala departemen itu sendiri, kepala departemen di atasnya yang akan menangani permohonan.
-- Memilih berdasarkan departemen atau atasan memerlukan plugin departemen dan departemen utama bagi pemohon. Opsi **Direct superiors first** juga memerlukan fitur atasan langsung dari edisi Enterprise.
+- Memilih berdasarkan departemen atau atasan memerlukan plugin departemen dan departemen utama bagi pemohon. Opsi **Direct superiors first** juga memerlukan fitur atasan langsung dari edisi Enterprise. Di Community, [Agen lokal](agent.md#konfigurasi-persetujuan-dengan-agen-lokal) mengatur aturan ini dalam paket persetujuan; dengan Pro, Anda juga dapat memilihnya di desainer.
 - **Penangan per lingkungan**: **Specific users** dan departemen yang dipilih berdasarkan nama di desainer disimpan hanya untuk lingkungan saat ini dan tidak disertakan dalam `flow.json` yang diekspor. Pengguna dengan izin "Configure approval participants" dapat mengganti penangan bawaan langkah mana pun di lingkungan saat ini; langkah tersebut menampilkan **Modified in this environment** dan menyediakan **Restore default**.
 - Klik **Preview users** lalu pilih seseorang pada Preview as if started by untuk melihat siapa yang akan menangani permohonan orang tersebut dan bagaimana penangan tersebut ditemukan.
 
@@ -106,7 +106,7 @@ Node **Persetujuan paralel** (`parallel`) meminta beberapa departemen atau peran
 
 Node Tembusan (CC) memberi tahu pihak terkait tanpa menghambat jalannya alur:
 
-- Penerima dapat berupa peran, pengguna tertentu, pengaju, atau anggota/pimpinan departemen (Pro+ dengan plugin departemen).
+- Penerima dapat berupa peran, pengguna tertentu, atau pemohon. Dengan plugin departemen, penerima juga dapat berupa anggota departemen, kepala departemen, dan atasan.
 - Langkah CC hanya mendukung izin field **tersembunyi** atau **hanya baca**; field rahasia yang disembunyikan tidak tampil di halaman maupun isi notifikasi.
 - Penerima membaca permohonan di **Tembusan untuk saya** lalu mengklik **Tandai sudah dibaca**.
 

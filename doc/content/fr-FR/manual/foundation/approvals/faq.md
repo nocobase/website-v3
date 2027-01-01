@@ -49,7 +49,7 @@ En édition Community, un [Agent local](agent.md#configurer-les-validations-avec
 
 ### Les départements et supérieurs n'apparaissent pas lors du choix des intervenants
 
-Ces options sont fournies par l'édition Pro et nécessitent également le plugin départements. Voir [Règles d'affectation des intervenants](nodes.md#validation).
+Ces options apparaissent une fois le plugin départements activé, et le demandeur doit avoir un département principal. Les supérieurs directs nécessitent le plugin départements de l'édition Enterprise. En Community, un Agent local définit ces règles dans le paquet de validation ; avec Pro, vous pouvez aussi les choisir dans le concepteur. Voir [Règles d'affectation des intervenants](nodes.md#validation).
 
 ### Une table n'apparaît pas lors de l'importation de champs
 
@@ -104,7 +104,7 @@ Le tableau ci-dessous recense les codes d'erreur d'exécution que vous pouvez re
 | `ENV_MISSING` / `ENV_UNUSED` | Une étape manque d'intervenants dans cet environnement (affectez-les avant d'activer) ou le fichier d'intervenants contient encore des entrées inutilisées |
 | `VERSION_ACTIVE` / `VERSION_FROZEN` | La version active ne peut pas être modifiée directement par un Agent, et les versions déjà utilisées sont immuables ; dupliquez d'abord vers une nouvelle version |
 | `HOOK_REJECTED` / `HOOK_FAILED` | La validation d'un événement a bloqué l'action, ou un événement synchrone / une fonction externe a échoué et annulé la transaction |
-| `CODE_NOT_ALLOWED` / `AGENT_NOT_ALLOWED` / `PERMISSION_DENIED` | Permission « Edit approval code » ou permission requise manquante, ou action à haut risque réservée aux humains |
+| `CODE_NOT_ALLOWED` / `CONFIRMATION_REQUIRED` / `PERMISSION_DENIED` | Permission « Edit approval code » ou autre permission requise manquante, ou commande à confirmer lancée par un Agent en ligne |
 | `PARALLEL_INVALID` / `SUBFLOW_INVALID` / `NUMBERING_INVALID` | Moins de deux branches parallèles, cible de sous-flux ou correspondance de champs invalide, ou format de numéro de document invalide |
 | `REFERENCE_NOT_FOUND` / `PEOPLE_NOT_PORTABLE` | Département ou rôle référencé introuvable dans cet environnement (bloque l'activation), ou `flow.json` nomme des identifiants d'utilisateur ou de département propres à un environnement (avertissement) |
 | `KEY_EXISTS` | La clé de validation est déjà prise ; choisissez une autre clé |

@@ -30,9 +30,75 @@ Starten Sie die Anwendung nach der Registrierung neu. `@nocobase/app-plugin-agen
 
 Betriebsadministratoren oder berechtigte lokale Agenten, die in der [App-CLI](../cli/app-cli.md) angemeldet sind, können Freigaben einer laufenden Anwendung über `nocobase-app approvals` abfragen und verwalten (mit `nocobase-app approvals --help` sehen Sie alle für Ihr Konto verfügbaren Befehle):
 
-- **Erzwingt Rollenberechtigungen**: Jeder Befehl läuft im Kontext des angemeldeten Benutzers mit exakt denselben Rechten wie in der Administrationsoberfläche (`flows/view`, `flows/manage`, `flows/code`, `flows/publish`, `flows/configure` und `flows/delete`).
-- **Kritische Aktionen bleiben Menschen vorbehalten**: Das Importieren von Freigaben, Aktivieren von Versionen (`versions enable` öffnet standardmäßig auch das Starten von Anträgen; mit `--enable-flow=false` bleibt der aktuelle Aktivierungsstatus erhalten), Aktivieren oder Deaktivieren von Freigaben, Löschen von Freigaben oder Versionen, Einsehen oder Bearbeiten fremder Anträge, Beheben von Unterablauf-Problemen (`subflows retry / reassign / continue`), Wiederholen externer Synchronisierungen sowie Ausführen von Aufgabenübergaben lehnen Aufrufe durch Online-Agenten ab. Berechtigte Agenten können Rollen (`roles list`), Funktionen (`functions list`), Personen (`people list`), ausgewählte Versionsdateien (`versions get --names-only` / `--paths`) nachschlagen oder Übergaben in der Vorschau anzeigen (`preview-handover`).
+- **Prüfung anhand Ihrer Berechtigungen**: Jeder Befehl läuft im Namen des angemeldeten Benutzers mit denselben Rechten wie in der Administrationsoberfläche. Für Agenten gilt dieselbe Prüfung: Mit `documents/view` kann ein Agent zum Beispiel Anträge anderer Benutzer lesen.
+- **Bestätigungspflichtige Befehle**: Befehle mit ✓ in der Spalte „Bestätigung“ fragen auf Ihrem Rechner zuerst nach; nicht interaktiv benötigen sie `--yes`. Der Online-Agent kann sie nicht ausführen: Er erhält auch mit `--yes` den Fehler `CONFIRMATION_REQUIRED`, und ein Mensch muss die Aktion abschließen.
 - **Typische Betriebseinsätze**: Kopieren einer genutzten Version und Zuweisen von Bearbeitern in Community-Zielumgebungen (`versions copy` + `versions env set`), Prüfen eigener offener Aufgaben (`tasks list --box pending`), Ermitteln der `retryId` fehlgeschlagener externer Synchronisierungen sowie Verwalten von Pro-Unterabläufen mit `approvals subflows options / issues / source / sources / retry / reassign / continue`.
+
+### Remote-Befehle
+
+Der CLI-Zugriff ist standardmäßig deaktiviert; ein Administrator muss ihn zuerst [einschalten](../../../manual/foundation/cli-and-mcp.md). Alle folgenden Befehle beginnen mit `nocobase-app approvals`; aufgeführt sind nur Pflichtoptionen. Alle Optionen zeigt `nocobase-app approvals <Befehl> --help`.
+
+In der Spalte „Berechtigung“ entfällt das Präfix `approvalFlows.`; bei durch `/` getrennten Berechtigungen genügt eine davon. `versions copy` und Befehle, die eine Berechtigung zum Verwalten, Konfigurieren, Veröffentlichen, Löschen oder Übergeben benötigen, setzen zusätzlich die Leseberechtigung derselben Gruppe voraus (`flows/view` oder `documents/view`).
+
+| Befehl | Edition | Berechtigung | Bestätigung | Zweck |
+| --- | --- | --- | --- | --- |
+| `list` | Community | `flows/view` | | Freigaben auflisten |
+| `get <key>` | Community | `flows/view` | | Übersicht einer Freigabe mit `settingsRevision` und aktueller Version anzeigen |
+| `functions list` | Community | `flows/view` | | Registrierte Funktionen auflisten, die Hooks aufrufen können |
+| `roles list` | Community | `flows/view` | | Rollen auflisten, die als Antragsteller oder Bearbeiter wählbar sind |
+| `people list` | Community | `flows/configure` / `documents/manage` / `documents/handover` | | Personen und ihre Benutzer-IDs suchen |
+| `deliveries list <key>` | Community | `flows/view` | | Import- und Auslieferungsprotokoll einer Freigabe anzeigen |
+| `settings update <key> --revision --enabled` | Community | `flows/publish` | ✓ | Einreichungen öffnen oder schließen |
+| `delete <key>` | Community | `flows/delete` | ✓ | Eine Freigabe ohne Anträge löschen |
+| `versions list <key>` | Community | `flows/view` | | Versionen auflisten |
+| `versions get <key> <no>` | Community | `flows/view` | | Personen, fehlende Angaben und Dateien einer Version anzeigen |
+| `versions copy <key> <no>` | Community | `flows/configure` / `flows/manage` | | Version samt Personen als neue Kandidatenversion kopieren |
+| `versions env set <key> <no>` | Community | `flows/configure` | | Bearbeiter dieser Umgebung festlegen |
+| `versions enable <key> <no> --revision` | Community | `flows/publish` | ✓ | Eine Version verwenden |
+| `versions delete <key> <no>` | Community | `flows/delete` | ✓ | Eine unbenutzte Version löschen |
+| `tasks list` | Community | — | | Eigene offene, erledigte und in Kopie erhaltene Aufgaben auflisten |
+| `documents list` | Community | `documents/view` | | Alle Anträge auflisten |
+| `documents get <id>` | Community | `documents/view` | | Details eines Antrags anzeigen |
+| `documents events list <id>` | Community | `documents/view` | | Verlauf eines Antrags anzeigen |
+| `documents terminate <id> --request-id --reason` | Community | `documents/manage` | ✓ | Einen Antrag abbrechen |
+| `options` | Pro | `flows/view` | | Beim Entwurf wählbare Knoten, Aktionen, Rollen und Tabellen auflisten |
+| `data options` | Pro | `flows/view` | | Für Hooks zugängliche Verbindungen, Tabellen und Felder auflisten |
+| `create` | Pro | `flows/manage` | | Eine Freigabe anlegen |
+| `import` | Pro | `flows/manage` | ✓ | Freigabepakete als Kandidatenversionen importieren |
+| `export <key> --version` | Pro | `flows/view` | | Eine Version als ZIP-Datei exportieren |
+| `versions create <key>` | Pro | `flows/manage` | | Eine bearbeitbare Kandidatenversion anlegen |
+| `versions editor <key> <no>` | Pro | `flows/view` | | Dateien, Diagnosen und Bearbeitungsstand einer Version anzeigen |
+| `versions edit <key> <no>` | Pro | `flows/manage` | | Mehrere Dateien einer Version ändern |
+| `versions file get <key> <no> <path>` | Pro | `flows/view` | | Eine Datei lesen |
+| `versions file put <key> <no> <path>` | Pro | `flows/manage` | | Eine Datei schreiben |
+| `versions file delete <key> <no> <path> --revision` | Pro | `flows/manage` | | Eine Datei löschen |
+| `check <key> <no>` | Pro | `flows/view` | | Eine Version prüfen |
+| `diff <key> <no>` | Pro | `flows/view` | | Zwei Versionen vergleichen |
+| `simulate <key> <no>` | Pro | `flows/view` | | Den Ablaufpfad für bestimmte Werte simulieren |
+| `test run <key>` | Pro | `flows/manage` | | Testfälle ausführen |
+| `test get <runId>` | Pro | `flows/view` | | Testergebnisse anzeigen |
+| `test cancel <runId>` | Pro | `flows/manage` | | Einen Testlauf abbrechen |
+| `preview-handover` | Pro | `documents/handover` | | Vorschau der zu übergebenden Aufgaben anzeigen |
+| `handover` | Pro | `documents/handover` | ✓ | Aufgaben übergeben |
+| `documents retry-external-sync <id> <effectId>` | Pro | `documents/manage` | ✓ | Eine fehlgeschlagene externe Synchronisierung wiederholen |
+| `subflows options` | Pro | `flows/view` | | Als Unterablauf nutzbare Freigaben und ihre Felder auflisten |
+| `subflows issues` | Pro | `documents/view` | | Offene Unterablauf-Probleme auflisten |
+| `subflows source <id>` | Pro | `documents/view` | | Herkunft eines Unterablauf-Antrags anzeigen |
+| `subflows sources --document-ids` | Pro | `documents/view` | | Herkunft mehrerer Unterablauf-Anträge anzeigen, die Sie noch einreichen müssen |
+| `subflows retry <nodeRunId> --attempt` | Pro | `documents/manage` | ✓ | Einen fehlgeschlagenen Unterablauf-Schritt wiederholen |
+| `subflows reassign <nodeRunId> --attempt --initiator-id` | Pro | `documents/manage` | ✓ | Antragsteller eines Unterablaufs ändern |
+| `subflows continue <nodeRunId> --attempt` | Pro | `documents/manage` | ✓ | Ohne Übernahme der Ergebnisse fortfahren |
+
+Hinweise zur Verwendung:
+
+- **`settings update`**: Öffnet oder schließt Einreichungen mit `--enabled=true` oder `--enabled=false`. Übergeben Sie als `--revision` die von `approvals get <key>` gelieferte `settingsRevision`. Wurden die Einstellungen zwischenzeitlich geändert, erhalten Sie `SETTINGS_CHANGED`; lesen Sie sie dann neu ein und versuchen Sie es erneut.
+- **`versions enable`**: Öffnet standardmäßig auch Einreichungen; mit `--enable-flow=false` bleibt der aktuelle Zustand erhalten.
+- **`test run`**: Kehrt standardmäßig sofort zurück, während die Tests im Hintergrund weiterlaufen. Mit `--wait-ms <Millisekunden>` (höchstens 6000) warten Sie auf das Ergebnis; liegt es dann noch nicht vor, verwenden Sie `test get <runId>`.
+- **`diff`**: Mit `--summary-only` enthält jede Datei nur Pfad und Art der Änderung, keinen Inhalt.
+- **`versions get`**: `--names-only` listet nur Dateipfade auf; `--paths` wählt die zu lesenden Dateien aus.
+- **`check`**: Liefert `valid`, `errors` (Anzahl der Fehler), `warnings` (Anzahl der Warnungen) und `problems` (Einzelheiten). Der Befehl ist auch bei gefundenen Fehlern erfolgreich; werten Sie in Skripten daher `valid` aus.
+- **Codedateien**: Das Importieren oder Ändern von Code wie Hooks und eigenen Formularseiten erfordert zusätzlich `flows/code`; Änderungen an der verwendeten Version erfordern zusätzlich `flows/publish`.
+- **Einsatzbereich**: `tasks list` erfordert eine persönliche Anmeldung oder einen persönlichen API-Schlüssel; `export` lädt eine Datei herunter und steht dem Online-Agenten daher nicht zur Verfügung.
 
 ## Lokale Engineering-Befehle und Build-Prüfung
 

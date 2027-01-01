@@ -30,9 +30,75 @@ Restart aplikasi setelah pendaftaran. `@nocobase/app-plugin-agents` dan `@nocoba
 
 Administrator operasional atau Agen lokal berwenang yang masuk ke [CLI Aplikasi](../cli/app-cli.md) dapat menanyakan dan mengelola persetujuan pada aplikasi yang sedang berjalan melalui `nocobase-app approvals` (jalankan `nocobase-app approvals --help` untuk melihat perintah yang tersedia bagi akun Anda):
 
-- **Menegakkan izin peran**: setiap perintah berjalan sebagai pengguna yang masuk dengan izin yang sama seperti UI admin (`flows/view`, `flows/manage`, `flows/code`, `flows/publish`, `flows/configure`, dan `flows/delete`).
-- **Tindakan berisiko tinggi khusus manusia**: mengimpor persetujuan, mengaktifkan versi (`versions enable` juga membuka pengajuan secara bawaan; berikan `--enable-flow=false` untuk mempertahankan status pengajuan saat ini), mengaktifkan atau menonaktifkan persetujuan, menghapus persetujuan atau versi, melihat atau menangani permohonan pengguna lain, pemulihan sub-alur (`subflows retry / reassign / continue`), mengulang sinkronisasi eksternal, dan menjalankan serah terima tugas menolak panggilan Agen online. Agen berwenang dapat mencari peran (`roles list`), fungsi (`functions list`), pengguna (`people list`), file versi tertentu (`versions get --names-only` / `--paths`), atau mempratinjau serah terima (`preview-handover`).
+- **Diperiksa berdasarkan izin Anda**: setiap perintah berjalan sebagai pengguna yang masuk, dengan izin yang sama seperti UI admin. Agen diperiksa dengan cara yang sama: dengan `documents/view`, misalnya, Agen dapat membaca permohonan yang diajukan orang lain.
+- **Perintah yang memerlukan konfirmasi**: perintah bertanda ✓ pada kolom "Konfirmasi" akan bertanya dahulu di komputer Anda, dan memerlukan `--yes` jika dijalankan secara noninteraktif. Agen online tidak dapat menjalankannya: Agen menerima `CONFIRMATION_REQUIRED` meskipun memakai `--yes`, dan manusia harus menyelesaikan tindakan tersebut.
 - **Penggunaan operasional umum**: menyalin versi yang sudah digunakan dan menetapkan penangan di lingkungan target Community (`versions copy` + `versions env set`), memeriksa tugas tertunda pribadi (`tasks list --box pending`), memeriksa `retryId` untuk sinkronisasi eksternal yang gagal, serta mengelola sub-alur Pro dengan `approvals subflows options / issues / source / sources / retry / reassign / continue`.
+
+### Perintah jarak jauh
+
+Akses CLI nonaktif secara bawaan; administrator perlu [mengaktifkannya](../../../manual/foundation/cli-and-mcp.md) terlebih dahulu. Semua perintah di bawah diawali dengan `nocobase-app approvals`, dan hanya opsi wajib yang dicantumkan. Jalankan `nocobase-app approvals <perintah> --help` untuk daftar lengkap.
+
+Kolom izin menghilangkan awalan `approvalFlows.`; jika izin dipisahkan dengan `/`, salah satunya sudah cukup. `versions copy` dan perintah yang memerlukan izin kelola, konfigurasi, publikasi, hapus, atau serah terima juga memerlukan izin lihat dari grup yang sama (`flows/view` atau `documents/view`).
+
+| Perintah | Edisi | Izin | Konfirmasi | Kegunaan |
+| --- | --- | --- | --- | --- |
+| `list` | Community | `flows/view` | | Menampilkan daftar persetujuan |
+| `get <key>` | Community | `flows/view` | | Menampilkan ringkasan persetujuan, termasuk `settingsRevision` dan versi saat ini |
+| `functions list` | Community | `flows/view` | | Menampilkan fungsi terdaftar yang dapat dipanggil hook |
+| `roles list` | Community | `flows/view` | | Menampilkan peran yang dapat dipilih sebagai pemohon atau penangan |
+| `people list` | Community | `flows/configure` / `documents/manage` / `documents/handover` | | Mencari orang beserta ID penggunanya |
+| `deliveries list <key>` | Community | `flows/view` | | Menampilkan catatan impor dan pengiriman persetujuan |
+| `settings update <key> --revision --enabled` | Community | `flows/publish` | ✓ | Membuka atau menutup pengajuan |
+| `delete <key>` | Community | `flows/delete` | ✓ | Menghapus persetujuan yang tidak memiliki permohonan |
+| `versions list <key>` | Community | `flows/view` | | Menampilkan daftar versi |
+| `versions get <key> <no>` | Community | `flows/view` | | Menampilkan orang, item yang belum lengkap, dan file suatu versi |
+| `versions copy <key> <no>` | Community | `flows/configure` / `flows/manage` | | Menyalin versi beserta orangnya menjadi kandidat baru |
+| `versions env set <key> <no>` | Community | `flows/configure` | | Menetapkan penangan di lingkungan ini |
+| `versions enable <key> <no> --revision` | Community | `flows/publish` | ✓ | Menggunakan suatu versi |
+| `versions delete <key> <no>` | Community | `flows/delete` | ✓ | Menghapus versi yang belum digunakan |
+| `tasks list` | Community | — | | Menampilkan tugas Anda yang tertunda, selesai, dan tembusan |
+| `documents list` | Community | `documents/view` | | Menampilkan semua permohonan |
+| `documents get <id>` | Community | `documents/view` | | Menampilkan detail permohonan |
+| `documents events list <id>` | Community | `documents/view` | | Menampilkan aktivitas permohonan |
+| `documents terminate <id> --request-id --reason` | Community | `documents/manage` | ✓ | Menghentikan permohonan |
+| `options` | Pro | `flows/view` | | Menampilkan node, tindakan, peran, dan tabel yang tersedia saat merancang |
+| `data options` | Pro | `flows/view` | | Menampilkan koneksi, tabel, dan field yang dapat diakses hook |
+| `create` | Pro | `flows/manage` | | Membuat persetujuan |
+| `import` | Pro | `flows/manage` | ✓ | Mengimpor paket persetujuan sebagai versi kandidat |
+| `export <key> --version` | Pro | `flows/view` | | Mengekspor suatu versi sebagai file ZIP |
+| `versions create <key>` | Pro | `flows/manage` | | Membuat versi kandidat yang dapat diedit |
+| `versions editor <key> <no>` | Pro | `flows/view` | | Menampilkan file, diagnostik, dan pengubah suatu versi |
+| `versions edit <key> <no>` | Pro | `flows/manage` | | Mengubah beberapa file dalam suatu versi |
+| `versions file get <key> <no> <path>` | Pro | `flows/view` | | Membaca satu file |
+| `versions file put <key> <no> <path>` | Pro | `flows/manage` | | Menulis satu file |
+| `versions file delete <key> <no> <path> --revision` | Pro | `flows/manage` | | Menghapus satu file |
+| `check <key> <no>` | Pro | `flows/view` | | Memeriksa suatu versi |
+| `diff <key> <no>` | Pro | `flows/view` | | Membandingkan dua versi |
+| `simulate <key> <no>` | Pro | `flows/view` | | Menyimulasikan jalur untuk sekumpulan nilai |
+| `test run <key>` | Pro | `flows/manage` | | Menjalankan kasus uji |
+| `test get <runId>` | Pro | `flows/view` | | Menampilkan hasil pengujian |
+| `test cancel <runId>` | Pro | `flows/manage` | | Membatalkan pengujian |
+| `preview-handover` | Pro | `documents/handover` | | Melihat pratinjau tugas yang akan diserahterimakan |
+| `handover` | Pro | `documents/handover` | ✓ | Menjalankan serah terima tugas |
+| `documents retry-external-sync <id> <effectId>` | Pro | `documents/manage` | ✓ | Mengulang sinkronisasi eksternal yang gagal |
+| `subflows options` | Pro | `flows/view` | | Menampilkan persetujuan yang dapat menjadi sub-alur beserta field-nya |
+| `subflows issues` | Pro | `documents/view` | | Menampilkan masalah sub-alur yang perlu ditangani |
+| `subflows source <id>` | Pro | `documents/view` | | Menampilkan asal permohonan sub-alur |
+| `subflows sources --document-ids` | Pro | `documents/view` | | Menampilkan asal beberapa permohonan sub-alur yang menunggu Anda ajukan |
+| `subflows retry <nodeRunId> --attempt` | Pro | `documents/manage` | ✓ | Mengulang langkah sub-alur yang gagal |
+| `subflows reassign <nodeRunId> --attempt --initiator-id` | Pro | `documents/manage` | ✓ | Mengganti pemohon sub-alur |
+| `subflows continue <nodeRunId> --attempt` | Pro | `documents/manage` | ✓ | Melanjutkan tanpa menyimpan hasil |
+
+Catatan penggunaan:
+
+- **`settings update`**: buka atau tutup pengajuan dengan `--enabled=true` atau `--enabled=false`. Isi `--revision` dengan `settingsRevision` yang dikembalikan oleh `approvals get <key>`. Jika pengaturan telah diubah orang lain, Anda menerima `SETTINGS_CHANGED`; baca ulang lalu coba lagi.
+- **`versions enable`**: secara bawaan juga membuka pengajuan; berikan `--enable-flow=false` untuk mempertahankan status saat ini.
+- **`test run`**: secara bawaan langsung memberikan respons sementara pengujian berlanjut di latar belakang. Berikan `--wait-ms <milidetik>` (maksimal 6000) untuk menunggu hasilnya; jika belum selesai, gunakan `test get <runId>`.
+- **`diff`**: dengan `--summary-only`, setiap file hanya menampilkan jalur dan jenis perubahan, tanpa isi.
+- **`versions get`**: `--names-only` hanya menampilkan jalur file; `--paths` memilih file yang akan dibaca.
+- **`check`**: mengembalikan `valid`, `errors` (jumlah kesalahan), `warnings` (jumlah peringatan), dan `problems` (rincian). Perintah tetap berhasil meskipun menemukan kesalahan, jadi periksa `valid` dalam skrip.
+- **File kode**: mengimpor atau mengubah kode seperti hook dan halaman formulir kustom juga memerlukan `flows/code`; mengubah versi yang sedang digunakan juga memerlukan `flows/publish`.
+- **Cakupan penggunaan**: `tasks list` memerlukan login pribadi atau kunci API pribadi; `export` mengunduh file sehingga tidak dapat digunakan Agen online.
 
 ## Perintah rekayasa lokal dan verifikasi build
 

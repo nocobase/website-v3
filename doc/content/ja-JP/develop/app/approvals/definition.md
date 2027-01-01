@@ -21,8 +21,10 @@ metaDescription: "承認定義の構造リファレンス：ディレクトリ�
 | `tests/` | 自動テストケースとテストフィクスチャ | 主要な業務ルールと権限境界がテストでカバーされているかを確認する |
 | `notifications.json` | プロフェッショナル版の「通知」タブ（承認単位の上書き） | プロフェッショナル版専用。受信者、チャネル、可視フィールドを確認する |
 | `steps/` | プロフェッショナル版のノード「インターフェース」タブ（カスタムフォームページ） | プロフェッショナル版専用。必須フィールドの配置漏れがないかを確認する |
+| `prints.json`、`prints/` | プロフェッショナル版の「印刷」設定（印刷テンプレートと Word ファイル） | プロフェッショナル版専用。印刷できるステータスと人、Word テンプレートの変数を確認する |
+| `connections/` | 対応するタブなし（外部接続の説明や型ファイル） | プロフェッショナル版専用。認証情報が含まれていないことを確認する |
 
-コミュニティ版ではコア承認定義ファイルと基本イベント（主 DB の読み書きと同期サーバー呼び出し）を利用できます。プロフェッショナル版プラグイン（`@nocobase/app-plugin-approvals-pro`）を登録すると、承認単位の通知上書き（`notifications.json`）、カスタムフォームページ（`steps/`）、外部 DB 書き戻し・非同期イベントに加え、議決、転送、承認者追加、重複承認の統合、担当者不在時の管理者割り当てといった拡張機能も利用できます。これらのプロフェッショナル版拡張を含むパッケージの検証・インポートにはプロフェッショナル版プラグインが必要です。
+コミュニティ版ではコア承認定義ファイルと基本イベント（主 DB の読み書きと同期サーバー呼び出し）を利用できます。プロフェッショナル版プラグイン（`@nocobase/app-plugin-approvals-pro`）を登録すると、承認単位の通知上書き（`notifications.json`）、カスタムフォームページ（`steps/`）、印刷テンプレート（`prints.json`）、外部接続の付属ファイル（`connections/`）、外部 DB 書き戻し・非同期イベントに加え、議決、転送、承認者追加、重複承認の統合、担当者不在時の管理者割り当てといった拡張機能も利用できます。これらのプロフェッショナル版拡張を含むパッケージの検証・インポートにはプロフェッショナル版プラグインが必要です。
 
 ```text
 approvals/
@@ -38,9 +40,12 @@ approvals/
     tests/               任意: 自動テストケースとフィクスチャ
     notifications.json   任意（プロフェッショナル版）: 承認単位の通知上書き
     steps/<node>.tsx     任意（プロフェッショナル版）: カスタムフォームページ
+    prints.json          任意（プロフェッショナル版）: 印刷テンプレートの設定
+    prints/*.docx        任意（プロフェッショナル版）: Word テンプレートファイル
+    connections/<name>/  任意（プロフェッショナル版）: 外部接続の付属ファイル
 ```
 
-`@nocobase/app-plugin-approvals-pro` を登録すると、承認パッケージで `notifications.json` や `steps/` に加え、`mode: "vote"`、`settings.dedupe`、`onEmpty: "admin"`、`actions.transfer`、`actions.addSigner`、ノード単位の `notifications` などの拡張設定も利用できます。対象アプリでプロフェッショナル版を有効にしていない場合は、検証とインポートを通すためにこれらのファイルとキー（値が `false` のキーを含む）をすべて削除してください。
+`@nocobase/app-plugin-approvals-pro` を登録すると、承認パッケージで `notifications.json`、`steps/`、`prints.json`、`prints/`、`connections/` に加え、`mode: "vote"`、`settings.dedupe`、`onEmpty: "admin"`、`actions.transfer`、`actions.addSigner`、ノード単位の `notifications` などの拡張設定も利用できます。対象アプリでプロフェッショナル版を有効にしていない場合は、検証とインポートを通すためにこれらのファイルとキー（値が `false` のキーを含む）をすべて削除してください。
 
 - **`approval.json`**: `name`（必須）、`icon`（Lucide アイコン名）、`category`、`title`（`{{field}}` で参照するフィールドは `start`、`resubmit`、およびすべての `approve`、`handle`、`cc` ステップで可視である必要があり、`{{applicant.nickname}}` と `{{documentNo}}` にも対応）、任意の `numbering`（文書番号形式。最大 64 文字で、`{{0000}}` などの連番プレースホルダーをちょうど 1 つ含み、`YYYY`/`YY`、`MM`、`DD` と任意の区切り文字を `CG-{{YYYY-MM}}-{{0000}}` や `CG/{{YYYY}}/{{MM}}/{{0000}}` のように組み合わせ可能。`approvals.timeZone` 上の最小の日付単位でリセット）、`summary`（最大 3 つ推奨。6 つを超えるとスキーマ検証で失敗）、任意の `refKey`（例: `"purchases:{{orderNo}}"`）、および `startFormOrder` を宣言します。
 - **`model.json`**: 順序付きの `fields` 配列（`name`、`type`、および任意の `interface`、`ui`、`validation`）を宣言します。
@@ -56,6 +61,63 @@ approvals/
 <span class="edition-badge professional" title="プロフェッショナル版およびエンタープライズ版で利用可能">プロフェッショナル版+</span>
 
 承認パッケージ内の `notifications.json` では、承認単位のオン・オフ切替 `enabled`（`false` にすると保存済みルールを保持したまま全通知を停止）、承認単位のデフォルトチャネル `channels`（省略時は個人ユーザーへ到達可能なアプリの有効チャネルをすべて継承）、およびイベントごとの `events` 上書きを指定できます。また、`flow.json` のノードでノード単位の `notifications` を指定することもできます（承認単位の上書きより優先）。各イベント内では `"default": { "title"?, "body"? }` でチャネル共通の文面を定義し、文面や有効・無効が異なるチャネルのみ個別に上書きします（`false` または `"enabled": false` でそのイベントの全チャネルを無効化）。ノードの名前変更や移動時は既存の翻訳キーを維持してください。利用するには `@nocobase/app-plugin-approvals-pro` の登録が必要です。
+
+### 印刷テンプレート
+
+<span class="edition-badge professional" title="プロフェッショナル版およびエンタープライズ版で利用可能">プロフェッショナル版+</span>
+
+`prints.json` には承認の印刷テンプレートを保存します。デザイナーの「印刷」設定に対応し、Word テンプレートのファイルは `prints/` に置きます。このファイルがない場合は、標準の **Standard document** だけを利用できます。
+
+```json
+{
+  "default": "expense-form",
+  "templates": [
+    {
+      "key": "standard",
+      "type": "standard",
+      "sections": ["form", "attachments", "approval"]
+    },
+    {
+      "key": "expense-form",
+      "type": "word",
+      "name": "Expense form",
+      "statuses": ["approved"],
+      "printers": [
+        { "type": "initiator" },
+        { "type": "roles", "roles": ["finance"] }
+      ],
+      "file": { "sha256": "<sha256>", "filename": "expense-form.docx" }
+    }
+  ]
+}
+```
+
+- **`templates`**（必須、最大 50 件）: `key` は小文字で始め、小文字、数字、`_`、`-` を使えます。`type` は `standard` または `word` です。`name` と `enabled` は任意です。
+- **`default`**: **印刷** ボタンで使うテンプレートの `key`。省略時は標準のテンプレートを使います。
+- **`record`**: 印刷とダウンロードを申請の履歴に記録するかどうか。既定は `true` です。
+- **`statuses`**: 印刷できるステータス。`running`、`returned`、`approved`、`rejected`、`withdrawn`、`terminated` から選びます。省略時は、提出済みのすべてのステータスで印刷できます。
+- **`printers`**: 印刷できる人。いずれか 1 つに該当すれば印刷できます。`type` は `viewers`、`initiator`、`handlers`、`cc`、`admins`、`roles` から選び、`roles` ではロール名も指定します。省略時は、申請を閲覧できる全員が印刷できます。
+- **標準テンプレート**（`standard`）: `heading` は見出し、`sections` は印刷する内容で、`form`、`attachments`、`approval`、`comments` から選びます（既定は最初の 3 つ）。`approvalDetail` は `result`（各ステップの結果、既定）または `full`（全過程）、`orientation` は `portrait`（既定）または `landscape` です。
+- **Word テンプレート**（`word`）: `file` に `prints/` 内の `.docx` のファイル名と SHA-256 を指定します。1 ファイル 10 MB までで、[テンプレート印刷](../../../manual/foundation/template-print.md)プラグインが必要です。
+
+Word ファイルを差し替えたら `sha256` も更新してください。一致しないとインポートが `INVALID_PACKAGE` で失敗します。テンプレートでは、フォームの値に `{d.form.<フィールド>}`、ステップの結果に `{d.nodes.<ノード key>.signer}` などの変数を使います。存在しないフィールドやステップを参照していると、チェックで `FIELD_UNKNOWN` または `STEP_UNKNOWN` が報告されます。
+
+### 外部接続ディレクトリ
+
+<span class="edition-badge professional" title="プロフェッショナル版およびエンタープライズ版で利用可能">プロフェッショナル版+</span>
+
+フックから外部データベースを使う場合、説明や型定義などの付属ファイルを `connections/<接続名>/` に置くと、承認パッケージと一緒に保存・配布できます。
+
+```text
+connections/
+  erp/
+    README.md
+    types.ts
+```
+
+- 決まった構造はなく、`.json`、`.ts`、`.tsx`、`.css`、`.md` ファイルだけが保持されます。
+- これらのファイルはコンパイル、チェック、実行の対象にならず、接続も作成しません。フックからはインポートできないため、共有コードは `lib/` に置きます。
+- 認証情報は保存しないでください。実際の接続はアプリの `config.yml` で宣言し（[名前付き接続を追加する](../database/external-databases.md#名前付き接続を追加する)を参照）、フックでは `ctx.db.connection('<接続名>')` で使います。
 
 ## データ、権限、環境ルール
 

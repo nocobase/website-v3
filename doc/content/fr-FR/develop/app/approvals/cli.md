@@ -30,9 +30,75 @@ Redémarrez l'application après l'enregistrement. `@nocobase/app-plugin-agents`
 
 Les administrateurs d'exploitation ou les Agents locaux autorisés connectés à l'[App CLI](../cli/app-cli.md) peuvent interroger et gérer les validations sur une application en cours d'exécution via `nocobase-app approvals` (exécutez `nocobase-app approvals --help` pour voir les commandes accessibles à votre compte) :
 
-- **Application des permissions de rôle** : chaque commande s'exécute avec l'identité de l'utilisateur connecté et les mêmes permissions que l'interface d'administration (`flows/view`, `flows/manage`, `flows/code`, `flows/publish`, `flows/configure` et `flows/delete`).
-- **Actions à haut risque réservées aux humains** : l'importation de validations, l'activation de versions (`versions enable` ouvre également les soumissions par défaut ; passez `--enable-flow=false` pour conserver l'état actuel des soumissions), l'activation ou la désactivation de validations, la suppression de validations ou de versions, la consultation ou le traitement des demandes d'autres utilisateurs, la reprise de sous-flux (`subflows retry / reassign / continue`), la relance de synchronisation externe et l'exécution de passations de tâches rejettent les appels d'un Agent en ligne. Les Agents autorisés peuvent rechercher des rôles (`roles list`), des fonctions (`functions list`), des personnes (`people list`), consulter des fichiers sélectifs de version (`versions get --names-only` / `--paths`) ou prévisualiser une passation (`preview-handover`).
+- **Contrôle selon vos permissions** : chaque commande s'exécute avec l'identité de l'utilisateur connecté et les mêmes permissions que l'interface d'administration. Les Agents sont contrôlés de la même façon : avec `documents/view`, par exemple, un Agent peut consulter les demandes d'autres personnes.
+- **Commandes à confirmer** : les commandes marquées ✓ dans la colonne « Confirmation » demandent d'abord votre accord sur votre poste, et nécessitent `--yes` en mode non interactif. L'Agent en ligne ne peut pas les exécuter : il reçoit `CONFIRMATION_REQUIRED`, même avec `--yes`, et une personne doit terminer l'action.
 - **Usages opérationnels typiques** : dupliquer une version utilisée et affecter des intervenants dans les environnements cibles Community (`versions copy` + `versions env set`), vérifier ses tâches personnelles en attente (`tasks list --box pending`), consulter le `retryId` des synchronisations externes en échec et gérer les sous-flux Pro avec `approvals subflows options / issues / source / sources / retry / reassign / continue`.
+
+### Commandes distantes
+
+L'accès CLI est désactivé par défaut ; un administrateur doit d'abord [l'activer](../../../manual/foundation/cli-and-mcp.md). Toutes les commandes ci-dessous commencent par `nocobase-app approvals` et seules les options obligatoires sont indiquées. Pour la liste complète, exécutez `nocobase-app approvals <commande> --help`.
+
+La colonne des permissions omet le préfixe `approvalFlows.` ; lorsque des permissions sont séparées par `/`, une seule suffit. `versions copy` et les commandes qui exigent une permission de gestion, de configuration, de publication, de suppression ou de passation nécessitent aussi la permission de consultation du même groupe (`flows/view` ou `documents/view`).
+
+| Commande | Édition | Permission | Confirmation | Rôle |
+| --- | --- | --- | --- | --- |
+| `list` | Community | `flows/view` | | Lister les validations |
+| `get <key>` | Community | `flows/view` | | Afficher l'aperçu d'une validation, dont `settingsRevision` et la version actuelle |
+| `functions list` | Community | `flows/view` | | Lister les fonctions enregistrées que les hooks peuvent appeler |
+| `roles list` | Community | `flows/view` | | Lister les rôles utilisables comme demandeurs ou intervenants |
+| `people list` | Community | `flows/configure` / `documents/manage` / `documents/handover` | | Rechercher des personnes et leur identifiant utilisateur |
+| `deliveries list <key>` | Community | `flows/view` | | Afficher l'historique d'importation et de livraison d'une validation |
+| `settings update <key> --revision --enabled` | Community | `flows/publish` | ✓ | Ouvrir ou fermer les soumissions |
+| `delete <key>` | Community | `flows/delete` | ✓ | Supprimer une validation sans demande |
+| `versions list <key>` | Community | `flows/view` | | Lister les versions |
+| `versions get <key> <no>` | Community | `flows/view` | | Afficher les personnes, les éléments manquants et les fichiers d'une version |
+| `versions copy <key> <no>` | Community | `flows/configure` / `flows/manage` | | Copier une version, personnes comprises, en nouvelle version candidate |
+| `versions env set <key> <no>` | Community | `flows/configure` | | Définir les intervenants de cet environnement |
+| `versions enable <key> <no> --revision` | Community | `flows/publish` | ✓ | Utiliser une version |
+| `versions delete <key> <no>` | Community | `flows/delete` | ✓ | Supprimer une version inutilisée |
+| `tasks list` | Community | — | | Lister vos tâches en attente, traitées et reçues en copie |
+| `documents list` | Community | `documents/view` | | Lister toutes les demandes |
+| `documents get <id>` | Community | `documents/view` | | Afficher le détail d'une demande |
+| `documents events list <id>` | Community | `documents/view` | | Afficher l'activité d'une demande |
+| `documents terminate <id> --request-id --reason` | Community | `documents/manage` | ✓ | Interrompre une demande |
+| `options` | Pro | `flows/view` | | Lister les nœuds, actions, rôles et tables disponibles à la conception |
+| `data options` | Pro | `flows/view` | | Lister les connexions, tables et champs accessibles aux hooks |
+| `create` | Pro | `flows/manage` | | Créer une validation |
+| `import` | Pro | `flows/manage` | ✓ | Importer des paquets de validation comme versions candidates |
+| `export <key> --version` | Pro | `flows/view` | | Exporter une version au format ZIP |
+| `versions create <key>` | Pro | `flows/manage` | | Créer une version candidate modifiable |
+| `versions editor <key> <no>` | Pro | `flows/view` | | Afficher les fichiers, les diagnostics et les auteurs des modifications d'une version |
+| `versions edit <key> <no>` | Pro | `flows/manage` | | Modifier plusieurs fichiers d'une version |
+| `versions file get <key> <no> <path>` | Pro | `flows/view` | | Lire un fichier |
+| `versions file put <key> <no> <path>` | Pro | `flows/manage` | | Écrire un fichier |
+| `versions file delete <key> <no> <path> --revision` | Pro | `flows/manage` | | Supprimer un fichier |
+| `check <key> <no>` | Pro | `flows/view` | | Vérifier une version |
+| `diff <key> <no>` | Pro | `flows/view` | | Comparer deux versions |
+| `simulate <key> <no>` | Pro | `flows/view` | | Simuler le parcours pour un jeu de valeurs |
+| `test run <key>` | Pro | `flows/manage` | | Exécuter les cas de test |
+| `test get <runId>` | Pro | `flows/view` | | Afficher les résultats d'un test |
+| `test cancel <runId>` | Pro | `flows/manage` | | Annuler un test |
+| `preview-handover` | Pro | `documents/handover` | | Prévisualiser les tâches concernées par une passation |
+| `handover` | Pro | `documents/handover` | ✓ | Exécuter une passation de tâches |
+| `documents retry-external-sync <id> <effectId>` | Pro | `documents/manage` | ✓ | Relancer une synchronisation externe en échec |
+| `subflows options` | Pro | `flows/view` | | Lister les validations utilisables comme sous-flux et leurs champs |
+| `subflows issues` | Pro | `documents/view` | | Lister les incidents de sous-flux à traiter |
+| `subflows source <id>` | Pro | `documents/view` | | Afficher l'origine d'une demande de sous-flux |
+| `subflows sources --document-ids` | Pro | `documents/view` | | Afficher l'origine de plusieurs demandes de sous-flux que vous devez soumettre |
+| `subflows retry <nodeRunId> --attempt` | Pro | `documents/manage` | ✓ | Relancer une étape de sous-flux en échec |
+| `subflows reassign <nodeRunId> --attempt --initiator-id` | Pro | `documents/manage` | ✓ | Changer le demandeur d'un sous-flux |
+| `subflows continue <nodeRunId> --attempt` | Pro | `documents/manage` | ✓ | Continuer sans enregistrer les résultats |
+
+Points d'attention :
+
+- **`settings update`** : ouvrez ou fermez les soumissions avec `--enabled=true` ou `--enabled=false`. Indiquez dans `--revision` la valeur `settingsRevision` renvoyée par `approvals get <key>`. Si les réglages ont changé entre-temps, vous obtenez `SETTINGS_CHANGED` ; relisez-les puis réessayez.
+- **`versions enable`** : ouvre aussi les soumissions par défaut ; ajoutez `--enable-flow=false` pour conserver l'état actuel.
+- **`test run`** : répond immédiatement par défaut, tandis que les tests se poursuivent en arrière-plan. Ajoutez `--wait-ms <millisecondes>` (6000 au maximum) pour attendre les résultats ; s'ils ne sont pas prêts à temps, utilisez `test get <runId>`.
+- **`diff`** : avec `--summary-only`, chaque fichier n'indique que son chemin et le type de changement, sans contenu.
+- **`versions get`** : `--names-only` liste uniquement les chemins des fichiers ; `--paths` sélectionne les fichiers à lire.
+- **`check`** : renvoie `valid`, `errors` (nombre d'erreurs), `warnings` (nombre d'avertissements) et `problems` (détails). La commande réussit même si elle trouve des erreurs ; dans un script, vérifiez `valid`.
+- **Fichiers de code** : importer ou modifier du code, comme des hooks ou des pages de formulaire personnalisées, nécessite aussi `flows/code` ; modifier la version en cours d'utilisation nécessite aussi `flows/publish`.
+- **Conditions d'utilisation** : `tasks list` nécessite une connexion personnelle ou une clé API personnelle ; `export` télécharge un fichier et n'est donc pas utilisable par l'Agent en ligne.
 
 ## Commandes d'ingénierie locales et vérification de build
 

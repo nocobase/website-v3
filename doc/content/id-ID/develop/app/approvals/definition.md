@@ -21,8 +21,10 @@ Di repositori aplikasi, setiap persetujuan berada di bawah `approvals/<key>/`, d
 | `tests/` | Kasus pengujian otomatis dan fixture | Pastikan aturan bisnis utama dan batas izin tercakup |
 | `notifications.json` | Tab Notifications di Pro (penimpaan tingkat persetujuan) | Khusus Pro; verifikasi penerima, kanal, dan visibilitas field |
 | `steps/` | Tab Interface pada node di Pro (halaman formulir kustom) | Khusus Pro; pastikan tidak ada field wajib yang terlewat |
+| `prints.json`, `prints/` | Pengaturan Print di Pro (templat cetak dan file Word) | Khusus Pro; periksa siapa yang dapat mencetak dan pada status apa, serta variabel templat Word |
+| `connections/` | Tidak ada tab (catatan dan file tipe untuk koneksi eksternal) | Khusus Pro; pastikan tidak berisi kredensial |
 
-Edisi Community mencakup file definisi persetujuan inti dan event dasar (baca/tulis basis data utama dan panggilan server sinkron). Mendaftarkan plugin Pro (`@nocobase/app-plugin-approvals-pro`) menambahkan penimpaan notifikasi tingkat persetujuan (`notifications.json`), halaman formulir kustom (`steps/`), penulisan balik basis data eksternal dan event asinkron, serta opsi alur lanjutan seperti pemungutan suara, transfer, penambahan penanda tangan, deduplikasi, dan pengalihan ke admin saat penangan kosong. Paket yang memanfaatkan ekstensi Pro ini memerlukan plugin Pro agar lolos validasi dan dapat diimpor.
+Edisi Community mencakup file definisi persetujuan inti dan event dasar (baca/tulis basis data utama dan panggilan server sinkron). Mendaftarkan plugin Pro (`@nocobase/app-plugin-approvals-pro`) menambahkan penimpaan notifikasi tingkat persetujuan (`notifications.json`), halaman formulir kustom (`steps/`), templat cetak (`prints.json`), file pendamping untuk koneksi eksternal (`connections/`), penulisan balik basis data eksternal dan event asinkron, serta opsi alur lanjutan seperti pemungutan suara, transfer, penambahan penanda tangan, deduplikasi, dan pengalihan ke admin saat penangan kosong. Paket yang memanfaatkan ekstensi Pro ini memerlukan plugin Pro agar lolos validasi dan dapat diimpor.
 
 ```text
 approvals/
@@ -38,9 +40,12 @@ approvals/
     tests/               Opsional: kasus pengujian otomatis dan fixture
     notifications.json   Opsional, Pro: penimpaan notifikasi tingkat persetujuan
     steps/<node>.tsx     Opsional, Pro: halaman formulir kustom
+    prints.json          Opsional, Pro: pengaturan templat cetak
+    prints/*.docx        Opsional, Pro: file templat Word
+    connections/<name>/  Opsional, Pro: file pendamping untuk koneksi eksternal
 ```
 
-Dengan `@nocobase/app-plugin-approvals-pro` terdaftar, paket persetujuan juga dapat menggunakan `notifications.json`, `steps/`, serta pengaturan seperti `mode: "vote"`, `settings.dedupe`, `onEmpty: "admin"`, `actions.transfer`, `actions.addSigner`, dan `notifications` di tingkat node. Jika aplikasi target tidak mengaktifkan Pro, hapus sepenuhnya file dan key tersebut (termasuk yang bernilai `false`) agar validasi dan impor berhasil.
+Dengan `@nocobase/app-plugin-approvals-pro` terdaftar, paket persetujuan juga dapat menggunakan `notifications.json`, `steps/`, `prints.json`, `prints/`, `connections/`, serta pengaturan seperti `mode: "vote"`, `settings.dedupe`, `onEmpty: "admin"`, `actions.transfer`, `actions.addSigner`, dan `notifications` di tingkat node. Jika aplikasi target tidak mengaktifkan Pro, hapus sepenuhnya file dan key tersebut (termasuk yang bernilai `false`) agar validasi dan impor berhasil.
 
 - **`approval.json`**: mendeklarasikan `name` (wajib), `icon` (nama ikon Lucide), `category`, `title` (field yang direferensikan dengan `{{field}}` harus terlihat pada langkah start, resubmit, serta setiap langkah approve, handle, dan cc; juga mendukung `{{applicant.nickname}}` dan `{{documentNo}}`), `numbering` opsional (format nomor dokumen, hingga 64 karakter, memerlukan tepat satu placeholder urutan seperti `{{0000}}` ditambah kombinasi `YYYY`/`YY`, `MM`, `DD` dan pemisah seperti `CG-{{YYYY-MM}}-{{0000}}` atau `CG/{{YYYY}}/{{MM}}/{{0000}}`, direset berdasarkan satuan tanggal terkecil di `approvals.timeZone`), `summary` (disarankan paling banyak tiga; lebih dari enam gagal validasi skema), `refKey` opsional (misalnya `"purchases:{{orderNo}}"`), dan `startFormOrder`.
 - **`model.json`**: mendeklarasikan array `fields` yang terurut (`name`, `type`, ditambah `interface`, `ui`, dan `validation` opsional):
@@ -56,6 +61,63 @@ Dengan `@nocobase/app-plugin-approvals-pro` terdaftar, paket persetujuan juga da
 <span class="edition-badge professional" title="Tersedia di edisi Professional dan Enterprise">Professional+</span>
 
 Di dalam paket persetujuan, `notifications.json` mendukung sakelar tingkat persetujuan `enabled` (`false` membisukan semua notifikasi sembari mempertahankan aturan tersimpan), kanal bawaan tingkat persetujuan `channels` (mengosongkannya mewarisi semua kanal aplikasi yang aktif dan dapat menjangkau pengguna), serta penimpaan per event `events`; node pada `flow.json` juga dapat menentukan `notifications` tingkat node (diprioritaskan di atas penimpaan persetujuan). Di dalam setiap event, `"default": { "title"?, "body"? }` mengatur teks yang digunakan bersama di semua kanal, dengan penimpaan per kanal ditambahkan hanya jika teks atau sakelarnya berbeda (`false` atau `"enabled": false` menonaktifkan semua kanal untuk event tersebut). Pertahankan key lokalisasi yang ada saat mengganti nama atau memindahkan node agar penimpaan tetap terhubung; memerlukan `@nocobase/app-plugin-approvals-pro`.
+
+### Templat cetak
+
+<span class="edition-badge professional" title="Tersedia di edisi Professional dan Enterprise">Professional+</span>
+
+`prints.json` menyimpan templat cetak suatu persetujuan, sama dengan pengaturan **Print** di desainer. File templat Word ditempatkan di `prints/`. Tanpa file ini, hanya dokumen Standard bawaan yang tersedia.
+
+```json
+{
+  "default": "expense-form",
+  "templates": [
+    {
+      "key": "standard",
+      "type": "standard",
+      "sections": ["form", "attachments", "approval"]
+    },
+    {
+      "key": "expense-form",
+      "type": "word",
+      "name": "Expense form",
+      "statuses": ["approved"],
+      "printers": [
+        { "type": "initiator" },
+        { "type": "roles", "roles": ["finance"] }
+      ],
+      "file": { "sha256": "<sha256>", "filename": "expense-form.docx" }
+    }
+  ]
+}
+```
+
+- **`templates`** (wajib, maksimal 50): `key` diawali huruf kecil dan dapat berisi huruf kecil, angka, `_`, dan `-`; `type` adalah `standard` atau `word`. `name` dan `enabled` bersifat opsional.
+- **`default`**: `key` templat yang digunakan tombol **Print**; jika tidak diisi, dokumen Standard digunakan.
+- **`record`**: apakah pencetakan dan pengunduhan dicatat dalam aktivitas permohonan; bawaannya `true`.
+- **`statuses`**: status yang dapat dicetak: `running`, `returned`, `approved`, `rejected`, `withdrawn`, `terminated`. Jika tidak diisi, semua status yang sudah diajukan dapat dicetak.
+- **`printers`**: siapa yang dapat mencetak; cukup memenuhi salah satu entri. `type` dapat berupa `viewers`, `initiator`, `handlers`, `cc`, `admins`, `roles`; untuk `roles`, cantumkan juga nama perannya. Jika tidak diisi, siapa pun yang dapat melihat permohonan dapat mencetaknya.
+- **Dokumen Standard** (`standard`): `heading` mengatur judul; `sections` memilih dari `form`, `attachments`, `approval`, dan `comments` (bawaannya tiga yang pertama); `approvalDetail` adalah `result` (hasil setiap langkah, bawaan) atau `full` (proses lengkap); `orientation` adalah `portrait` (bawaan) atau `landscape`.
+- **Templat Word** (`word`): `file` berisi nama file dan SHA-256 dari file `.docx` di `prints/`, maksimal 10 MB. Memerlukan plugin [Cetak templat](../../../manual/foundation/template-print.md).
+
+Perbarui `sha256` setiap kali mengganti file Word; jika tidak, impor gagal dengan `INVALID_PACKAGE`. Di dalam templat, gunakan `{d.form.<field>}` untuk nilai formulir dan variabel seperti `{d.nodes.<key node>.signer}` untuk hasil langkah. Pemeriksaan melaporkan `FIELD_UNKNOWN` atau `STEP_UNKNOWN` jika variabel merujuk ke field atau langkah yang tidak ada.
+
+### File koneksi eksternal
+
+<span class="edition-badge professional" title="Tersedia di edisi Professional dan Enterprise">Professional+</span>
+
+Jika hook menggunakan basis data eksternal, Anda dapat menyimpan file pendamping seperti catatan dan definisi tipe di `connections/<nama>/` agar tersimpan dan terkirim bersama paket persetujuan:
+
+```text
+connections/
+  erp/
+    README.md
+    types.ts
+```
+
+- Direktori ini tidak memiliki struktur baku; hanya file `.json`, `.ts`, `.tsx`, `.css`, dan `.md` yang disimpan.
+- File di sini tidak dikompilasi, diperiksa, atau dijalankan, dan tidak membuat koneksi. Hook tidak dapat mengimpor darinya; tempatkan kode bersama di `lib/`.
+- Jangan menyimpan kredensial di sini. Deklarasikan koneksi yang sebenarnya di `config.yml` aplikasi, lihat [Menambahkan koneksi bernama](../database/external-databases.md#menambahkan-koneksi-bernama); hook menggunakannya melalui `ctx.db.connection('<nama>')`.
 
 ## Aturan data, izin, dan lingkungan
 

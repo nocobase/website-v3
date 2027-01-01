@@ -62,7 +62,7 @@ Les exemples ci-dessous portent sur une validation d'achat d'équipement. Avec l
 | --- | --- | --- |
 | Créer une validation | Crée une validation d'achat d'équipement. Le demandeur renseigne le nom de l'article, la quantité, le montant total, la date souhaitée et le motif, et peut joindre des devis. Le rôle responsable de département valide d'abord, puis le rôle finance. Une fois la demande approuvée, mets l'équipe achats en copie. | Génère une validation complète avec champs de formulaire, deux étapes de validation séquentielles, une étape de copie et des tests de base. |
 | Ajouter une étape pour les gros montants | Pour les achats dépassant 50 000 au total, ajoute une validation par la direction générale après la finance. Garde le flux inchangé jusqu'à 50 000 inclus. | Ajoute une branche sur le montant et l'étape direction générale, avec des tests aux bornes en dessous, exactement égal et au-dessus de 50 000. |
-| Faire valider par le chef de département (Pro) | Modifie la première étape afin que le responsable du département du demandeur valide. Si ce département n'a pas de responsable, remonte dans la hiérarchie des départements. | Résout le responsable à partir du département principal du demandeur et remonte si le poste est vacant. Configuré dans l'application via l'Agent en ligne ; nécessite le plugin départements. |
+| Faire valider par le chef de département | Modifie la première étape afin que le responsable du département du demandeur valide. Si ce département n'a pas de responsable, remonte dans la hiérarchie des départements. | Résout le responsable à partir du département principal du demandeur et remonte si le poste est vacant. Nécessite le plugin départements. |
 | Définir des permissions par champ | Autorise la finance à modifier le montant total et à ajouter des pièces jointes lors de sa validation. Le responsable de département et la direction générale sont en lecture seule. Masque le motif à l'équipe achats lorsqu'elle est mise en copie. | Configure les permissions masqué, lecture seule et modifiable par étape. Tous les membres d'une même étape partagent la même visibilité ; l'Agent propose de scinder l'étape si les vues diffèrent. |
 | Mettre à jour les données métier après approbation | Lorsqu'un achat est approuvé, déduis le montant du budget du département demandeur ; ne touche pas au budget en cas de rejet ou d'annulation. | Génère un événement de validation qui déduit le budget à l'approbation, ou liste les prérequis si la table de budget manque. Voir [Développement › Événements](../../../develop/app/approvals/hooks.md). |
 | Diagnostiquer pourquoi une version ne peut pas être utilisée | Pourquoi cette version de la validation d'achat d'équipement ne peut-elle pas encore être utilisée ? Liste ce qui manque et où le renseigner. | L'Agent en ligne inspecte la version de l'environnement actif ; l'Agent local vérifie les fichiers du dépôt. Pour les intervenants manquants, voir [Intervenants dans plusieurs environnements](config.md#gestion-des-versions). |
@@ -110,6 +110,7 @@ L'Agent en ligne agit en votre nom et ne dépasse jamais vos propres droits. En 
 | Action souhaitée | Permissions à sélectionner |
 | --- | --- |
 | Consulter les validations et versions | View approval flows |
+| Consulter les demandes d'autres personnes | View all approvals |
 | Créer et modifier des flux (sans code) | View approval flows, Manage approval flows |
 | Écrire des événements et du code de pages d'étape personnalisées | View approval flows, Manage approval flows, Edit approval code |
 | Ajuster uniquement les intervenants de cet environnement | View approval flows, Configure approval participants |
@@ -117,11 +118,11 @@ L'Agent en ligne agit en votre nom et ne dépasse jamais vos propres droits. En 
 > [!NOTE]
 > Avec « Follow current user (business operations only) », l'Agent ne dispose d'aucune permission de gestion des validations et ne peut même pas consulter les flux. « Edit approval code » permet d'écrire des événements dotés d'un accès base de données de niveau système, et « Publish approval flows » contrôle l'activation des versions et des validations — ces deux permissions présentent un risque élevé et ne doivent être accordées qu'aux administrateurs système.
 
-Les actions à haut risque suivantes restent strictement réservées à un utilisateur humain ; l'Agent fournit alors un lien vers la page appropriée :
+L'Agent est soumis aux mêmes contrôles de permissions qu'une personne. Avec « View all approvals », par exemple, il peut consulter les demandes d'autres utilisateurs. Les commandes à confirmer doivent être exécutées par une personne ; l'Agent en ligne ne peut pas les lancer, même avec la permission, et indique la page à ouvrir :
 
-- Activer une version, ou activer et désactiver un circuit de validation (le bac à sable en ligne n'autorise jamais un Agent à confirmer une publication, même s'il détient « Publish approval flows »).
+- Utiliser une version, ou activer et désactiver une validation (même si « Publish approval flows » est accordée).
 - Importer une validation, ou supprimer une validation ou une version.
-- Consulter ou traiter les demandes soumises par d'autres personnes, reprendre des incidents de sous-flux ou exécuter une passation de tâches.
+- Interrompre une demande, exécuter une passation de tâches, reprendre des incidents de sous-flux ou relancer une synchronisation externe.
 
 L'édition en ligne comporte également les limites suivantes :
 
@@ -137,5 +138,5 @@ L'édition en ligne comporte également les limites suivantes :
 Les Agents métier peuvent assister les valideurs et administrateurs dans leurs tâches en attente tout en laissant toujours la décision finale à un humain :
 
 - **Pré-analyse et brouillons de commentaires** : dans les applications dotées d'un Agent d'aide à la validation, l'Agent analyse la demande selon vos critères, signale les risques et prépare un brouillon de commentaire pour le valideur.
-- **Consultation en lecture seule et aperçu de passation** : un Agent autorisé peut rechercher des utilisateurs, vérifier une version candidate et prévisualiser l'impact d'une passation de tâches.
+- **Consultation en lecture seule et aperçu de passation** : un Agent autorisé peut consulter des demandes, rechercher des utilisateurs, vérifier une version candidate et prévisualiser l'impact d'une passation de tâches.
 - **Décisions finales réservées aux humains** : approuver, rejeter, renvoyer, activer une version, importer/supprimer une validation et exécuter une passation exigent toujours une validation humaine.

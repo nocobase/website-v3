@@ -31,7 +31,7 @@ On an approval or handling node, click **Add people**. You can combine several o
 | From the form | User field | Whoever the applicant picks |
 
 - When a department has no head, **When nobody leads it** decides whether to **Look further up** or **Treat as vacant**. If the applicant leads the department, the head of the department above handles the request.
-- Choosing by department or superior needs the departments plugin and a primary department for the applicant. **Direct superiors first** also needs the direct superiors feature of the Enterprise edition.
+- Choosing by department or superior needs the departments plugin and a primary department for the applicant. **Direct superiors first** also needs the direct superiors feature of the Enterprise edition. In Community, a [local Agent](agent.md#configure-approvals-with-a-local-agent) sets these rules in the approval package; with Pro you can also pick them in the designer.
 - **Per-environment people**: **Specific users** and departments chosen by name in the designer are stored for the current environment only and omitted from exported `flow.json`. Someone with "Configure approval participants" can replace any step's default people in the current environment; the step shows **Modified in this environment** and provides **Restore default**.
 - Click **Preview users** and pick a person under Preview as if started by to see who would handle that person's request and how they were found.
 
@@ -104,7 +104,7 @@ A **Parallel approval** (`parallel`) node asks multiple departments or roles to 
 
 A CC node notifies stakeholders for visibility without blocking the approval flow:
 
-- Recipients can be roles, specific people, the applicant, or organization members/leaders (Pro+ with the department plugin).
+- Recipients can be roles, specific people or the applicant. With the departments plugin, they can also be department members, department heads and superiors.
 - CC steps only support **hidden** or **read-only** field permissions—confidential fields set to hidden are excluded from both the page and notification content.
 - Recipients read the request under **Copied to me** and click **Mark as read**.
 

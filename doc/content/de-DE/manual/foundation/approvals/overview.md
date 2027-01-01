@@ -39,7 +39,7 @@ Die Standard-Anwendungsvorlage enthält Community-Freigaben. Pro erweitert sie u
 | Erstellung | Lokaler Agent | Designer, Online-Agent |
 | Ablaufknoten | Start, Freigabe, Bearbeitung, Verzweigung, Kopie | Parallele Freigabe, Unterablauf |
 | Testen | Lokale Prüfungen und Tests | Simulation, Online-Testläufe |
-| Bearbeiter | Rollen, Personen, Antragsteller | Abteilungen, Führungskräfte, Formularfelder |
+| Bearbeiter | Rollen, Personen, Antragsteller; mit dem Abteilungs-Plugin auch Abteilungen und Führungskräfte (direkte Führungskräfte erfordern die Enterprise-Edition) | Personen aus Formularfeldern, visuelle Bearbeiterauswahl |
 | Mehrere Freigebende | Beliebige Person, alle, der Reihe nach | Nach Quote oder Anzahl, Zusammenfassen doppelter Schritte |
 | Vakanter Bearbeiter | Aktion schlägt fehl | Weiterleitung an Administrator, automatische Freigabe |
 | Bearbeitung | Freigeben, ablehnen, zurückweisen, kommentieren | Weiterleiten, Mitzeichner hinzufügen, erinnern, vertreten |

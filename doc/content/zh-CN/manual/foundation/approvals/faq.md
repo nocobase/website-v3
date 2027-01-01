@@ -19,7 +19,7 @@ description: 申请人、处理人和审批管理员使用审批时的常见问�
 
 ### 为什么不能撤回？
 
-审批可能不允许撤回，或者已经有人处理过，转交和加签也算。鼠标移到按钮上可以看到原因，规则见[撤回与撤销](center.md#撤回与撤销)。
+审批可能不允许撤回，或者已经有人处理过，转签和加签也算。鼠标移到按钮上可以看到原因，规则见[撤回与撤销](center.md#撤回与撤销)。
 
 ### 催办按钮不可用
 
@@ -49,7 +49,7 @@ description: 申请人、处理人和审批管理员使用审批时的常见问�
 
 ### 选处理人时看不到部门和上级
 
-这些选项由专业版提供，还要启用部门插件，见[处理人规则](nodes.md#审批)。
+启用部门插件后才有这些选项，申请人还要有主部门；直属上级需要企业版的部门插件。社区版由本地 Agent 在审批包里设置这些规则，专业版还可以在设计器中选择，见[处理人规则](nodes.md#审批)。
 
 ### 从数据表导入字段时找不到某张表
 
@@ -104,7 +104,7 @@ description: 申请人、处理人和审批管理员使用审批时的常见问�
 | `ENV_MISSING` / `ENV_UNUSED` | 环节缺少本环境指定人员（补齐后方可启用），或人员文件残留已不再引用的名单 |
 | `VERSION_ACTIVE` / `VERSION_FROZEN` | 当前生效版本不能由 Agent 直接修改，已发起过单据的版本不可再改；先复制为新版本 |
 | `HOOK_REJECTED` / `HOOK_FAILED` | 事件校验未通过而拦截操作，或同步事件/外部函数执行失败并回滚 |
-| `CODE_NOT_ALLOWED` / `AGENT_NOT_ALLOWED` / `PERMISSION_DENIED` | 缺少“编辑审批代码”或对应审批权限，或该高风险操作仅允许人执行 |
+| `CODE_NOT_ALLOWED` / `CONFIRMATION_REQUIRED` / `PERMISSION_DENIED` | 缺少“编辑审批代码”或其他所需权限，或在线 Agent 执行了需要确认的命令 |
 | `PARALLEL_INVALID` / `SUBFLOW_INVALID` / `NUMBERING_INVALID` | 并行审批分支少于 2 个、子流程目标/字段映射不合法，或单据编号格式不合法 |
 | `REFERENCE_NOT_FOUND` / `PEOPLE_NOT_PORTABLE` | 流程或本环境人员引用了不存在的部门/角色（阻断启用），或 `flow.json` 写了环境绑定的固定用户/部门 ID（警告） |
 | `KEY_EXISTS` | 审批标识（key）已被占用，请更换其他标识 |

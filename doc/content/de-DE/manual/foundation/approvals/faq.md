@@ -49,7 +49,7 @@ In Community erstellt und ändert ein [lokaler Agent](agent.md#freigaben-mit-ein
 
 ### Abteilungen und Führungskräfte fehlen bei der Bearbeiterauswahl
 
-Diese Optionen sind Teil von Pro und setzen zusätzlich das Abteilungs-Plugin voraus. Siehe [Bearbeiterregeln](nodes.md#freigabe).
+Diese Optionen erscheinen, sobald das Abteilungs-Plugin aktiviert ist; der Antragsteller benötigt außerdem eine Primärabteilung. Direkte Führungskräfte setzen das Abteilungs-Plugin der Enterprise-Edition voraus. In der Community-Edition legt ein lokaler Agent diese Regeln im Freigabepaket fest, mit Pro lassen sie sich auch im Designer auswählen. Siehe [Bearbeiterregeln](nodes.md#freigabe).
 
 ### Beim Feldimport fehlt eine Tabelle
 
@@ -104,7 +104,7 @@ Die folgende Tabelle listet Laufzeitfehlercodes auf, die im täglichen Betrieb, 
 | `ENV_MISSING` / `ENV_UNUSED` | Einem Schritt fehlen Bearbeiter in dieser Umgebung (vor der Aktivierung zuweisen) oder die Personendatei enthält noch ungenutzte Einträge |
 | `VERSION_ACTIVE` / `VERSION_FROZEN` | Die aktive Version kann nicht direkt von einem Agenten bearbeitet werden, und genutzte Versionen sind unveränderlich; zuerst als neue Version kopieren |
 | `HOOK_REJECTED` / `HOOK_FAILED` | Eine Ereignisprüfung hat die Aktion abgelehnt, oder ein synchrones Ereignis bzw. eine externe Funktion ist fehlgeschlagen und wurde zurückgerollt |
-| `CODE_NOT_ALLOWED` / `AGENT_NOT_ALLOWED` / `PERMISSION_DENIED` | Fehlende Berechtigung „Edit approval code“ oder andere erforderliche Berechtigung, oder die kritische Aktion ist Menschen vorbehalten |
+| `CODE_NOT_ALLOWED` / `CONFIRMATION_REQUIRED` / `PERMISSION_DENIED` | Fehlende Berechtigung „Edit approval code“ oder andere erforderliche Berechtigung, oder ein Online-Agent hat einen bestätigungspflichtigen Befehl ausgeführt |
 | `PARALLEL_INVALID` / `SUBFLOW_INVALID` / `NUMBERING_INVALID` | Weniger als zwei parallele Zweige, ungültige Zielfreigabe oder Feldzuordnung beim Unterablauf bzw. ungültiges Dokumentnummernformat |
 | `REFERENCE_NOT_FOUND` / `PEOPLE_NOT_PORTABLE` | Referenzierte Abteilung oder Rolle fehlt in dieser Umgebung (blockiert die Aktivierung) oder `flow.json` nennt umgebungsspezifische Benutzer-/Abteilungs-IDs (Warnung) |
 | `KEY_EXISTS` | Freigabeschlüssel ist bereits vergeben; wählen Sie einen anderen Schlüssel |

@@ -30,9 +30,75 @@ Khởi động lại ứng dụng sau khi đăng ký. `@nocobase/app-plugin-agen
 
 Quản trị viên vận hành hoặc agent cục bộ được ủy quyền đã đăng nhập vào [CLI ứng dụng](../cli/app-cli.md) có thể truy vấn và quản lý phê duyệt trên ứng dụng đang chạy qua `nocobase-app approvals` (chạy `nocobase-app approvals --help` để xem các lệnh khả dụng với tài khoản của bạn):
 
-- **Cưỡng chế quyền theo vai trò**: mọi lệnh chạy dưới tài khoản đang đăng nhập với cùng phạm vi quyền như trên giao diện quản trị (`flows/view`, `flows/manage`, `flows/code`, `flows/publish`, `flows/configure` và `flows/delete`).
-- **Thao tác rủi ro cao chỉ dành cho con người**: nhập quy trình phê duyệt, kích hoạt phiên bản (`versions enable` cũng tự mở nhận yêu cầu theo mặc định; truyền `--enable-flow=false` để giữ nguyên trạng thái mở/tắt hiện tại), bật hoặc tắt quy trình, xóa quy trình hoặc phiên bản, xem hoặc xử lý yêu cầu của người khác, khôi phục luồng con (`subflows retry / reassign / continue`), thử đồng bộ ngoài lại và thực hiện bàn giao tác vụ đều từ chối lời gọi từ agent trực tuyến. Agent được ủy quyền có thể tra cứu vai trò (`roles list`), hàm (`functions list`), người dùng (`people list`), tệp phiên bản chọn lọc (`versions get --names-only` / `--paths`) hoặc xem trước bàn giao (`preview-handover`).
+- **Kiểm tra theo quyền của bạn**: mọi lệnh chạy dưới tài khoản đang đăng nhập, với cùng quyền như trên giao diện quản trị. Agent cũng được kiểm tra như vậy: chẳng hạn, khi có `documents/view`, agent xem được yêu cầu do người khác gửi.
+- **Lệnh cần xác nhận**: các lệnh có dấu ✓ ở cột "Xác nhận" sẽ hỏi trước khi chạy trên máy của bạn, và cần `--yes` khi chạy không tương tác. Agent trực tuyến không chạy được các lệnh này: agent nhận lỗi `CONFIRMATION_REQUIRED` kể cả khi có `--yes`, và con người phải hoàn tất thao tác.
 - **Tình huống vận hành tiêu biểu**: sao chép một phiên bản đã sử dụng và gán người xử lý trên môi trường đích bản Community (`versions copy` + `versions env set`), kiểm tra tác vụ chờ xử lý của cá nhân (`tasks list --box pending`), tra cứu `retryId` khi đồng bộ ngoài thất bại, và quản lý luồng con bản Pro bằng `approvals subflows options / issues / source / sources / retry / reassign / continue`.
+
+### Lệnh từ xa
+
+Truy cập CLI mặc định bị tắt; quản trị viên cần [bật](../../../manual/foundation/cli-and-mcp.md) trước. Mọi lệnh dưới đây bắt đầu bằng `nocobase-app approvals` và chỉ ghi các tùy chọn bắt buộc. Chạy `nocobase-app approvals <lệnh> --help` để xem đầy đủ.
+
+Cột quyền lược bỏ tiền tố `approvalFlows.`; khi các quyền cách nhau bằng `/`, chỉ cần một trong số đó. `versions copy` và các lệnh cần quyền quản lý, cấu hình, phát hành, xóa hoặc bàn giao còn cần quyền xem của cùng nhóm (`flows/view` hoặc `documents/view`).
+
+| Lệnh | Phiên bản | Quyền | Xác nhận | Công dụng |
+| --- | --- | --- | --- | --- |
+| `list` | Community | `flows/view` | | Liệt kê quy trình phê duyệt |
+| `get <key>` | Community | `flows/view` | | Xem tổng quan quy trình, gồm `settingsRevision` và phiên bản hiện tại |
+| `functions list` | Community | `flows/view` | | Liệt kê các hàm đã đăng ký mà hook gọi được |
+| `roles list` | Community | `flows/view` | | Liệt kê vai trò có thể chọn làm người đề xuất hoặc người xử lý |
+| `people list` | Community | `flows/configure` / `documents/manage` / `documents/handover` | | Tra cứu người dùng và ID của họ |
+| `deliveries list <key>` | Community | `flows/view` | | Xem lịch sử nhập và phân phối của quy trình |
+| `settings update <key> --revision --enabled` | Community | `flows/publish` | ✓ | Mở hoặc đóng nhận yêu cầu |
+| `delete <key>` | Community | `flows/delete` | ✓ | Xóa quy trình chưa có yêu cầu nào |
+| `versions list <key>` | Community | `flows/view` | | Liệt kê phiên bản |
+| `versions get <key> <no>` | Community | `flows/view` | | Xem người xử lý, mục còn thiếu và tệp của phiên bản |
+| `versions copy <key> <no>` | Community | `flows/configure` / `flows/manage` | | Sao chép phiên bản kèm người xử lý thành phiên bản ứng viên mới |
+| `versions env set <key> <no>` | Community | `flows/configure` | | Đặt người xử lý cho môi trường này |
+| `versions enable <key> <no> --revision` | Community | `flows/publish` | ✓ | Sử dụng một phiên bản |
+| `versions delete <key> <no>` | Community | `flows/delete` | ✓ | Xóa phiên bản chưa sử dụng |
+| `tasks list` | Community | — | | Liệt kê việc chờ xử lý, đã xử lý và được CC của chính bạn |
+| `documents list` | Community | `documents/view` | | Liệt kê mọi yêu cầu |
+| `documents get <id>` | Community | `documents/view` | | Xem chi tiết yêu cầu |
+| `documents events list <id>` | Community | `documents/view` | | Xem hoạt động của yêu cầu |
+| `documents terminate <id> --request-id --reason` | Community | `documents/manage` | ✓ | Chấm dứt yêu cầu |
+| `options` | Pro | `flows/view` | | Liệt kê nút, thao tác, vai trò và bảng có thể chọn khi thiết kế |
+| `data options` | Pro | `flows/view` | | Liệt kê kết nối, bảng và trường mà hook truy cập được |
+| `create` | Pro | `flows/manage` | | Tạo quy trình phê duyệt |
+| `import` | Pro | `flows/manage` | ✓ | Nhập gói phê duyệt thành phiên bản ứng viên |
+| `export <key> --version` | Pro | `flows/view` | | Xuất một phiên bản thành tệp ZIP |
+| `versions create <key>` | Pro | `flows/manage` | | Tạo phiên bản ứng viên có thể chỉnh sửa |
+| `versions editor <key> <no>` | Pro | `flows/view` | | Xem tệp, kết quả chẩn đoán và người sửa của phiên bản |
+| `versions edit <key> <no>` | Pro | `flows/manage` | | Sửa nhiều tệp của phiên bản |
+| `versions file get <key> <no> <path>` | Pro | `flows/view` | | Đọc một tệp |
+| `versions file put <key> <no> <path>` | Pro | `flows/manage` | | Ghi một tệp |
+| `versions file delete <key> <no> <path> --revision` | Pro | `flows/manage` | | Xóa một tệp |
+| `check <key> <no>` | Pro | `flows/view` | | Kiểm tra một phiên bản |
+| `diff <key> <no>` | Pro | `flows/view` | | So sánh hai phiên bản |
+| `simulate <key> <no>` | Pro | `flows/view` | | Mô phỏng đường đi với một bộ giá trị |
+| `test run <key>` | Pro | `flows/manage` | | Chạy các ca kiểm thử |
+| `test get <runId>` | Pro | `flows/view` | | Xem kết quả kiểm thử |
+| `test cancel <runId>` | Pro | `flows/manage` | | Hủy lượt kiểm thử |
+| `preview-handover` | Pro | `documents/handover` | | Xem trước các tác vụ sẽ bàn giao |
+| `handover` | Pro | `documents/handover` | ✓ | Thực hiện bàn giao tác vụ |
+| `documents retry-external-sync <id> <effectId>` | Pro | `documents/manage` | ✓ | Thử lại đồng bộ ngoài bị lỗi |
+| `subflows options` | Pro | `flows/view` | | Liệt kê quy trình dùng được làm luồng con và các trường |
+| `subflows issues` | Pro | `documents/view` | | Liệt kê sự cố luồng con cần xử lý |
+| `subflows source <id>` | Pro | `documents/view` | | Xem nguồn của yêu cầu luồng con |
+| `subflows sources --document-ids` | Pro | `documents/view` | | Xem nguồn của nhiều yêu cầu luồng con đang chờ bạn gửi |
+| `subflows retry <nodeRunId> --attempt` | Pro | `documents/manage` | ✓ | Thử lại bước luồng con bị lỗi |
+| `subflows reassign <nodeRunId> --attempt --initiator-id` | Pro | `documents/manage` | ✓ | Đổi người đề xuất của luồng con |
+| `subflows continue <nodeRunId> --attempt` | Pro | `documents/manage` | ✓ | Bỏ qua việc lưu kết quả và tiếp tục |
+
+Lưu ý khi sử dụng:
+
+- **`settings update`**: mở hoặc đóng nhận yêu cầu bằng `--enabled=true` hoặc `--enabled=false`. Truyền `settingsRevision` do `approvals get <key>` trả về vào `--revision`. Nếu thiết lập đã bị người khác thay đổi, bạn nhận được `SETTINGS_CHANGED`; hãy đọc lại rồi thử lại.
+- **`versions enable`**: mặc định cũng mở nhận yêu cầu; truyền `--enable-flow=false` để giữ nguyên trạng thái hiện tại.
+- **`test run`**: mặc định trả về ngay, các ca kiểm thử tiếp tục chạy nền. Truyền `--wait-ms <mili giây>` (tối đa 6000) để chờ kết quả; nếu vẫn chưa xong, dùng `test get <runId>`.
+- **`diff`**: với `--summary-only`, mỗi tệp chỉ hiển thị đường dẫn và loại thay đổi, không kèm nội dung.
+- **`versions get`**: `--names-only` chỉ liệt kê đường dẫn tệp; `--paths` chọn các tệp cần đọc.
+- **`check`**: trả về `valid`, `errors` (số lỗi), `warnings` (số cảnh báo) và `problems` (chi tiết). Lệnh vẫn thành công khi phát hiện lỗi, vì vậy hãy kiểm tra `valid` trong script.
+- **Tệp mã**: nhập hoặc sửa mã như hook và trang biểu mẫu tùy chỉnh còn cần `flows/code`; sửa phiên bản đang dùng còn cần `flows/publish`.
+- **Phạm vi sử dụng**: `tasks list` cần đăng nhập cá nhân hoặc khóa API cá nhân; `export` tải tệp xuống nên agent trực tuyến không dùng được.
 
 ## Lệnh kỹ thuật cục bộ và kiểm chứng bản dựng
 

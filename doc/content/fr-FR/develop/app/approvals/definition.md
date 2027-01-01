@@ -21,8 +21,10 @@ Dans le dépôt de l'application, chaque validation réside sous `approvals/<key
 | `tests/` | Cas de test automatisés et jeux de données | Vérifiez que les règles métier clés et les limites de permissions sont couvertes |
 | `notifications.json` | Onglet **Notifications** Pro (surcharges au niveau de la validation) | Pro uniquement ; vérifiez destinataires, canaux et visibilité des champs |
 | `steps/` | Onglet **Interface** d'un nœud Pro (pages de formulaire personnalisées) | Pro uniquement ; vérifiez qu'aucun champ obligatoire n'a été omis |
+| `prints.json`, `prints/` | Réglages **Print** de Pro (modèles d'impression et fichiers Word) | Pro uniquement ; vérifiez qui peut imprimer et dans quels états, ainsi que les variables des modèles Word |
+| `connections/` | Aucun onglet (notes et fichiers de types des connexions externes) | Pro uniquement ; vérifiez l'absence d'identifiants de connexion |
 
-L'édition Community couvre les fichiers de définition principaux et les événements de base (base principale et appels serveur synchrones). L'enregistrement du plugin Pro (`@nocobase/app-plugin-approvals-pro`) ajoute les surcharges de notification par validation (`notifications.json`), les pages de formulaire personnalisées (`steps/`), la réécriture en base externe et les événements asynchrones, ainsi que des options de flux avancées comme le vote, le transfert, l'ajout de signataires, la déduplication et la réaffectation à un administrateur en cas de poste vacant. Les paquets utilisant ces extensions Pro nécessitent le plugin Pro pour être validés et importés.
+L'édition Community couvre les fichiers de définition principaux et les événements de base (base principale et appels serveur synchrones). L'enregistrement du plugin Pro (`@nocobase/app-plugin-approvals-pro`) ajoute les surcharges de notification par validation (`notifications.json`), les pages de formulaire personnalisées (`steps/`), les modèles d'impression (`prints.json`), les fichiers associés aux connexions externes (`connections/`), la réécriture en base externe et les événements asynchrones, ainsi que des options de flux avancées comme le vote, le transfert, l'ajout de signataires, la déduplication et la réaffectation à un administrateur en cas de poste vacant. Les paquets utilisant ces extensions Pro nécessitent le plugin Pro pour être validés et importés.
 
 ```text
 approvals/
@@ -38,9 +40,12 @@ approvals/
     tests/               Facultatif : cas de test automatisés et jeux de données
     notifications.json   Facultatif, Pro : surcharges de notifications au niveau de la validation
     steps/<node>.tsx     Facultatif, Pro : pages de formulaire personnalisées
+    prints.json          Facultatif, Pro : réglages des modèles d'impression
+    prints/*.docx        Facultatif, Pro : fichiers de modèles Word
+    connections/<name>/  Facultatif, Pro : fichiers associés aux connexions externes
 ```
 
-Lorsque `@nocobase/app-plugin-approvals-pro` est enregistré, les paquets de validation peuvent en plus utiliser `notifications.json`, `steps/`, ainsi que des réglages comme `mode: "vote"`, `settings.dedupe`, `onEmpty: "admin"`, `actions.transfer`, `actions.addSigner` et `notifications` au niveau des nœuds. Si l'application cible n'active pas Pro, supprimez entièrement ces fichiers et ces clés (même lorsqu'elles valent `false`) afin que la validation et l'importation réussissent.
+Lorsque `@nocobase/app-plugin-approvals-pro` est enregistré, les paquets de validation peuvent en plus utiliser `notifications.json`, `steps/`, `prints.json`, `prints/`, `connections/`, ainsi que des réglages comme `mode: "vote"`, `settings.dedupe`, `onEmpty: "admin"`, `actions.transfer`, `actions.addSigner` et `notifications` au niveau des nœuds. Si l'application cible n'active pas Pro, supprimez entièrement ces fichiers et ces clés (même lorsqu'elles valent `false`) afin que la validation et l'importation réussissent.
 
 - **`approval.json`** : déclare `name` (obligatoire), `icon` (nom d'icône Lucide), `category`, `title` (les champs référencés avec `{{field}}` doivent être visibles à l'initiation, à la resoumission et à chaque étape `approve`, `handle` et `cc` ; prend aussi en charge `{{applicant.nickname}}` et `{{documentNo}}`), `numbering` facultatif (format du numéro de document, jusqu'à 64 caractères, exigeant exactement un compteur séquentiel tel que `{{0000}}` combiné à `YYYY`/`YY`, `MM`, `DD` et aux séparateurs souhaités, par ex. `CG-{{YYYY-MM}}-{{0000}}` ou `CG/{{YYYY}}/{{MM}}/{{0000}}`, réinitialisé selon la plus petite unité de date dans `approvals.timeZone`), `summary` (trois au maximum recommandés ; au-delà de six, la validation du schéma échoue), `refKey` facultatif (par exemple `"purchases:{{orderNo}}"`) et `startFormOrder`.
 - **`model.json`** : déclare un tableau ordonné `fields` (`name`, `type`, plus `interface`, `ui` et `validation` facultatifs) :
@@ -56,6 +61,63 @@ Lorsque `@nocobase/app-plugin-approvals-pro` est enregistré, les paquets de val
 <span class="edition-badge professional" title="Disponible dans les éditions Professional et Enterprise">Professional+</span>
 
 À l'intérieur d'un paquet de validation, `notifications.json` prend en charge un interrupteur global `enabled` (`false` coupe toutes les notifications tout en conservant les règles enregistrées), des canaux par défaut `channels` au niveau de la validation (leur omission hérite de tous les canaux activés de l'application capables d'atteindre un utilisateur) et des surcharges par événement `events` ; les nœuds de `flow.json` peuvent aussi définir un bloc `notifications` au niveau du nœud (qui prévaut sur les surcharges de la validation). Dans chaque événement, `"default": { "title"?, "body"? }` définit le texte partagé entre canaux, avec des surcharges par canal ajoutées uniquement lorsque le texte ou l'activation diffère (`false` ou `"enabled": false` désactive tous les canaux pour cet événement). Conservez les clés de traduction existantes lors du renommage ou du déplacement de nœuds afin que les surcharges restent rattachées ; nécessite `@nocobase/app-plugin-approvals-pro`.
+
+### Modèles d'impression
+
+<span class="edition-badge professional" title="Disponible dans les éditions Professional et Enterprise">Professional+</span>
+
+`prints.json` contient les modèles d'impression d'une validation, c'est-à-dire les réglages **Print** du concepteur. Les fichiers des modèles Word se placent dans `prints/`. Sans ce fichier, seul le document standard intégré est disponible.
+
+```json
+{
+  "default": "expense-form",
+  "templates": [
+    {
+      "key": "standard",
+      "type": "standard",
+      "sections": ["form", "attachments", "approval"]
+    },
+    {
+      "key": "expense-form",
+      "type": "word",
+      "name": "Expense form",
+      "statuses": ["approved"],
+      "printers": [
+        { "type": "initiator" },
+        { "type": "roles", "roles": ["finance"] }
+      ],
+      "file": { "sha256": "<sha256>", "filename": "expense-form.docx" }
+    }
+  ]
+}
+```
+
+- **`templates`** (obligatoire, 50 au maximum) : `key` commence par une minuscule et peut contenir des minuscules, des chiffres, `_` et `-` ; `type` vaut `standard` ou `word`. `name` et `enabled` sont facultatifs.
+- **`default`** : `key` du modèle utilisé par le bouton **Print** ; en son absence, le document standard.
+- **`record`** : indique si les impressions et téléchargements sont consignés dans l'activité de la demande ; `true` par défaut.
+- **`statuses`** : états imprimables : `running`, `returned`, `approved`, `rejected`, `withdrawn`, `terminated`. En son absence, tous les états soumis le sont.
+- **`printers`** : personnes autorisées à imprimer ; il suffit de correspondre à une entrée. `type` accepte `viewers`, `initiator`, `handlers`, `cc`, `admins`, `roles` ; avec `roles`, indiquez aussi les noms des rôles. En son absence, toute personne pouvant consulter la demande peut l'imprimer.
+- **Document standard** (`standard`) : `heading` définit le titre ; `sections` choisit parmi `form`, `attachments`, `approval` et `comments` (les trois premiers par défaut) ; `approvalDetail` vaut `result` (résultat de chaque étape, par défaut) ou `full` (processus complet) ; `orientation` vaut `portrait` (par défaut) ou `landscape`.
+- **Modèle Word** (`word`) : `file` indique le nom et le SHA-256 d'un fichier `.docx` de `prints/`, de 10 Mo au maximum. Le plugin [Impression de modèles](../../../manual/foundation/template-print.md) est requis.
+
+Mettez `sha256` à jour lorsque vous remplacez un fichier Word, sinon l'importation échoue avec `INVALID_PACKAGE`. Dans un modèle, `{d.form.<champ>}` fournit les valeurs du formulaire et des variables comme `{d.nodes.<key du nœud>.signer}` les résultats des étapes. Si une variable désigne un champ ou une étape inexistants, la vérification signale `FIELD_UNKNOWN` ou `STEP_UNKNOWN`.
+
+### Fichiers des connexions externes
+
+<span class="edition-badge professional" title="Disponible dans les éditions Professional et Enterprise">Professional+</span>
+
+Lorsque des hooks utilisent une base externe, vous pouvez placer des fichiers associés, comme des notes ou des définitions de types, dans `connections/<nom>/`. Ils sont alors enregistrés et livrés avec le paquet de validation :
+
+```text
+connections/
+  erp/
+    README.md
+    types.ts
+```
+
+- Le répertoire n'a pas de structure imposée ; seuls les fichiers `.json`, `.ts`, `.tsx`, `.css` et `.md` sont conservés.
+- Ces fichiers ne sont ni compilés, ni vérifiés, ni exécutés, et ne créent aucune connexion. Les hooks ne peuvent rien en importer ; placez le code partagé dans `lib/`.
+- N'y stockez aucun identifiant de connexion. Déclarez la connexion elle-même dans le fichier `config.yml` de l'application, voir [Ajouter des connexions nommées](../database/external-databases.md#ajouter-des-connexions-nommées) ; les hooks l'utilisent via `ctx.db.connection('<nom>')`.
 
 ## Règles de données, de permissions et d'environnement
 

@@ -62,7 +62,7 @@ The examples below use an equipment purchase approval. When using the online Age
 | --- | --- | --- |
 | Create an approval | Create an equipment purchase approval. The applicant fills in the item name, quantity, total amount, date needed and reason, and can attach quotes. The department manager role approves first, then the finance role. Once approved, copy the purchasing team. | Generates a complete approval with form fields, two sequential approval steps, a copy step and baseline tests. |
 | Add a step for large amounts | For purchases over 50,000 in total, add a general manager approval after finance. Keep 50,000 or less as it is. | Adds an amount branch and general manager approval step, with boundary tests below, equal to and above 50,000. |
-| Approve by department head (Pro) | Change the first step so that the head of the applicant's department approves. If that department has no head, keep looking in the department above. | Resolves the head from the applicant's primary department and walks up if vacant. Currently configured in-app via the online Agent; requires the departments plugin. |
+| Approve by department head | Change the first step so that the head of the applicant's department approves. If that department has no head, keep looking in the department above. | Resolves the head from the applicant's primary department and walks up if vacant. Requires the departments plugin. |
 | Set field permissions | Let finance change the total amount and add attachments when approving. The department manager and general manager can only view. Do not show the reason to the purchasing team when they are copied. | Sets hidden, read-only and editable permissions per step. Everyone in the same step shares identical visibility; the Agent suggests splitting steps when views differ. |
 | Update business data after approval | When a purchase is approved, deduct it from the requesting department's budget. Leave the budget alone if it is rejected or canceled. | Generates an approval event to deduct the budget on approval, or lists developer prerequisites if the budget table is missing. See [Develop › Event](../../../develop/app/approvals/hooks.md). |
 | Diagnose why a version cannot be used | Why can't this version of the equipment purchase approval be used yet? List what is missing and where to fill in each item. | The online Agent inspects the current environment's version; the local Agent checks repository files. For missing handlers, see [Handlers in several environments](config.md#version-control). |
@@ -108,6 +108,7 @@ The online Agent acts on your behalf and never exceeds your permissions. In addi
 | Intended action | Permissions to select |
 | --- | --- |
 | View approvals and versions | View approval flows |
+| View other people's requests | View all approvals |
 | Create and modify flows (without code) | View approval flows, Manage approval flows |
 | Write event hooks and custom step page code | View approval flows, Manage approval flows, Edit approval code |
 | Adjust this environment's handlers only | View approval flows, Configure approval participants |
@@ -115,11 +116,11 @@ The online Agent acts on your behalf and never exceeds your permissions. In addi
 > [!NOTE]
 > With "Follow current user (business operations only)", the Agent has no approval management permission at all and cannot even view approvals. "Edit approval code" allows writing event hooks with system-level database access, and "Publish approval flows" controls version activation and enabling—both are high-risk permissions and should be granted only to system administrators.
 
-The following high-risk actions can only be performed by a person; the Agent provides links to the relevant page:
+The Agent is checked against the same permissions as a person. With "View all approvals", for example, it can read requests submitted by others. Commands that need confirmation must be completed by a person; the online Agent cannot run them even with the permission, and points to the relevant page instead:
 
-- Using a version, or enabling and disabling an approval (the online sandbox never allows an Agent to confirm publication even if "Publish approval flows" is held).
+- Using a version, or enabling and disabling an approval (including when "Publish approval flows" is granted).
 - Importing an approval, or deleting an approval or version.
-- Viewing or handling requests submitted by others, recovering subflow issues, or executing a task handover.
+- Terminating a request, executing a task handover, recovering subflow issues, or retrying an external sync.
 
 Online editing also has the following limits:
 
@@ -135,5 +136,5 @@ Online editing also has the following limits:
 Business Agents can assist reviewers and administrators with pending approval work while keeping final decisions under human control:
 
 - **Pre-review and comment drafting**: in business applications with an approval review Agent configured, the Agent checks submitted requests against policy criteria, flags risks, and drafts recommended comments for the assigned reviewer.
-- **Read-only inspection and handover preview**: an authorized Agent can look up users, inspect candidate version status, and preview task handover impact before an administrator confirms.
+- **Read-only inspection and handover preview**: an authorized Agent can read requests, look up users, inspect candidate version status, and preview task handover impact before an administrator confirms.
 - **Human-only final decisions**: approving, rejecting, returning, activating versions, importing/deleting approvals, and executing task handovers always require a human operator and cannot be performed autonomously by an Agent.

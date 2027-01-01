@@ -21,8 +21,10 @@ Trong kho mã nguồn ứng dụng, mỗi quy trình phê duyệt nằm dưới 
 | `tests/` | Ca kiểm thử tự động và dữ liệu mẫu | Xác nhận các quy tắc nghiệp vụ cốt lõi và ranh giới phân quyền đều được bao phủ |
 | `notifications.json` | Tab Notifications trên Pro (ghi đè ở cấp quy trình) | Chỉ có trên Pro; kiểm tra người nhận, kênh gửi và phạm vi hiển thị trường |
 | `steps/` | Tab Interface của nút trên Pro (trang biểu mẫu tùy chỉnh) | Chỉ có trên Pro; kiểm tra để không bỏ sót trường bắt buộc |
+| `prints.json`, `prints/` | Thiết lập Print trên Pro (mẫu in và tệp Word) | Chỉ có trên Pro; kiểm tra ai được in ở trạng thái nào và các biến trong mẫu Word |
+| `connections/` | Không có tab (ghi chú và tệp kiểu cho kết nối ngoài) | Chỉ có trên Pro; xác nhận không chứa thông tin đăng nhập |
 
-Bản Community đã bao gồm các tệp định nghĩa phê duyệt cốt lõi và sự kiện cơ bản (đọc/ghi cơ sở dữ liệu chính và gọi hàm server đồng bộ). Khi đăng ký plugin Pro (`@nocobase/app-plugin-approvals-pro`), bạn có thêm ghi đè thông báo theo quy trình (`notifications.json`), trang biểu mẫu tùy chỉnh (`steps/`), ghi ngược cơ sở dữ liệu ngoài và sự kiện bất đồng bộ cùng các tùy chọn luồng nâng cao như bỏ phiếu, chuyển tiếp, thêm người ký, gộp duyệt trùng và chuyển quản trị viên khi trống người xử lý. Các gói dùng phần mở rộng Pro cần bật plugin Pro để vượt qua bước kiểm tra và nhập gói.
+Bản Community đã bao gồm các tệp định nghĩa phê duyệt cốt lõi và sự kiện cơ bản (đọc/ghi cơ sở dữ liệu chính và gọi hàm server đồng bộ). Khi đăng ký plugin Pro (`@nocobase/app-plugin-approvals-pro`), bạn có thêm ghi đè thông báo theo quy trình (`notifications.json`), trang biểu mẫu tùy chỉnh (`steps/`), mẫu in (`prints.json`), tệp đi kèm cho kết nối ngoài (`connections/`), ghi ngược cơ sở dữ liệu ngoài và sự kiện bất đồng bộ cùng các tùy chọn luồng nâng cao như bỏ phiếu, chuyển tiếp, thêm người ký, gộp duyệt trùng và chuyển quản trị viên khi trống người xử lý. Các gói dùng phần mở rộng Pro cần bật plugin Pro để vượt qua bước kiểm tra và nhập gói.
 
 ```text
 approvals/
@@ -38,9 +40,12 @@ approvals/
     tests/               Tùy chọn: ca kiểm thử tự động và dữ liệu mẫu
     notifications.json   Tùy chọn, Pro: ghi đè thông báo ở cấp quy trình
     steps/<node>.tsx     Tùy chọn, Pro: trang biểu mẫu tùy chỉnh
+    prints.json          Tùy chọn, Pro: thiết lập mẫu in
+    prints/*.docx        Tùy chọn, Pro: tệp mẫu Word
+    connections/<name>/  Tùy chọn, Pro: tệp đi kèm cho kết nối ngoài
 ```
 
-Khi đã đăng ký `@nocobase/app-plugin-approvals-pro`, gói phê duyệt có thể sử dụng thêm `notifications.json`, `steps/`, cùng các thiết lập như `mode: "vote"`, `settings.dedupe`, `onEmpty: "admin"`, `actions.transfer`, `actions.addSigner` và `notifications` ở cấp nút. Nếu ứng dụng đích không bật Pro, hãy xóa hoàn toàn các tệp và khóa này (kể cả khi giá trị là `false`) để kiểm tra và nhập gói thành công.
+Khi đã đăng ký `@nocobase/app-plugin-approvals-pro`, gói phê duyệt có thể sử dụng thêm `notifications.json`, `steps/`, `prints.json`, `prints/`, `connections/`, cùng các thiết lập như `mode: "vote"`, `settings.dedupe`, `onEmpty: "admin"`, `actions.transfer`, `actions.addSigner` và `notifications` ở cấp nút. Nếu ứng dụng đích không bật Pro, hãy xóa hoàn toàn các tệp và khóa này (kể cả khi giá trị là `false`) để kiểm tra và nhập gói thành công.
 
 - **`approval.json`**: khai báo `name` (bắt buộc), `icon` (tên biểu tượng Lucide), `category`, `title` (các trường tham chiếu bằng `{{field}}` phải hiển thị ở `start`, `resubmit` và mọi bước `approve`, `handle`, `cc`; cũng hỗ trợ `{{applicant.nickname}}` và `{{documentNo}}`), tùy chọn `numbering` (định dạng số chứng từ, tối đa 64 ký tự, yêu cầu đúng một biến số thứ tự như `{{0000}}` kèm tổ hợp bất kỳ của `YYYY`/`YY`, `MM`, `DD` và ký tự phân cách như `CG-{{YYYY-MM}}-{{0000}}` hoặc `CG/{{YYYY}}/{{MM}}/{{0000}}`, tự động đặt lại theo đơn vị ngày nhỏ nhất trong `approvals.timeZone`), `summary` (khuyến nghị tối đa ba trường; vượt quá sáu trường sẽ không đạt kiểm tra schema), `refKey` tùy chọn (ví dụ `"purchases:{{orderNo}}"`), và `startFormOrder`.
 - **`model.json`**: khai báo mảng `fields` có thứ tự (`name`, `type`, kèm các thuộc tính tùy chọn `interface`, `ui` và `validation`):
@@ -56,6 +61,63 @@ Khi đã đăng ký `@nocobase/app-plugin-approvals-pro`, gói phê duyệt có 
 <span class="edition-badge professional" title="Có sẵn trên phiên bản Professional và Enterprise">Professional+</span>
 
 Bên trong gói phê duyệt, `notifications.json` hỗ trợ công tắc cấp quy trình `enabled` (`false` tắt toàn bộ thông báo mà vẫn giữ nguyên các quy tắc đã lưu), danh sách kênh mặc định cấp quy trình `channels` (bỏ qua sẽ kế thừa toàn bộ kênh thông báo đang bật của ứng dụng có thể gửi tới từng người dùng) và ghi đè theo từng sự kiện `events`; các nút trong `flow.json` cũng có thể khai báo `notifications` ở cấp nút (ưu tiên hơn ghi đè cấp quy trình). Trong mỗi sự kiện, `"default": { "title"?, "body"? }` đặt nội dung dùng chung giữa các kênh, và chỉ cần thêm ghi đè theo từng kênh ở những nơi nội dung hoặc công tắc khác biệt (`false` hoặc `"enabled": false` tắt mọi kênh cho sự kiện đó). Giữ nguyên các khóa bản dịch hiện có khi đổi tên hoặc di chuyển nút; yêu cầu đăng ký `@nocobase/app-plugin-approvals-pro`.
+
+### Mẫu in
+
+<span class="edition-badge professional" title="Có sẵn trên phiên bản Professional và Enterprise">Professional+</span>
+
+`prints.json` lưu các mẫu in của quy trình phê duyệt, tương ứng với thiết lập **Print** trong trình thiết kế. Tệp mẫu Word đặt trong `prints/`. Nếu không có tệp này, chỉ có biểu mẫu chuẩn tích hợp sẵn.
+
+```json
+{
+  "default": "expense-form",
+  "templates": [
+    {
+      "key": "standard",
+      "type": "standard",
+      "sections": ["form", "attachments", "approval"]
+    },
+    {
+      "key": "expense-form",
+      "type": "word",
+      "name": "Expense form",
+      "statuses": ["approved"],
+      "printers": [
+        { "type": "initiator" },
+        { "type": "roles", "roles": ["finance"] }
+      ],
+      "file": { "sha256": "<sha256>", "filename": "expense-form.docx" }
+    }
+  ]
+}
+```
+
+- **`templates`** (bắt buộc, tối đa 50): `key` bắt đầu bằng chữ thường, có thể gồm chữ thường, chữ số, `_` và `-`; `type` là `standard` hoặc `word`. `name` và `enabled` là tùy chọn.
+- **`default`**: `key` của mẫu mà nút **Print** sử dụng; nếu bỏ trống thì dùng biểu mẫu chuẩn.
+- **`record`**: có ghi việc in và tải xuống vào hoạt động của yêu cầu hay không; mặc định là `true`.
+- **`statuses`**: các trạng thái được in: `running`, `returned`, `approved`, `rejected`, `withdrawn`, `terminated`. Nếu bỏ trống, mọi trạng thái đã gửi đều in được.
+- **`printers`**: ai được in; chỉ cần khớp một mục. `type` có thể là `viewers`, `initiator`, `handlers`, `cc`, `admins`, `roles`; với `roles`, cần ghi thêm tên vai trò. Nếu bỏ trống, ai xem được yêu cầu đều in được.
+- **Biểu mẫu chuẩn** (`standard`): `heading` đặt tiêu đề; `sections` chọn trong `form`, `attachments`, `approval` và `comments` (mặc định ba mục đầu); `approvalDetail` là `result` (kết quả từng bước, mặc định) hoặc `full` (toàn bộ quá trình); `orientation` là `portrait` (mặc định) hoặc `landscape`.
+- **Mẫu Word** (`word`): `file` ghi tên tệp và SHA-256 của tệp `.docx` trong `prints/`, tối đa 10 MB. Cần plugin [In theo mẫu](../../../manual/foundation/template-print.md).
+
+Hãy cập nhật `sha256` mỗi khi thay tệp Word; nếu không, việc nhập sẽ báo lỗi `INVALID_PACKAGE`. Trong mẫu, dùng `{d.form.<trường>}` để lấy giá trị biểu mẫu và các biến như `{d.nodes.<key của nút>.signer}` để lấy kết quả từng bước. Khi biến trỏ tới trường hoặc bước không tồn tại, bước kiểm tra sẽ báo `FIELD_UNKNOWN` hoặc `STEP_UNKNOWN`.
+
+### Tệp kết nối ngoài
+
+<span class="edition-badge professional" title="Có sẵn trên phiên bản Professional và Enterprise">Professional+</span>
+
+Khi hook sử dụng cơ sở dữ liệu ngoài, bạn có thể đặt các tệp đi kèm như ghi chú và định nghĩa kiểu trong `connections/<tên>/` để lưu và phân phối cùng gói phê duyệt:
+
+```text
+connections/
+  erp/
+    README.md
+    types.ts
+```
+
+- Thư mục không có cấu trúc cố định; chỉ giữ lại các tệp `.json`, `.ts`, `.tsx`, `.css` và `.md`.
+- Các tệp này không được biên dịch, kiểm tra hay thực thi, và không tạo kết nối. Hook không thể import từ đây; hãy đặt mã dùng chung trong `lib/`.
+- Không lưu thông tin đăng nhập tại đây. Khai báo kết nối thực tế trong `config.yml` của ứng dụng, xem [Thêm kết nối có tên](../database/external-databases.md#thêm-kết-nối-có-tên); hook sử dụng qua `ctx.db.connection('<tên>')`.
 
 ## Quy tắc dữ liệu, phân quyền và môi trường
 

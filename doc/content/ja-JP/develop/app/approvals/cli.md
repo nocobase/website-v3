@@ -30,9 +30,75 @@ pnpm nocobase plugin register approvals approvals-pro
 
 [アプリ CLI](../cli/app-cli.md) にログインした運用管理者や認可済みのローカルエージェントは、`nocobase-app approvals` を通じて稼働中アプリの承認を照会・運用できます（現在のアカウントで使えるコマンドは `nocobase-app approvals --help` で確認できます）。
 
-- **ロール権限を厳格に適用**: すべてのコマンドはログイン中のユーザーとして実行され、管理画面と同じ権限（`flows/view`、`flows/manage`、`flows/code`、`flows/publish`、`flows/configure`、`flows/delete`）が検証されます。
-- **高リスク操作は人のみ実行可能**: 承認のインポート、バージョンの有効化（`versions enable` はデフォルトで申請受付も有効にします。現在の受付状態を維持する場合は `--enable-flow=false` を指定）、承認の有効化・無効化、承認やバージョンの削除、他ユーザーの申請の閲覧・処理、サブフロー障害の復旧（`subflows retry / reassign / continue`）、外部同期の再試行、ToDo 引き継ぎの実行では、オンラインエージェントからの呼び出しが拒否されます。認可されたエージェントは、ロール一覧（`roles list`）、関数一覧（`functions list`）、ユーザー検索（`people list`）、バージョンファイルの選択取得（`versions get --names-only` / `--paths`）、引き継ぎのプレビュー（`preview-handover`）を実行できます。
+- **ログインユーザーの権限で判定**: すべてのコマンドはログイン中のユーザーとして実行され、管理画面と同じ権限が適用されます。エージェントも同じように判定され、たとえば `documents/view` があれば他ユーザーの承認申請を閲覧できます。
+- **確認が必要なコマンド**: 下表の「要確認」に ✓ があるコマンドは、ローカルでは実行前に確認を求め、非対話で実行する場合は `--yes` が必要です。オンラインエージェントは実行できず、`--yes` を付けても `CONFIRMATION_REQUIRED` が返るため、人が操作を完了する必要があります。
 - **代表的な運用場面**: コミュニティ版の対象環境で使用済みバージョンを複製して処理者を設定する場合（`versions copy` + `versions env set`）、自分の対応待ちタスクを確認する場合（`tasks list --box pending`）、外部同期失敗時の `retryId` を調べる場合、またはプロフェッショナル版のサブフローを `approvals subflows options / issues / source / sources / retry / reassign / continue` で運用する場合に使います。
+
+### リモートコマンド
+
+CLI アクセスは既定で無効のため、先に管理者が[有効にします](../../../manual/foundation/cli-and-mcp.md)。下表のコマンドはすべて `nocobase-app approvals` に続けて入力し、必須オプションのみを記載しています。すべてのオプションは `nocobase-app approvals <コマンド> --help` で確認できます。
+
+権限の列では `approvalFlows.` を省略しています。`/` で区切られた権限は、いずれか 1 つで足ります。`versions copy` と、管理、設定、公開、削除、引き継ぎの権限が必要なコマンドには、同じグループの閲覧権限（`flows/view` または `documents/view`）も必要です。
+
+| コマンド | エディション | 権限 | 要確認 | 用途 |
+| --- | --- | --- | --- | --- |
+| `list` | コミュニティ版 | `flows/view` | | 承認を一覧表示する |
+| `get <key>` | コミュニティ版 | `flows/view` | | 承認の概要（`settingsRevision` と現在のバージョンを含む）を表示する |
+| `functions list` | コミュニティ版 | `flows/view` | | フックから呼び出せる登録済み関数を一覧表示する |
+| `roles list` | コミュニティ版 | `flows/view` | | 申請者や処理者に指定できるロールを一覧表示する |
+| `people list` | コミュニティ版 | `flows/configure` / `documents/manage` / `documents/handover` | | ユーザーとユーザー ID を検索する |
+| `deliveries list <key>` | コミュニティ版 | `flows/view` | | 承認のインポートと配信の記録を表示する |
+| `settings update <key> --revision --enabled` | コミュニティ版 | `flows/publish` | ✓ | 申請の受付を開始または停止する |
+| `delete <key>` | コミュニティ版 | `flows/delete` | ✓ | 申請のない承認を削除する |
+| `versions list <key>` | コミュニティ版 | `flows/view` | | バージョンを一覧表示する |
+| `versions get <key> <no>` | コミュニティ版 | `flows/view` | | バージョンの担当者、不足項目、ファイルを表示する |
+| `versions copy <key> <no>` | コミュニティ版 | `flows/configure` / `flows/manage` | | 担当者を含めて新しい候補バージョンに複製する |
+| `versions env set <key> <no>` | コミュニティ版 | `flows/configure` | | この環境の処理者を設定する |
+| `versions enable <key> <no> --revision` | コミュニティ版 | `flows/publish` | ✓ | バージョンを使用する |
+| `versions delete <key> <no>` | コミュニティ版 | `flows/delete` | ✓ | 未使用のバージョンを削除する |
+| `tasks list` | コミュニティ版 | — | | 自分の対応待ち、対応済み、CC を一覧表示する |
+| `documents list` | コミュニティ版 | `documents/view` | | すべての承認申請を一覧表示する |
+| `documents get <id>` | コミュニティ版 | `documents/view` | | 承認申請の詳細を表示する |
+| `documents events list <id>` | コミュニティ版 | `documents/view` | | 承認申請の履歴を表示する |
+| `documents terminate <id> --request-id --reason` | コミュニティ版 | `documents/manage` | ✓ | 承認申請を終了する |
+| `options` | プロフェッショナル版 | `flows/view` | | 設計時に選べるノード、操作、ロール、テーブルを一覧表示する |
+| `data options` | プロフェッショナル版 | `flows/view` | | フックからアクセスできる接続、テーブル、フィールドを一覧表示する |
+| `create` | プロフェッショナル版 | `flows/manage` | | 承認を作成する |
+| `import` | プロフェッショナル版 | `flows/manage` | ✓ | 承認パッケージを候補バージョンとしてインポートする |
+| `export <key> --version` | プロフェッショナル版 | `flows/view` | | 指定したバージョンを ZIP でエクスポートする |
+| `versions create <key>` | プロフェッショナル版 | `flows/manage` | | 編集できる候補バージョンを作成する |
+| `versions editor <key> <no>` | プロフェッショナル版 | `flows/view` | | バージョンのファイル、診断結果、変更者を表示する |
+| `versions edit <key> <no>` | プロフェッショナル版 | `flows/manage` | | バージョンの複数ファイルを変更する |
+| `versions file get <key> <no> <path>` | プロフェッショナル版 | `flows/view` | | ファイルを 1 つ読み取る |
+| `versions file put <key> <no> <path>` | プロフェッショナル版 | `flows/manage` | | ファイルを 1 つ書き込む |
+| `versions file delete <key> <no> <path> --revision` | プロフェッショナル版 | `flows/manage` | | ファイルを 1 つ削除する |
+| `check <key> <no>` | プロフェッショナル版 | `flows/view` | | 指定したバージョンをチェックする |
+| `diff <key> <no>` | プロフェッショナル版 | `flows/view` | | 2 つのバージョンを比較する |
+| `simulate <key> <no>` | プロフェッショナル版 | `flows/view` | | 指定した値で承認の経路をシミュレートする |
+| `test run <key>` | プロフェッショナル版 | `flows/manage` | | テストケースを実行する |
+| `test get <runId>` | プロフェッショナル版 | `flows/view` | | テスト結果を表示する |
+| `test cancel <runId>` | プロフェッショナル版 | `flows/manage` | | テストをキャンセルする |
+| `preview-handover` | プロフェッショナル版 | `documents/handover` | | 引き継ぎ対象のタスクをプレビューする |
+| `handover` | プロフェッショナル版 | `documents/handover` | ✓ | タスクの引き継ぎを実行する |
+| `documents retry-external-sync <id> <effectId>` | プロフェッショナル版 | `documents/manage` | ✓ | 失敗した外部同期を再試行する |
+| `subflows options` | プロフェッショナル版 | `flows/view` | | サブフローに使える承認とフィールドを一覧表示する |
+| `subflows issues` | プロフェッショナル版 | `documents/view` | | 対応が必要なサブフロー障害を一覧表示する |
+| `subflows source <id>` | プロフェッショナル版 | `documents/view` | | サブフローの申請の呼び出し元を表示する |
+| `subflows sources --document-ids` | プロフェッショナル版 | `documents/view` | | 自分の提出待ちになっているサブフロー申請の呼び出し元をまとめて表示する |
+| `subflows retry <nodeRunId> --attempt` | プロフェッショナル版 | `documents/manage` | ✓ | 失敗したサブフローの処理を再試行する |
+| `subflows reassign <nodeRunId> --attempt --initiator-id` | プロフェッショナル版 | `documents/manage` | ✓ | サブフローの申請者を変更する |
+| `subflows continue <nodeRunId> --attempt` | プロフェッショナル版 | `documents/manage` | ✓ | 結果の書き戻しを省略して続行する |
+
+使用時の注意:
+
+- **`settings update`**: `--enabled=true` または `--enabled=false` で申請の受付を開始・停止します。`--revision` には `approvals get <key>` が返す `settingsRevision` を指定します。その間に設定が変更されていると `SETTINGS_CHANGED` が返るので、読み直してから再実行してください。
+- **`versions enable`**: 既定で申請の受付も開始します。現在の状態を維持するには `--enable-flow=false` を指定します。
+- **`test run`**: 既定ではすぐに応答を返し、テストはバックグラウンドで続きます。`--wait-ms <ミリ秒>`（最大 6000）で結果を待てます。時間内に終わらない場合は `test get <runId>` で確認します。
+- **`diff`**: `--summary-only` を付けると、各ファイルのパスと変更種別だけを返し、内容は返しません。
+- **`versions get`**: `--names-only` はファイルパスのみを表示し、`--paths` は読み取るファイルを指定します。
+- **`check`**: `valid`、`errors`（エラー数）、`warnings`（警告数）、`problems`（問題の詳細）を返します。エラーが見つかってもコマンド自体は成功するため、スクリプトでは `valid` を確認してください。
+- **コードファイル**: フックやカスタムフォームページなどのコードをインポート・変更するには `flows/code` も必要です。使用中のバージョンを変更するには `flows/publish` も必要です。
+- **利用できる範囲**: `tasks list` は個人ログインまたは個人 API キーでのみ使えます。`export` はファイルをダウンロードするため、オンラインエージェントでは使えません。
 
 ## ローカル開発コマンドとビルド検証
 

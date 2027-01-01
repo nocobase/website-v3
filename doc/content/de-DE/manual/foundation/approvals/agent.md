@@ -62,7 +62,7 @@ Die folgenden Beispiele beziehen sich auf eine Freigabe zur Gerätebeschaffung. 
 | --- | --- | --- |
 | Freigabe erstellen | Erstelle eine Freigabe für Gerätebeschaffungen. Antragstellende tragen Artikelname, Menge, Gesamtbetrag, Wunschtermin und Begründung ein und können Angebote anhängen. Zuerst gibt die Rolle Abteilungsleitung frei, danach die Rolle Finanzen. Nach der Freigabe erhält das Einkaufsteam eine Kopie. | Erstellt eine vollständige Freigabe mit Formularfeldern, zwei aufeinanderfolgenden Freigabeschritten, einem Kopieschritt und Basistests. |
 | Zusätzlichen Schritt ab hohem Betrag ergänzen | Bei Beschaffungen mit einem Gesamtbetrag über 50.000 füge nach Finanzen eine Freigabe durch die Geschäftsführung hinzu. Bis einschließlich 50.000 bleibt alles wie bisher. | Fügt eine Betragsverzweigung und den Schritt Geschäftsführung hinzu – samt Grenztests unter, gleich und über 50.000. |
-| Freigabe durch Abteilungsleitung (Pro) | Ändere den ersten Schritt so, dass die Leitung der Abteilung des Antragstellers freigibt. Hat diese Abteilung keine Leitung, suche in der übergeordneten Abteilung weiter. | Ermittelt die Leitung über die Primärabteilung des Antragstellers und eskaliert bei Vakanz nach oben. Derzeit in-App über den Online-Agenten konfigurierbar; setzt das Abteilungs-Plugin voraus. |
+| Freigabe durch Abteilungsleitung | Ändere den ersten Schritt so, dass die Leitung der Abteilung des Antragstellers freigibt. Hat diese Abteilung keine Leitung, suche in der übergeordneten Abteilung weiter. | Ermittelt die Leitung über die Primärabteilung des Antragstellers und eskaliert bei Vakanz nach oben. Setzt das Abteilungs-Plugin voraus. |
 | Feldberechtigungen festlegen | Finanzen darf beim Freigeben den Gesamtbetrag ändern und Anhänge ergänzen. Abteilungsleitung und Geschäftsführung haben nur Leserecht. Die Begründung soll für das Einkaufsteam in der Kopie nicht sichtbar sein. | Setzt verdeckte, schreibgeschützte und bearbeitbare Rechte pro Schritt. Alle Personen desselben Schritts sehen dieselben Felder; bei abweichenden Sichten schlägt der Agent getrennte Schritte vor. |
 | Geschäftsdaten nach Freigabe aktualisieren | Wenn ein Einkauf genehmigt wird, ziehe den Betrag vom Budget der antragstellenden Abteilung ab; bei Ablehnung oder Stornierung bleibt das Budget unverändert. | Erzeugt ein Freigabeereignis zum Abziehen des Budgets bei Freigabe oder listet Voraussetzungen auf, falls die Budgettabelle fehlt. Siehe [Entwickeln › Ereignisse](../../../develop/app/approvals/hooks.md). |
 | Prüfen, warum eine Version nicht nutzbar ist | Warum kann diese Version der Gerätebeschaffungs-Freigabe noch nicht verwendet werden? Liste auf, was fehlt und wo die jeweiligen Angaben ergänzt werden müssen. | Der Online-Agent prüft die Version in der aktuellen Umgebung; der lokale Agent prüft die Repository-Dateien. Zu fehlenden Bearbeitern siehe [Bearbeiter in verschiedenen Umgebungen](config.md#versionskontrolle). |
@@ -110,6 +110,7 @@ Der Online-Agent handelt in Ihrem Auftrag und überschreitet niemals Ihre eigene
 | Geplante Aktion | Auszuwählende Berechtigungen |
 | --- | --- |
 | Freigaben und Versionen ansehen | View approval flows |
+| Anträge anderer Benutzer ansehen | View all approvals |
 | Abläufe erstellen und ändern (ohne Code) | View approval flows, Manage approval flows |
 | Ereignis-Hooks und Code für eigene Schrittseiten schreiben | View approval flows, Manage approval flows, Edit approval code |
 | Nur Bearbeiter dieser Umgebung anpassen | View approval flows, Configure approval participants |
@@ -117,11 +118,11 @@ Der Online-Agent handelt in Ihrem Auftrag und überschreitet niemals Ihre eigene
 > [!NOTE]
 > Mit „Follow current user (business operations only)“ besitzt der Agent keinerlei Freigabeverwaltungsrechte und kann Freigaben nicht einmal ansehen. „Edit approval code“ erlaubt das Schreiben von Ereignis-Hooks mit Datenbankzugriff auf Systemebene, und „Publish approval flows“ steuert die Versionsaktivierung und Freigabe-Aktivierung – beides sind kritische Berechtigungen und sollten ausschließlich Systemadministratoren gewährt werden.
 
-Die folgenden kritischen Aktionen können nur von einem Menschen ausgeführt werden; der Agent stellt Links zur jeweiligen Seite bereit:
+Für den Agenten gelten dieselben Berechtigungsprüfungen wie für Menschen. Mit „View all approvals“ kann er zum Beispiel Anträge anderer Benutzer lesen. Bestätigungspflichtige Befehle muss ein Mensch abschließen; der Online-Agent kann sie auch mit der Berechtigung nicht ausführen und verweist stattdessen auf die jeweilige Seite:
 
-- Eine Version aktivieren oder eine Freigabe aktivieren bzw. deaktivieren (die Online-Sandbox erlaubt es einem Agenten niemals, eine Veröffentlichung zu bestätigen, selbst wenn „Publish approval flows“ vergeben ist).
+- Eine Version verwenden oder eine Freigabe aktivieren bzw. deaktivieren (auch wenn „Publish approval flows“ vergeben ist).
 - Eine Freigabe importieren oder eine Freigabe bzw. Version löschen.
-- Anträge anderer Benutzer einsehen oder bearbeiten, Unterablauf-Probleme beheben sowie eine Aufgabenübergabe ausführen.
+- Einen Antrag abbrechen, eine Aufgabenübergabe ausführen, Unterablauf-Probleme beheben oder eine externe Synchronisierung wiederholen.
 
 Für die Online-Bearbeitung gelten außerdem folgende Grenzen:
 
@@ -137,5 +138,5 @@ Für die Online-Bearbeitung gelten außerdem folgende Grenzen:
 Geschäftsagenten können Prüfer und Administratoren bei offenen Freigabeaufgaben unterstützen, während endgültige Entscheidungen stets bei Menschen bleiben:
 
 - **Vorprüfung und Kommentarentwürfe**: In Geschäftsanwendungen mit konfiguriertem Freigabe-Prüfagenten bewertet der Agent eingereichte Anträge anhand von Richtlinien, hebt Risiken hervor und entwirft Kommentare für den zuständigen Prüfer.
-- **Schreibgeschützte Prüfung und Übergabevorschau**: Berechtigte Agenten können Benutzer suchen, den Status von Kandidatenversionen prüfen und die Auswirkungen einer Aufgabenübergabe vorab anzeigen.
+- **Schreibgeschützte Prüfung und Übergabevorschau**: Berechtigte Agenten können Anträge lesen, Benutzer suchen, den Status von Kandidatenversionen prüfen und die Auswirkungen einer Aufgabenübergabe vorab anzeigen.
 - **Endgültige Entscheidungen nur durch Menschen**: Freigeben, Ablehnen, Zurückweisen, Aktivieren von Versionen, Importieren/Löschen von Freigaben und Ausführen einer Aufgabenübergabe erfordern immer eine menschliche Bestätigung.

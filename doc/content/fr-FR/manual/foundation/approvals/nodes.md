@@ -31,7 +31,7 @@ Sur un nœud d'approbation ou de traitement, cliquez sur **Add people**. Plusieu
 | Issu du formulaire | User field | La personne sélectionnée par le demandeur |
 
 - Lorsqu'un département n'a pas de responsable, le réglage **When nobody leads it** indique s'il faut remonter au niveau supérieur (**Look further up**) ou considérer le poste vacant (**Treat as vacant**). Si le demandeur est lui-même responsable de son département, le responsable du département supérieur prend le relais.
-- La sélection par département ou supérieur requiert le plugin départements ainsi qu'un département principal pour le demandeur. L'option **Direct superiors first** nécessite en plus la fonctionnalité de supérieurs directs de l'édition Enterprise.
+- La sélection par département ou supérieur requiert le plugin départements ainsi qu'un département principal pour le demandeur. L'option **Direct superiors first** nécessite en plus la fonctionnalité de supérieurs directs de l'édition Enterprise. En Community, un [Agent local](agent.md#configurer-les-validations-avec-un-agent-local) définit ces règles dans le paquet de validation ; avec Pro, vous pouvez aussi les choisir dans le concepteur.
 - **Intervenants par environnement** : les utilisateurs précis (**Specific users**) et les départements choisis par nom dans le concepteur sont enregistrés uniquement pour l'environnement actif et omis du fichier `flow.json` exporté. Une personne disposant de « Configure approval participants » peut remplacer les intervenants par défaut de n'importe quelle étape dans l'environnement actif ; l'étape affiche **Modified in this environment** et propose **Restore default**.
 - Cliquez sur **Preview users** et sélectionnez une personne dans **Preview as if started by** pour voir qui traiterait sa demande et selon quelle règle.
 
@@ -106,7 +106,7 @@ Un nœud **Validation parallèle** (`parallel`) sollicite simultanément l'avis 
 
 Un nœud Copie (CC) informe les parties prenantes sans bloquer l'avancement du flux :
 
-- Les destinataires peuvent être des rôles, utilisateurs spécifiques, le demandeur ou des membres/responsables de département (Pro+ avec le plugin départements).
+- Les destinataires peuvent être des rôles, des utilisateurs spécifiques ou le demandeur. Avec le plugin départements, il peut aussi s'agir de membres ou de responsables de département et de supérieurs.
 - Les étapes CC prennent uniquement en charge **masqué** et **lecture seule** ; les champs masqués sont exclus de la page et des notifications.
 - Les destinataires consultent la demande dans **En copie** et cliquent sur **Marquer comme lu**.
 

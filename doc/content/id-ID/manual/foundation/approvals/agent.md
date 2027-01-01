@@ -62,7 +62,7 @@ Contoh di bawah menggunakan persetujuan pembelian peralatan. Saat menggunakan Ag
 | --- | --- | --- |
 | Membuat persetujuan | Buat persetujuan pembelian peralatan. Pemohon mengisi nama barang, jumlah, total nominal, tanggal dibutuhkan, dan alasan, serta dapat melampirkan penawaran harga. Peran manajer departemen menyetujui lebih dulu, lalu peran keuangan. Setelah disetujui, kirim tembusan ke tim pengadaan. | Menghasilkan persetujuan lengkap berisi field formulir, dua langkah persetujuan berurutan, satu langkah tembusan, dan pengujian dasar. |
 | Menambahkan langkah untuk nominal besar | Untuk pembelian dengan total di atas 50.000, tambahkan persetujuan general manager setelah keuangan. Biarkan nominal 50.000 ke bawah tetap seperti sekarang. | Menambahkan cabang nominal dan langkah persetujuan general manager, lengkap dengan pengujian batas di bawah, sama dengan, dan di atas 50.000. |
-| Persetujuan oleh kepala departemen (Pro) | Ubah langkah pertama agar kepala departemen pemohon yang menyetujui. Jika departemen tersebut tidak memiliki kepala, terus cari ke departemen di atasnya. | Menentukan kepala dari departemen utama pemohon dan naik ke tingkat atas jika kosong. Saat ini dikonfigurasi di dalam aplikasi melalui Agen online; memerlukan plugin departemen. |
+| Persetujuan oleh kepala departemen | Ubah langkah pertama agar kepala departemen pemohon yang menyetujui. Jika departemen tersebut tidak memiliki kepala, terus cari ke departemen di atasnya. | Menentukan kepala dari departemen utama pemohon dan naik ke tingkat atas jika kosong. Memerlukan plugin departemen. |
 | Mengatur izin field | Izinkan keuangan mengubah total nominal dan menambah lampiran saat menyetujui. Manajer departemen dan general manager hanya dapat melihat. Jangan tampilkan alasan kepada tim pengadaan saat menerima tembusan. | Mengatur izin tersembunyi, hanya-baca, dan dapat diedit per langkah. Semua orang di langkah yang sama memiliki visibilitas yang identik; Agen akan menyarankan pemisahan langkah jika tampilan harus berbeda. |
 | Perbarui data bisnis setelah disetujui | Saat pembelian disetujui, kurangi anggaran departemen pengaju; jangan ubah anggaran jika ditolak atau dibatalkan. | Menghasilkan event persetujuan untuk mengurangi anggaran saat disetujui, atau mencantumkan prasyarat jika tabel anggaran belum ada. Lihat [Pengembangan › Event](../../../develop/app/approvals/hooks.md). |
 | Mendiagnosis alasan versi belum bisa digunakan | Mengapa versi persetujuan pembelian peralatan ini belum bisa digunakan? Sebutkan apa yang kurang dan di mana masing-masing perlu diisi. | Agen online memeriksa versi di lingkungan saat ini; Agen lokal memeriksa file di repositori. Untuk penangan yang belum terisi, lihat [Penangan di beberapa lingkungan](config.md#kontrol-versi). |
@@ -110,6 +110,7 @@ Agen online bertindak atas nama Anda dan tidak pernah melampaui izin yang Anda m
 | Tindakan yang diinginkan | Izin yang perlu dipilih |
 | --- | --- |
 | Melihat persetujuan dan versi | View approval flows |
+| Melihat permohonan orang lain | View all approvals |
 | Membuat dan mengubah alur (tanpa kode) | View approval flows, Manage approval flows |
 | Menulis hook event dan kode halaman langkah kustom | View approval flows, Manage approval flows, Edit approval code |
 | Hanya menyesuaikan penangan di lingkungan ini | View approval flows, Configure approval participants |
@@ -117,11 +118,11 @@ Agen online bertindak atas nama Anda dan tidak pernah melampaui izin yang Anda m
 > [!NOTE]
 > Dengan opsi "Follow current user (business operations only)", Agen sama sekali tidak memiliki izin manajemen persetujuan dan bahkan tidak dapat melihat daftar persetujuan. "Edit approval code" mengizinkan penulisan hook event dengan akses basis data tingkat sistem, dan "Publish approval flows" mengontrol aktivasi versi serta pengaktifan persetujuan—keduanya merupakan izin berisiko tinggi dan sebaiknya hanya diberikan kepada administrator sistem.
 
-Tindakan berisiko tinggi berikut hanya dapat dilakukan oleh manusia; Agen hanya akan memberikan tautan ke halaman terkait:
+Agen diperiksa dengan izin yang sama seperti manusia. Dengan "View all approvals", misalnya, Agen dapat membaca permohonan yang diajukan orang lain. Perintah yang memerlukan konfirmasi harus diselesaikan oleh manusia; Agen online tidak dapat menjalankannya meskipun memiliki izin, dan hanya menunjukkan halaman terkait:
 
-- Menggunakan sebuah versi, atau mengaktifkan dan menonaktifkan persetujuan (sandbox online tidak pernah mengizinkan Agen mengonfirmasi publikasi meskipun memiliki "Publish approval flows").
+- Menggunakan sebuah versi, atau mengaktifkan dan menonaktifkan persetujuan (termasuk saat "Publish approval flows" diberikan).
 - Mengimpor persetujuan, atau menghapus persetujuan maupun versi.
-- Melihat atau menangani permohonan yang diajukan orang lain, memulihkan masalah sub-alur, atau menjalankan serah terima tugas.
+- Menghentikan permohonan, menjalankan serah terima tugas, memulihkan masalah sub-alur, atau mengulang sinkronisasi eksternal.
 
 Pengeditan online juga memiliki batasan berikut:
 
@@ -137,5 +138,5 @@ Pengeditan online juga memiliki batasan berikut:
 Agen bisnis dapat membantu peninjau dan administrator mengelola tugas tertunda, sementara keputusan akhir tetap berada di tangan manusia:
 
 - **Pratinjau dan draf komentar**: pada aplikasi bisnis yang memiliki Agen peninjau persetujuan, Agen memeriksa permohonan terhadap kebijakan, menandai risiko, dan menyiapkan draf komentar bagi peninjau.
-- **Pemeriksaan hanya-baca dan pratinjau serah terima**: Agen yang berwenang dapat mencari pengguna, memeriksa status versi kandidat, dan melihat pratinjau dampak serah terima tugas.
+- **Pemeriksaan hanya-baca dan pratinjau serah terima**: Agen yang berwenang dapat membaca permohonan, mencari pengguna, memeriksa status versi kandidat, dan melihat pratinjau dampak serah terima tugas.
 - **Keputusan akhir hanya oleh manusia**: menyetujui, menolak, mengembalikan, mengaktifkan versi, mengimpor/menghapus persetujuan, dan mengeksekusi serah terima tugas selalu memerlukan konfirmasi manusia.

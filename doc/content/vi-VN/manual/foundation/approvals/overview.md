@@ -39,7 +39,7 @@ Mẫu ứng dụng mặc định đi kèm tính năng phê duyệt của bản C
 | Xây dựng | Agent cục bộ | Trình thiết kế, agent trực tuyến |
 | Nút luồng | Khởi tạo, phê duyệt, xử lý, rẽ nhánh, CC | Phê duyệt song song, luồng con |
 | Kiểm thử | Kiểm tra và kiểm thử cục bộ | Mô phỏng, chạy kiểm thử trực tuyến |
-| Người xử lý | Vai trò, người cụ thể, người đề xuất | Phòng ban, cấp trên, trường trên biểu mẫu |
+| Người xử lý | Vai trò, người cụ thể, người đề xuất; thêm phòng ban và cấp trên khi bật plugin phòng ban (cấp trên trực tiếp cần bản Enterprise) | Người lấy từ trường biểu mẫu, chọn người xử lý trực quan |
 | Nhiều người phê duyệt | Một người bất kỳ, tất cả, theo thứ tự | Theo tỷ lệ hoặc số lượng, gộp bước duyệt trùng |
 | Khi trống người xử lý | Thao tác báo lỗi | Chuyển quản trị viên xử lý, tự động duyệt |
 | Xử lý yêu cầu | Duyệt, từ chối, trả về, nhận xét | Chuyển tiếp, thêm người ký, nhắc duyệt, ủy quyền |

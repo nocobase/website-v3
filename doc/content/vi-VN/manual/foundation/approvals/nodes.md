@@ -31,7 +31,7 @@ Trên nút phê duyệt hoặc nút xử lý, nhấn **Add people**. Bạn có t
 | Từ biểu mẫu | User field | Người dùng do người đề xuất chọn trên biểu mẫu |
 
 - Khi một phòng ban không có trưởng phòng, tùy chọn **When nobody leads it** quyết định sẽ tiếp tục tìm lên cấp trên (**Look further up**) hay xem như trống người xử lý (**Treat as vacant**). Nếu người đề xuất chính là trưởng phòng, yêu cầu sẽ do trưởng phòng cấp trên xử lý.
-- Chọn người theo phòng ban hoặc cấp trên yêu cầu đã bật plugin phòng ban và người đề xuất có phòng ban chính. Tùy chọn **Direct superiors first** còn yêu cầu tính năng cấp trên trực tiếp của phiên bản Enterprise.
+- Chọn người theo phòng ban hoặc cấp trên yêu cầu đã bật plugin phòng ban và người đề xuất có phòng ban chính. Tùy chọn **Direct superiors first** còn yêu cầu tính năng cấp trên trực tiếp của phiên bản Enterprise. Ở bản Community, [Agent cục bộ](agent.md#cấu-hình-phê-duyệt-bằng-agent-cục-bộ) thiết lập các quy tắc này trong gói phê duyệt; với bản Pro, bạn còn có thể chọn trong trình thiết kế.
 - **Nhân sự theo từng môi trường**: **Specific users** và các phòng ban được chọn đích danh trong trình thiết kế chỉ lưu cho môi trường hiện tại và không có trong `flow.json` khi xuất gói. Người có quyền "Configure approval participants" có thể thay thế người xử lý mặc định của bất kỳ bước nào trong môi trường hiện tại; bước đó sẽ hiển thị nhãn **Modified in this environment** kèm tùy chọn **Restore default**.
 - Nhấn **Preview users** và chọn một tài khoản ở mục Preview as if started by để xem trước ai sẽ xử lý yêu cầu của người đó và hệ thống đã tìm ra họ theo quy tắc nào.
 
@@ -106,7 +106,7 @@ Nút **Phê duyệt song song** (`parallel`) gửi cùng một yêu cầu tới 
 
 Nút CC gửi thông tin cho người liên quan nắm tiến độ mà không làm dừng luồng phê duyệt:
 
-- Người nhận có thể là vai trò, người dùng chỉ định, người nộp đơn hoặc thành viên/trưởng phòng ban (Pro+ khi bật plugin phòng ban).
+- Người nhận có thể là vai trò, người dùng chỉ định hoặc người đề xuất. Khi bật plugin phòng ban, có thể chọn thêm thành viên phòng ban, trưởng phòng và cấp trên.
 - Bước CC chỉ hỗ trợ quyền trường **ẩn** hoặc **chỉ xem**; trường bảo mật bị ẩn sẽ không hiển thị trên trang cũng như trong nội dung thông báo.
 - Người nhận xem tại mục **CC cho tôi** và nhấn **Đánh dấu đã đọc**.
 

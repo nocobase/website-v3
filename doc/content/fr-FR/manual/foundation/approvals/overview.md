@@ -39,7 +39,7 @@ Le modèle d'application par défaut inclut les validations Community. L'éditio
 | Conception | Agent local | Concepteur visuel, Agent en ligne |
 | Nœuds de flux | Démarrage, validation, traitement, branche, copie (CC) | Validation parallèle, sous-flux |
 | Tests | Contrôles et tests en local | Simulation, exécution des tests en ligne |
-| Intervenants | Rôles, personnes, demandeur | Départements, supérieurs, champs du formulaire |
+| Intervenants | Rôles, personnes, demandeur ; départements et supérieurs avec le plugin départements (les supérieurs directs nécessitent l'édition Enterprise) | Personnes issues des champs du formulaire, sélection visuelle des intervenants |
 | Plusieurs valideurs | N'importe lequel, tous, dans l'ordre | Par ratio ou par nombre, fusion des doublons |
 | Intervenant vacant | L'action échoue | Transmission à l'administrateur, approbation automatique |
 | Traitement | Approuver, rejeter, renvoyer, commenter | Transférer, ajouter un signataire, relancer, déléguer |

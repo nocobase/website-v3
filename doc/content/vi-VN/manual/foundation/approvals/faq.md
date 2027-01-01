@@ -49,7 +49,7 @@ Trên Community, [agent cục bộ](agent.md#cấu-hình-phê-duyệt-bằng-age
 
 ### Không thấy tùy chọn phòng ban và cấp trên khi chọn người xử lý
 
-Các tùy chọn này thuộc bản Pro và cần bật thêm plugin phòng ban. Xem [Quy tắc chọn người xử lý](nodes.md#phê-duyệt).
+Các tùy chọn này xuất hiện khi đã bật plugin phòng ban, và người đề xuất phải có phòng ban chính. Cấp trên trực tiếp cần plugin phòng ban của bản Enterprise. Ở bản Community, Agent cục bộ thiết lập các quy tắc này trong gói phê duyệt; với bản Pro, bạn còn có thể chọn trong trình thiết kế. Xem [Quy tắc chọn người xử lý](nodes.md#phê-duyệt).
 
 ### Thiếu bảng dữ liệu khi nhập trường
 
@@ -104,7 +104,7 @@ Bảng dưới đây liệt kê các mã lỗi lúc chạy mà bạn có thể g
 | `ENV_MISSING` / `ENV_UNUSED` | Một bước thiếu người xử lý trên môi trường này (cần gán trước khi kích hoạt), hoặc tệp nhân sự vẫn còn mục không dùng đến |
 | `VERSION_ACTIVE` / `VERSION_FROZEN` | Agent không thể sửa trực tiếp phiên bản đang hoạt động, còn phiên bản đã dùng là bất biến; sao chép thành phiên bản mới trước |
 | `HOOK_REJECTED` / `HOOK_FAILED` | Kiểm tra của sự kiện từ chối thao tác, hoặc sự kiện đồng bộ / hàm ngoài gặp lỗi và rollback |
-| `CODE_NOT_ALLOWED` / `AGENT_NOT_ALLOWED` / `PERMISSION_DENIED` | Thiếu quyền "Edit approval code" hoặc quyền bắt buộc, hoặc thao tác rủi ro cao chỉ dành cho con người |
+| `CODE_NOT_ALLOWED` / `CONFIRMATION_REQUIRED` / `PERMISSION_DENIED` | Thiếu quyền "Edit approval code" hoặc quyền bắt buộc khác, hoặc agent trực tuyến chạy lệnh cần xác nhận |
 | `PARALLEL_INVALID` / `SUBFLOW_INVALID` / `NUMBERING_INVALID` | Có ít hơn hai nhánh phê duyệt song song, quy trình đích hoặc ánh xạ trường của luồng con không hợp lệ, hoặc định dạng số chứng từ không hợp lệ |
 | `REFERENCE_NOT_FOUND` / `PEOPLE_NOT_PORTABLE` | Phòng ban hoặc vai trò được tham chiếu không tồn tại trên môi trường này (chặn kích hoạt), hoặc `flow.json` chỉ định đích danh ID người dùng/phòng ban theo môi trường (cảnh báo) |
 | `KEY_EXISTS` | Khóa phê duyệt đã được sử dụng; hãy chọn khóa khác |

@@ -21,8 +21,10 @@ metaDescription: "NocoBase 3 审批定义结构：目录组成与核心 JSON 文
 | `tests/` | 自动化测试用例与测试夹具 | 核对每条关键业务规则与权限边界均有测试覆盖 |
 | `notifications.json` | 专业版“通知”页签（审批级通知覆盖） | 仅专业版支持；核对接收人、渠道与可见字段 |
 | `steps/` | 专业版节点“界面”页签（自定义表单页） | 仅专业版支持；核对未漏摆必填字段 |
+| `prints.json`、`prints/` | 专业版“打印”设置（打印模板与 Word 文件） | 仅专业版支持；核对可打印的状态和人员，以及 Word 模板变量 |
+| `connections/` | 无对应页签（外部连接的配套说明和类型文件） | 仅专业版支持；确认不含账号、密码等凭据 |
 
-社区版已覆盖核心审批定义与基础事件（读写主库业务表与同步调用服务端函数）；注册专业版插件（`@nocobase/app-plugin-approvals-pro`）后，可进一步使用审批级通知覆盖（`notifications.json`）、自定义表单页（`steps/`）、跨库写回与异步事件，以及按比例表决、转签、加签、合并重复审批、空岗转管理员等扩展能力。包含这些专业版扩展文件或配置的审批包需在启用专业版插件后校验并导入。
+社区版已覆盖核心审批定义与基础事件（读写主库业务表与同步调用服务端函数）；注册专业版插件（`@nocobase/app-plugin-approvals-pro`）后，可进一步使用审批级通知覆盖（`notifications.json`）、自定义表单页（`steps/`）、打印模板（`prints.json`）、外部连接配套文件（`connections/`）、跨库写回与异步事件，以及按比例表决、转签、加签、合并重复审批、空岗转管理员等扩展能力。包含这些专业版扩展文件或配置的审批包需在启用专业版插件后校验并导入。
 
 ```text
 approvals/
@@ -38,9 +40,12 @@ approvals/
     tests/               可选：自动化测试用例和测试夹具
     notifications.json   可选，专业版：审批级通知覆盖
     steps/<node>.tsx     可选，专业版：自定义表单页
+    prints.json          可选，专业版：打印模板设置
+    prints/*.docx        可选，专业版：Word 模板文件
+    connections/<name>/  可选，专业版：外部连接的配套文件
 ```
 
-注册专业版插件（`@nocobase/app-plugin-approvals-pro`）后，审批包可进一步使用 `notifications.json`、`steps/`，以及 `mode: "vote"`、`settings.dedupe`、`onEmpty: "admin"`、`actions.transfer`、`actions.addSigner`、节点 `notifications` 等扩展配置。如目标应用未启用专业版，请完整移除这些文件及对应键（包括值为 `false` 的键），以便校验通过并导入。
+注册专业版插件（`@nocobase/app-plugin-approvals-pro`）后，审批包可进一步使用 `notifications.json`、`steps/`、`prints.json`、`prints/`、`connections/`，以及 `mode: "vote"`、`settings.dedupe`、`onEmpty: "admin"`、`actions.transfer`、`actions.addSigner`、节点 `notifications` 等扩展配置。如目标应用未启用专业版，请完整移除这些文件及对应键（包括值为 `false` 的键），以便校验通过并导入。
 
 - **`approval.json`**：声明 `name`（必填）、`icon`（lucide 图标名）、`category`、`title`（`{{字段}}` 引用的字段须在发起、退回修改及全部审批/办理/抄送环节均可见；另支持 `{{applicant.nickname}}` 与 `{{documentNo}}`）、可选 `numbering`（单据编号格式，最长 64 字符，必须且仅含一个流水号占位符如 `{{0000}}`，可自由组合 `YYYY`/`YY`、`MM`、`DD` 及任意分隔符，如 `CG-{{YYYY-MM}}-{{0000}}` 或 `CG/{{YYYY}}/{{MM}}/{{0000}}`，按最小日期单位周期重置，日期时区取 `approvals.timeZone`）、`summary`（建议不超过 3 个，超过 6 个校验失败）、可选 `refKey`（如 `"purchases:{{orderNo}}"`）和 `startFormOrder`。
 - **`model.json`**：通过有序数组 `fields` 声明字段（`name`、`type`、可选 `interface`、`ui`、`validation`）：
@@ -56,6 +61,63 @@ approvals/
 <span class="edition-badge professional" title="适用于专业版和企业版">专业版+</span>
 
 在审批包中，可通过 `notifications.json` 配置审批级通知总开关 `enabled`（`false` 时静默关闭全部通知并保留配置）、审批级默认发送渠道 `channels`（省略时继承系统已启用且可触达个人的默认渠道），以及按事件保存的 `events` 覆盖配置；也可在 `flow.json` 对应节点的 `notifications` 中做节点级覆盖（节点级优先于审批级）。每个事件内可用 `"default": { "title"?, "body"? }` 定义跨渠道共享文案，仅在文案或开关不同时补充单渠道覆写（写 `false` 或 `"enabled": false` 关闭该事件的所有渠道）。节点改名或移动时保留原有文案 key，以免覆盖文案失效；需注册 `@nocobase/app-plugin-approvals-pro` 后使用。
+
+### 打印模板
+
+<span class="edition-badge professional" title="适用于专业版和企业版">专业版+</span>
+
+`prints.json` 保存审批的打印模板，对应设计器里的“打印”设置；Word 模板文件放在 `prints/`。没有这个文件时，只提供自带的“标准单据”。
+
+```json
+{
+  "default": "expense-form",
+  "templates": [
+    {
+      "key": "standard",
+      "type": "standard",
+      "sections": ["form", "attachments", "approval"]
+    },
+    {
+      "key": "expense-form",
+      "type": "word",
+      "name": "Expense form",
+      "statuses": ["approved"],
+      "printers": [
+        { "type": "initiator" },
+        { "type": "roles", "roles": ["finance"] }
+      ],
+      "file": { "sha256": "<sha256>", "filename": "expense-form.docx" }
+    }
+  ]
+}
+```
+
+- **`templates`**（必填，最多 50 个）：`key` 以小写字母开头，可含小写字母、数字、`_` 和 `-`；`type` 为 `standard` 或 `word`。可选 `name`（名称）和 `enabled`（是否可用）。
+- **`default`**：点击 **打印** 时使用的模板 `key`，省略时用标准单据。
+- **`record`**：是否把打印和下载记入审批单动态，默认 `true`。
+- **`statuses`**：哪些状态可以打印，可选 `running`、`returned`、`approved`、`rejected`、`withdrawn`、`terminated`；省略时所有已提交的状态都可以。
+- **`printers`**：谁可以打印，符合任意一项即可，`type` 可选 `viewers`、`initiator`、`handlers`、`cc`、`admins`、`roles`；`roles` 需同时列出角色名。省略时能查看审批单的人都可以。
+- **标准单据**（`standard`）：`heading` 设置标题；`sections` 选择内容，可选 `form`、`attachments`、`approval`、`comments`，默认前三项；`approvalDetail` 为 `result`（各节点结果，默认）或 `full`（完整过程）；`orientation` 为 `portrait`（默认）或 `landscape`。
+- **Word 模板**（`word`）：`file` 写明 `prints/` 中 `.docx` 文件的文件名和 SHA-256，单个文件不超过 10 MB，并需启用[模板打印](../../../manual/foundation/template-print.md)插件。
+
+替换 Word 文件后要同步更新 `sha256`，否则导入报 `INVALID_PACKAGE`。模板中用 `{d.form.<字段>}` 取表单值，用 `{d.nodes.<节点 key>.signer}` 等取节点结果；变量引用了不存在的字段或节点时，检查会提示 `FIELD_UNKNOWN` 或 `STEP_UNKNOWN`。
+
+### 外部连接目录
+
+<span class="edition-badge professional" title="适用于专业版和企业版">专业版+</span>
+
+钩子要访问外部数据库时，可以在 `connections/<连接名>/` 中放置说明、类型定义等配套文件，让它们随审批包一起保存和交付：
+
+```text
+connections/
+  erp/
+    README.md
+    types.ts
+```
+
+- 目录内没有固定结构，只保留 `.json`、`.ts`、`.tsx`、`.css` 和 `.md` 文件。
+- 这里的文件不会编译、检查或执行，也不会创建连接。钩子不能从中导入代码，共用代码放在 `lib/`。
+- 不要写入账号、密码等凭据。实际连接在应用的 `config.yml` 中声明，见[添加命名连接](../database/external-databases.md#添加命名连接)；钩子通过 `ctx.db.connection('<连接名>')` 使用。
 
 ## 数据、权限与多环境规则
 

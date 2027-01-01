@@ -21,8 +21,10 @@ In the application repository, each approval lives under `approvals/<key>/`, whe
 | `tests/` | Automated test cases and fixtures | Confirm key business rules and permission boundaries are covered |
 | `notifications.json` | Pro Notifications tab (approval-level overrides) | Pro only; verify recipients, channels, and field visibility |
 | `steps/` | Pro node Interface tab (custom form pages) | Pro only; verify no required fields were omitted |
+| `prints.json`, `prints/` | Pro Print settings (print templates and Word files) | Pro only; check who can print in which states, and the variables in Word templates |
+| `connections/` | No designer tab (notes and type files for external connections) | Pro only; confirm it contains no credentials |
 
-Community covers the core approval definition files and basic events (primary database reads/writes and synchronous server calls). Registering Pro (`@nocobase/app-plugin-approvals-pro`) adds approval-level notification overrides (`notifications.json`), custom step form pages (`steps/`), external database write-back and async events, and advanced flow options such as voting, transfer, add signer, deduplication, and vacant-handler assignment to admin. Packages using these Pro extensions require the Pro plugin to pass validation and import.
+Community covers the core approval definition files and basic events (primary database reads/writes and synchronous server calls). Registering Pro (`@nocobase/app-plugin-approvals-pro`) adds approval-level notification overrides (`notifications.json`), custom step form pages (`steps/`), print templates (`prints.json`), companion files for external connections (`connections/`), external database write-back and async events, and advanced flow options such as voting, transfer, add signer, deduplication, and vacant-handler assignment to admin. Packages using these Pro extensions require the Pro plugin to pass validation and import.
 
 ```text
 approvals/
@@ -38,9 +40,12 @@ approvals/
     tests/               Optional: automated test cases and fixtures
     notifications.json   Optional, Pro: approval-level notification overrides
     steps/<node>.tsx     Optional, Pro: custom form pages
+    prints.json          Optional, Pro: print template settings
+    prints/*.docx        Optional, Pro: Word template files
+    connections/<name>/  Optional, Pro: companion files for external connections
 ```
 
-With `@nocobase/app-plugin-approvals-pro` registered, approval packages can additionally use `notifications.json`, `steps/`, and settings such as `mode: "vote"`, `settings.dedupe`, `onEmpty: "admin"`, `actions.transfer`, `actions.addSigner`, and node-level `notifications`. If the target application does not enable Pro, remove these files and keys entirely (including keys set to `false`) so validation and import succeed.
+With `@nocobase/app-plugin-approvals-pro` registered, approval packages can additionally use `notifications.json`, `steps/`, `prints.json`, `prints/`, `connections/`, and settings such as `mode: "vote"`, `settings.dedupe`, `onEmpty: "admin"`, `actions.transfer`, `actions.addSigner`, and node-level `notifications`. If the target application does not enable Pro, remove these files and keys entirely (including keys set to `false`) so validation and import succeed.
 
 - **`approval.json`**: declares `name` (required), `icon` (Lucide icon name), `category`, `title` (fields referenced with `{{field}}` must be visible in start, resubmit, and every approve, handle, and cc step; also supports `{{applicant.nickname}}` and `{{documentNo}}`), optional `numbering` (document number format, up to 64 characters, requiring exactly one sequence placeholder such as `{{0000}}` plus any combination of `YYYY`/`YY`, `MM`, `DD` and separators such as `CG-{{YYYY-MM}}-{{0000}}` or `CG/{{YYYY}}/{{MM}}/{{0000}}`, resetting by the smallest date unit in `approvals.timeZone`), `summary` (at most three recommended; more than six fails schema validation), optional `refKey` (e.g., `"purchases:{{orderNo}}"`), and `startFormOrder`.
 - **`model.json`**: declares an ordered `fields` array (`name`, `type`, plus optional `interface`, `ui`, and `validation`):
@@ -56,6 +61,63 @@ With `@nocobase/app-plugin-approvals-pro` registered, approval packages can addi
 <span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
 
 Inside an approval package, `notifications.json` supports an approval-level switch `enabled` (`false` silences all notifications while preserving saved rules), approval-level default channels `channels` (omitting it inherits all enabled user-reachable application channels), and per-event `events` overrides; `flow.json` nodes can also specify node-level `notifications` (taking precedence over approval overrides). Inside each event, `"default": { "title"?, "body"? }` sets copy shared across channels, with per-channel overrides added only where text or switches differ (`false` or `"enabled": false` turns off all channels for that event). Keep existing locale keys when renaming or moving nodes; requires `@nocobase/app-plugin-approvals-pro`.
+
+### Print templates
+
+<span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
+
+`prints.json` holds an approval's print templates, the same settings as **Print** in the designer. Word template files go in `prints/`. Without this file, only the built-in Standard document is available.
+
+```json
+{
+  "default": "expense-form",
+  "templates": [
+    {
+      "key": "standard",
+      "type": "standard",
+      "sections": ["form", "attachments", "approval"]
+    },
+    {
+      "key": "expense-form",
+      "type": "word",
+      "name": "Expense form",
+      "statuses": ["approved"],
+      "printers": [
+        { "type": "initiator" },
+        { "type": "roles", "roles": ["finance"] }
+      ],
+      "file": { "sha256": "<sha256>", "filename": "expense-form.docx" }
+    }
+  ]
+}
+```
+
+- **`templates`** (required, up to 50): `key` starts with a lowercase letter and can contain lowercase letters, digits, `_` and `-`; `type` is `standard` or `word`. `name` and `enabled` are optional.
+- **`default`**: the `key` of the template the **Print** button uses; the Standard document when omitted.
+- **`record`**: whether printing and downloading are recorded in the request's activity; `true` by default.
+- **`statuses`**: the states that can be printed: `running`, `returned`, `approved`, `rejected`, `withdrawn`, `terminated`. When omitted, every submitted state can.
+- **`printers`**: who can print; matching any entry is enough. `type` can be `viewers`, `initiator`, `handlers`, `cc`, `admins`, `roles`; `roles` also needs a list of role names. When omitted, anyone who can view the request can print it.
+- **Standard document** (`standard`): `heading` sets the title; `sections` selects from `form`, `attachments`, `approval` and `comments` (the first three by default); `approvalDetail` is `result` (results of each step, default) or `full` (full process); `orientation` is `portrait` (default) or `landscape`.
+- **Word template** (`word`): `file` gives the filename and SHA-256 of a `.docx` file in `prints/`, up to 10 MB. It requires the [Template print](../../../manual/foundation/template-print.md) plugin.
+
+Update `sha256` whenever you replace a Word file; otherwise the import fails with `INVALID_PACKAGE`. In a template, use `{d.form.<field>}` for form values and variables such as `{d.nodes.<node key>.signer}` for step results. Checks report `FIELD_UNKNOWN` or `STEP_UNKNOWN` when a variable refers to a field or step that does not exist.
+
+### External connection files
+
+<span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
+
+When hooks use an external database, you can keep companion files such as notes and type definitions in `connections/<name>/`, so they are saved and delivered with the approval package:
+
+```text
+connections/
+  erp/
+    README.md
+    types.ts
+```
+
+- The directory has no fixed structure; only `.json`, `.ts`, `.tsx`, `.css` and `.md` files are kept.
+- These files are never compiled, checked or run, and do not create a connection. Hooks cannot import from them; put shared code in `lib/`.
+- Do not store credentials here. Declare the actual connection in the application's `config.yml`, as described in [Adding named connections](../database/external-databases.md#adding-named-connections); hooks use it through `ctx.db.connection('<name>')`.
 
 ## Data, permissions, and environment rules
 
